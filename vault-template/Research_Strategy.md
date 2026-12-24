@@ -1,87 +1,40 @@
----
-type: reference
-created: YYYY-MM-DD
-updated: YYYY-MM-DD
-tags: [genealogy, research, strategy, plan]
----
+# 研究策略
 
-# Research Strategy
+## 1. 研究问题（按优先级）
 
-Comprehensive research plan covering what has been built, what is credible, where to look next, and how to interpret results.
+1. 核心问题：（一句话，可检验，限定人物/年代/地点）
+2. 支线问题：
+3. 暂时不追的分支及原因：
 
-## Executive Assessment
+## 2. 已知事实与证据
 
-### What Is Built
-[Summary of vault contents: how many files, how many generations, which family lines, what document types]
+| 事实/说法 | 来源 ID | 证据层级 | 尚缺什么 |
+|---|---|---|---|
+| 示例：口述称祖籍“同安樟溪” | SRC0001 | moderate_signal | 需地名志与族谱地名核对 |
 
-### What Is Credible
-[Which findings are well-supported, which are hypotheses, which are speculative. Reference the confidence tier framework.]
+## 3. 以少数线索为中心的计划
 
-### Where the Biggest Leverage Lies
-[Ranked list of highest-value research targets: which archives, databases, or records would yield the most new information per unit effort]
+- 先核对姓名原文、谱名、字辈、堂号与郡望，再查族谱目录；不要仅凭罗马字同名认亲。
+- 对每个分支记录：已知村落/方言群 → 可能县市 → 目标馆藏 → 检索入口。
+- 为高价值假设写 `hypotheses/HYP####`，列支持与反证。
 
-## Research Plan
+## 4. 证据规则
 
-### Phase 1: Immediate (existing data + free web searches)
-**Objective**: [What you aim to accomplish]
-**Tasks**: [Numbered list]
-**Deliverables**: [What files will be created or updated]
-**Done when**: [Completion criteria]
+- 来源优先级因问题而异：原始登记/族谱原刻通常优于转录与口述，但原谱也可能有攀附、漏载、讳改。
+- 任何 `verified` 需 `strong_signal` 且能追到可复核来源。
+- 同一姓名不同拼写（方言、拼写制度、代际）不能作为合并人物的唯一依据。
 
-### Phase 2: Web Research (archival source hunting)
-**Objective**: [What you aim to accomplish]
-**Tasks**: [Numbered list]
-**Dependencies**: [What must be done first]
-**Done when**: [Completion criteria]
+## 5. 时间盒与里程碑
 
-### Phase 3: External Data and Human Action
-**Objective**: [Paid databases, written requests, in-person research]
-**Tasks**: [Numbered list]
-**Dependencies**: [What must be done first]
+| 阶段 | 时间 | 目标 | 退出条件 |
+|---|---|---|---|
+| 资料归拢 | 第 1–2 周 | 访谈、扫描件、已知文献入档 | 所有已知材料有来源记录 |
+| 目录检索 | 第 3–4 周 | 确定 2–3 个候选馆藏 | 查到馆藏号或明确未收 |
+| 提出查档/走访 | 第 5 周起 | 发出请求并记录跟进 | 每个请求有状态与下次跟进日 |
 
-### Phase 4: Long Horizon System Improvements
-**Objective**: [Build durable research infrastructure]
-**Tasks**: [Numbered list]
+## 6. 资源与限制
 
-## Web and Archival Research Agenda
-
-### [Country/Region 1]
-**Search targets**: [Who you are looking for]
-**Likely sources**: [Which databases and archives]
-**Hypotheses being tested**: [What you expect to find]
-**Decisive records**: [What documents would resolve open questions]
-
-### [Country/Region 2]
-[Same structure]
-
-## DNA Interpretation Guardrails
-
-See [[reference/dna-interpretation-guardrails.md]] for the full framework.
-
-Key rules for this project:
-- [Specific guardrails relevant to your research]
-
-## Open Questions Triage
-
-For each major open question, document:
-- **Exact question**
-- **Minimum records needed**
-- **Search strategy**
-- **Likely jurisdictions**
-- **Alternate explanations**
-- **Solvability** (HIGH / MODERATE / LOW)
-- **Payoff** (HIGH / MODERATE / LOW)
-
-## Vault Improvement Plan
-
-### Recommended additions
-[New file types, frontmatter fields, or organizational improvements]
-
-### Research Log Convention
-[How to log searches: date, query, source, results, implication, next step]
-
-### Citation Standard
-[Format for citing sources consistently]
-
-### Cross-linking Conventions
-[How files should reference each other]
+- 可投入时间：
+- 预算与差旅：
+- 语言/DNA/档案权限限制：
+- 伦理与隐私边界：

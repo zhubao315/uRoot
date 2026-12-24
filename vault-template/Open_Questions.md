@@ -1,42 +1,14 @@
----
-type: reference
-created: YYYY-MM-DD
-updated: YYYY-MM-DD
-tags: [genealogy, research, open-questions]
----
+# 未解问题
 
-# Open Questions
+把问题写成可以被证据回答的形式，并标明打算问谁或查什么。不要用模糊的“我是谁”“祖上哪里人”替代可执行的问题。
 
-Research gaps and unresolved questions, organized by priority and family line. Updated as questions are answered.
+| # | 问题 | 为什么重要 | 已知线索/来源 | 下一步动作 | 状态 |
+|---|---|---|---|---|---|
+| 1 | 示例：曾祖父的谱名究竟是“永福”还是“永祿”？ | 影响与族谱世系对接 | 口述与墓碑字形不一 | 调阅墓碑拓片与谱卷三扫描 | 开放 |
+| 2 | 示例：新加坡 1921 年入境名单中的 Tan Kim Bok 是否为本支？ | 核实下南洋第一代 | 姓名拼写相同，但无生辰与同行人 | 查入境档案与同时期书信 | 开放 |
 
-## High Priority (Would Significantly Advance Understanding)
+## 提问技巧
 
-### 1. [Question Title]
-- **The conflict**: [Describe what two or more sources say differently]
-- **Impact**: [What resolving this would unlock]
-- **Next step**: [Specific action to take]
-- **Possible resolution**: [Hypotheses for what the answer might be]
-- **Evidence update**: [Date and any new findings]
-
-### 2. [Question Title]
-- **RESOLVED ([Date])**: [Brief resolution statement and source]
-
-## Medium Priority
-
-### 3. [Question Title]
-- **The question**: [What we don't know]
-- **Minimum records needed**: [What document would answer this]
-- **Search strategy**: [Where to look]
-- **Solvability**: HIGH / MODERATE / LOW
-- **Payoff**: HIGH / MODERATE / LOW
-
-## Low Priority / Future Research
-
-### 4. [Question Title]
-- [Brief description. Lower priority because resolution would not significantly change the tree.]
-
-## Data Acquisition Priorities
-
-| Priority | Record Type | Location | Expected Yield | Cost |
-|---|---|---|---|---|
-| 1 | [Record type] | [Archive/database] | [What it would reveal] | Free / Paid / In-person |
+- 长辈口述优先问“谁、何时、何地、和谁、做什么、后来怎样”，少问“是不是”。
+- 同一问题尽量找两类独立来源（如族谱 + 墓碑，或口述 + 档案）。
+- 把“不知道”“记不清”也记下来，它们提示下一步找谁或查哪份材料。

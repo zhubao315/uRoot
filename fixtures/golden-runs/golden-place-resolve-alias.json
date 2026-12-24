@@ -1,0 +1,36 @@
+{
+  "synthetic": true,
+  "case": "golden-place-resolve-alias.json",
+  "result": {
+    "query": "福建同安",
+    "normalized": "福建同安",
+    "matches": [
+      {
+        "historical_name": "福建泉州府同安縣",
+        "aliases": [
+          "同安縣",
+          "同安县",
+          "泉州府同安縣",
+          "泉州府同安县",
+          "福建同安"
+        ],
+        "historical_hierarchy": [
+          "福建省",
+          "泉州府",
+          "同安縣"
+        ],
+        "modern_mapping": [
+          "福建省廈門市同安區"
+        ],
+        "mapping_type": "renamed_and_reassigned",
+        "certainty": "approximate",
+        "note": "清代同安縣属泉州府；近现代隶属关系多次调整，今为厦门市同安区。金门、厦门岛等历史隶属需逐案核对。",
+        "requires_verification": true
+      }
+    ],
+    "substring_matches": [],
+    "requires_verification": true,
+    "warning": "匹配为检索提示；正式引用前请核对地方志与现行区划资料。",
+    "raw_preserved": "福建同安"
+  }
+}

@@ -1,43 +1,20 @@
----
-type: reference
-created: YYYY-MM-DD
-tags: [genealogy, timeline, chronology]
----
+# 时间线
 
-# Master Timeline
+> 时间线是派生视图。日期一律回到人物、事件或迁徙记录中的原始日期与 `gregorian` 换算；不要把推断日期当成确定日期。不要在此处新建唯一事实。
 
-Chronological index of all dated events across the family tree.
+## 已知事件
 
-## Pre-1800
+| 年份（公历，注明确定性） | 原文日期 | 人物/家庭 | 事件 | 地点（原文） | 来源 | 状态 |
+|---|---|---|---|---|---|---|
+| 约 1898（inferred） | 光緒二十四年 | P000001 | 出生 | 福建同安樟溪 | SRC0001 | lead |
 
-| Date | Event | Person(s) | Location | Source |
-|---|---|---|---|---|
-| YYYY | Birth | [ANCESTOR] | [Location] | [Source document] |
-| YYYY | Marriage | [ANCESTOR-1] and [ANCESTOR-2] | [Location] | [Source] |
+## 迁徙路线
 
-## 1800-1899
-
-| Date | Event | Person(s) | Location | Source |
-|---|---|---|---|---|
-| YYYY | Emigration | [ANCESTOR] | [From] to [To] | [Source] |
-| MM DD, YYYY | Birth | [ANCESTOR] | [Location] | [Source: birth certificate] |
-| YYYY | Military service | [ANCESTOR] | [Location] | [Source: discharge papers] |
-
-## 1900-1949
-
-| Date | Event | Person(s) | Location | Source |
-|---|---|---|---|---|
-| MM DD, YYYY | Marriage | [ANCESTOR-1] and [ANCESTOR-2] | [Location] | [Source: marriage certificate] |
-| YYYY | Death | [ANCESTOR] | [Location] | [Source] |
-
-## 1950-Present
-
-| Date | Event | Person(s) | Location | Source |
-|---|---|---|---|---|
-| YYYY | Birth | [PERSON] | [Location] | [Source] |
-
-## Undated / Approximate
-
-| Approximate Date | Event | Person(s) | Location | Source | Notes |
+| 时间 | 人物 | 从 | 到 | 路线/依据 | 来源 |
 |---|---|---|---|---|---|
-| ~YYYY | [Event] | [PERSON] | [Location] | [Source] | [Why the date is approximate] |
+|  |  |  |  |  |  |
+
+## 年代缺口
+
+- 列出世代之间缺少死亡、婚姻、迁徙或财产记录的年代段。
+- 对每个缺口写明下一步可查的档案类型（户籍、税册、族谱世系、墓碑、侨批等）。

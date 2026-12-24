@@ -1,0 +1,10 @@
+schema_version: "1.0"
+vault_id: "minimal-fictional-vault"
+title: "最小虚构验收库"
+fictional: true
+synthetic_marker: "SYNTHETIC FICTIONAL MINIMAL VAULT — 虚构示例，仅用于测试校验器。"
+created: 2026-12-24
+updated: 2026-12-24
+privacy:
+  default_export: living_excluded
+  living_cutoff_years: 100

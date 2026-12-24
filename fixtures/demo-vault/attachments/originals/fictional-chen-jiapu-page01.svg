@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="420" viewBox="0 0 720 420">
+  <rect width="720" height="420" fill="#f4ecd8"/>
+  <rect x="20" y="20" width="680" height="380" fill="none" stroke="#8b2e1f" stroke-width="3"/>
+  <text x="50" y="70" font-family="serif" font-size="24" fill="#1f2a44">虚构示例扫描件 — 不对应真实族谱</text>
+  <text x="50" y="120" font-family="serif" font-size="20" fill="#333">《同安樟溪陈氏支谱》卷三 第1页（虚构）</text>
+  <text x="50" y="170" font-family="serif" font-size="18" fill="#333">守仁公 — 长子永福，次子永禄</text>
+  <text x="50" y="205" font-family="serif" font-size="18" fill="#333">永福 — 子国梁，嗣子国栋（永禄所出）</text>
+  <text x="50" y="240" font-family="serif" font-size="18" fill="#333">国梁 — 子金木（Tan Kim Bok）</text>
+  <text x="50" y="300" font-family="serif" font-size="16" fill="#8b2e1f">SYNTHETIC FICTIONAL DEMO — 非真实文献影像</text>
+</svg>

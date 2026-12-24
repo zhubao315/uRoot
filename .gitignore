@@ -1,8 +1,40 @@
-.DS_Store
-*.swp
-*.swo
-*~
-.obsidian/
+# Byte-compiled / caches
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Private / sensitive local material (never commit)
 .private/
-.github-triage/
-privacy-audits/
+my-roots/
+*.private.md
+*.private.ged
+*.private.json
+
+# Generated outputs
+quality-report.md
+release-report.md
+dist/
+build/
+*.egg-info/
+
+# Local generated GEDCOM / OCR drafts
+*.ged
+!fixtures/golden-runs/**/*.ged
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+.obsidian/workspace.json
+.obsidian/workspace-mobile.json
+*.swp
+*~

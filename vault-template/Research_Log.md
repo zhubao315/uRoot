@@ -1,40 +1,19 @@
----
-type: reference
-created: YYYY-MM-DD
-updated: YYYY-MM-DD
-tags: [genealogy, research, log]
----
+# 研究日志
 
-# Research Log
+每次检索、走访、访谈、邮件往来、AI 辅助分析都在这里追加一条。日志不改写过去结论；有新证据时新增一条并链接到相关记录或假设。
 
-Chronological record of every archive searched, every query run, and every result (positive or negative). Negative results are as important as positive ones.
+## 记录模板
 
-## YYYY-MM-DD: [Archive/Database Name]
+### 2026-12-24 · 研究计划启动
 
-### [Search Target / Family Line]
+- **目标**：明确本次要回答的一个可检验问题。
+- **已知事实与来源**：列出已知事实对应的 `SRC####` 来源；没有来源的写“仅为口述/推测”。
+- **本次检索**：检索了哪些目录、数据库、族谱、方志或网页；关键词与拼写变体是什么。
+- **结果**：找到什么、没找到什么；区分“馆藏无此记录”与“尚未检索到”。
+- **新问题**：产生了哪些新线索。
+- **下一步**：负责人、日期、具体动作。
+- **隐私检查**：是否涉及在世者、敏感信息或需匿名化的内容。
 
-**Query**: [exact search terms used]
-**Source**: [URL or archive name]
-**Results**: [what was found, or "no results"]
-**Implication**: [what this means for the research]
-**Next step**: [what to do with this finding]
+## 日志条目
 
-### [Another Search]
-
-**Query**: [search terms]
-**Source**: [URL]
-**Results**: No results. [Briefly note why this is informative: wrong time period, wrong jurisdiction, database does not cover this area, etc.]
-**Implication**: [What this rules out]
-
----
-
-## Logging Convention
-
-Every search gets logged, positive or negative. Use this format:
-
-- **Date**: When the search was performed
-- **Query**: Exact search terms (so you can avoid repeating the same search)
-- **Source**: The database, website, or archive
-- **Results**: What was found. "No results" is a valid and important entry.
-- **Implication**: What the result (or lack thereof) means for the research
-- **Next step**: What to do next based on this result
+（在此追加）

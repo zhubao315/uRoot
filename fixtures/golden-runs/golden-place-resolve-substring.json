@@ -1,0 +1,37 @@
+{
+  "synthetic": true,
+  "case": "golden-place-resolve-substring.json",
+  "result": {
+    "query": "福建泉州府同安县樟溪乡",
+    "normalized": "福建泉州府同安县樟溪乡",
+    "matches": [],
+    "substring_matches": [
+      {
+        "historical_name": "福建泉州府同安縣",
+        "aliases": [
+          "同安縣",
+          "同安县",
+          "泉州府同安縣",
+          "泉州府同安县",
+          "福建同安"
+        ],
+        "historical_hierarchy": [
+          "福建省",
+          "泉州府",
+          "同安縣"
+        ],
+        "modern_mapping": [
+          "福建省廈門市同安區"
+        ],
+        "mapping_type": "renamed_and_reassigned",
+        "certainty": "approximate",
+        "note": "清代同安縣属泉州府；近现代隶属关系多次调整，今为厦门市同安区。金门、厦门岛等历史隶属需逐案核对。",
+        "requires_verification": true,
+        "matched_alias": "同安县"
+      }
+    ],
+    "requires_verification": true,
+    "warning": "未找到完整同名的地名条目；以下仅为子串检索线索，必须核对原始地名与行政区划沿革。",
+    "raw_preserved": "福建泉州府同安县樟溪乡"
+  }
+}

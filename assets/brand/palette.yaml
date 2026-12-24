@@ -1,0 +1,23 @@
+# SYNTHETIC FICTIONAL BRAND ASSET
+# 纯虚构品牌配色；实际项目请以设计规范为准。
+schema: huaren-brand-palette/1
+synthetic: true
+colors:
+  navy:
+    hex: "#1F2A44"
+    usage: 标题、正文主体、链接强调
+  paper:
+    hex: "#F7F4EC"
+    usage: 背景、表格底、空白
+  vermilion:
+    hex: "#C0392B"
+    usage: 强调、危险信号、链接
+  antique_gold:
+    hex: "#B08D57"
+    usage: 次要强调、时间线、徽标线
+  ink:
+    hex: "#2B2B2B"
+    usage: 正文、注释
+typography:
+  heading: "Noto Serif SC, Noto Serif CJK SC, serif"
+  body: "Noto Sans SC, system-ui, sans-serif"

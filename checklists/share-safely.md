@@ -1,33 +1,57 @@
-# Share Safely
+# 清单：安全分享（Share Safely）
 
-Use this before sharing a prompt, GEDCOM, screenshot, issue, pull request, or exported tree.
+> 在把研究库、GEDCOM、报告、网页、家族通讯或社交媒体内容给家人/宗亲会/公众之前逐项检查。  
+> 相关：[隐私与在世者](../reference/privacy-and-living-persons.md)、[spec/06 隐私、安全与伦理](../spec/06_privacy_safety_and_ethics.md)、[提示词 17](../prompts/17-privacy-sharing-review.md)、[复核卡 17](../review-cards/17-privacy-sharing-review.md)、[GEDCOM 导出](../reference/gedcom-chinese-export.md)
 
-## Redact Living People
+## 1. 先决定分享范围
 
-- [ ] Remove exact birth dates for living or possibly living people.
-- [ ] Remove addresses, phone numbers, emails, workplaces, schools, and private notes.
-- [ ] Replace living-person names with `Living Person A`, `Living Parent`, or similar labels.
-- [ ] Remove DNA match names unless you have consent.
-- [ ] Check screenshots for sidebars, tabs, filenames, and browser autofill.
+- [ ] 给谁看？（自己/核心家人/扩展家族/宗亲会/研究同行/公众）用途是什么？会保留多久？
+- [ ] 是否使用私密渠道？避免公开群、公开网盘链接、公开 GitHub 仓库存真实资料。
+- [ ] 是否取得在世者/口述受访者/资料持有人的同意？同意范围是否覆盖本次分享？
 
-## Redact Sensitive Context
+## 2. 在世者与近期人物
 
-- [ ] Remove adoption, parentage, medical, legal, and financial details unless explicitly safe to share.
-- [ ] Replace private family surnames with fictional names in examples.
-- [ ] Replace exact document scans with short excerpts or synthetic examples.
-- [ ] Keep local denylist terms out of public files.
+- [ ] 排除或匿名化所有 `living_status: living` / `unknown` 的人物（姓名、生日、照片、学校、单位、住址、联系方式、社交媒体）。
+- [ ] 已故但在近 100 年内出生且无死亡证明者按在世处理。
+- [ ] 公开版不出现单人独照 + 全名 + 具体学校/单位/地点组合；不出现可反推身份的稀有细节。
+- [ ] 未成年人（尤其儿童）信息一律移除，不公开姓名/学校/照片/生日。
+- [ ] 检查正文/注释/图片说明/文件名/元数据（EXIF GPS、作者）是否泄露在世者。
 
-## Before Publishing
+## 3. 敏感信息
 
-- [ ] Run `scripts/validate-repo` if you are contributing to this repo.
-- [ ] Run `scripts/privacy-audit-repo` if you maintain `.private/anonymization-denylist.txt`.
-- [ ] Re-open the exported file and inspect it manually.
-- [ ] Ask whether the same result can be shared with less detail.
+- [ ] 收养、过继/出继/承祧（`jisi`）、寄养、继子女、非婚生、弃婴等：默认移除或仅以高度概括/历史语境呈现；征得相关在世者同意前不公开。
+- [ ] 健康/残障/精神疾病/成瘾/犯罪/被拘押/政治/宗教/难民/非法入境/家庭暴力/纠纷/债务/DNA：公开版删除或完全匿名化。
+- [ ] 不对个人作道德评判；不用污名化词；历史档案中的种族主义/排华用语只作批判性引用并说明语境。
+- [ ] 移民/难民个案号、护照/签证/证件号、档案中他人信息已移除。
 
-## Safe Defaults
+## 4. 来源、版权与许可
 
-- [ ] Share methodology before raw data.
-- [ ] Share deceased-person records before living-person details.
-- [ ] Share source citations before private scans.
-- [ ] When unsure, do not publish the detail.
+- [ ] 档案复制件/扫描件/照片是否允许公开？遵守馆藏机构条款与版权；受限影像仅私有。
+- [ ] 引用公开书目/目录信息注明来源；不整篇转载受限文献。
+- [ ] 原图/附件有许可说明；公开版使用低分辨率/裁切/水印并注明。
+- [ ] 不把虚构示例与真实馆藏号/档号混用，避免误导。
 
+## 5. 技术检查
+
+- [ ] 公开导出的 GEDCOM 用默认模式（排除在世/未知）；**不要**把 `--include-living` 的文件放公开位置。检查导出报告 `excluded_people` 是否如预期。
+- [ ] 通读导出文件（GEDCOM/TXT/HTML/PDF）：确认没有遗漏在世者、敏感 NOTE、文件路径/用户名、受访者全名。
+- [ ] 公开包/仓库不含 `.private/`、密码、令牌、云盘凭据、个人主目录路径。
+- [ ] 图片/PDF 清除 GPS/作者等元数据（或转存为去元数据副本）。
+- [ ] 运行 `scripts/privacy-audit-repo`（仓库）与 `scripts/validate-vault`（库）；确认无 PII 规则命中与 fixture 标记缺失。
+- [ ] 用另一台设备/未登录窗口打开公开链接，确认权限正确（不是“仅知道链接可看”却以为私密）。
+
+## 6. 人工通读（正则查不出的）
+
+- [ ] 逐页/逐段通读：是否还有“某人的三女儿现在在某某学校教书”这类间接可识别信息？
+- [ ] 地名组合：村名 + 罕见姓 + 在世者职业/年龄是否可定位？
+- [ ] 口述原话是否含第三人隐私、未授权故事、创伤细节？
+- [ ] AI 生成的家族故事是否被当事实写入？删去或标“虚构/推测”。
+- [ ] 是否有家庭内部争议内容（遗产、纠纷、非婚生等）不应公开？
+
+## 7. 撤回与更正
+
+- [ ] 告知家人/受访者可在任何时候要求更正/匿名/撤回；留下联系渠道（私下，不写公开文档）。
+- [ ] 若误发布：立即删除/撤下、通知相关人、如涉及凭据则轮换；记录事件与修复。
+- [ ] 定期（每半年/每次大分享前）复查公开版本，因为家族新增在世者与资料。
+
+> 记住：**正则审计与 GEDCOM 默认排除只是第一道门**；真正的隐私判断来自你逐项人工审查与对家人的尊重。

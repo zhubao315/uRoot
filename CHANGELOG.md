@@ -1,51 +1,26 @@
-# Changelog
+# 更新日志 / CHANGELOG
 
-## 2026-06-18
+本仓库遵循语义化版本；日期为 UTC 日期。所有 `fixtures/` 与 `examples/` 内容均为纯虚构示例。
 
-Image-only archive support.
+## [1.0.0] — 2026-12-24
 
-### Added
-- Prompt `13-image-archive-deep-dive` for exhausting scanned, unindexed record collections by browsing page images, reading entries, and saving cropped evidence images.
-- Review card `13-image-archive-deep-dive` covering image citations, crop discipline, and illegible-scan failure modes.
-- Workflow `image-archive-navigation` documenting collection triage with contact sheets, image-ID range scanning, full-size reading, and the crop-and-check evidence step.
-- `evidence_crop` field and an Evidence Image section in the transcription template for record row crops.
+### 首次发布：华人寻根研究工具箱
 
-### Changed
-- `scripts/validate-repo` now expects 13 numbered prompts and review cards.
-- README and prompt picker route the new image-archive prompt; `register` added to the transcription `document_type` options.
+- 基于上游 `mattprusak/autoresearch-genealogy`（HEAD `33da6f18e1458fb27d92d2e3ea9c53a14642cb75`）建立；保留 24 篇上游档案指南逐字节不变与 MIT `LICENSE` 原文，删除并替换其余上游文件。
+- 新增 21 篇中文优先档案指南：中国大陆 6 篇（综合档案、族谱、地方志、户籍/民事/公证、宗族祠堂侨乡社团、碑刻墓碑）、香港 1、澳门 1、台湾 1、海外华人总论 1、分国/区域 11 篇（新加坡、马来西亚、印度尼西亚、泰国、菲律宾、越南与柬埔寨、美国、加拿大、澳大利亚、欧洲、拉丁美洲与加勒比），总计 45 篇；重写 `archives/README.md` 为国际/中国/海外华人三入口。
+- 新增 14 类实体的 Markdown/YAML 研究库模型与 `vault-template/`：人物、家庭、宗族、姓氏、族谱、地点、来源、文献、转录、迁徙、事件、查档请求、口述访谈、研究假设；稳定 ID、原始值/规范化值分离、证据三级、研究状态六级、七种子女关系类型与必要说明。
+- 新增 JSON Schema、年号表、方言罗马字表、历史地名线索。
+- 新增 21 个编号提示词（`prompts/00`–`20`，七字段：Goal / Metric / Direction / Verify / Guard / Iterations / Protocol）、21 张复核卡、4 个可复制用户模板。
+- 新增 13 篇参考文献、10 个工作流、10 篇初学者指南与案例教程、7 份清单、3 个完整虚构验收案例（A 大陆宗族、B 新加坡海外华人、C 大陆—香港—台湾跨境）。
+- 新增工具：`validate-repo`、`validate-vault`、`validate-archives`、`validate-prompts`、`privacy-audit-repo`、`calendar_convert`、`name_match`（永不自动合并）、`place_resolve`、`ocr_pipeline`（先人工复核的 OCR 草稿）、`gedcom_export` / `gedcom_validate`（7.0.18 与 5.5.1；默认排除在世/未知者；`PEDI OTHER`/`_HRRL` 保留非亲生关系）、`quality-report`。
+- 新增虚构 fixtures：`minimal-vault`、`demo-vault`（覆盖全部 14 类实体、21 人）、`golden-runs`、OCR 样例页与验收说明。
+- 新增 pytest 测试套件与 GitHub Actions：`validate.yml`（每次 push/PR 运行校验与测试）、`release.yml`（生成质量报告并发布）。
+- 新增 `spec/00`–`07` 规格与 `spec/acceptance-report.md`（含实际上游审计、架构、路线图、校验结果与已知限制）。
 
-## 2026-05-19
+### 已知限制
 
-Initial sanitized public release.
-
-### Added
-- Explicit `Inputs To Replace` sections for all numbered prompts.
-- Living-person privacy guardrails for first-run genealogy workflows.
-- Canonical vault file manifest and prompt path consistency rules.
-- Split evidence schema: `evidence_tier` for claim quality and `profile_status` for file completeness.
-- `scripts/validate-repo` plus GitHub Actions validation.
-- `scripts/privacy-audit-repo` for local denylist scans across current `HEAD` and reachable Git history.
-- Contribution guidance, including an optional local anonymization denylist.
-- Archive guide `last_verified` metadata.
-- Synthetic `fixtures/minimal-vault/` and `fixtures/golden-runs/01-tree-expansion.md` for safe prompt behavior review.
-- Build scope for a markdown-first nontechnical usability layer under `spec/normie-usability/`.
-- `START_HERE.md` beginner router for names, documents, DNA results, existing trees, AI findings, and sharing.
-- Prompt picker, five prompt bundles, six checklists, and twelve human review cards.
-- First-run walkthrough using only synthetic fixture data.
-- Plain-language evidence guides for source grades, clues, AI failure modes, and proof.
-- No-Obsidian setup guide for normal folders and markdown editors.
-- Privacy Mode guide for redaction, GEDCOM sharing, public repo safety, and local privacy audits.
-- Download-first setup guide for users who do not use Git.
-- Public privacy pattern checks in `scripts/validate-repo`.
-
-### Changed
-- Public examples now use fictional names, locations, and percentages.
-- GEDCOM and naming examples now use generic sample places and surnames.
-- `scripts/validate-repo` now checks review-card coverage and required beginner usability files.
-- `scripts/privacy-audit-repo` now writes reports outside the repo by default and redacts matched denylist terms with fingerprints.
-- First-run docs now route users through privacy, source inventory, and verification before source-backed tree expansion.
-- Tree expansion now optimizes source-backed relationship classification instead of raw ancestor count.
-- GEDCOM and DNA prompts now include stricter living-person, relationship-structure, raw DNA, and consent guardrails.
-
-### Notes
-- The fixture data is synthetic and should not be treated as genealogical evidence.
+- 新增 21 篇档案指南全部为 `desk_checked`，`last_verified: null`；未逐馆实测在线检索、登录、预约、收费、复制许可与馆藏卷次。部分官方站点在测试环境不可达（DNS 失败、HTTP 403、超时），已在各指南 `## 最近核验` 中如实注明。
+- 农历精确日期换算依赖可选 `lunardate`（1900 年以后）；未安装时只做年/月级保守换算并明确提示，不猜测日。
+- OCR 流程默认使用 `mock` 后端用于可复现测试；`tesseract` 为可选外部依赖，中文古籍/族谱识别质量需人工逐页复核，输出仅为草稿。
+- GEDCOM 导出为面向华人姓名与关系类型保留的实现，不保证与所有第三方族谱软件的私有扩展兼容；导出后仍应在目标软件中抽样检查。
+- 本仓库不包含真实在世者资料或受限档案影像；任何真实研究使用均由使用者自行承担隐私、版权与合规责任。

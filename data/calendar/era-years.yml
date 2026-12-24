@@ -1,0 +1,32 @@
+# 年号纪年表（用于确定性年份换算；不替代原始日期）
+# start/end 为该年号在中国历史纪年中的公历起止年（元年 = start）。
+# 说明：年号年对应农历年，若仅有年份，只能定位到该农历年开始的公历年份；
+# 月/日换算需要农历库或人工核对。表内数据用于工具计算，研究引用请核对原始文献。
+schema: huaren-era-table/1
+note: "年号年份换算表；月日不由此表换算。"
+eras:
+  - {name: 順治, aliases: [顺治], dynasty: 清, start: 1644, end: 1661}
+  - {name: 康熙, aliases: [], dynasty: 清, start: 1662, end: 1722}
+  - {name: 雍正, aliases: [], dynasty: 清, start: 1723, end: 1735}
+  - {name: 乾隆, aliases: [], dynasty: 清, start: 1736, end: 1795}
+  - {name: 嘉慶, aliases: [嘉庆], dynasty: 清, start: 1796, end: 1820}
+  - {name: 道光, aliases: [], dynasty: 清, start: 1821, end: 1850}
+  - {name: 咸豐, aliases: [咸丰], dynasty: 清, start: 1851, end: 1861}
+  - {name: 同治, aliases: [], dynasty: 清, start: 1862, end: 1874}
+  - {name: 光緒, aliases: [光绪], dynasty: 清, start: 1875, end: 1908}
+  - {name: 宣統, aliases: [宣统], dynasty: 清, start: 1909, end: 1911}
+  - {name: 洪武, aliases: [], dynasty: 明, start: 1368, end: 1398}
+  - {name: 永樂, aliases: [永乐], dynasty: 明, start: 1403, end: 1424}
+  - {name: 萬曆, aliases: [万历], dynasty: 明, start: 1573, end: 1620}
+  - {name: 崇禎, aliases: [崇祯], dynasty: 明, start: 1628, end: 1644}
+republic:
+  name: 民國
+  aliases: [民国]
+  start_gregorian: 1912
+  formula: "民国年份 + 1911 = 公历年份"
+ganzhi:
+  stems: [甲, 乙, 丙, 丁, 戊, 己, 庚, 辛, 壬, 癸]
+  branches: [子, 丑, 寅, 卯, 辰, 巳, 午, 未, 申, 酉, 戌, 亥]
+  anchor_year: 1984
+  anchor_name: 甲子
+  note: "干支年每 60 年循环；仅有干支时必须结合上下文或给出候选年份，不得自动选定。"

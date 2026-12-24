@@ -1,0 +1,62 @@
+{
+  "synthetic": true,
+  "case": "ocr_pipeline mock golden",
+  "result": {
+    "schema": "huaren-ocr-manifest/1",
+    "synthetic": true,
+    "date": "2026-12-24",
+    "document_id": "DOC0001",
+    "backend": {
+      "name": "mock",
+      "version": "fixture-1",
+      "engine": "mock-json",
+      "synthetic": true
+    },
+    "threshold": 0.8,
+    "input": "sample_pages.json",
+    "input_sha256": "8be4a08cae20a6cb58ab4837a99eed6739d907313c3ebb344ac16902dd5fa515",
+    "pages": [
+      {
+        "page": 1,
+        "image": "fictional-page-01.svg",
+        "raw_file": "raw/page-0001.txt",
+        "marked_file": "marked/page-0001.txt",
+        "raw_sha256": "5a8b436071af2f408ee38926daae136803c2d6caf876b6652a1231d4625a34fa",
+        "marked_sha256": "42931168df3b58ccd33dffcfd1308b359c7e7fb7d82280f7cc1579bd0f0471ea",
+        "low_confidence_tokens": [
+          {
+            "text": "永福：子國梁，嗣子國棟[?]",
+            "confidence": 0.72
+          }
+        ],
+        "transcription_id": "TRN0001",
+        "transcription_file": "transcriptions/TRN0001-page-0001.md",
+        "status": "lead"
+      },
+      {
+        "page": 2,
+        "image": "fictional-page-02.svg",
+        "raw_file": "raw/page-0002.txt",
+        "marked_file": "marked/page-0002.txt",
+        "raw_sha256": "3273ee64f3cd364060a74384b679f56dc8ae597e1791738f5945b20df533472d",
+        "marked_sha256": "1e2fdf0d3ae29ab438d4e0fd41d8c14a70154dc8bbe6f918045e15c2da22b477",
+        "low_confidence_tokens": [
+          {
+            "text": "潁川堂藏板[?]",
+            "confidence": 0.55
+          }
+        ],
+        "transcription_id": "TRN0002",
+        "transcription_file": "transcriptions/TRN0002-page-0002.md",
+        "status": "lead"
+      }
+    ],
+    "warnings": [
+      "page 1: 1 low-confidence token(s) marked with [?]",
+      "page 2: 1 low-confidence token(s) marked with [?]"
+    ],
+    "auto_confirmed_relationships": 0,
+    "human_review_required": true,
+    "note": "机器初稿；不得自动确认关系、姓名、日期或地点。"
+  }
+}

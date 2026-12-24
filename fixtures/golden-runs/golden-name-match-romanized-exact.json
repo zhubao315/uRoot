@@ -1,0 +1,19 @@
+{
+  "synthetic": true,
+  "case": "name_match golden",
+  "input": {
+    "a": "Tan Kim Bok",
+    "b": "Tan Kim Bok"
+  },
+  "verdict": "moderate_candidate",
+  "score": 0.72,
+  "kind": "romanized_exact",
+  "reasons": [
+    "罗马字拼写完全一致；同一拼写可能对应多个汉字姓名与不同人物。",
+    "仅凭罗马字相同不得合并人物，必须找到汉字名、日期、地点或亲属关系佐证。"
+  ],
+  "requires_human_review": true,
+  "auto_merge_allowed": false,
+  "romanization_only": true,
+  "can_merge_people": false
+}

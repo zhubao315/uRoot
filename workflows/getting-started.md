@@ -1,137 +1,51 @@
-# Getting Started
+# 工作流：开始使用（Getting Started）
 
-A step-by-step guide to setting up your genealogy research vault and running your first AI-assisted research session.
+> 适用：第一次使用本工具箱，想在一周内把研究方向、隐私边界与第一批来源建立起来。  
+> 预计时间：30–60 分钟搭好库，第一周逐步完成口述与来源登记。  
+> 相关：[START_HERE.md](../START_HERE.md)、[第一周清单](../checklists/first-week.md)、[提示词 00](../prompts/00-start-research.md)、[复核卡 00](../review-cards/00-start-research.md)
 
-## Prerequisites
+## 输入
 
-- A markdown editor (Obsidian recommended, but any editor works)
-- Claude Code installed (or another AI tool that supports web search and file editing)
-- Whatever you already know about your family (names, dates, locations, even if incomplete)
-- Any physical documents you have (photos, certificates, letters)
+- 你已知的少量信息：祖籍省/县/村（哪怕只是“福建同安”）、长辈称呼、方言群、大致出洋年代、旧证件/族谱/墓碑照片（如有）。
+- 一台电脑（Windows/macOS/Linux 均可）；可选 Obsidian（也可不用，见 [无 Obsidian 设置](../guides/no-obsidian-setup.md)）。
+- 一位可联系的家族长辈（不必须立刻访谈）。
 
-## Step 1: Set Up Your Vault
+## 步骤
 
-1. Follow [Download And Start](../guides/download-and-start.md), or clone this repository if you already use Git
-2. Copy the entire `vault-template/` folder into your Obsidian vault (or your preferred location)
-3. Rename it to something meaningful (e.g., `Genealogy/`)
+1. **复制模板库**：复制 `vault-template/` 到自己的目录（**不要**直接修改仓库里的 `vault-template/` 或 `fixtures/`）。改一个库名与 `_meta/huaren-vault.yml` 的 `title`；真实资料保持 `fictional: false`、`synthetic_marker: ""`。详见 [vault-template/README.md](../vault-template/README.md)。
+2. **明确隐私边界**：把在世者、敏感关系、未同意公开的口述默认设为 `private`；决定哪些内容只家庭共享。读 [隐私与在世者](../reference/privacy-and-living-persons.md)。
+3. **写下 3 个可回答问题**：在 `Open_Questions.md` 写最多 3 个可被证据回答的问题（例：“陈金木约 1938 年从同安樟溪去新加坡，是否对应 Tan Kim Bok？”而不是“我家族全部历史”）。
+4. **用提示词 00 起草首周计划**：
+   - 复制 [prompts/00-start-research.md](../prompts/00-start-research.md) 的提示词与你的已知信息（去标识化；不粘贴在世者敏感信息）给 AI；或直接参照其 Protocol 自己做。
+   - 用 [review-cards/00-start-research.md](../review-cards/00-start-research.md) 检查输出：是否区分已知/未知、是否给出来源与下一步、是否编造。
+5. **建立第一个来源与人物**：
+   - 翻到 `Source_Register.md`，把旧证件/族谱/口述登记为 `SRC0001`（无 URL 写 `null`）。
+   - 在 `people/` 建一位已故祖先 `P000001`（`status: lead`、`evidence_tier: speculative`，只有确有依据才升级）。
+   - 在 `families/` 建对应家庭，确保与人物 `family_ids` 互反；不确定的关系写 `unknown`。
+6. **完成第一周清单**：[checklists/first-week.md](../checklists/first-week.md)（包括给 1–2 位长辈打电话、准备访谈、拍/扫至少一份原件）。
+7. **运行校验**：
+   ```bash
+   scripts/validate-vault /path/to/my-vault
+   scripts/privacy-audit-repo   # 仅仓库用；本地库按分享前清单人工检查
+   ```
+8. **选定下一条路径**：祖籍地调查（[工作流](ancestral-origin-investigation.md)）、族谱（[工作流](jiapu-scan-analysis.md)）或海外反向寻根（[工作流](overseas-chinese-reverse-tracing.md)）。
 
-If you do not want to use Obsidian, follow [No-Obsidian Setup](../guides/no-obsidian-setup.md). The files are plain markdown and work in Finder, File Explorer, or any text editor.
+## 人工复核检查点
 
-Your folder structure should look like:
+- [ ] 我只写了知道的，未知处留空/`null` 或 `lead`，没有为了填满模板而猜？
+- [ ] 在世者/敏感资料已设 `private`/`family`，没有放进公开聊天或外部 AI？
+- [ ] 提示词输出没有直接写入主库；先对照复核卡并核对原始来源？
+- [ ] `_meta/huaren-vault.yml` 的 `fictional: false`（真实库）？
 
-```
-YourVault/
-└── Genealogy/
-    ├── _Index.md
-    ├── Family_Tree.md
-    ├── Open_Questions.md
-    ├── Research_Log.md
-    ├── Data_Inventory.md
-    ├── Timeline.md
-    └── templates/
-        ├── person.md
-        ├── transcription.md
-        └── region.md
-```
+## 输出
 
-## Step 2: Fill In What You Know
+- 可用的私人研究库（含元数据、首页、问题、来源 1 条以上、至少 1 人物与 1 家庭）。
+- 3 个研究问题、隐私边界与首周任务。
+- 下一次访谈/查档的最小计划。
 
-Open `Family_Tree.md` and start with yourself. Work backward through your parents, grandparents, and as far as you can go.
+## 禁止事项
 
-For each person, record whatever you know:
-- Full name (including maiden names)
-- Birth date and place (even approximate: "around 1870, somewhere in Poland")
-- Death date and place
-- Marriage date and spouse
-- Parents' names
-
-For living or possibly living people:
-- Mark `life_status: living` or `life_status: unknown` in person files
-- Use birth year only, or write `Living`
-- Do not include addresses, phone numbers, emails, or exact birth dates in prompts you plan to run through web search
-- Do not ask autonomous prompts to search living people
-
-Do not worry about completeness. Gaps are what the research will fill.
-
-**Example entry:**
-
-```
-## Paternal Line
-
-### Smith Family
-
-**John Smith** (b. March 15, 1935, Chicago, IL; d. January 2, 2010, Chicago, IL)
-- Married Mary Jones on June 10, 1958 at St. Patrick's Church, Chicago
-- Children: Robert (1960), Susan (1962), David (1965)
-- Occupation: Electrician, IBEW Local 134
-- Sources: family knowledge, obituary in Chicago Tribune
-
-**Robert Smith** (b. 1905, Poland?; d. 1978, Chicago, IL)
-- Father of John Smith
-- Immigrated to US sometime before 1930
-- Original surname may have been different
-- Sources: family oral history (unverified)
-```
-
-## Step 3: Scan Your Documents
-
-If you have physical documents (old photos, certificates, letters, postcards, military papers), scan or photograph them.
-
-**Recommended setup:**
-- Use a flatbed scanner at 300 DPI for documents, 600 DPI for photos
-- If using a phone camera, use a document scanning app (not regular photos) for text documents
-- Organize scans into folders by family line or document type
-
-**File organization:**
-```
-~/Files/Genealogy/
-├── [Family Line 1]/
-│   ├── birth_certificate_john_smith.jpg
-│   ├── wedding_photo_1958.jpg
-│   └── military_discharge_robert_smith.jpg
-└── [Family Line 2]/
-    └── ...
-```
-
-Update `Data_Inventory.md` with your scan collections.
-
-## Step 4: Choose A Safe First Prompt
-
-Before expansion, use [Prompt Picker](../guides/prompt-picker.md).
-
-For most first sessions, choose one of these:
-
-- [05 Source Citation Audit](../prompts/05-source-citation-audit.md) if you need to identify weak or missing sources.
-- [02 Cross-Reference Audit](../prompts/02-cross-reference-audit.md) if your tree and documents may disagree.
-- [Beginner Pack](../guides/bundles/beginner-pack.md) if you want a guided order.
-
-Do not run source-backed tree expansion until living people are protected and the starting facts are source-labeled.
-
-## Step 5: Run A Verification Prompt
-
-1. Open Claude Code in your genealogy vault directory, or use another AI tool that can read your files.
-2. Type `/autoresearch` if your tool supports it, or paste the prompt contents directly.
-3. Paste [05 Source Citation Audit](../prompts/05-source-citation-audit.md) or [02 Cross-Reference Audit](../prompts/02-cross-reference-audit.md).
-2. Replace placeholders
-3. Let it run
-
-This gives you a source map and discrepancy list before the AI tries to add new ancestors.
-
-## Step 6: Review Before Expansion
-
-After the first verification prompt, review:
-
-1. **Open Questions**: What gaps remain? Add them to `Open_Questions.md` with priority rankings.
-2. **Person files**: For important ancestors, create person files using the template.
-3. **Weak sources**: Keep unsourced relationships marked `speculative`.
-4. **Next prompts**: Consider [01 Source-Backed Tree Expansion](../prompts/01-tree-expansion.md) only for deceased, source-suitable targets.
-
-Use [Tree Expansion Review Card](../review-cards/01-tree-expansion.md) before accepting any expansion result.
-
-## What to Do Next
-
-- **Want to find burial records?** Run [03 Find a Grave Sweep](../prompts/03-findagrave-sweep.md)
-- **Want to export your tree?** Run [04 GEDCOM Completeness](../prompts/04-gedcom-completeness.md)
-- **Have scanned documents to process?** See [OCR Pipeline](ocr-pipeline.md)
-- **Want to understand your DNA results?** See [DNA Interpretation Guardrails](../reference/dna-interpretation-guardrails.md)
-- **Want to understand the methodology?** See [Why Autoresearch For Genealogy](../reference/why-autoresearch-for-genealogy.md)
+- 不把真实资料复制进仓库的 `fixtures/`、`examples/` 或 `vault-template/`。
+- 不让 AI 编造“家族起源故事”或补全祖先。
+- 不在第一天就追求完整树；先建立可核对的少量记录。
+- 不把在世者信息发到公开论坛或外部 AI 做“测试”。

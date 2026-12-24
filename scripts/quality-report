@@ -1,0 +1,31 @@
+#!/usr/bin/env python3
+"""Generate the release quality report for huaren-roots."""
+import argparse
+import json
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from huaren.constants import ROOT
+from huaren.quality import build_quality_report
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser(prog="quality-report", description="Generate the release quality report")
+    ap.add_argument("--root", default=str(ROOT))
+    ap.add_argument("--output", default=None, help="write Markdown report here (default: stdout)")
+    ap.add_argument("--json-summary", default=None, help="optional path for JSON summary")
+    args = ap.parse_args(argv)
+    report, ok, payload = build_quality_report(args.root)
+    if args.output:
+        Path(args.output).write_text(report, encoding="utf-8")
+        print(f"quality-report: {'PASS' if ok else 'FAIL'} -> {args.output}")
+    else:
+        sys.stdout.write(report)
+    if args.json_summary:
+        Path(args.json_summary).write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    return 0 if ok else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

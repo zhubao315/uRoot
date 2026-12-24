@@ -1,0 +1,16 @@
+{
+  "synthetic": true,
+  "case": "golden-calendar-ganzhi.json",
+  "input": {
+    "ganzhi": "丁酉",
+    "near_year": 1897
+  },
+  "result": {
+    "gregorian": null,
+    "warnings": [
+      "unrecognised or missing calendar system; raw date retained only"
+    ],
+    "notes": [],
+    "calendar": "unknown"
+  }
+}

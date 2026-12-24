@@ -1,0 +1,20 @@
+schema_version: "1.0"
+vault_id: "my-family-roots"
+title: "我的华人寻根研究库"
+description: "本地优先、Markdown/YAML 为唯一母版的家族寻根研究库。复制整个文件夹后用 Obsidian 打开，或直接用任意文本编辑器编辑。"
+fictional: false
+synthetic_marker: null
+default_language: zh-CN
+created: 2026-12-24
+updated: 2026-12-24
+privacy:
+  default_export: living_excluded
+  living_cutoff_years: 100
+  note: "默认导出 GEDCOM 时排除在世者与生死状态未知者。公开分享前请先阅读 Privacy_and_Sharing.md。"
+zones:
+  raw: "attachments/originals/"
+  derived: "attachments/derived/"
+  restricted: "attachments/restricted/"
+tools:
+  kit: huaren-roots
+  schema_version: "1.0"

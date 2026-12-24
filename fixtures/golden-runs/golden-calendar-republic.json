@@ -1,0 +1,20 @@
+{
+  "synthetic": true,
+  "case": "golden-calendar-republic.json",
+  "input": {
+    "raw": "民國九年"
+  },
+  "result": {
+    "gregorian": {
+      "year": 1920,
+      "month": null,
+      "day": null,
+      "certainty": "inferred"
+    },
+    "warnings": [],
+    "notes": [
+      "民國 9 年 = 公曆 1920 年（民國年份 + 1911）。"
+    ],
+    "calendar": "republic"
+  }
+}

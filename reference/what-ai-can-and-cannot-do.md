@@ -1,69 +1,99 @@
-# What AI Can and Cannot Do in Genealogy
+# 什么是 AI 能做的与不能做的 / What AI Can and Cannot Do
 
-An honest guide to the capabilities and limitations of AI-assisted genealogy research.
+> 适用：使用 21 个提示词、4 个可复制模板或任意外部 AI 助手进行华人寻根研究时，了解边界、核验步骤与安全用法。  
+> 相关：[提示词索引](../prompts/README.md)、[复核卡索引](../review-cards/README.md)、[验证 AI 发现清单](../checklists/verify-ai-findings.md)、[隐私与在世者](privacy-and-living-persons.md)
 
-## What AI Can Do Well
+## 一句话版本
 
-### Search and Discovery
-- **Web search**: AI can search free genealogical databases (Find a Grave, FamilySearch wiki, Geni, WikiTree, Digitalarkivet, Chronicling America) and extract structured data from results
-- **Cross-referencing**: AI can compare every fact in your vault against every other fact, instantly finding discrepancies that would take hours to spot manually
-- **Pattern recognition**: AI can identify naming patterns (patronymics, farm names, Americanization), date inconsistencies, and geographic clusters across dozens of files
+**AI 是整理、提问、对照与草拟的助手，不是来源，也不是证据。** 它可以帮助你少漏线索、更快整理、更清楚看到矛盾；它不能替你证明某人是祖先、某档号存在、某机构回信了，或把推测变成 `verified`。
 
-### Document Processing
-- **OCR**: AI can read printed text via Tesseract integration, and handwritten text (including old scripts like German Kurrent) using multimodal capabilities
-- **Structured extraction**: AI can pull names, dates, places, and relationships from unstructured text and organize them into tables and frontmatter
-- **Translation**: AI can read and translate documents in most European languages, including historical variants
+## AI 可以可靠帮助的事
 
-### Organization and Maintenance
-- **Vault management**: AI can create, update, and cross-link files across a large vault
-- **Exhaustive logging**: AI logs every search, every result, every negative result without fatigue
-- **GEDCOM generation**: AI can build and validate GEDCOM files from vault data
-- **Consistency checks**: AI can verify that the same fact is recorded the same way across all files
+1. **结构化整理**：把口述、转录、族谱片段整理成人物/家庭/事件/假设草稿；列出待补字段与不一致处。
+2. **生成检索计划**：根据祖籍地、方言群、年代与侨居地列出两端关键词（繁体/简体、罗马字、旧拼写、机构名）与档案类型。
+3. **对照与提问**：检查时间线矛盾（年龄、出洋年份、子女出生年）、列出反证问题、提醒“这可能是同名不同人”。
+4. **版式与转录复核辅助**：对 OCR 文本标出可疑字符、双行夹注、世系表可能的分行与连接；提醒保留 `[?]`。
+5. **格式与规范**：按模板输出 YAML/Markdown 草稿、复述规则、检查字段缺失、把文书写成可读摘要。
+6. **起草沟通与访谈提纲**：查档请求草稿、口述访谈问题、分享前隐私检查清单（仍需人工改写、核实机构联系方式与政策）。
+7. **翻译/释义辅助**：帮助理解英文/荷兰文/西班牙文/法文/马来文/泰文/越南文/高棉文档案用语或旧拼写；但专有名词、姓名与法律术语须人工核对。
+8. **生成候选而非结论**：给出多个“可能对应汉字/可能地名/可能年份”，并说明依据与不确定性。
 
-### Scale
-A real project produced 105 vault files spanning 9 generations across 6 family lines in a single extended session. The same work would take weeks or months of manual effort.
+## AI 不能做/不能信任的事
 
-## What AI Cannot Do
+1. **不能编造或“补全”祖先**：没有来源的姓名、生卒、配偶、子女、字辈、堂号、郡望、迁徙路线、船名、档号、URL、费用、机构回信都属于编造。提示词已写“不得编造”，但模型仍可能产生看似合理的内容——必须逐条核对。
+2. **不能当来源**：AI 的陈述不是 `source`。它可能把训练数据中相似家族的故事套到你的家族上，或错误拼接不同来源。
+3. **不能凭姓名/同乡/堂号/字辈合并人物**：模糊匹配只能产生候选；`scripts/name_match` 永远不自动合并。合并必须人工核对多个区分性字段。
+4. **不能精确换算古代/方言/农历日期**：模型常把农历直接当公历或编造精确日；必须用 [历法换算](calendar-conversion.md) 与权威历表核对。
+5. **不能替代档案目录与馆藏核实**：AI 给出的档号/卷页/链接可能是错的或不存在的；必须打开官方目录/来源或联系机构核实。
+6. **不能判断笔画/版式细节**：OCR 与图像理解可能把“己/已/巳”“戊/戌/戍”“侯/候”“陈/東”等混淆；必须看原图。
+7. **不能保证隐私**：外部 AI 服务可能记录输入。不要粘贴在世者敏感数据、证件号、住址、联系方式、DNA/健康、受限档案影像或未同意公开的口述全文。
+8. **不能给法律/移民/DNA 祖源结论**：不提供法律意见、国籍/护照申请代理或 DNA 祖源鉴定结论。
+9. **不能伪造复核/同意/机构答复**：不得让 AI 代写“已电话确认”“馆方确认”“本人同意公开”；同意与答复必须来自真实沟通并留痕。
+10. **不能决定“已验证”**：`verified` 必须由人在核对多个独立来源后按 [证据与置信度](evidence-and-confidence.md) 决定。
 
-### Database Access
-- **Login-required databases**: AI cannot access Ancestry.com, Newspapers.com, MyHeritage records, FamilySearch individual records, or any database requiring authentication
-- **CAPTCHA-protected sites**: Some archives (Riksarkivet, Friedhöfe Wien) use CAPTCHAs that block automated access
-- **Subscription databases**: Arkiv Digital, Archion, Fold3, and similar paid services are inaccessible
-- **Interactive search interfaces**: Some databases require JavaScript-heavy navigation that AI cannot perform
+## 为什么 AI 会“编造得很有说服力”
 
-### Verification
-- **Guarantee accuracy**: AI can and will make mistakes. Hallucinated ancestors, misread dates, and incorrect relationship assignments are all possible. Human review is essential.
-- **Read deteriorated originals**: While Claude's multimodal capabilities are impressive on handwriting, badly faded, damaged, or partially destroyed documents may still need human expert review
-- **Evaluate source credibility**: AI can apply the source hierarchy mechanically, but judging edge cases (is this published genealogy reliable? is this family legend plausible?) requires domain expertise
+- 语言模型按“最可能的文本”生成，不是按“事实数据库”检索；缺少事实时会生成流畅但虚假的细节。
+- 华人族谱的常见结构（字辈诗、堂号、迁徙故事）有大量可模仿的模式，模型容易补出“看起来像”的句子。
+- 方言罗马字与历史地名本身一对多；模型可能直接选一个最熟悉的地名/汉字，忽略其他可能。
+- 上下文越长，越可能忘记早先的限制或把不同人的信息混在一起。
+- 所以规则必须写进提示词（`不得编造`、`人工复核`、保留缺口），并靠**复核卡 + 原始来源**逐项检查。
 
-### Physical World
-- **Visit archives**: Courthouse research, microfilm reading, and archive appointments require a human
-- **Order records**: AI can draft request letters but cannot send mail, make phone calls, or submit online orders
-- **Conduct interviews**: Oral history collection requires human interaction
-- **Generate or analyze DNA**: AI can interpret existing test results but cannot run genetic analyses
+## 安全使用流程
 
-### Judgment
-- **Replace professional genealogists**: Complex problems (conflicting primary sources, ambiguous colonial records, adoption research) benefit from professional expertise
-- **Determine identity with certainty**: When two similarly named individuals exist in the same area and time period, determining which is your ancestor often requires contextual judgment that AI may not handle reliably
-- **Handle ethical questions**: Whether to include certain information, how to handle discoveries about living persons, and similar decisions require human judgment
+```text
+输入（已去标识化/最小必要）
+  → 对应提示词（00–20）或用户模板
+  → AI 草稿（lead / speculative）
+  → 对照复核卡逐项自检
+  → 人工打开原始来源/原图核实
+  → 通过后才写入 main vault / 升级状态
+  → scripts/validate-vault
+```
 
-## The Partnership Model
+- 使用 21 个提示词之一时，保留其 `Guard`、`Iterations` 与 `Protocol`；不要删掉禁止性要求来“让 AI 更自由”。
+- 要求 AI 区分：**原文（quoted） / 来源转述 / 推断 / 未知**；每项附来源或写“未见来源”。
+- 要求 AI 给出“不确定性 + 下一步查法”，而不是只给结论。
+- 对 AI 输出使用 [checklists/verify-ai-findings.md](../checklists/verify-ai-findings.md) 逐项检查。
+- 任何 AI 生成文本在进入主库前，由人删去无依据内容，改为 `lead`/`speculative` 或放进 `hypothesis`。
 
-The best results come from a partnership:
+## 输入前脱敏（Do / Don't）
 
-| AI Does | Human Does |
+| 可以/应提供 | 不应提供 |
 |---|---|
-| Searching, extracting, logging | Evaluating, deciding, contextualizing |
-| Cross-referencing across files | Judging source credibility |
-| Drafting correspondence | Sending requests, making calls |
-| Maintaining vault consistency | Reviewing for accuracy |
-| Generating GEDCOM exports | Validating in genealogy software |
-| Processing OCR batches | Reviewing difficult handwriting |
-| Identifying discrepancies | Resolving ambiguous cases |
+| 已公开或已故祖先的姓名/年代/地名/历史背景 | 在世者住址、电话、证件号、学校、工作单位、照片 |
+| 你已核对过的来源书目/目录信息 | 完整受限档案影像、未获许可的数据库导出 |
+| 脱敏后的口述摘要（去掉第三方身份信息） | DNA 原始数据、健康记录、移民个案号、家庭纠纷细节 |
+| 公开的官方页面文字或你自己的笔记 | 密码、密钥、账号、登录后页面内容 |
+| 明确标注为虚构的示例（用于测试提示词） | 未获同意公开的口述全文/敏感访谈录音 |
 
-## Practical Expectations
+> 外部服务的数据处理政策与所在地法律由用户自行判断；本工具箱本地优先，不代你上传任何内容。
 
-- **First session**: Expect organization, source triage, and a few reviewed leads. Do not measure success by how many ancestors were added.
-- **Accuracy**: Plan to review every AI-suggested ancestor. Treat any unreviewed addition as a lead, not a fact.
-- **Diminishing returns**: Early sessions find obvious sources. Subsequent sessions target harder-to-find records and require more specialized searches.
-- **Dead ends**: Some ancestors simply cannot be found through free online sources. Accept that some questions may require paid databases, archive visits, or professional help
+## 21 个提示词的“AI 用法边界”缩影
+
+| 阶段 | 提示词 | AI 可做 | 人必须做 |
+|---|---|---|---|
+| 启动 | 00 | 列研究问题、隐私边界、首周清单草稿 | 确定真实边界，问长辈，建库 |
+| 祖籍/名片 | 01、04、05、06、14 | 列候选、检索词、可能汉字/今地名/换算 | 核对原谱/方志/历表，定候选与保留原文 |
+| 族谱/OCR | 02、03、15 | 逐页结构草稿、可疑字符、世系候选 | 对原图逐字核对，确认世系与关系类型 |
+| 档案 | 10、11 | 关键词、目录检索计划、请求信草稿 | 打开官方目录、核实机构联系方式与政策、真实发送 |
+| 海外 | 13 | 两端证据矩阵与检索路径 | 核对两端原始记录，测试身份假设 |
+| 证据 | 08、16、09 | 原子化主张、反证问题、引用格式 | 判断独立性与证据层级、决定状态 |
+| 口述/隐私 | 12、17 | 提纲草稿、匿名化检查清单 | 真实知情同意、人工判断分享范围 |
+| 输出/维护 | 18、19、20 | 完整性提示、缺口优先级、更新记录草稿 | 核对 GEDCOM、人工复核、真实核验指南 |
+
+## 红线（任何时候都不要做）
+
+- 让 AI 生成/补全“未知”祖先、档号、URL、费用、机构答复或同意书。
+- 把 AI 输出直接写成 `reviewed`/`verified` 或直接批量写入主库。
+- 用 AI 根据相似姓名合并两个人物。
+- 把在世者/敏感资料粘贴到外部 AI 而不脱敏/授权。
+- 用 AI 绕过付费、登录、验证码、隐私或档案访问限制。
+- 在公开分享中把 AI 生成的“家族故事”当作史实。
+
+## 当 AI 出错时
+
+1. 保存原始 AI 输出与你的更正记录（可放研究日志），标注错误类型（编造、错年、错汉字、交换人物、忽略反证）。
+2. 回退受影响的主张到 `lead`/`speculative` 或 `rejected`，保留理由。
+3. 用原始来源重新核对，不只“让 AI 再改一遍”。
+4. 若提示词/复核卡存在缺口，通过仓库贡献流程提出改进并加测试。

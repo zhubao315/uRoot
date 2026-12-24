@@ -1,0 +1,761 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://huaren-roots.example/schema/huaren-frontmatter.schema.json",
+  "title": "huaren-roots Markdown/YAML frontmatter",
+  "description": "Structural schema for vault entities. Cross-file reference integrity, reciprocal family membership, privacy and evidence rules are enforced by scripts/validate-vault in addition to this schema.",
+  "type": "object",
+  "required": [
+    "id",
+    "entity_type",
+    "title",
+    "status",
+    "evidence_tier",
+    "created",
+    "updated",
+    "source_ids",
+    "privacy"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[A-Z]+[0-9]+$"
+    },
+    "entity_type": {
+      "enum": [
+        "person",
+        "family",
+        "clan",
+        "surname",
+        "jiapu",
+        "place",
+        "source",
+        "document",
+        "transcription",
+        "migration",
+        "event",
+        "archive_request",
+        "interview",
+        "hypothesis"
+      ]
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "status": {
+      "enum": [
+        "lead",
+        "transcribed",
+        "reviewed",
+        "corroborated",
+        "verified",
+        "rejected"
+      ]
+    },
+    "evidence_tier": {
+      "enum": [
+        "strong_signal",
+        "moderate_signal",
+        "speculative"
+      ]
+    },
+    "created": {
+      "type": "string",
+      "format": "date"
+    },
+    "updated": {
+      "type": "string",
+      "format": "date"
+    },
+    "source_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^SRC[0-9]{4}$"
+      }
+    },
+    "synthetic": {
+      "type": "boolean"
+    },
+    "privacy": {
+      "$ref": "#/$defs/privacy"
+    },
+    "name": {
+      "$ref": "#/$defs/personName"
+    },
+    "gender": {
+      "enum": [
+        "male",
+        "female",
+        "unknown",
+        "other"
+      ]
+    },
+    "living_status": {
+      "enum": [
+        "living",
+        "deceased",
+        "unknown"
+      ]
+    },
+    "birth_date": {
+      "$ref": "#/$defs/dateRecord"
+    },
+    "death_date": {
+      "$ref": "#/$defs/dateRecord"
+    },
+    "birth_place": {
+      "$ref": "#/$defs/placeRef"
+    },
+    "death_place": {
+      "$ref": "#/$defs/placeRef"
+    },
+    "residence_places": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/placeRef"
+      }
+    },
+    "family_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^FAM[0-9]{6}$"
+      }
+    },
+    "clan_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^CLAN[0-9]{4}$"
+      }
+    },
+    "occupation": {
+      "oneOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "partners": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "person_id"
+        ],
+        "properties": {
+          "person_id": {
+            "type": "string",
+            "pattern": "^P[0-9]{6}$"
+          },
+          "role": {
+            "enum": [
+              "husband",
+              "wife",
+              "spouse",
+              "partner",
+              "unknown"
+            ]
+          },
+          "note": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      }
+    },
+    "relationship_type": {
+      "enum": [
+        "monogamous_marriage",
+        "polygynous_union",
+        "concubinage",
+        "remarriage",
+        "cohabitation",
+        "lineage_succession",
+        "unknown",
+        "other"
+      ]
+    },
+    "residence_type": {
+      "enum": [
+        "patrilocal",
+        "uxorilocal",
+        "neolocal",
+        "matrilocal",
+        "unknown"
+      ]
+    },
+    "children": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "person_id",
+          "relation_type"
+        ],
+        "properties": {
+          "person_id": {
+            "type": "string",
+            "pattern": "^P[0-9]{6}$"
+          },
+          "relation_type": {
+            "enum": [
+              "biological",
+              "adopted",
+              "step",
+              "foster",
+              "jisi",
+              "lineage_designated",
+              "unknown"
+            ]
+          },
+          "birth_order": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 1
+          },
+          "note": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      }
+    },
+    "marriage_date": {
+      "$ref": "#/$defs/dateRecord"
+    },
+    "marriage_place": {
+      "$ref": "#/$defs/placeRef"
+    },
+    "clan_id": {
+      "type": "string",
+      "pattern": "^CLAN[0-9]{4}$"
+    },
+    "surname_id": {
+      "type": "string",
+      "pattern": "^SUR[0-9]{4}$"
+    },
+    "jiapu_id": {
+      "type": "string",
+      "pattern": "^JIAPU[0-9]{4}$"
+    },
+    "document_id": {
+      "type": "string",
+      "pattern": "^DOC[0-9]{4}$"
+    },
+    "jiapu_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^JIAPU[0-9]{4}$"
+      }
+    },
+    "person_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^P[0-9]{6}$"
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "entity_type": {
+            "const": "source"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "source_type": {
+            "enum": [
+              "jiapu_scan",
+              "archive_record",
+              "oral_interview",
+              "gazetteer",
+              "tombstone",
+              "website",
+              "book",
+              "database",
+              "letter",
+              "photograph",
+              "other"
+            ]
+          },
+          "citation": {
+            "type": "string",
+            "minLength": 1
+          },
+          "reliability": {
+            "enum": [
+              "primary",
+              "secondary",
+              "derivative",
+              "unknown"
+            ]
+          },
+          "source_ids": {
+            "maxItems": 0
+          }
+        },
+        "required": [
+          "source_type",
+          "citation",
+          "reliability"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "entity_type": {
+            "const": "jiapu"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "clan_id",
+          "surname_id",
+          "edition",
+          "script",
+          "coverage",
+          "holdings"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "entity_type": {
+            "const": "place"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "place_type",
+          "names"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "entity_type": {
+            "const": "document"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "document_type"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "entity_type": {
+            "const": "transcription"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "document_id",
+          "page_ref",
+          "raw_text",
+          "uncertainty_markers"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "entity_type": {
+            "const": "migration"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "person_ids",
+          "from_place",
+          "to_place",
+          "date",
+          "migration_type"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "entity_type": {
+            "const": "event"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "event_type",
+          "person_ids",
+          "description"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "entity_type": {
+            "const": "archive_request"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "institution",
+          "question",
+          "channel",
+          "request_state"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "entity_type": {
+            "const": "interview"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "interviewee_name",
+          "date",
+          "consent",
+          "key_claims"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "entity_type": {
+            "const": "hypothesis"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "claim",
+          "supporting_evidence",
+          "counter_evidence"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "entity_type": {
+            "const": "surname"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "name"
+        ]
+      }
+    }
+  ],
+  "$defs": {
+    "privacy": {
+      "type": "object",
+      "required": [
+        "level",
+        "living",
+        "sensitive"
+      ],
+      "properties": {
+        "level": {
+          "enum": [
+            "public",
+            "family",
+            "private"
+          ]
+        },
+        "living": {
+          "oneOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "const": "unknown"
+            }
+          ]
+        },
+        "sensitive": {
+          "type": "boolean"
+        },
+        "note": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "dateRecord": {
+      "type": "object",
+      "required": [
+        "raw",
+        "calendar",
+        "precision"
+      ],
+      "properties": {
+        "raw": {
+          "type": "string",
+          "minLength": 1
+        },
+        "calendar": {
+          "enum": [
+            "gregorian",
+            "lunar",
+            "regnal",
+            "ganzhi",
+            "republic",
+            "julian",
+            "unknown"
+          ]
+        },
+        "precision": {
+          "enum": [
+            "year",
+            "month",
+            "day",
+            "unknown"
+          ]
+        },
+        "era": {
+          "type": "string"
+        },
+        "era_year": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "republic_year": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "ganzhi_year": {
+          "type": "string"
+        },
+        "year": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "month": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "day": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "leap_month": {
+          "type": "boolean"
+        },
+        "gregorian": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "required": [
+            "year",
+            "certainty"
+          ],
+          "properties": {
+            "year": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 2200
+            },
+            "month": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 1,
+              "maximum": 12
+            },
+            "day": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 1,
+              "maximum": 31
+            },
+            "certainty": {
+              "enum": [
+                "exact",
+                "inferred",
+                "range",
+                "unknown"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "placeRef": {
+      "type": "object",
+      "anyOf": [
+        {
+          "required": [
+            "raw"
+          ]
+        },
+        {
+          "required": [
+            "place_id"
+          ]
+        }
+      ],
+      "properties": {
+        "raw": {
+          "type": "string",
+          "minLength": 1
+        },
+        "place_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^PLACE[0-9]{4}$"
+        },
+        "note": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "personName": {
+      "type": "object",
+      "required": [
+        "raw",
+        "primary",
+        "simplified",
+        "traditional",
+        "surname",
+        "given",
+        "variants"
+      ],
+      "properties": {
+        "raw": {
+          "type": "string",
+          "minLength": 1
+        },
+        "primary": {
+          "type": "string",
+          "minLength": 1
+        },
+        "simplified": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "traditional": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "surname": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "given": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "variants": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "text",
+              "type"
+            ],
+            "properties": {
+              "text": {
+                "type": "string",
+                "minLength": 1
+              },
+              "type": {
+                "enum": [
+                  "simplified",
+                  "traditional",
+                  "alias",
+                  "courtesy",
+                  "art_name",
+                  "childhood",
+                  "genealogical_form",
+                  "married",
+                  "maiden",
+                  "immigrant_name",
+                  "romanized",
+                  "dialect",
+                  "official",
+                  "other"
+                ]
+              },
+              "dialect": {
+                "type": "string"
+              },
+              "romanization_scheme": {
+                "type": "string"
+              },
+              "variety": {
+                "type": "string"
+              },
+              "note": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

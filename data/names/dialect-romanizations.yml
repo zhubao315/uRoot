@@ -1,0 +1,156 @@
+# 常见姓氏方言罗马字检索提示表（不具排他性，不是身份同一性证据）
+#
+# 用途：帮助研究者在英文/罗马字档案中反查可能的汉字姓氏，并提醒“同拼写多姓”风险。
+# 限制：
+#   1. 同一罗马字可能对应多个汉字姓（如 Tan 可对应 陈、谭、谈等）；不可仅凭拼写合并人物。
+#   2. 同一姓氏在不同方言、不同拼写方案、不同家族习惯下会有多种拼法。
+#   3. 此表仅列常见检索式，正式引用应核对族谱、乡音、身份证件或档案原文。
+schema: huaren-romanization-hints/1
+notice: "检索提示，不是同一人证据；禁止仅凭罗马字相似合并人物。"
+groups:
+  - han: 陈
+    traditional: 陳
+    pinyin: Chen
+    hints:
+      - {text: Chan, variety: 粤语, scheme: 香港/粤语习惯拼法}
+      - {text: Tan, variety: 闽南语/潮州话, scheme: 东南亚常见拼法, caution: "亦可能对应 谭、谈 等姓"}
+      - {text: Chin, variety: 闽南语/客家话, scheme: 东南亚/北美常见拼法}
+      - {text: Ting, variety: 闽东/福州话, scheme: 东南亚常见拼法, caution: "亦可能对应 丁、邓 等姓"}
+      - {text: Tran, variety: 越南语, scheme: 越南拼写, caution: "对应越南陈姓，宗支需另证"}
+  - han: 林
+    traditional: 林
+    pinyin: Lin
+    hints:
+      - {text: Lam, variety: 粤语, scheme: 香港/粤语习惯拼法}
+      - {text: Lim, variety: 闽南语/潮州话, scheme: 东南亚常见拼法}
+      - {text: Ling, variety: 福州话等, scheme: 部分地区拼法, caution: "亦可能对应 凌 等姓"}
+  - han: 黄
+    traditional: 黃
+    pinyin: Huang
+    hints:
+      - {text: Wong, variety: 粤语, scheme: 香港/粤语习惯拼法}
+      - {text: Ng, variety: 闽南语/粤语/客家话, scheme: 东南亚常见拼法, caution: "亦可能对应 吴、伍 等姓"}
+      - {text: Ooi, variety: 闽南语, scheme: 槟城/东南亚拼法}
+      - {text: Uy, variety: 闽南语, scheme: 菲律宾常见拼法}
+  - han: 王
+    traditional: 王
+    pinyin: Wang
+    hints:
+      - {text: Wong, variety: 粤语, scheme: 香港/粤语习惯拼法, caution: "与 黄 的 Wong 同形"}
+      - {text: Ong, variety: 闽南语, scheme: 东南亚常见拼法}
+      - {text: Heng, variety: 潮州话, scheme: 东南亚常见拼法, caution: "亦可能对应 邢 等姓"}
+  - han: 李
+    traditional: 李
+    pinyin: Li
+    hints:
+      - {text: Lee, variety: 粤语/闽南语等, scheme: 广泛使用}
+      - {text: Lei, variety: 粤语, scheme: 澳门/香港拼法}
+      - {text: Ly, variety: 越南语, scheme: 越南拼写}
+  - han: 张
+    traditional: 張
+    pinyin: Zhang
+    hints:
+      - {text: Cheung, variety: 粤语, scheme: 香港拼法}
+      - {text: Teo, variety: 闽南语/潮州话, scheme: 东南亚拼法, caution: "亦可能对应 赵 等姓"}
+      - {text: Chong, variety: 客家话/粤语等, scheme: 多个方言拼法, caution: "亦可能对应 庄、钟 等姓"}
+  - han: 刘
+    traditional: 劉
+    pinyin: Liu
+    hints:
+      - {text: Lau, variety: 粤语, scheme: 香港拼法}
+      - {text: Liew, variety: 客家话/闽南语等, scheme: 东南亚拼法}
+      - {text: Luu, variety: 越南语, scheme: 越南拼写}
+  - han: 吴
+    traditional: 吳
+    pinyin: Wu
+    hints:
+      - {text: Ng, variety: 粤语/闽南语/客家话, scheme: 东南亚常见拼法, caution: "亦可能对应 黄、伍 等姓"}
+      - {text: Goh, variety: 闽南语, scheme: 新加坡/马来西亚拼法}
+      - {text: Go, variety: 闽南语, scheme: 菲律宾/东南亚拼法}
+  - han: 杨
+    traditional: 楊
+    pinyin: Yang
+    hints:
+      - {text: Yeung, variety: 粤语, scheme: 香港拼法}
+      - {text: Yeo, variety: 闽南语/潮州话, scheme: 东南亚拼法}
+      - {text: Yong, variety: 客家话/粤语等, scheme: 东南亚拼法, caution: "亦可能对应 容 等姓"}
+  - han: 许
+    traditional: 許
+    pinyin: Xu
+    hints:
+      - {text: Hui, variety: 粤语, scheme: 香港拼法, caution: "粤语同音或近音姓氏不止一个，需核对汉字"}
+      - {text: Koh, variety: 闽南语/潮州话, scheme: 东南亚拼法}
+      - {text: Hsu, variety: 台湾常见拼法, scheme: 威妥玛/台湾习惯}
+  - han: 蔡
+    traditional: 蔡
+    pinyin: Cai
+    hints:
+      - {text: Choi, variety: 粤语, scheme: 香港拼法}
+      - {text: Chua, variety: 闽南语/潮州话, scheme: 东南亚拼法}
+      - {text: Tso, variety: 福州话等, scheme: 部分地区拼法, caution: "亦可能对应 曹 等姓"}
+  - han: 郑
+    traditional: 鄭
+    pinyin: Zheng
+    hints:
+      - {text: Cheng, variety: 粤语/台湾拼法, scheme: 多地区拼法, caution: "亦可能对应 成、程 等姓"}
+      - {text: Teh, variety: 闽南语, scheme: 东南亚拼法, caution: "亦可能对应 戴 等姓"}
+  - han: 谢
+    traditional: 謝
+    pinyin: Xie
+    hints:
+      - {text: Tse, variety: 粤语, scheme: 香港拼法}
+      - {text: Chia, variety: 闽南语/潮州话, scheme: 东南亚拼法, caution: "亦可能对应 贾 等姓"}
+      - {text: Sia, variety: 闽南语, scheme: 菲律宾/东南亚拼法}
+  - han: 郭
+    traditional: 郭
+    pinyin: Guo
+    hints:
+      - {text: Kwok, variety: 粤语, scheme: 香港拼法}
+      - {text: Kuek, variety: 闽南语/潮州话, scheme: 东南亚拼法}
+      - {text: Quek, variety: 闽南语, scheme: 新加坡拼法}
+  - han: 梁
+    traditional: 梁
+    pinyin: Liang
+    hints:
+      - {text: Leung, variety: 粤语, scheme: 香港拼法}
+      - {text: Neo, variety: 闽南语, scheme: 东南亚拼法, caution: "亦可能对应 杨 等姓"}
+  - han: 赵
+    traditional: 趙
+    pinyin: Zhao
+    hints:
+      - {text: Chiu, variety: 粤语/闽南语等, scheme: 多地区拼法}
+      - {text: Teo, variety: 闽南语/潮州话, scheme: 东南亚拼法, caution: "亦可能对应 张 等姓"}
+      - {text: Trieu, variety: 越南语, scheme: 越南拼写}
+  - han: 周
+    traditional: 周
+    pinyin: Zhou
+    hints:
+      - {text: Chow, variety: 粤语, scheme: 香港拼法}
+      - {text: Chew, variety: 闽南语/潮州话, scheme: 东南亚拼法}
+      - {text: Chou, variety: 台湾拼法, scheme: 威妥玛/台湾习惯}
+  - han: 徐
+    traditional: 徐
+    pinyin: Xu
+    hints:
+      - {text: Tsui, variety: 粤语, scheme: 香港拼法}
+      - {text: Chee, variety: 闽南语/潮州话, scheme: 东南亚拼法, caution: "亦可能对应 朱 等姓"}
+      - {text: Hsu, variety: 台湾拼法, scheme: 威妥玛/台湾习惯}
+  - han: 胡
+    traditional: 胡
+    pinyin: Hu
+    hints:
+      - {text: Woo, variety: 粤语, scheme: 香港/北美拼法}
+      - {text: Oh, variety: 闽南语, scheme: 东南亚拼法, caution: "亦可能对应 欧 等姓"}
+  - han: 何
+    traditional: 何
+    pinyin: He
+    hints:
+      - {text: Ho, variety: 粤语/闽南语等, scheme: 多地区拼法}
+      - {text: Hor, variety: 潮州话, scheme: 东南亚拼法}
+  - han: 罗
+    traditional: 羅
+    pinyin: Luo
+    hints:
+      - {text: Law, variety: 粤语, scheme: 香港拼法}
+      - {text: Loh, variety: 闽南语/潮州话, scheme: 东南亚拼法}
+      - {text: La, variety: 越南语, scheme: 越南拼写, caution: "亦为常见越南姓"}

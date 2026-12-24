@@ -1,121 +1,152 @@
-# autoresearch-genealogy
+# 华人寻根 · Chinese Roots Research Kit
 
-Structured prompts, vault templates, and research workflows for AI-assisted genealogy research. Built for Claude Code, adaptable to any AI tool or manual workflow.
+> 一个中文优先、国际兼容、本地优先、Obsidian 原生、AI 辅助的华人寻根研究工具箱。  
+> 覆盖中国大陆、香港、澳门、台湾与全球华人社群；**不编造祖先，不凭罗马字相同合并人物，不把 AI 输出当作已证事实。**
 
-This project extracts and generalizes methods developed during a real genealogy research effort that produced 105 files spanning 9 generations across 6 family lines, using Claude Code's autonomous research capabilities.
+[![validate](https://github.com/zhubao315/huaren-roots/actions/workflows/validate.yml/badge.svg)](https://github.com/zhubao315/huaren-roots/actions/workflows/validate.yml)
 
-## Who This Is For
+## 这是什么
 
-- **Genealogy researchers** who want to use AI to accelerate their family history work without sacrificing source rigor
-- **AI/tech enthusiasts** who want a concrete example of autonomous research loops applied to a humanities domain
-- **Anyone** who has a box of old photos, a DNA test, and unanswered questions about their family
+`huaren-roots` 把“找祖先”从零散搜索变成可复核的研究流程。它提供：
 
-## Quick Start
+- **45 篇档案指南**：24 篇上游国际指南逐字节保留，21 篇新增华人档案指南（大陆 6、香港/澳门/台湾 3、海外华人总论与 11 个分国/区域指南）。
+- **一个 Markdown/YAML 研究库模型**：14 类实体、稳定 ID、原始值与规范化值分离、证据三级、研究状态六级、明确的非亲生关系类型。
+- **21 个编号提示词 + 21 张复核卡 + 4 个可复制用户模板**：覆盖研究启动、祖籍地、族谱释读、姓名变体、历史地名、历法换算、迁徙、证据、引用、查档、口述、海外反向寻根、姓氏堂号字辈、OCR 审核、同名辨析、隐私、GEDCOM、缺口盘点与归档。
+- **可运行的工具与校验**：JSON Schema、历法/姓名/地名辅助、族谱 OCR 流程、GEDCOM 7.0.18 与 5.5.1 导出与校验、隐私审计、仓库/库/档案/提示词校验器。
+- **可复现的验收**：三个完整虚构案例（大陆宗族、新加坡海外华人、大陆—香港—台湾跨境）与 `fixtures/` 测试库。
+- **诚实的边界**：新增档案指南为 `desk_checked`（桌面核对），`last_verified: null`，不声称已经逐馆实测。
 
-If you are new to AI-assisted genealogy, start with [START_HERE.md](START_HERE.md). It routes you by what you already have: names, documents, DNA results, an existing tree, or a finding you need to verify.
+## 先读哪一篇
 
-1. If you do not use Git, follow [Download And Start](guides/download-and-start.md).
-2. Copy the [vault-template](vault-template/) folder into your Obsidian vault or any markdown editor.
-3. Fill in `Family_Tree.md` with what you already know. Mark living or possibly living people clearly and avoid exact birth dates for them.
-4. Use [Privacy Mode](guides/privacy-mode.md) and [First Week Checklist](checklists/first-week-checklist.md).
-5. Use [Prompt Picker](guides/prompt-picker.md) to choose a verification or source-inventory prompt before expansion.
-6. Run [02 Cross-Reference Audit](prompts/02-cross-reference-audit.md) or [05 Source Citation Audit](prompts/05-source-citation-audit.md) before [01 Source-Backed Tree Expansion](prompts/01-tree-expansion.md).
-
-See [Getting Started](workflows/getting-started.md) for the full walkthrough.
-
-## What's Included
-
-### Beginner Guides (`guides/`)
-
-Start with [Download And Start](guides/download-and-start.md) if you do not use Git. Use [Prompt Picker](guides/prompt-picker.md) when you do not know what to run. The bundle guides package prompts into safer workflows:
-
-- [Beginner Pack](guides/bundles/beginner-pack.md)
-- [Document Pack](guides/bundles/document-pack.md)
-- [DNA Pack](guides/bundles/dna-pack.md)
-- [Verification Pack](guides/bundles/verification-pack.md)
-- [Advanced Pack](guides/bundles/advanced-pack.md)
-
-Printable checklists cover [first-week setup](checklists/first-week-checklist.md), [scanning documents](checklists/scan-your-documents.md), [interviewing relatives](checklists/interview-a-relative.md), [verifying AI findings](checklists/verify-an-ai-finding.md), [adding ancestors](checklists/before-you-add-an-ancestor.md), and [sharing safely](checklists/share-safely.md).
-
-For a privacy-safe dry run, use the [First Run Walkthrough](walkthroughs/first-run.md) with the synthetic fixture.
-
-Plain-language reference pages explain [source grades](guides/plain-language/source-grades.md), [evidence versus clues](guides/plain-language/evidence-vs-clues.md), [why AI can be wrong](guides/plain-language/why-ai-can-be-wrong.md), and [what counts as proof](guides/plain-language/what-counts-as-proof.md).
-
-If you do not use Obsidian, follow [No-Obsidian Setup](guides/no-obsidian-setup.md). The template works as a normal folder of markdown files.
-
-Before using public AI tools or sharing exports, follow [Privacy Mode](guides/privacy-mode.md).
-
-### Prompts (`prompts/`)
-
-13 autoresearch prompts designed for Claude Code's `/autoresearch` command. Each defines inputs to replace, a Goal, Metric, Direction, Verify condition, Guard rails, Iterations, and Protocol. They run autonomously: searching the web, browsing image archives, updating your vault, and verifying their own work.
-
-| Prompt | Purpose |
+| 你是谁 | 从这里开始 |
 |---|---|
-| 01-tree-expansion | Review source-backed candidate relationships for deceased ancestors |
-| 02-cross-reference-audit | Find and fix discrepancies between your tree and source documents |
-| 03-findagrave-sweep | Locate Find a Grave memorials for every deceased ancestor |
-| 04-gedcom-completeness | Ensure your GEDCOM file matches your vault data |
-| 05-source-citation-audit | Verify every person file cites at least two independent sources |
-| 06-unresolved-persons | Identify and resolve unnamed people mentioned in your documents |
-| 07-timeline-gap-analysis | Find life events where records should exist but have not been found |
-| 08-open-question-resolution | Systematically attack every open research question |
-| 09-bygdebok-extraction | Extract data from digitized local history books (any country) |
-| 10-colonial-records-search | Search for colonial American ancestors in pre-1800 records |
-| 11-immigration-search | Locate passenger manifests and naturalization records |
-| 12-dna-chromosome-analysis | Analyze per-chromosome ancestry data to map genetic segments |
-| 13-image-archive-deep-dive | Browse image-only archives, read entries, and save cropped evidence images |
+| 第一次接触寻根 | [START_HERE.md](START_HERE.md) |
+| 繁体中文读者 | [START_HERE.zh-TW.md](START_HERE.zh-TW.md) |
+| 英语读者 | [README_EN.md](README_EN.md) |
+| 想立刻建库 | [vault-template/README.md](vault-template/README.md) |
+| 想直接用 AI | [prompts/README.md](prompts/README.md) 与 [review-cards/README.md](review-cards/README.md) |
+| 想查档案 | [archives/README.md](archives/README.md) |
+| 研究者/维护者 | [spec/01_scope_and_principles.md](spec/01_scope_and_principles.md) 与 [spec/02_data_model.md](spec/02_data_model.md) |
+| AI 代理 | [AGENTS.md](AGENTS.md) |
 
-### Vault Template (`vault-template/`)
+## 快速开始
 
-19 files: a complete Obsidian vault starter kit with YAML frontmatter, plain markdown, readable anywhere.
+### 1. 建一个自己的研究库
 
-- **Core files**: Family tree, research log, open questions, data inventory, timeline, genetic profile, chromosome painting, witness network, unresolved persons, research strategy
-- **Templates**: Person, transcription, certificate, postcard, region, surname, hypothesis, draft letter
+把 `vault-template/` 整个复制到私有目录（不要直接在模板里写真实资料）：
 
-### Archive Guides (`archives/`)
+```bash
+cp -r vault-template ~/Documents/my-roots
+cd ~/Documents/my-roots
+```
 
-24 country and region-specific guides covering where to find records, what is free vs paid, and what AI tools can access directly vs what requires a browser.
+用 Obsidian 打开副本；没有 Obsidian 也可以直接用 VS Code / 任意文本编辑器，见 [guides/no-obsidian-setup.md](guides/no-obsidian-setup.md)。
 
-**Europe**: Ireland, England/Wales, Scotland, France, Italy, Spain/Portugal, Germany, Netherlands, Austria, Hungary, Norway, Sweden, Poland, Russia/Ukraine
+### 2. 先定边界，再添加第一位祖先
 
-**Americas**: USA (colonial, immigration, census, vital records), African American, Canada, Mexico/Latin America
+按 [checklists/first-week.md](checklists/first-week.md) 填写 `Research_Strategy.md`、`Privacy_and_Sharing.md`、`Open_Questions.md`，然后再从 `_templates/` 复制实体模板。**不要先建一棵看起来很完整的树，再去找来源。**
 
-**Oceania**: Australia/New Zealand
+### 3. 校验你的库
 
-**Cross-national**: Jewish genealogy
+```bash
+scripts/validate-vault ~/Documents/my-roots
+```
 
-### Reference Guides (`reference/`)
+校验器会检查 frontmatter、ID、引用、家庭互反关系、非亲生关系说明、日期结构、附件路径与隐私规则。它**不会**替你补全日期、合并人物或把状态升级。
 
-11 methodology documents: confidence tiers, source hierarchy, vault file manifest, DNA interpretation guardrails, naming conventions (patronymics, farm names, przydomki), GEDCOM format guide, common pitfalls, glossary, AI capabilities assessment, GitHub triage lane, and the case for autoresearch in genealogy.
+### 4. 需要时导出 GEDCOM
 
-### Workflows (`workflows/`)
+```bash
+scripts/gedcom_export ~/Documents/my-roots --version 7.0.18 -o family-private.ged
+scripts/gedcom_export ~/Documents/my-roots --version 5.5.1 -o family-55.ged
+scripts/gedcom_validate family-private.ged --completeness-vault ~/Documents/my-roots
+```
 
-8 step-by-step guides: getting started, OCR pipeline, image archive navigation, new ancestor intake, document triage, oral history protocol, discrepancy resolution, phase planning.
+默认导出会**排除在世者与生死状态未知者**，并保留中文姓名、方言罗马字变体、来源与非亲生关系（`PEDI OTHER` / 自定义 `_HRRL` 标记 + NOTE）。需要本地私有导出时才使用 `--include-living`，并自行承担隐私责任。
 
-### Examples (`examples/`)
+### 5. 用 AI 时先读复核卡
 
-5 anonymized worked examples showing autoresearch in action: tree expansion session, cross-reference audit, DNA-to-genealogy mapping, name resolution, colonial deep dive.
+从 [prompts/README.md](prompts/README.md) 选一个编号提示词或 4 个可复制模板之一；把输出当草稿，逐项对照 [review-cards/](review-cards/README.md) 与原始来源，再决定是否写入主库。
 
-## Philosophy
+## 仓库地图
 
-**Structured autonomous research with mechanical verification, not AI guessing.**
+```text
+archives/                  24 篇上游指南（不可改写）+ 21 篇新增指南 + README.md
+data/                      年号表、方言罗马字表、历史地名线索
+examples/                  三个完整虚构验收案例（A 大陆宗族 / B 新加坡 / C 跨境）
+fixtures/                  minimal-vault、demo-vault、golden-runs、ocr 样例、acceptance 说明
+guides/                    初学者指南与案例教程
+checklists/                第一周、加祖先、口述、扫描 OCR、查档、分享、核验 AI
+prompts/                   21 个编号提示词 + README + user-templates/
+review-cards/              21 张复核卡 + README
+reference/                 13 篇参考：命名、方言、地名、历法、OCR、迁徙、证据、隐私、维护、数据模型、GEDCOM、引用、AI 边界
+schema/                    huaren-frontmatter.schema.json
+scripts/                   校验器、历法/姓名/地名工具、GEDCOM、OCR、质量报告
+spec/                      00–07 规格与 acceptance-report
+vault-template/            可复制的 Obsidian 研究库模板
+workflows/                 10 个端到端工作流
+```
 
-Genealogy is different from most AI tasks. There is no compiler. Sources disagree with each other. Confidence is probabilistic, not binary. A name that appears as "Sakkarias" in one record and "Zacharias" in another might both be correct. A date listed as 1820 in one source and 1925 in another is almost certainly wrong somewhere.
+## 核心设计
 
-The autoresearch approach adapts to this by:
+### 原始值优先，规范化值另存
 
-- **Defining measurable metrics** (count of sourced claims, count of resolved questions, count of remaining discrepancies)
-- **Requiring verification after every iteration** (cross-reference audit, not just accumulation)
-- **Logging negative results** (what you searched for and did not find is as important as what you found)
-- **Maintaining confidence tiers** (Strong Signal / Moderate Signal / Speculative) rather than treating all claims as equal
-- **Protecting living-person privacy** (autonomous prompts skip living people and redact exact private details)
+日期保存为 `raw` + `calendar` + `precision` + 可选历法字段 + 可选 `gregorian: {year, month, day, certainty}`；地名、姓名同理。缺月缺日就让它缺着，校验器不会“帮忙”补全。详见 [reference/vault-data-model.md](reference/vault-data-model.md)。
 
-This is inspired by Andrej Karpathy's autoresearch concept: autonomous goal-directed loops where the AI modifies, verifies, keeps or discards, and repeats. Applied to genealogy, the "compiler" is replaced by cross-referencing independent sources.
+### 证据与状态是两件事
 
-## License
+- 证据层级：`strong_signal` / `moderate_signal` / `speculative`。
+- 研究状态：`lead` → `transcribed` → `reviewed` → `corroborated` → `verified`；不成立的进入 `rejected` 并保留理由。
+- `verified` 必须是 `strong_signal`；`speculative` 不得写成 `corroborated` 或 `verified`。
 
-MIT. See `LICENSE`.
+### 关系不默认亲生
 
-## Contributing
+家庭记录中的子女关系类型包括 `biological`、`adopted`、`step`、`foster`、`jisi`（嗣子）、`lineage_designated`（承祧/指定继承）、`unknown`。非亲生类型必须写说明。GEDCOM 导出不会把 `jisi` 伪装成亲生。详见 [reference/evidence-and-confidence.md](reference/evidence-and-confidence.md) 与 [reference/gedcom-chinese-export.md](reference/gedcom-chinese-export.md)。
 
-Contributions welcome. If you have prompts, workflows, or archive guides that worked for your research, open a PR. Please ensure all examples use placeholder names (no real family data).
+### 姓名匹配永远不自动合并
+
+`scripts/name_match` 只给候选（`strong_candidate` / `moderate_candidate` / `weak_candidate`），固定返回 `auto_merge_allowed: false`、`can_merge_people: false`。仅罗马字匹配最多到 `moderate_candidate`。同音、同名、同乡、同堂号都不是合并依据。详见 [reference/chinese-naming-and-romanization.md](reference/chinese-naming-and-romanization.md)。
+
+### 隐私默认从严
+
+`living_status` 为 `living` 或 `unknown` 的人物不得设为 `public`；敏感记录必须 `private`；默认 GEDCOM 排除在世/未知者；仓库有 PII 审计与虚构标记检查。详见 [reference/privacy-and-living-persons.md](reference/privacy-and-living-persons.md)。
+
+## 档案覆盖
+
+- **国际（上游 24 篇，逐字节保留）**：欧洲 14 篇、美洲 8 篇、大洋洲与跨国 2 篇。原始入口见 [archives/README.md](archives/README.md)。
+- **中国大陆 6 篇**：综合档案馆、族谱收藏、地方志、户籍/民事/公证、宗族祠堂侨乡社团、碑刻墓碑。
+- **港澳台 3 篇**：香港、澳门、台湾（含日治户籍）。
+- **海外华人 12 篇**：总论、新加坡、马来西亚、印度尼西亚、泰国、菲律宾、越南与柬埔寨、美国、加拿大、澳大利亚、欧洲、拉丁美洲与加勒比。
+
+> **核验声明**：新增 21 篇全部为 `verification_status: desk_checked`、`last_verified: null`。测试环境常无法访问部分官网（DNS、403、超时），各指南在 `## 最近核验` 中如实记录了测试情况与未验证事项。费用、账号、复制许可、开放年份与地方馆藏必须以机构最新答复为准。指南不构成法律意见。
+
+## 校验与质量报告
+
+```bash
+scripts/validate-repo          # 全套仓库校验（含链接、隐私、模板、提示词、档案）
+scripts/validate-vault         # 默认检查 fixtures 两个库
+scripts/validate-archives      # 上游 24 篇哈希 + 21 篇新指南规则
+scripts/validate-prompts       # 21 提示词 + 21 复核卡 + 4 模板
+scripts/privacy-audit-repo     # PII 规则 + fixtures 虚构标记
+python3 -m pytest -q scripts/tests
+scripts/quality-report --out quality-report.md
+```
+
+可选：`lunardate` 仅用于 1900 年以后的农历精确日期换算（延迟导入，非必需依赖）；未安装时相关换算会明确提示不可用，而不是猜测。
+
+## 贡献与上游
+
+- 上游来源、提交与逐字节保留策略见 [UPSTREAM.md](UPSTREAM.md)。
+- 贡献规则见 [CONTRIBUTING.md](CONTRIBUTING.md)。
+- 变更记录见 [CHANGELOG.md](CHANGELOG.md)。
+
+## 许可
+
+本仓库保留上游 MIT `LICENSE` 原文。新增内容同样按 MIT 许可发布；引用第三方网页、档案影像与出版物时请遵守各自版权与机构条款。
+
+## 重要限制
+
+- 本工具箱**不能**保证找到你的祖先，也不能替代档案机构、法律或专业历史研究。
+- 所有 `examples/`、`fixtures/` 中的人物、宗族、档案号、机构、事件与日期均为**纯虚构示例**，不对应任何真实个人、家族或馆藏。
+- AI 输出可能错误、遗漏或自信地编造。任何提示词输出都必须人工复核原始来源后才能写入主库或升级状态。
+- 新增档案指南尚未经过逐馆在线/实地验证；请以机构官网、书面答复与当地法律为准。

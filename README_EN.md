@@ -1,0 +1,86 @@
+# huaren-roots · Chinese Roots Research Kit
+
+> A Chinese-first, internationally compatible, local-first, Obsidian-native, AI-assisted genealogy toolkit for researching Chinese family roots across mainland China, Hong Kong, Macau, Taiwan, and global Chinese communities. **No invented ancestors. No merging people by romanized name alone. No AI output treated as verified fact.**
+
+Chinese primary documentation: [README.md](README.md) · Getting started: [START_HERE.md](START_HERE.md) · Specs: [spec/00_product_vision.md](spec/00_product_vision.md)
+
+## What is in this kit
+
+- **45 archive guides**: 24 upstream international guides preserved byte-for-byte, plus 21 new Chinese/diaspora guides (6 mainland China, Hong Kong, Macau, Taiwan, a diaspora overview, and 11 regional guides).
+- **A Markdown/YAML vault model**: 14 entity types, stable IDs, raw values kept separate from normalized values, three evidence tiers, six research statuses, explicit non-biological relationship types.
+- **21 numbered prompts, 21 review cards, and 4 copy-ready user templates** covering research start, ancestral origin, jiapu reading, name variants, historical places, calendar conversion, migration, evidence, citation, archive requests, oral history, overseas reverse tracing, surname/tanghao/zibei, OCR review, same-name disambiguation, privacy, GEDCOM export, gaps, and archival maintenance.
+- **Runnable tooling**: JSON Schema, calendar/name/place helpers, review-first OCR pipeline, GEDCOM 7.0.18 and 5.5.1 export and validation, privacy audit, and repo/vault/archive/prompt validators.
+- **Reproducible acceptance material**: three fully fictional cases (mainland clan, Singapore overseas family, mainland–Hong Kong–Taiwan cross-border family) and synthetic fixture vaults.
+- **Honest limits**: new archive guides are `desk_checked` with `last_verified: null`. They were not tested archive-by-archive with online requests, logins, fees, or reproductions.
+
+## Repository map
+
+```text
+archives/       24 upstream guides (never rewritten) + 21 new guides + README.md
+data/           era-year tables, dialect romanization tables, historical place hints
+examples/       three complete fictional acceptance cases (A mainland clan / B Singapore / C cross-border)
+fixtures/       minimal-vault, demo-vault, golden-runs, OCR sample pages, acceptance README
+guides/         beginner guides and case tutorials
+checklists/     first week, adding an ancestor, interviews, scans/OCR, archive requests, sharing, AI review
+prompts/        21 numbered prompts + README + user-templates/
+review-cards/   21 review cards + README
+reference/      13 references on naming, dialect romanization, places, calendars, OCR, migration, evidence, privacy, archives, data model, GEDCOM, citations, AI limits
+schema/         huaren-frontmatter.schema.json
+scripts/        validators, calendar/name/place tools, GEDCOM, OCR, quality report
+spec/           product/architecture/validation specs 00–07 + acceptance report
+vault-template/ copyable Obsidian research vault template
+workflows/      10 end-to-end workflows
+```
+
+## Quick start
+
+```bash
+cp -r vault-template ~/Documents/my-roots
+cd ~/Documents/my-roots
+# open the copy in Obsidian (or any Markdown editor), then follow START_HERE.md
+scripts/validate-vault ~/Documents/my-roots
+```
+
+Export GEDCOM (living and unknown-status people are excluded by default):
+
+```bash
+scripts/gedcom_export ~/Documents/my-roots --version 7.0.18 -o family-private.ged
+scripts/gedcom_export ~/Documents/my-roots --version 5.5.1 -o family-55.ged
+scripts/gedcom_validate family-private.ged --completeness-vault ~/Documents/my-roots
+```
+
+Validate this repository:
+
+```bash
+scripts/validate-repo
+scripts/validate-vault
+scripts/validate-archives
+scripts/validate-prompts
+scripts/privacy-audit-repo
+python3 -m pytest -q scripts/tests
+scripts/quality-report --out quality-report.md
+```
+
+The optional `lunardate` package is imported lazily and only needed for exact lunar calendar conversion for 1900 and later. Missing it produces a clear limitation message, never a guessed date.
+
+## Core design rules
+
+- **Raw values first.** Dates keep `raw`, `calendar`, `precision`, optional era fields, and an optional `gregorian` object. Missing parts stay missing.
+- **Evidence tiers** are `strong_signal`, `moderate_signal`, `speculative`. **Statuses** are `lead`, `transcribed`, `reviewed`, `corroborated`, `verified`, `rejected`. `verified` requires `strong_signal`; speculative claims cannot be marked corroborated or verified.
+- **Relationships are not biological by default.** `adopted`, `step`, `foster`, `jisi` (ritual heir), `lineage_designated`, and `unknown` are explicit and require explanatory notes; GEDCOM export preserves the distinction.
+- **Name matching never auto-merges.** `scripts/name_match` always returns `auto_merge_allowed: false` and `can_merge_people: false`; romanized-only matches top out at `moderate_candidate`.
+- **Privacy by default.** Living or unknown-status people cannot be `public`; sensitive records must be `private`; default GEDCOM export excludes them.
+- **AI is an assistant.** Every prompt output is a draft; humans must verify against original sources and record the review in the research log.
+
+## Archive coverage
+
+- **International (24 upstream guides)**: 14 Europe, 8 Americas, 2 Oceania/transnational.
+- **Mainland China (6)**: comprehensive archives, jiapu collections, gazetteers, household/civil/notarial records, clans/ancestral halls/overseas-Chinese associations, epigraphy/tombstones.
+- **Hong Kong, Macau, Taiwan (3)**: government archives, libraries, registries, newspaper and community collections; Taiwan includes Japanese-era household registration.
+- **Diaspora (12)**: overview, Singapore, Malaysia, Indonesia, Thailand, Philippines, Vietnam–Cambodia, United States, Canada, Australia, Europe, Latin America–Caribbean.
+
+> **Verification statement**: all 21 new guides use `verification_status: desk_checked` and `last_verified: null`. Several official sites could not be reached during environment checks (DNS failure, HTTP 403, timeouts); each guide records those probe results in `## 最近核验`. Fees, accounts, reproduction permissions, open years, and local holdings must be confirmed with each institution.
+
+## Provenance and license
+
+Upstream provenance, commit, and byte-preservation strategy are documented in [UPSTREAM.md](UPSTREAM.md). Contribution rules are in [CONTRIBUTING.md](CONTRIBUTING.md). The upstream MIT [LICENSE](LICENSE) is preserved unchanged. All people, clans, archives, institutions, and events under `fixtures/` and `examples/` are explicitly fictional.

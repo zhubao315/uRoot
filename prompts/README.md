@@ -1,92 +1,58 @@
-# Prompts
+# 21 个编号提示词与 4 个可复制模板 / Prompts
 
-Autoresearch prompts for AI-assisted genealogy research. Designed for Claude Code's `/autoresearch` command but adaptable to any AI tool that supports autonomous iteration.
+本目录包含 21 个编号提示词（00–20），每个都包含七个固定字段：`Goal`、`Metric`、`Direction`、`Verify`、`Guard`、`Iterations`、`Protocol`。提示词中文优先，面向中国大陆、港澳台与海外华人寻根；它们可被人阅读，也可由 AI 代理按步骤执行。每个提示词都对应 `review-cards/` 下的一张复核卡，输出必须经人工复核后才能写入或升级为已确认事实。
 
-> **Sharded trees (optional):** if your `Family_Tree.md` has grown and been split into shard files (listed in its File Index — see `vault-template/Family_Tree.md`), treat every reference to `Family_Tree.md` in this prompt as also covering those shard files: read them all, and route new people to the shard whose Region matches their line. Un-sharded vaults can ignore this note.
+## 使用原则
 
-## How to Use
+- **先读库再执行**：运行前先看 `vault-template/` 的字段、`AGENTS.md` 的规则与研究日志，不要把提示词当作脱离来源的写作任务。
+- **只产出草稿**：提示词输出不得自动覆盖主数据、不得自动升级证据层级或研究状态、不得自动合并人物。
+- **七字段含义**：`Goal` 要解决什么；`Metric` 合格产出的可检查标准；`Direction` 方法取向；`Verify` 如何核验；`Guard` 禁止事项；`Iterations` 最多几轮及每轮目标；`Protocol` 具体步骤。
+- **复核卡优先**：任何输出先对照对应复核卡的“合格输出/危险信号/人工复核/拒绝”。
 
-1. Open Claude Code in your genealogy vault directory
-2. Type `/autoresearch` and paste the contents of a prompt file
-3. Replace all `[PLACEHOLDER]` values with your actual data
-4. The AI will run autonomously for the specified number of iterations
+## 编号提示词（00–20）
 
-## Prompt Anatomy
+| 编号 | 提示词 | 用途 | 复核 |
+|---|---|---|---|
+| 00 | [研究启动与边界确认](00-start-research.md) | 项目启动、研究章程、首周行动 | 复核卡 00 |
+| 01 | [祖籍地与家族口述调查](01-ancestral-origin.md) | 祖籍地候选、口述与文献地名 | 复核卡 01 |
+| 02 | [族谱扫描件分析与转录](02-jiapu-scan-analysis.md) | 族谱扫描件与 OCR 草稿分析 | 复核卡 02 |
+| 03 | [族谱世系表释读与人物关系录入](03-jiapu-lineage-reading.md) | 世系表释读、人物与家庭候选 | 复核卡 03 |
+| 04 | [中文姓名、字号与方言罗马字变体](04-chinese-name-variants.md) | 字号、谱名、方言罗马字变体 | 复核卡 04 |
+| 05 | [历史地名与祖籍地定位](05-historical-place-resolution.md) | 历史县府州村与今地名映射 | 复核卡 05 |
+| 06 | [日期与历法换算](06-date-calendar-conversion.md) | 年号、民国、干支、农历换算 | 复核卡 06 |
+| 07 | [迁徙事件与跨国时间线](07-migration-timeline.md) | 迁徙事件与跨国时间线 | 复核卡 07 |
+| 08 | [证据分级与假设检验](08-evidence-and-hypotheses.md) | 证据分级、假设与反证 | 复核卡 08 |
+| 09 | [来源引用与检索记录](09-source-citation.md) | 来源记录与中文引用 | 复核卡 09 |
+| 10 | [档案目录与在线馆藏检索](10-archive-catalog-search.md) | 档案目录检索与日志 | 复核卡 10 |
+| 11 | [查档请求、到馆与回复跟进](11-archive-request-followup.md) | 致档案馆/社团的查档请求 | 复核卡 11 |
+| 12 | [口述访谈设计、同意与匿名化](12-oral-history-interview.md) | 口述访谈提纲、同意与匿名化 | 复核卡 12 |
+| 13 | [海外华人反向寻根](13-overseas-reverse-tracing.md) | 海外家族反向追溯祖籍地 | 复核卡 13 |
+| 14 | [姓氏、郡望、堂号与字辈考证](14-surname-tanghao-zibei.md) | 郡望、堂号、字辈诗考证 | 复核卡 14 |
+| 15 | [族谱 OCR 结果审核与纠错](15-ocr-review.md) | OCR 结果人工审核与纠错 | 复核卡 15 |
+| 16 | [同名人物辨析与证据冲突处理](16-same-name-disambiguation.md) | 同名人物辨析与防误合 | 复核卡 16 |
+| 17 | [在世者隐私与分享范围审查](17-privacy-sharing-review.md) | 在世者隐私与分享范围审查 | 复核卡 17 |
+| 18 | [GEDCOM 导出与完整性检查](18-gedcom-export-check.md) | GEDCOM 7.0.18/5.5.1 导出检查 | 复核卡 18 |
+| 19 | [研究缺口、未解问题与下一步计划](19-research-gaps-next-steps.md) | 研究缺口与下一步优先级 | 复核卡 19 |
+| 20 | [归档、更新日志与综合复核](20-archive-maintenance-review.md) | 归档、更新日志与综合复核 | 复核卡 20 |
 
-Every numbered prompt begins with `Inputs To Replace`, then contains these autoresearch fields:
+## 4 个可复制用户模板
 
-| Field | Purpose |
+以下模板可直接复制粘贴给任意 AI 助手，含 `{{占位符}}` 与“不得编造 / 人工复核”护栏：
+
+| 模板 | 使用场景 |
 |---|---|
-| **Inputs To Replace** | The placeholders a user must fill before running |
-| **Goal** | What the prompt is trying to accomplish |
-| **Metric** | A measurable quantity that tracks progress |
-| **Direction** | Whether to maximize or minimize the metric |
-| **Verify** | A command or check that measures current state |
-| **Guard** | What the prompt should NOT do (safety rails) |
-| **Iterations** | How many autonomous loops to run |
-| **Protocol** | Step-by-step instructions for each iteration |
+| [祖籍地调查可复制提示词](user-templates/ancestral-origin-investigation.md) | 从口述/旧地名/侨批线索列祖籍候选、反证与下一步 |
+| [族谱扫描件分析可复制提示词](user-templates/jiapu-scan-analysis.md) | 对族谱扫描件/OCR 做保守逐页转录与关系候选 |
+| [海外华人反向寻根可复制提示词](user-templates/overseas-chinese-reverse-tracing.md) | 从海外英文/方言姓名、社团、墓碑反向追溯祖籍地 |
+| [姓氏、郡望、堂号与字辈考证可复制提示词](user-templates/surname-tanghao-junwang-zibei.md) | 核对郡望/堂号说法与字辈诗，区分本支证据与通用附会 |
 
-## Which Prompt to Use When
+## 目录校验
 
-If you are unsure, use [Prompt Picker](../guides/prompt-picker.md). It routes you through setup, privacy, verification, and bundle choices before you run a numbered prompt.
+运行 `scripts/validate-prompts` 会检查：21 个编号提示词齐全且编号 00–20、七字段顺序与长度、`不得编造`/`人工复核` 护栏、Protocol 含可执行步骤、无残留占位符、每张复核卡的四类判定与字数、4 个模板的 frontmatter/代码块/占位符/护栏，以及本 README 是否链接全部文件。
 
-**Starting from scratch?**
-Do not start with tree expansion. Use [Download And Start](../guides/download-and-start.md), [First Week Checklist](../checklists/first-week-checklist.md), and [Prompt Picker](../guides/prompt-picker.md). Run verification or citation review before expansion.
+## 常见误用
 
-**Already have a populated tree?**
-Run `02-cross-reference-audit` to find and fix discrepancies between your tree file and your source documents.
-
-**Have deceased ancestors without memorial links?**
-Run `03-findagrave-sweep` to locate Find a Grave memorials and extract data from them.
-
-**Want to export your tree?**
-Run `04-gedcom-completeness` to build or verify a GEDCOM file that matches your vault.
-
-## Human Review Cards
-
-Every prompt has a matching review card. Read the card after the prompt finishes and before accepting changes.
-
-| Prompt | Review card |
-|---|---|
-| 01 Tree Expansion | [review-cards/01-tree-expansion.md](../review-cards/01-tree-expansion.md) |
-| 02 Cross-Reference Audit | [review-cards/02-cross-reference-audit.md](../review-cards/02-cross-reference-audit.md) |
-| 03 Find a Grave Sweep | [review-cards/03-findagrave-sweep.md](../review-cards/03-findagrave-sweep.md) |
-| 04 GEDCOM Completeness | [review-cards/04-gedcom-completeness.md](../review-cards/04-gedcom-completeness.md) |
-| 05 Source Citation Audit | [review-cards/05-source-citation-audit.md](../review-cards/05-source-citation-audit.md) |
-| 06 Unresolved Persons | [review-cards/06-unresolved-persons.md](../review-cards/06-unresolved-persons.md) |
-| 07 Timeline Gap Analysis | [review-cards/07-timeline-gap-analysis.md](../review-cards/07-timeline-gap-analysis.md) |
-| 08 Open Question Resolution | [review-cards/08-open-question-resolution.md](../review-cards/08-open-question-resolution.md) |
-| 09 Local History Extraction | [review-cards/09-bygdebok-extraction.md](../review-cards/09-bygdebok-extraction.md) |
-| 10 Colonial Records Search | [review-cards/10-colonial-records-search.md](../review-cards/10-colonial-records-search.md) |
-| 11 Immigration Search | [review-cards/11-immigration-search.md](../review-cards/11-immigration-search.md) |
-| 12 DNA Chromosome Analysis | [review-cards/12-dna-chromosome-analysis.md](../review-cards/12-dna-chromosome-analysis.md) |
-| 13 Image Archive Deep Dive | [review-cards/13-image-archive-deep-dive.md](../review-cards/13-image-archive-deep-dive.md) |
-
-## Prerequisites
-
-| Prompt | Requires |
-|---|---|
-| 01-tree-expansion | A privacy-reviewed, source-labeled `Family_Tree.md` with deceased targets and review capacity |
-| 02-cross-reference-audit | A populated `Family_Tree.md` plus person files or transcription notes |
-| 03-findagrave-sweep | A `Family_Tree.md` with death dates or "deceased" notations |
-| 04-gedcom-completeness | A `Family_Tree.md` and optionally an existing `.ged` file |
-
-## Placeholders
-
-Common placeholders include:
-
-- `[SURNAME]` — A family surname (e.g., "Hansen")
-- `[ANCESTOR]` — A specific ancestor's name (e.g., "Elias M. Hansen")
-- `[ANCESTOR NAME]` — A specific ancestor's full name, often used inside search strings
-- `[LOCATION]` — A geographic location (e.g., "Example Town, Example State")
-- `[DATE]` — A date or date range (e.g., "1866" or "1880-1920")
-- `[VAULT_PATH]` — The path to your vault (e.g., `~/Vaults/MyVault/Genealogy/`)
-- `[GEDCOM_PATH]` — The path to your GEDCOM file
-
-Each prompt also lists any prompt-specific placeholders such as `[DEATH YEAR]`, `[COUNTY]`, `[STATE]`, `[YEAR RANGE]`, `[SOURCE_URL_OR_PATH]`, `[ARCHIVE_URL]`, `[COLLECTION]`, `[IMAGE_ID_RANGE]`, or `[EVIDENCE_DIR]` in its `Inputs To Replace` section.
-
-## Privacy
-
-Autonomous prompts should not search living people. Mark living and possibly living people in your vault before running tree expansion, and redact exact dates or contact details for anyone living or possibly living.
-
-Use [Privacy Mode](../guides/privacy-mode.md) before pasting family details into a public AI tool or sharing a GEDCOM.
+- 把提示词要求 AI “补全”缺失世系或“润色”成完整家族史：禁止，缺失就保留缺口。
+- 只执行 `Metric` 而不执行 `Guard`：任何“拒绝”项出现即输出作废。
+- 把 AI 给出的馆藏/网址/档号直接当事实：必须由人打开官网或原始来源核实，并记录核验日期。
+- 未获授权把在世者信息或受限档案图像粘贴到外部 AI 服务：应先在本地匿名化，或仅提供不含个人识别信息的摘要。

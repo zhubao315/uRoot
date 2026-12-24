@@ -1,0 +1,147 @@
+# 历史地名 → 现代地名 检索提示表
+#
+# 重要限制：
+#   1. 行政区划沿革复杂，本表仅作检索提示与讨论起点，不是权威地名辞典。
+#   2. “南洋”“金山”“唐山”等是泛称或历史俗称，不能直接当作唯一现代地名。
+#   3. 正式引用请核对地方志、民政部/地方政府区划资料、历史地图集及档案原文。
+#   4. 表中 certainty 为 approximate / split / umbrella 的条目必须人工复核。
+schema: huaren-place-hints/1
+last_checked: "2026-12-24"
+notice: "检索提示；所有匹配均 requires_verification=true，不自动改写族谱原文地名。"
+places:
+  - key: tongan
+    historical_name: 福建泉州府同安縣
+    aliases: [同安縣, 同安县, 泉州府同安縣, 泉州府同安县, 福建同安]
+    historical_hierarchy: [福建省, 泉州府, 同安縣]
+    modern_mapping: [福建省廈門市同安區]
+    mapping_type: renamed_and_reassigned
+    certainty: approximate
+    note: "清代同安縣属泉州府；近现代隶属关系多次调整，今为厦门市同安区。金门、厦门岛等历史隶属需逐案核对。"
+  - key: chenghai
+    historical_name: 廣東潮州府澄海縣
+    aliases: [澄海縣, 澄海县, 潮州府澄海縣, 潮州府澄海县, 广东澄海]
+    historical_hierarchy: [廣東省, 潮州府, 澄海縣]
+    modern_mapping: [廣東省汕頭市澄海區]
+    mapping_type: renamed_and_reassigned
+    certainty: approximate
+    note: "澄海明嘉靖年间置县，后撤县设市、再撤市设区；华侨档案中“澄海”常指旧县境，具体乡都需核对。"
+  - key: xinning
+    historical_name: 廣東廣州府新寧縣
+    aliases: [新寧縣, 新宁县, 广州府新宁县, 台山旧称]
+    historical_hierarchy: [廣東省, 廣州府, 新寧縣]
+    modern_mapping: [廣東省江門市台山市]
+    mapping_type: renamed
+    certainty: approximate
+    note: "新宁县1914年改名台山县，1992年撤县设市。北美铁路华工与侨批中常见“新宁”地名。"
+  - key: xiangshan
+    historical_name: 廣東廣州府香山縣
+    aliases: [香山縣, 香山县, 广州府香山县]
+    historical_hierarchy: [廣東省, 廣州府, 香山縣]
+    modern_mapping: [廣東省中山市, 廣東省珠海市, 澳門特別行政區部分地區]
+    mapping_type: split
+    certainty: split
+    note: "香山县范围后来分出中山、珠海及澳门相关区域；仅写“香山”不能确定具体乡镇，须以都图、村落、方言与族谱互证。"
+  - key: wuxian
+    historical_name: 江蘇蘇州府吳縣
+    aliases: [吳縣, 吴县, 苏州府吴县]
+    historical_hierarchy: [江蘇省, 蘇州府, 吳縣]
+    modern_mapping: [江蘇省蘇州市（多区，需逐案定位）]
+    mapping_type: split
+    certainty: split
+    note: "吴县后来多次拆分并入苏州市区及吴中、相城等区；仅凭“吴县”无法定位到现代具体区划。"
+  - key: xinan
+    historical_name: 廣東新安縣
+    aliases: [新安縣, 新安县, 广州府新安县, 宝安旧称]
+    historical_hierarchy: [廣東省, 廣州府, 新安縣]
+    modern_mapping: [廣東省深圳市, 香港特別行政區]
+    mapping_type: split
+    certainty: split
+    note: "历史新安县范围与今深圳、香港关系密切；1842年后香港岛、九龙等分期割占，不能把“新安”自动等同于今深圳。"
+  - key: nanyang
+    historical_name: 南洋
+    aliases: [南洋地区, 南洋群岛, Nanyang]
+    historical_hierarchy: [泛称]
+    modern_mapping: [東南亞多國（新加坡、馬來西亞、印度尼西亞、泰國、菲律賓、越南、柬埔寨、緬甸、老撾等）]
+    mapping_type: umbrella
+    certainty: umbrella
+    note: "“南洋”是历史地理泛称，不是单一行政区。华侨档案中的“南洋”必须结合港口、会馆、方言群、职业与年份缩小范围。"
+  - key: xingzhou
+    historical_name: 星洲
+    aliases: [星加坡, 新加坡, 叻埠, 石叻, Singapore]
+    historical_hierarchy: [海峽殖民地（历史语境）]
+    modern_mapping: [新加坡共和國]
+    mapping_type: alias
+    certainty: approximate
+    note: "“星洲”“叻埠”常指新加坡；也可能在会馆名或商号中作泛指，需结合上下文。"
+  - key: penang
+    historical_name: 檳榔嶼
+    aliases: [槟榔屿, 槟城, 檳城, Penang, Pulau Pinang]
+    historical_hierarchy: [海峽殖民地（历史语境）]
+    modern_mapping: [馬來西亞檳城州]
+    mapping_type: alias
+    certainty: approximate
+    note: "槟榔屿/槟城通常指马来西亚槟城州及槟岛；早期档案中的地址需核对具体街区与方言群。"
+  - key: perak
+    historical_name: 吡叻
+    aliases: [霹靂, 霹雳, Perak]
+    historical_hierarchy: [馬來亞（历史语境）]
+    modern_mapping: [馬來西亞霹靂州]
+    mapping_type: alias
+    certainty: approximate
+    note: "吡叻为 Perak 的旧译；锡矿与粤语、客家、广府社群档案中常见。"
+  - key: java
+    historical_name: 爪哇
+    aliases: [爪哇島, 爪哇岛, Java, Jawa]
+    historical_hierarchy: [荷屬東印度（历史语境）]
+    modern_mapping: [印度尼西亞爪哇島]
+    mapping_type: island
+    certainty: approximate
+    note: "爪哇是岛屿而非单一城市；需结合巴达维亚（今雅加达）、三宝垄、泗水等具体地名。"
+  - key: luzon
+    historical_name: 呂宋
+    aliases: [吕宋, Luzon]
+    historical_hierarchy: [西屬東印度（历史语境）]
+    modern_mapping: [菲律賓呂宋島（部分语境泛指菲律賓）]
+    mapping_type: island_or_country
+    certainty: approximate
+    note: "吕宋本指吕宋岛，华侨文献中有时泛指菲律宾；马尼拉、宿务等具体地点需分别核对。"
+  - key: siam
+    historical_name: 暹羅
+    aliases: [暹罗, Siam, 泰國, 泰国]
+    historical_hierarchy: [東南亞]
+    modern_mapping: [泰王國]
+    mapping_type: alias
+    certainty: approximate
+    note: "暹罗为泰国旧称；潮州籍华侨档案中常见，具体府县需核对泰文地名与华人习惯称法。"
+  - key: annam
+    historical_name: 安南
+    aliases: [安南國, 安南国, 越南, Vietnam, Viet Nam]
+    historical_hierarchy: [東南亞]
+    modern_mapping: [越南（歷史語境下需區分北圻、中圻、南圻）]
+    mapping_type: historical_region
+    certainty: approximate
+    note: "“安南”在不同时期可指越南或法属印度支那的安南保护国；需结合年份与港口城市。"
+  - key: gold_mountain
+    historical_name: 金山
+    aliases: [舊金山, 旧金山, 三藩市, San Francisco, 花旗國, 花旗国]
+    historical_hierarchy: [北美洲]
+    modern_mapping: [美國加利福尼亞州舊金山（“花旗國”通常泛指美國）]
+    mapping_type: alias
+    certainty: approximate
+    note: "“金山”常指旧金山，但“新金山”多指墨尔本；仅写“金山”时需以年份、船票、职业与侨批佐证。"
+  - key: new_gold_mountain
+    historical_name: 新金山
+    aliases: [新金山, Melbourne, 墨爾本, 墨尔本]
+    historical_hierarchy: [大洋洲]
+    modern_mapping: [澳大利亞維多利亞州墨爾本]
+    mapping_type: alias
+    certainty: approximate
+    note: "19世纪澳大利亚金矿热时期的华侨用语；不要与“旧金山/金山”混同。"
+  - key: tangshan
+    historical_name: 唐山
+    aliases: [唐山, 故土, 祖籍地]
+    historical_hierarchy: [泛稱]
+    modern_mapping: [中國（僑鄉語境中的祖籍地泛稱；非河北省唐山市）]
+    mapping_type: umbrella
+    certainty: umbrella
+    note: "华侨口述中的“回唐山”通常泛指中国故乡，并非河北省唐山市；需结合方言群与家族口述锁定具体县乡。"

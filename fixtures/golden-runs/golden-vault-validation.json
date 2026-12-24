@@ -1,0 +1,31 @@
+{
+  "synthetic": true,
+  "case": "validate_vault demo golden",
+  "ok": true,
+  "errors": [],
+  "warnings": [
+    "people/P000021-chen-unnamed-daughter.md: living_status is 'unknown'; excluded from shareable GEDCOM by default"
+  ],
+  "stats": {
+    "vault": "/oc/huaren-roots/fixtures/demo-vault",
+    "vault_id": "demo-fictional-vault",
+    "fictional": true,
+    "counts": {
+      "person": 21,
+      "family": 7,
+      "clan": 2,
+      "surname": 2,
+      "jiapu": 2,
+      "place": 5,
+      "source": 8,
+      "document": 2,
+      "transcription": 2,
+      "migration": 3,
+      "event": 2,
+      "archive_request": 1,
+      "interview": 1,
+      "hypothesis": 3
+    },
+    "total_entities": 61
+  }
+}

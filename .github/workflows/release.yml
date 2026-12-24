@@ -1,0 +1,34 @@
+name: release
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+      - name: Install Python dependencies
+        run: python -m pip install --upgrade pip pyyaml pytest
+      - name: Generate quality report
+        run: python3 scripts/quality-report --root "$GITHUB_WORKSPACE" --output quality-report.md
+      - name: Run test suite before release
+        run: python3 -m pytest -q scripts/tests
+      - name: Upload quality report artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-quality-report
+          path: quality-report.md
+      - name: Create GitHub release
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh release create "${GITHUB_REF_NAME}" --title "${GITHUB_REF_NAME}" --notes-file quality-report.md

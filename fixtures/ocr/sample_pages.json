@@ -1,0 +1,62 @@
+{
+  "synthetic": true,
+  "engine": "mock-json",
+  "engine_version": "fixture-1",
+  "note": "SYNTHETIC FICTIONAL OCR FIXTURE — 虚构示例，不对应真实族谱",
+  "pages": [
+    {
+      "page": 1,
+      "image": "fictional-page-01.svg",
+      "confidence": 0.91,
+      "tokens": [
+        {
+          "text": "《虛構示例族譜》",
+          "confidence": 0.98
+        },
+        {
+          "text": "\n",
+          "confidence": 1.0
+        },
+        {
+          "text": "守仁公：長子永福，次子永祿。",
+          "confidence": 0.96
+        },
+        {
+          "text": "\n",
+          "confidence": 1.0
+        },
+        {
+          "text": "永福：子國梁，嗣子國棟[?]",
+          "confidence": 0.72
+        },
+        {
+          "text": "\n",
+          "confidence": 1.0
+        },
+        {
+          "text": "國梁：子金木（Tan Kim Bok）。",
+          "confidence": 0.88
+        }
+      ]
+    },
+    {
+      "page": 2,
+      "image": "fictional-page-02.svg",
+      "confidence": 0.83,
+      "tokens": [
+        {
+          "text": "民國二十年歲次辛未",
+          "confidence": 0.81
+        },
+        {
+          "text": "\n",
+          "confidence": 1.0
+        },
+        {
+          "text": "潁川堂藏板[?]",
+          "confidence": 0.55
+        }
+      ]
+    }
+  ]
+}
