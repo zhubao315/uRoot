@@ -22,9 +22,9 @@ scripts/quality-report --out quality-report.md
 
 ## 修改代码或模板时
 
-- 同步检查 `vault-template/`、`schema/huaren-frontmatter.schema.json`、`scripts/huaren/`、`fixtures/` 与 `scripts/tests/`。
-- 所有 `fixtures/` 文件必须含虚构标记，且 `fixtures/*-vault/_meta/huaren-vault.yml` 必须 `fictional: true` 并带 `synthetic_marker`。
-- 上游 24 篇档案指南与 `LICENSE` 不得改写；新增指南保持 `desk_checked`/`last_verified: null`，除非真正完成机构核验。
+- 同步检查 `vault-template/`、`schema/uRoot-frontmatter.schema.json`、`scripts/uRoot/`、`fixtures/` 与 `scripts/tests/`。
+- 所有 `fixtures/` 文件必须含虚构标记，且 `fixtures/*-vault/_meta/uRoot-vault.yml` 必须 `fictional: true` 并带 `synthetic_marker`。
+- 原有 24 篇档案指南与 `LICENSE` 不得改写；新增指南保持 `desk_checked`/`last_verified: null`，除非真正完成机构核验。
 - 不要 push 或改写 git 历史，除非用户明确要求。
 
 ## 研究任务输出格式

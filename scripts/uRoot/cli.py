@@ -45,7 +45,7 @@ def _add_root(parser: argparse.ArgumentParser) -> None:
 
 
 def main_validate_repo(argv: list[str] | None = None) -> int:
-    ap = argparse.ArgumentParser(prog="validate-repo", description="Validate the complete huaren-roots repository")
+    ap = argparse.ArgumentParser(prog="validate-repo", description="Validate the complete uRoot repository")
     _add_root(ap)
     ap.add_argument("--json", action="store_true")
     ap.add_argument("--no-links", action="store_true")
@@ -114,7 +114,7 @@ def main_validate_vault(argv: list[str] | None = None) -> int:
 
 
 def main_validate_archives(argv: list[str] | None = None) -> int:
-    ap = argparse.ArgumentParser(prog="validate-archives", description="Verify upstream archive hashes and new guides")
+    ap = argparse.ArgumentParser(prog="validate-archives", description="Validate preserved international archive guides and new Chinese/diaspora guides")
     _add_root(ap)
     ap.add_argument("--json", action="store_true")
     args = ap.parse_args(argv)
@@ -129,7 +129,7 @@ def main_validate_archives(argv: list[str] | None = None) -> int:
             print(f"  WARN: {w}")
         s = res.stats
         print(
-            f"  upstream={s.get('upstream_guides')} new={s.get('new_guides')} "
+            f"  preserved={s.get('preserved_guides')} new={s.get('new_guides')} "
             f"total={s.get('total_guides')} verified_new={s.get('verified_new_guides')}"
         )
     return 0 if res.ok else 1
@@ -321,7 +321,7 @@ def main_place_resolve(argv: list[str] | None = None) -> int:
 
 
 def main_gedcom_export(argv: list[str] | None = None) -> int:
-    ap = argparse.ArgumentParser(prog="gedcom_export", description="Export a huaren vault to GEDCOM 7.0.18 or 5.5.1")
+    ap = argparse.ArgumentParser(prog="gedcom_export", description="Export a uRoot vault to GEDCOM 7.0.18 or 5.5.1")
     ap.add_argument("vault")
     ap.add_argument("--version", default=SUPPORTED_7, help="7.0.18 (default) or 5.5.1")
     ap.add_argument("-o", "--output", default="-", help="output .ged path, or - for stdout")

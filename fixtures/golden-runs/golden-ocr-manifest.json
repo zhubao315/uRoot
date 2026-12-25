@@ -2,7 +2,7 @@
   "synthetic": true,
   "case": "ocr_pipeline mock golden",
   "result": {
-    "schema": "huaren-ocr-manifest/1",
+    "schema": "uRoot-ocr-manifest/1",
     "synthetic": true,
     "date": "2026-12-24",
     "document_id": "DOC0001",

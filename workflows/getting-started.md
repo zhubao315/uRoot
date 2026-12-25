@@ -12,7 +12,7 @@
 
 ## 步骤
 
-1. **复制模板库**：复制 `vault-template/` 到自己的目录（**不要**直接修改仓库里的 `vault-template/` 或 `fixtures/`）。改一个库名与 `_meta/huaren-vault.yml` 的 `title`；真实资料保持 `fictional: false`、`synthetic_marker: ""`。详见 [vault-template/README.md](../vault-template/README.md)。
+1. **复制模板库**：复制 `vault-template/` 到自己的目录（**不要**直接修改仓库里的 `vault-template/` 或 `fixtures/`）。改一个库名与 `_meta/uRoot-vault.yml` 的 `title`；真实资料保持 `fictional: false`、`synthetic_marker: ""`。详见 [vault-template/README.md](../vault-template/README.md)。
 2. **明确隐私边界**：把在世者、敏感关系、未同意公开的口述默认设为 `private`；决定哪些内容只家庭共享。读 [隐私与在世者](../reference/privacy-and-living-persons.md)。
 3. **写下 3 个可回答问题**：在 `Open_Questions.md` 写最多 3 个可被证据回答的问题（例：“陈金木约 1938 年从同安樟溪去新加坡，是否对应 Tan Kim Bok？”而不是“我家族全部历史”）。
 4. **用提示词 00 起草首周计划**：
@@ -35,7 +35,7 @@
 - [ ] 我只写了知道的，未知处留空/`null` 或 `lead`，没有为了填满模板而猜？
 - [ ] 在世者/敏感资料已设 `private`/`family`，没有放进公开聊天或外部 AI？
 - [ ] 提示词输出没有直接写入主库；先对照复核卡并核对原始来源？
-- [ ] `_meta/huaren-vault.yml` 的 `fictional: false`（真实库）？
+- [ ] `_meta/uRoot-vault.yml` 的 `fictional: false`（真实库）？
 
 ## 输出
 

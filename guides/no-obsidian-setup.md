@@ -5,7 +5,7 @@
 
 ## 1. 核心事实
 
-研究库就是一个普通文件夹：Markdown 文件（YAML frontmatter + 正文）、附件、一个 `_meta/huaren-vault.yml`。Obsidian 只是可视化编辑器；没有它，你用任何文本编辑器都能完成全部工作，`scripts/validate-vault` 也不依赖 Obsidian。
+研究库就是一个普通文件夹：Markdown 文件（YAML frontmatter + 正文）、附件、一个 `_meta/uRoot-vault.yml`。Obsidian 只是可视化编辑器；没有它，你用任何文本编辑器都能完成全部工作，`scripts/validate-vault` 也不依赖 Obsidian。
 
 ## 2. 推荐工具（任选其一，均非必需）
 
@@ -22,7 +22,7 @@
 ## 3. 建库步骤
 
 1. 复制 `vault-template/` 到私人目录（如 `my-family-vault/`）。
-2. 打开 `_meta/huaren-vault.yml` 修改 `title`、`vault_id`；真实库保持 `fictional: false`、`synthetic_marker: ""`。
+2. 打开 `_meta/uRoot-vault.yml` 修改 `title`、`vault_id`；真实库保持 `fictional: false`、`synthetic_marker: ""`。
 3. 需要用模板时，复制 `_templates/<type>.md` 里的内容到对应文件夹的新文件：
    - 文件名：`<ID>-<短描述>.md`（如 `P000001-chen-yongfu.md`、`SRC0001-chen-jiapu.md`）；
    - 必填键不可省（`id`、`entity_type`、`title`、`status`、`evidence_tier`、`source_ids`、`privacy`、`created`、`updated` 等）；
@@ -30,7 +30,7 @@
 4. 附件放 `attachments/originals/`（不改写原件），`document` 里写相对路径。
 5. 每完成一批修改，运行：
    ```bash
-   /path/to/huaren-roots/scripts/validate-vault /path/to/my-family-vault
+   /path/to/uRoot/scripts/validate-vault /path/to/my-family-vault
    ```
 6. 可用任意方式备份（带版本的本地备份、加密压缩包、你信任的同步服务），但避免把真实库放进公开仓库或共享链接。
 
@@ -58,29 +58,29 @@
 
 - 正文可用标准 Markdown 相对链接：`[族谱来源 SRC0001](../sources/SRC0001-chen-jiapu.md)`；在任何 Markdown 预览器/VS Code 都可点击。
 - `Home.md`、`Timeline.md`、`Source_Register.md` 是普通 Markdown 表格/列表，手动维护即可。
-- 需要图谱时，可写简单脚本来读 YAML frontmatter（本仓库提供 Python `scripts/huaren` 模块可借鉴），但**不要**让脚本自动修改库；本工具箱不含自动绘图器。
+- 需要图谱时，可写简单脚本来读 YAML frontmatter（本仓库提供 Python `scripts/uRoot` 模块可借鉴），但**不要**让脚本自动修改库；本工具箱不含自动绘图器。
 - 搜索用编辑器全文搜索（搜 `SRC0001`、`陈金木`、`Tan Kim Bok`、`jisi` 等）。
 
 ## 6. 可选：命令行小工具
 
 ```bash
 # 校验单个库（JSON 报告）
-/path/to/huaren-roots/scripts/validate-vault /path/to/my-family-vault --json
+/path/to/uRoot/scripts/validate-vault /path/to/my-family-vault --json
 
 # 日期换算（不写库）
-/path/to/huaren-roots/scripts/calendar_convert --raw "光緒二十三年"
+/path/to/uRoot/scripts/calendar_convert --raw "光緒二十三年"
 
 # 姓名候选（永不自动合并）
-/path/to/huaren-roots/scripts/name_match --a "Tan Kim Bok" --b "陈金木"
+/path/to/uRoot/scripts/name_match --a "Tan Kim Bok" --b "陈金木"
 
 # 历史地名线索
-/path/to/huaren-roots/scripts/place_resolve "福建同安樟溪"
+/path/to/uRoot/scripts/place_resolve "福建同安樟溪"
 
 # 导出 GEDCOM（默认排除在世/未知）
-/path/to/huaren-roots/scripts/gedcom_export /path/to/my-family-vault --version 7.0.18 -o /tmp/family.ged
+/path/to/uRoot/scripts/gedcom_export /path/to/my-family-vault --version 7.0.18 -o /tmp/family.ged
 ```
 
-（把 `/path/to/huaren-roots` 替换为你实际放置工具箱的路径；公开文档不写固定个人主目录路径。）
+（把 `/path/to/uRoot` 替换为你实际放置工具箱的路径；公开文档不写固定个人主目录路径。）
 
 ## 7. 隐私与备份检查
 

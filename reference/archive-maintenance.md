@@ -1,16 +1,15 @@
 # 指南核验与维护 / Archive Maintenance
 
-> 适用：维护 45 篇档案指南（24 篇上游冻结 + 21 篇新增），更新核验状态、日期与链接，处理上游同步。  
-> 相关：[spec/03 档案覆盖](../spec/03_archive_coverage.md)、[spec/upstream_archives_sha256.txt](../spec/upstream_archives_sha256.txt)、[提示词 20](../prompts/20-archive-maintenance-review.md)、[复核卡 20](../review-cards/20-archive-maintenance-review.md)
+> 适用：维护 45 篇档案指南（24 篇原有国际指南 + 21 篇新增），更新核验状态、日期与链接。  
+> 相关：[spec/03 档案覆盖](../spec/03_archive_coverage.md)、[提示词 20](../prompts/20-archive-maintenance-review.md)、[复核卡 20](../review-cards/20-archive-maintenance-review.md)
 
 ## 两类指南，两套规则
 
-### 1. 上游 24 篇（冻结）
+### 1. 原有国际 24 篇（冻结）
 
 - 路径：`archives/*.md`（根目录下 24 个文件）。
-- 规则：**逐字节保留**；不改写、不增删、不“顺手修链接”。哈希基线在 `spec/upstream_archives_sha256.txt`，`scripts/validate-archives` 与 CI 校验。
-- 它们的时效性由原作者与历史版本负责；本仓库在 [UPSTREAM.md](../UPSTREAM.md) 说明来源与同步策略。
-- 如上游更新：见下文“上游同步”。
+- 规则：**逐字节保留**；不改写、不增删、不“顺手修链接”。路径与内容以原文件为准。
+- 它们的时效性由原作者与历史版本负责。
 
 ### 2. 新增 21 篇（维护对象）
 
@@ -85,22 +84,16 @@
 
 > 注：测试环境的 HTTP 探测结果只代表当时当地网络；不能据此断言机构永久下线，也不能据此升级为 `verified`。
 
-## 上游同步（必要时）
+## 原有国际指南的维护
 
-1. 查看 `git log upstream/main` 或上游仓库新提交，判断是否涉及 24 篇基线或新指南。
-2. 若只是上游其他文件变化：本仓库不保留那些文件，忽略即可，保持哈希不变。
-3. 若上游修改了某篇基线指南：
-   - 不直接覆盖本地；先评估变化（链接修复、事实更新、结构变化）。
-   - 在单独提交中同步文件 → 重新生成 `spec/upstream_archives_sha256.txt` → 运行 `scripts/validate-archives` 与测试 → 在 `UPSTREAM.md` 与 `CHANGELOG.md` 记录上游 commit 与原因。
-   - 哈希清单更新是显式维护事件，必须在 PR 说明并人工复核。
-4. 若上游新增指南：决定是否纳入基线（更新清单、`archives/README.md`、`spec/03`、抽样测试），或仅在 `UPSTREAM.md` 记录未纳入原因。
-5. 永不把本仓库新增的 21 篇与上游基线混在一起计算哈希。
+1. 原有国际指南为冻结内容，不接受为通过校验而改写；如确需调整，先恢复原始内容（例如 `git checkout` 恢复），再另行处理。
+2. 任何对原有 24 篇的修改都必须另行记录（变更、原因、维护者确认），并在 `CHANGELOG.md` 留痕。
 
 ## 常见失败与修复
 
 | 症状 | 原因 | 修复 |
 |---|---|---|
-| `validate-archives` 报哈希不符 | 误改上游指南或换行/编码变化 | `git checkout` 恢复基线；不要重排文件 |
+| 原有国际指南缺失或路径变化 | 原有 24 篇被误删/重命名 | 恢复原路径与内容；不要重排文件 |
 | 报缺少/错序章节 | 编辑时删改 H2 标题 | 按 19 章固定名称与顺序补回 |
 | 报 `official_domains` 未出现 | frontmatter 域名与正文 URL 不一致 | 统一域名（可含 `www` 与否需一致）或删去无依据域名 |
 | 报 `verified` 缺 `last_verified` | 升级状态但未填日期 | 补真实核验日期，或改回 `desk_checked` |

@@ -126,17 +126,6 @@ def scan_text(text: str, *, deny_terms: list[str] | None = None, path_label: str
     return findings
 
 
-def resolve_upstream_paths(root: Path) -> set[str]:
-    manifest = root / "spec" / "upstream_archives_sha256.txt"
-    paths: set[str] = set()
-    if manifest.is_file():
-        for raw in manifest.read_text(encoding="utf-8").splitlines():
-            parts = raw.strip().split(None, 1)
-            if len(parts) == 2 and len(parts[0]) == 64:
-                paths.add(parts[1].strip())
-    return paths
-
-
 def _iter_repo_files(root: Path):
     for path in sorted(root.rglob("*")):
         if not path.is_file():
@@ -152,7 +141,6 @@ def audit_repo(
     *,
     denylist_path: str | Path | None = None,
     check_fixtures: bool = True,
-    skip_upstream: bool = True,
 ) -> dict[str, Any]:
     """Scan a repository.  Returns a JSON-serialisable report."""
     root = Path(root).resolve()
@@ -160,22 +148,27 @@ def audit_repo(
         raise FileNotFoundError(f"repository root not found: {root}")
     deny_file = Path(denylist_path) if denylist_path else root / ".private" / "anonymization-denylist.txt"
     deny_terms = load_denylist(deny_file)
-    upstream_paths = resolve_upstream_paths(root) if skip_upstream else set()
+
+    from .archives import PRESERVED_ARCHIVES
+
+    preserved = set(PRESERVED_ARCHIVES)
+    skipped_preserved: list[str] = []
+    for rel in sorted(preserved):
+        if (root / rel).is_file():
+            skipped_preserved.append(rel)
 
     findings: list[dict] = []
     scanned = 0
-    skipped_upstream: list[str] = []
     fixture_files = 0
     fixture_missing: list[str] = []
     fixture_meta_errors: list[str] = []
 
     for path, rel in _iter_repo_files(root):
+        if rel in preserved:
+            continue
         if path.suffix.lower() in BINARY_EXTS:
             continue
         if path.suffix.lower() not in TEXT_EXTS and path.name not in {"LICENSE", "Makefile", "Dockerfile"}:
-            continue
-        if rel in upstream_paths:
-            skipped_upstream.append(rel)
             continue
         try:
             text = path.read_text(encoding="utf-8")
@@ -190,7 +183,7 @@ def audit_repo(
                 fixture_missing.append(rel)
 
     if check_fixtures:
-        for meta in sorted(root.glob("fixtures/**/_meta/huaren-vault.yml")):
+        for meta in sorted(root.glob("fixtures/**/_meta/uRoot-vault.yml")):
             rel = meta.relative_to(root).as_posix()
             try:
                 from .frontmatter import load_yaml
@@ -208,7 +201,7 @@ def audit_repo(
         "ok": ok,
         "root": str(root),
         "scanned_files": scanned,
-        "skipped_upstream_archives": len(skipped_upstream),
+        "skipped_preserved_archives": len(skipped_preserved),
         "denylist_terms": len(deny_terms),
         "findings": findings,
         "fixture_files_scanned": fixture_files,
@@ -228,7 +221,7 @@ def format_text_report(report: dict) -> str:
     lines.append(f"privacy-audit-repo: {status}")
     lines.append(
         f"scanned_files={report.get('scanned_files')} "
-        f"skipped_upstream={report.get('skipped_upstream_archives')} "
+        f"skipped_preserved={report.get('skipped_preserved_archives')} "
         f"denylist_terms={report.get('denylist_terms')}"
     )
     for f in report.get("findings", []):

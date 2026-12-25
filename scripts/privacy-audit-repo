@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Entry point for huaren-roots: privacy-audit-repo."""
+"""Entry point for uRoot: privacy-audit-repo."""
 import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from huaren.cli import main_privacy_audit_repo
+from uRoot.cli import main_privacy_audit_repo
 
 if __name__ == "__main__":
     raise SystemExit(main_privacy_audit_repo())

@@ -1,0 +1,19 @@
+{
+  "name": "uRoot Family Atlas",
+  "short_name": "Family Atlas",
+  "description": "在本地浏览可追溯的家族关系、人物与来源。",
+  "lang": "zh-Hans",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f7f4ec",
+  "theme_color": "#1b2a44",
+  "icons": [
+    {
+      "src": "./favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

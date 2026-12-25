@@ -1,4 +1,4 @@
-"""Vault validation tests for the huaren-roots demo and minimal fixtures."""
+"""Vault validation tests for the uRoot demo and minimal fixtures."""
 from __future__ import annotations
 
 import shutil
@@ -8,7 +8,7 @@ from pathlib import Path
 SCRIPTS = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(SCRIPTS))
 
-from huaren.vault import load_vault, validate_vault  # noqa: E402
+from uRoot.vault import load_vault, validate_vault  # noqa: E402
 
 ROOT = SCRIPTS.parent
 

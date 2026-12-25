@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
-"""Generate the release quality report for huaren-roots."""
+"""Generate the release quality report for uRoot."""
 import argparse
 import json
 import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from huaren.constants import ROOT
-from huaren.quality import build_quality_report
+from uRoot.constants import ROOT
+from uRoot.quality import build_quality_report
 
 
 def main(argv=None) -> int:

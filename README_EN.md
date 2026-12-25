@@ -1,4 +1,6 @@
-# huaren-roots · Chinese Roots Research Kit
+# uRoot · Global Genealogy & Family History Research
+
+> Explore Your Roots. Discover the World.
 
 > A Chinese-first, internationally compatible, local-first, Obsidian-native, AI-assisted genealogy toolkit for researching Chinese family roots across mainland China, Hong Kong, Macau, Taiwan, and global Chinese communities. **No invented ancestors. No merging people by romanized name alone. No AI output treated as verified fact.**
 
@@ -6,17 +8,18 @@ Chinese primary documentation: [README.md](README.md) · Getting started: [START
 
 ## What is in this kit
 
-- **45 archive guides**: 24 upstream international guides preserved byte-for-byte, plus 21 new Chinese/diaspora guides (6 mainland China, Hong Kong, Macau, Taiwan, a diaspora overview, and 11 regional guides).
+- **45 archive guides**: 24 original international guides preserved byte-for-byte, plus 21 new Chinese/diaspora guides (6 mainland China, Hong Kong, Macau, Taiwan, a diaspora overview, and 11 regional guides).
 - **A Markdown/YAML vault model**: 14 entity types, stable IDs, raw values kept separate from normalized values, three evidence tiers, six research statuses, explicit non-biological relationship types.
 - **21 numbered prompts, 21 review cards, and 4 copy-ready user templates** covering research start, ancestral origin, jiapu reading, name variants, historical places, calendar conversion, migration, evidence, citation, archive requests, oral history, overseas reverse tracing, surname/tanghao/zibei, OCR review, same-name disambiguation, privacy, GEDCOM export, gaps, and archival maintenance.
 - **Runnable tooling**: JSON Schema, calendar/name/place helpers, review-first OCR pipeline, GEDCOM 7.0.18 and 5.5.1 export and validation, privacy audit, and repo/vault/archive/prompt validators.
+- **Optional local visual module**: `apps/family-atlas` (Family Atlas MVP) — read-only local GEDCOM / uRoot Vault import with family tree, person profile, source, timeline, and migration views. Data is never uploaded or saved automatically; no map geocoding; IndexedDB copies are unencrypted and strictly opt-in (see `apps/family-atlas/README.md`).
 - **Reproducible acceptance material**: three fully fictional cases (mainland clan, Singapore overseas family, mainland–Hong Kong–Taiwan cross-border family) and synthetic fixture vaults.
 - **Honest limits**: new archive guides are `desk_checked` with `last_verified: null`. They were not tested archive-by-archive with online requests, logins, fees, or reproductions.
 
 ## Repository map
 
 ```text
-archives/       24 upstream guides (never rewritten) + 21 new guides + README.md
+archives/       24 original international guides (never rewritten) + 21 new guides + README.md
 data/           era-year tables, dialect romanization tables, historical place hints
 examples/       three complete fictional acceptance cases (A mainland clan / B Singapore / C cross-border)
 fixtures/       minimal-vault, demo-vault, golden-runs, OCR sample pages, acceptance README
@@ -25,7 +28,7 @@ checklists/     first week, adding an ancestor, interviews, scans/OCR, archive r
 prompts/        21 numbered prompts + README + user-templates/
 review-cards/   21 review cards + README
 reference/      13 references on naming, dialect romanization, places, calendars, OCR, migration, evidence, privacy, archives, data model, GEDCOM, citations, AI limits
-schema/         huaren-frontmatter.schema.json
+schema/         uRoot-frontmatter.schema.json
 scripts/        validators, calendar/name/place tools, GEDCOM, OCR, quality report
 spec/           product/architecture/validation specs 00–07 + acceptance report
 vault-template/ copyable Obsidian research vault template
@@ -74,7 +77,7 @@ The optional `lunardate` package is imported lazily and only needed for exact lu
 
 ## Archive coverage
 
-- **International (24 upstream guides)**: 14 Europe, 8 Americas, 2 Oceania/transnational.
+- **International (24 original guides)**: 14 Europe, 8 Americas, 2 Oceania/transnational.
 - **Mainland China (6)**: comprehensive archives, jiapu collections, gazetteers, household/civil/notarial records, clans/ancestral halls/overseas-Chinese associations, epigraphy/tombstones.
 - **Hong Kong, Macau, Taiwan (3)**: government archives, libraries, registries, newspaper and community collections; Taiwan includes Japanese-era household registration.
 - **Diaspora (12)**: overview, Singapore, Malaysia, Indonesia, Thailand, Philippines, Vietnam–Cambodia, United States, Canada, Australia, Europe, Latin America–Caribbean.
@@ -83,4 +86,4 @@ The optional `lunardate` package is imported lazily and only needed for exact lu
 
 ## Provenance and license
 
-Upstream provenance, commit, and byte-preservation strategy are documented in [UPSTREAM.md](UPSTREAM.md). Contribution rules are in [CONTRIBUTING.md](CONTRIBUTING.md). The upstream MIT [LICENSE](LICENSE) is preserved unchanged. All people, clans, archives, institutions, and events under `fixtures/` and `examples/` are explicitly fictional.
+Contribution rules are in [CONTRIBUTING.md](CONTRIBUTING.md). The MIT [LICENSE](LICENSE) is preserved unchanged. All people, clans, archives, institutions, and events under `fixtures/` and `examples/` are explicitly fictional.

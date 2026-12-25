@@ -1,7 +1,7 @@
 # 研究库数据模型 / Vault Data Model
 
 > 适用：在 Obsidian 或任意文本编辑器中建立/维护研究库；理解 14 类实体、ID、frontmatter 与校验规则。  
-> 相关：[vault-template/](../vault-template/README.md)、[spec/02 数据模型](../spec/02_data_model.md)、[schema/huaren-frontmatter.schema.json](../schema/huaren-frontmatter.schema.json)、[GEDCOM 导出](gedcom-chinese-export.md)
+> 相关：[vault-template/](../vault-template/README.md)、[spec/02 数据模型](../spec/02_data_model.md)、[schema/uRoot-frontmatter.schema.json](../schema/uRoot-frontmatter.schema.json)、[GEDCOM 导出](gedcom-chinese-export.md)
 
 ## 文件即数据库
 
@@ -63,7 +63,7 @@ synthetic: true              # 仅虚构示例库；fictional: true 的库所有
 - `privacy.level: public` 不得用于 `living`/`unknown` 人物；`sensitive: true` 必须 `private`；人物 `living_status` 与 `privacy.living` 必须一致。
 - 未知的额外字段可保留（便于研究笔记），但已知引用字段必须指向存在且类型正确的实体（`source_ids`、`place_id`、`person_ids`、`family_ids` 等）；未知引用型字段会有警告。
 
-枚举与精确约束的权威来源：`scripts/huaren/vault.py` 与 `scripts/huaren/constants.py`；本文与 [spec/02](../spec/02_data_model.md) 与其保持一致。
+枚举与精确约束的权威来源：`scripts/uRoot/vault.py` 与 `scripts/uRoot/constants.py`；本文与 [spec/02](../spec/02_data_model.md) 与其保持一致。
 
 ## 人物（person）
 
@@ -332,7 +332,7 @@ gregorian: {year: 1897, month: 9, day: 11, certainty: inferred}  # 可选；infe
 
 ## 库级元数据与 `fictional` 规则
 
-`_meta/huaren-vault.yml` 含 `schema_version: "1.0"`、`vault_id`、`title`、`fictional`、`synthetic_marker`、`created`、`updated`、`privacy.default_export`、`privacy.living_cutoff_years`。
+`_meta/uRoot-vault.yml` 含 `schema_version: "1.0"`、`vault_id`、`title`、`fictional`、`synthetic_marker`、`created`、`updated`、`privacy.default_export`、`privacy.living_cutoff_years`。
 
 - 真实用户库：`fictional: false`、`synthetic_marker: ""`。
 - 虚构测试/示例库：`fictional: true`、非空 `synthetic_marker`，且**所有人物/实体** `synthetic: true`。`fixtures/` 下每个文件（含 JSON/SVG）必须含虚构标记（`虚构`/`synthetic`/`fictional`/`示例数据`），由 `scripts/privacy-audit-repo` 检查。
@@ -358,4 +358,4 @@ scripts/validate-vault /path/to/my-vault --json
 | `synthetic` / `fictional` | 虚构库实体缺 `synthetic: true` 或文件缺标记 | 补标记 |
 | `romanized` / `dialect` | 罗马字变体缺方言/方案/variety | 补至少一项并建议三项齐全 |
 
-完整规则以 `scripts/huaren/vault.py` 为准；改动模型时同步更新本文、[spec/02](../spec/02_data_model.md)、模板、Schema 与测试。
+完整规则以 `scripts/uRoot/vault.py` 为准；改动模型时同步更新本文、[spec/02](../spec/02_data_model.md)、模板、Schema 与测试。

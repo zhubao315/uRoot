@@ -18,7 +18,7 @@ scripts/
   validate-repo / validate-vault / validate-archives / validate-prompts / privacy-audit-repo
   calendar_convert / name_match / place_resolve
   ocr_pipeline / gedcom_export / gedcom_validate / quality-report
-  huaren/
+  uRoot/
     constants.py   路径、ID 模式、枚举、实体目录
     frontmatter.py YAML frontmatter 读取与日期类型
     vault.py       库加载与 validate-vault 规则
@@ -36,7 +36,7 @@ scripts/
   tests/           pytest 测试模块
 ```
 
-每个 `scripts/<name>` 是可执行入口（shebang + `chmod +x`），把参数转交 `scripts/huaren/cli.py`。包内模块从 `.constants` 导入 `ROOT`，`__init__` 仅导出 `__version__` 与 `SCHEMA_VERSION`。
+每个 `scripts/<name>` 是可执行入口（shebang + `chmod +x`），把参数转交 `scripts/uRoot/cli.py`。包内模块从 `.constants` 导入 `ROOT`，`__init__` 仅导出 `__version__` 与 `SCHEMA_VERSION`。
 
 ## 命令参考
 
@@ -44,9 +44,9 @@ scripts/
 
 | 命令 | 作用 | 关键规则 |
 |---|---|---|
-| `scripts/validate-repo [--json] [--no-links] [--no-privacy]` | 仓库级总校验 | 必需文件、LICENSE 哈希、模板、上游/新增档案、提示词、fixtures、JSON Schema、YAML 数据、脚本可执行性、≥5 个测试模块、CI 引用、演示库 14 类实体、相对链接、隐私审计 |
+| `scripts/validate-repo [--json] [--no-links] [--no-privacy]` | 仓库级总校验 | 必需文件、LICENSE 哈希、模板、档案（原有 24 篇 + 新增 21 篇）、提示词、fixtures、JSON Schema、YAML 数据、脚本可执行性、≥5 个测试模块、CI 引用、演示库 14 类实体、相对链接、隐私审计 |
 | `scripts/validate-vault [vault...] [--json]` | 研究库校验，默认 `fixtures/minimal-vault` 与 `fixtures/demo-vault` | frontmatter 必填键、ID 与文件名、实体引用、家庭互反、非亲生关系说明、日期结构、姓名罗马字字段、隐私级别、附件路径、合成库规则 |
-| `scripts/validate-archives [--root] [--json]` | 档案哈希与新指南校验 | 24 篇上游 SHA-256；21 篇路径、19 个二级标题、frontmatter、域名在正文出现、URL、≥1800 字符、`verified` 需 `last_verified` |
+| `scripts/validate-archives [--root] [--json]` | 档案校验 | 原有 24 篇路径、21 篇路径、19 个二级标题、frontmatter、域名在正文出现、URL、≥1800 字符、`verified` 需 `last_verified` |
 | `scripts/validate-prompts [--root] [--json]` | 提示词、复核卡与模板校验 | 见 [04 规格](04_prompts_and_workflows.md) |
 | `scripts/privacy-audit-repo [--format text\|json] [--denylist FILE] [--no-fixtures]` | PII 与合成标记审计 | 见 [06 规格](06_privacy_safety_and_ethics.md) |
 
@@ -77,7 +77,7 @@ scripts/place_resolve "福建泉州府同安縣樟溪鄉"
 
 ```bash
 scripts/ocr_pipeline --input fixtures/ocr/sample_pages.json \
-  --output /tmp/huaren-ocr-out --backend mock --synthetic \
+  --output /tmp/uRoot-ocr-out --backend mock --synthetic \
   --document-id DOC0001 --start-id TRN0001
 ```
 
@@ -116,7 +116,7 @@ scripts/quality-report --out quality-report.md
 - `test_vault.py`：demo/minimal 库通过；负例（坏 ID、悬空来源、非亲生关系缺说明、隐私违规、坏日期、罗马字变体缺字段、家庭互反失败）失败。
 - `test_calendar_names_places.py`：年号/民国/干支/农历边界、精度保留、`name_match` 永不合并且仅罗马字不高于 `moderate_candidate`、地名线索不越界。
 - `test_gedcom.py`：7.0.18 与 5.5.1 导出、校验、排除在世/未知者、`--include-living`、非亲生关系标记、中文姓名、完整性报告。
-- `test_ocr_privacy_archives_prompts.py`（或多个文件）：OCR 草稿/低置信度 `[?]`/不覆盖；隐私 PII 规则（测试字符串用拼接构造，避免测试文件本身被审计拦截）；上游哈希与 21 篇指南；提示词/复核卡/模板规则。
+- `test_ocr_privacy_archives_prompts.py`（或多个文件）：OCR 草稿/低置信度 `[?]`/不覆盖；隐私 PII 规则（测试字符串用拼接构造，避免测试文件本身被审计拦截）；原有 24 篇与新增 21 篇指南；提示词/复核卡/模板规则。
 
 测试只在临时目录写文件；每个测试模块自包含；fixtures 中的 PII 测试不写入真实值。
 

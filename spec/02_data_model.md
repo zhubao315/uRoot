@@ -1,7 +1,7 @@
 # 02 · 数据模型 / Data Model
 
 - 状态：v1.0（`schema_version: "1.0"`）
-- 相关：[reference/vault-data-model.md](../reference/vault-data-model.md)、[reference/gedcom-chinese-export.md](../reference/gedcom-chinese-export.md)、[schema/huaren-frontmatter.schema.json](../schema/huaren-frontmatter.schema.json)
+- 相关：[reference/vault-data-model.md](../reference/vault-data-model.md)、[reference/gedcom-chinese-export.md](../reference/gedcom-chinese-export.md)、[schema/uRoot-frontmatter.schema.json](../schema/uRoot-frontmatter.schema.json)
 
 ## 核心决策
 
@@ -350,12 +350,12 @@ related_place_ids: [PLACE0001, PLACE0005]
 - `status: rejected` 时必须有非空 `decision` 作为理由。
 - 状态只能按规则取 `lead`/`corroborated` 等；`verified` 必须 `strong_signal`；`speculative` 不得 `corroborated`/`verified`。
 
-## 库级元数据（`_meta/huaren-vault.yml`）
+## 库级元数据（`_meta/uRoot-vault.yml`）
 
 ```yaml
 schema_version: "1.0"                # 必须为 "1.0"
 vault_id: "my-family-vault"          # 非空
-title: "我的华人寻根研究库"             # 非空
+title: "我的全球寻根研究库"             # 非空
 fictional: false                     # 布尔；仅虚构测试库为 true
 synthetic_marker: ""                 # fictional: true 时必须非空
 created: 2026-12-24
@@ -369,6 +369,6 @@ privacy:
 
 ## 校验、Schema 与 GEDCOM
 
-- **运行时权威校验**：`scripts/validate-vault`（`scripts/huaren/vault.py`）加载所有实体并检查上述规则、引用完整性、家庭互反、附件路径、日期、隐私、合成标记。
-- **JSON Schema**：`schema/huaren-frontmatter.schema.json` 提供机器可读的结构、枚举与条件约束描述，供编辑器/外部工具使用；当 Schema 与本文件或校验器不一致时，以校验器与测试为准并应尽快同步修正。
+- **运行时权威校验**：`scripts/validate-vault`（`scripts/uRoot/vault.py`）加载所有实体并检查上述规则、引用完整性、家庭互反、附件路径、日期、隐私、合成标记。
+- **JSON Schema**：`schema/uRoot-frontmatter.schema.json` 提供机器可读的结构、枚举与条件约束描述，供编辑器/外部工具使用；当 Schema 与本文件或校验器不一致时，以校验器与测试为准并应尽快同步修正。
 - **GEDCOM 映射**：中文主名写成 `/中文姓/名` 并附 `GIVN`/`SURN`；罗马字变体保留完整文本，不臆造姓氏边界；非亲生关系用 `PEDI` + 自定义 `_HRRL` + `NOTE`；默认排除 `living_status != deceased` 或 `privacy.living != false` 的人物。详见 [reference/gedcom-chinese-export.md](../reference/gedcom-chinese-export.md)。

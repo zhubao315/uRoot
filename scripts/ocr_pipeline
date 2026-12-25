@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Entry point for huaren-roots: ocr_pipeline."""
+"""Entry point for uRoot: ocr_pipeline."""
 import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from huaren.cli import main_ocr_pipeline
+from uRoot.cli import main_ocr_pipeline
 
 if __name__ == "__main__":
     raise SystemExit(main_ocr_pipeline())

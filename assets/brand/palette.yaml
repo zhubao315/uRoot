@@ -1,20 +1,20 @@
 # SYNTHETIC FICTIONAL BRAND ASSET
 # 纯虚构品牌配色；实际项目请以设计规范为准。
-schema: huaren-brand-palette/1
+schema: uRoot-brand-palette/1
 synthetic: true
 colors:
-  navy:
-    hex: "#1F2A44"
-    usage: 标题、正文主体、链接强调
+  deep_navy:
+    hex: "#1B2A44"
+    usage: 标题、正文主体、结构线
+  map_blue:
+    hex: "#2E5AA8"
+    usage: 地图经纬线、迁徙路线、链接强调
+  muted_bronze:
+    hex: "#8B7D5A"
+    usage: 细线、分隔、次级强调
   paper:
     hex: "#F7F4EC"
     usage: 背景、表格底、空白
-  vermilion:
-    hex: "#C0392B"
-    usage: 强调、危险信号、链接
-  antique_gold:
-    hex: "#B08D57"
-    usage: 次要强调、时间线、徽标线
   ink:
     hex: "#2B2B2B"
     usage: 正文、注释

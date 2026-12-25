@@ -1,4 +1,4 @@
-"""Shared constants and small helpers for the huaren package."""
+"""Shared constants and small helpers for the uRoot package."""
 from __future__ import annotations
 
 import datetime as _dt

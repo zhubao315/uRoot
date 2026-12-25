@@ -7,7 +7,7 @@
     "people/P000021-chen-unnamed-daughter.md: living_status is 'unknown'; excluded from shareable GEDCOM by default"
   ],
   "stats": {
-    "vault": "/oc/huaren-roots/fixtures/demo-vault",
+    "vault": "/oc/uRoot/fixtures/demo-vault",
     "vault_id": "demo-fictional-vault",
     "fictional": true,
     "counts": {

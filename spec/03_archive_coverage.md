@@ -1,25 +1,25 @@
 # 03 · 档案覆盖 / Archive Coverage
 
 - 状态：v1.0（新增 21 篇均为 `desk_checked`，`last_verified: null`）
-- 相关：[archives/README.md](../archives/README.md)、[spec/upstream_archives_sha256.txt](upstream_archives_sha256.txt)、[reference/archive-maintenance.md](../reference/archive-maintenance.md)
+- 相关：[archives/README.md](../archives/README.md)、[reference/archive-maintenance.md](../reference/archive-maintenance.md)
 
 ## 总览
 
 | 类别 | 篇数 | 状态 | 说明 |
 |---|---:|---|---|
-| 上游国际指南 | 24 | 逐字节保留 | 来自 `mattprusak/autoresearch-genealogy`，哈希基线见 `spec/upstream_archives_sha256.txt` |
+| 国际原有指南 | 24 | 逐字节保留 | 原有国际档案指南 |
 | 新增中国大陆指南 | 6 | desk_checked | 综合档案、族谱、地方志、户籍/民事/公证、宗族祠堂侨乡社团、碑刻墓碑 |
 | 新增港澳台指南 | 3 | desk_checked | 香港、澳门、台湾 |
 | 新增海外华人指南 | 12 | desk_checked | 总论 + 新加坡、马来西亚、印度尼西亚、泰国、菲律宾、越南与柬埔寨、美国、加拿大、澳大利亚、欧洲、拉丁美洲与加勒比 |
 | **合计** | **45** | | 新增 21 篇通过结构、域名、URL 与字数校验；`verified_new=0` 是诚实状态，不是失败 |
 
-## 上游 24 篇（保留原路径与原文）
+## 国际原有 24 篇（保留原路径与原文）
 
 - **欧洲（14）**：`ireland.md`、`england-wales.md`、`scotland.md`、`france.md`、`italy.md`、`spain-portugal.md`、`germany.md`、`netherlands.md`、`austria.md`、`hungary.md`、`norway.md`、`sweden.md`、`poland.md`、`russia-ukraine.md`
 - **美洲（8）**：`usa-colonial.md`、`usa-immigration.md`、`usa-census.md`、`usa-vital-records.md`、`usa-military.md`、`african-american.md`、`canada.md`、`mexico-latin-america.md`
 - **大洋洲与跨国（2）**：`australia-nz.md`、`jewish-genealogy.md`
 
-这些指南保持上游原有语言、结构与核验口径，本仓库不改写、不重新保证其时效性。`archives/README.md` 已重写为三入口索引，但不属于 24 篇保留指南。
+这些指南保持原有语言、结构与核验口径，本仓库不改写、不重新保证其时效性。`archives/README.md` 已重写为三入口索引，但不属于 24 篇保留指南。
 
 ## 新增 21 篇明细
 
@@ -61,7 +61,7 @@
 
 ## 新增指南的 19 个必需章
 
-每篇新增指南必须依次包含以下 19 个二级标题（由 `scripts/huaren/archives.py` 校验）：
+每篇新增指南必须依次包含以下 19 个二级标题（由 `scripts/uRoot/archives.py` 校验）：
 
 1. 区域与范围
 2. 主要机构与馆藏
@@ -129,7 +129,7 @@ v1.0 的 21 篇全部为 `desk_checked`，`verified_new=0`。这是诚实的起�
 3. **日治台湾、日据与战后过渡期**：户籍与保甲记录的开放范围、复印规则与个人资料限制需要逐馆核实。
 4. **难民与离散档案**：1970–90 年代印支难民、香港/东南亚难民营与欧美安置档案涉及高度敏感资料；需要与隐私、口述伦理一起扩展。
 5. **原住民/托雷斯海峡岛民与混血社群档案**：须遵守社区数据主权与协议；相关指南已提示但不代替社区主导的研究规范。
-6. **上游指南的过时链接**：按 `UPSTREAM.md` 的同步策略处理，不改写原文；如确需修正，走哈希清单更新流程。
+6. **原有国际指南的过时链接**：不改写原文；如确需修正，需单独走维护流程。
 7. **新的海外社群**：非洲、中东、中亚、南亚、太平洋岛国华人社群尚未单独成篇；后续可按同样 19 章规范扩展。
 
 ## 维护检查清单

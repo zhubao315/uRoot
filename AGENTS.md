@@ -14,8 +14,8 @@
 ## 1. 在仓库中工作
 
 - 先读 `spec/01_scope_and_principles.md`、`spec/02_data_model.md`、`spec/06_privacy_safety_and_ethics.md`。
-- 保留上游 24 篇档案指南逐字节不变（见 `UPSTREAM.md` 与 `spec/upstream_archives_sha256.txt`）；保留 `LICENSE` 不变。
-- 修改数据模型、校验规则或模板时，同步更新：模板 `vault-template/`、JSON Schema `schema/`、校验器 `scripts/huaren/`、fixtures 与测试。
+- 保留原有 24 篇档案指南逐字节不变；保留 `LICENSE` 不变。
+- 修改数据模型、校验规则或模板时，同步更新：模板 `vault-template/`、JSON Schema `schema/`、校验器 `scripts/uRoot/`、fixtures 与测试。
 - 任何 `fixtures/` 或 `examples/` 下的内容必须纯虚构，并在每个文件内出现明确的虚构标记（如 `虚构`、`synthetic`、`fictional`）——隐私审计会逐文件检查 `fixtures/`。
 - 不要提交 `.private/`、真实个人资料、受限档案影像、访问令牌、邮箱地址、手机号或绝对用户主目录路径。
 - 提交前运行：

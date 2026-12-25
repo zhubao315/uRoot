@@ -5,11 +5,11 @@
 
 ## 已完成：v1.0.0（2026-12-24）
 
-### 上游与档案
+### 国际原有档案
 
-- [x] 克隆上游 `mattprusak/autoresearch-genealogy`（HEAD `33da6f18e1458fb27d92d2e3ea9c53a14642cb75`）。
-- [x] 逐字节保留 24 篇上游档案指南与 `LICENSE`；生成并校验 `spec/upstream_archives_sha256.txt`。
-- [x] 清理上游非保留文件，建立新目录结构。
+- [x] 项目独立创建，未保留外部项目克隆。
+- [x] 保留 24 篇国际原有档案指南与 `LICENSE`（原路径与内容不变）。
+- [x] 建立新目录结构（独立项目结构）。
 - [x] 新增 21 篇华人/海外华人档案指南（大陆 6、港澳台 3、海外 12），统一 19 个必需章、frontmatter、官方域名与 `desk_checked` 核验状态。
 - [x] 重写 `archives/README.md`（international / chinese / diaspora 三入口）。
 
@@ -18,15 +18,15 @@
 - [x] 14 类实体 Markdown/YAML 模型、稳定 ID、命名与目录规范。
 - [x] 原始值/规范化值分离：日期、姓名、地名；姓名罗马字变体强制方言/拼写方案/variety。
 - [x] 家庭非亲生关系类型与说明；家庭互反校验；隐私与合成规则。
-- [x] `vault-template/`：首页、研究日志、未解问题、策略、来源登记、时间线、隐私与分享、14 个实体文件夹 README 与 `_templates/`、`_meta/huaren-vault.yml`。
-- [x] `schema/huaren-frontmatter.schema.json`；`data/calendar/era-years.yml`、`data/names/dialect-romanizations.yml`、`data/places/historical-places.yml`。
+- [x] `vault-template/`：首页、研究日志、未解问题、策略、来源登记、时间线、隐私与分享、14 个实体文件夹 README 与 `_templates/`、`_meta/uRoot-vault.yml`。
+- [x] `schema/uRoot-frontmatter.schema.json`；`data/calendar/era-years.yml`、`data/names/dialect-romanizations.yml`、`data/places/historical-places.yml`。
 - [x] `fixtures/minimal-vault` 与 `fixtures/demo-vault`（21 人、7 家庭、2 宗族、2 姓氏、2 族谱、5 地点、8 来源、2 文献、2 转录、3 迁徙、2 事件、1 查档请求、1 访谈、3 假设）。
 
 ### 提示词、复核卡、模板与文档
 
 - [x] 21 个编号提示词（00–20）与七字段；21 张复核卡；4 个可复制用户模板。
 - [x] 13 篇参考文献、10 个工作流、10 篇初学者指南与案例教程、7 份清单、3 个完整虚构验收案例。
-- [x] 根文档：中文/英文 README、简体/繁体 START_HERE、AGENTS、CLAUDE、UPSTREAM、CHANGELOG、CONTRIBUTING、.gitignore；`spec/00`–`07` 与本验收报告。
+- [x] 根文档：中文/英文 README、简体/繁体 START_HERE、AGENTS、CLAUDE、CHANGELOG、CONTRIBUTING、.gitignore；`spec/00`–`07` 与本验收报告。
 - [x] 品牌资产 `assets/brand/`（深蓝/纸色/朱红/古金；无寺庙网站或机器人图标）。
 
 ### 工具、测试与发布
@@ -74,8 +74,8 @@
 
 | 周期 | 任务 |
 |---|---|
-| 每次 PR/push | CI 运行全部校验与测试；隐私审计与上游哈希必须通过 |
-| 每月 | 检查上游 `mattprusak/autoresearch-genealogy` 是否有新提交或新指南；评估同步（不改写 24 篇基线，除非走哈希更新流程） |
+| 每次 PR/push | CI 运行全部校验与测试；隐私审计与档案校验必须通过 |
+| 每月 | 抽样复核新增指南的 `official_domains` 可达性，并评估是否扩展指南 |
 | 每季度 | 抽样复核 21 篇新增指南的 `official_domains` 可达性；更新 `last_checked`/`## 最近核验`，记录不可达原因 |
 | 每半年 | 复核 `era-years.yml`、`place` 数据与测试 fixtures 的时效与准确性；发布 minor 版本 |
 | 每年 | 隐私规则、GEDCOM 版本、CI 依赖与 Python 版本支持审查；发布路线图评估 |
@@ -85,7 +85,7 @@
 - 语义化版本：`MAJOR` 破坏数据模型/ID/GEDCOM 语义；`MINOR` 新增指南、提示词主题、工具字段（向后兼容）；`PATCH` 修正文档、链接、测试与非破坏性 bug。
 - 数据模型变更必须：更新 `schema_version`、JSON Schema、模板、校验器、fixtures、测试、迁移说明与本 spec 文档。
 - 新增必需提示词模板/编号或改变七字段属于 `MINOR` 以上变更，需更新 `prompts.py` 与测试。
-- 上游 24 篇指南的哈希更新属于显式维护事件，需在 `UPSTREAM.md` 与验收报告中留痕。
+- 原有 24 篇指南不得被改写；如确需调整需单独处理并留痕。
 
 ## 验收标准（每个版本）
 
@@ -104,4 +104,4 @@
 | 国/地区档案规则变化 | 申请资格、收费、开放年份变化 | 指南只描述类型与确认路径、不写具体金额、以机构最新答复为准 |
 | 数据模型过度复杂 | 新手放弃 | 模板、5 分钟开始、三个案例、清单与工作流；默认只填最少字段 |
 | 真实资料混入 fixtures | 仓库污染与隐私风险 | CI 隐私审计 + 每文件合成标记 + `fictional` 库元数据 + 贡献规则 |
-| 上游同步冲突 | 哈希基线失效、文档不一致 | 明确同步策略、人工审查、只保留 24 篇基线、哈希清单与测试 |
+| 原有指南被误改 | 原有国际指南内容被改写 | 保持原路径与内容不变，人工审查 |

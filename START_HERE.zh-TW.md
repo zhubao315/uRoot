@@ -24,7 +24,7 @@
 cp -r vault-template ~/Documents/my-roots
 ```
 
-用 Obsidian 打開 `~/Documents/my-roots`，依次填寫 `Research_Strategy.md`、`Privacy_and_Sharing.md`、`Open_Questions.md`，並在 `_meta/huaren-vault.yml` 把 `fictional` 保持為 `false`。完成 [第一週清單](checklists/first-week.md) 後再加入第一位祖先；加入每個人前先看 [加入祖先之前](checklists/before-you-add-an-ancestor.md)。
+用 Obsidian 打開 `~/Documents/my-roots`，依次填寫 `Research_Strategy.md`、`Privacy_and_Sharing.md`、`Open_Questions.md`，並在 `_meta/uRoot-vault.yml` 把 `fictional` 保持為 `false`。完成 [第一週清單](checklists/first-week.md) 後再加入第一位祖先；加入每個人前先看 [加入祖先之前](checklists/before-you-add-an-ancestor.md)。
 
 ## 第 3 步：蒐集口述與家庭材料
 

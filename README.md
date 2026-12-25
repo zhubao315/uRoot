@@ -1,18 +1,22 @@
-# 华人寻根 · Chinese Roots Research Kit
+# uRoot · 全球寻根
 
-> 一个中文优先、国际兼容、本地优先、Obsidian 原生、AI 辅助的华人寻根研究工具箱。  
+> 探索家族根源，发现历史脉络，连接世界记忆。
+> Global Genealogy & Family History Research · Explore Your Roots. Discover the World.
+
+> 一个中文优先、国际兼容、本地优先、Obsidian 原生、AI 辅助的全球寻根研究工具箱。  
 > 覆盖中国大陆、香港、澳门、台湾与全球华人社群；**不编造祖先，不凭罗马字相同合并人物，不把 AI 输出当作已证事实。**
 
-[![validate](https://github.com/zhubao315/huaren-roots/actions/workflows/validate.yml/badge.svg)](https://github.com/zhubao315/huaren-roots/actions/workflows/validate.yml)
+[![validate](https://github.com/zhubao315/uRoot/actions/workflows/validate.yml/badge.svg)](https://github.com/zhubao315/uRoot/actions/workflows/validate.yml)
 
 ## 这是什么
 
-`huaren-roots` 把“找祖先”从零散搜索变成可复核的研究流程。它提供：
+`uRoot` 把“找祖先”从零散搜索变成可复核的研究流程。它提供：
 
-- **45 篇档案指南**：24 篇上游国际指南逐字节保留，21 篇新增华人档案指南（大陆 6、香港/澳门/台湾 3、海外华人总论与 11 个分国/区域指南）。
+- **45 篇档案指南**：24 篇国际原有指南逐字节保留，21 篇新增华人档案指南（大陆 6、香港/澳门/台湾 3、海外华人总论与 11 个分国/区域指南）。
 - **一个 Markdown/YAML 研究库模型**：14 类实体、稳定 ID、原始值与规范化值分离、证据三级、研究状态六级、明确的非亲生关系类型。
 - **21 个编号提示词 + 21 张复核卡 + 4 个可复制用户模板**：覆盖研究启动、祖籍地、族谱释读、姓名变体、历史地名、历法换算、迁徙、证据、引用、查档、口述、海外反向寻根、姓氏堂号字辈、OCR 审核、同名辨析、隐私、GEDCOM、缺口盘点与归档。
 - **可运行的工具与校验**：JSON Schema、历法/姓名/地名辅助、族谱 OCR 流程、GEDCOM 7.0.18 与 5.5.1 导出与校验、隐私审计、仓库/库/档案/提示词校验器。
+- **可选本地可视化模块**：`apps/family-atlas`（Family Atlas MVP）——本地只读导入 GEDCOM 或 uRoot Vault，浏览家族树、人物档案、来源、时间线与迁徙记录；默认不上传、不自动保存，地图不做地理编码；IndexedDB 保存副本未加密、需主动确认（详见 `apps/family-atlas/README.md`）。
 - **可复现的验收**：三个完整虚构案例（大陆宗族、新加坡海外华人、大陆—香港—台湾跨境）与 `fixtures/` 测试库。
 - **诚实的边界**：新增档案指南为 `desk_checked`（桌面核对），`last_verified: null`，不声称已经逐馆实测。
 
@@ -71,7 +75,7 @@ scripts/gedcom_validate family-private.ged --completeness-vault ~/Documents/my-r
 ## 仓库地图
 
 ```text
-archives/                  24 篇上游指南（不可改写）+ 21 篇新增指南 + README.md
+archives/                  24 篇国际原有指南（不可改写）+ 21 篇新增指南 + README.md
 data/                      年号表、方言罗马字表、历史地名线索
 examples/                  三个完整虚构验收案例（A 大陆宗族 / B 新加坡 / C 跨境）
 fixtures/                  minimal-vault、demo-vault、golden-runs、ocr 样例、acceptance 说明
@@ -80,7 +84,7 @@ checklists/                第一周、加祖先、口述、扫描 OCR、查档�
 prompts/                   21 个编号提示词 + README + user-templates/
 review-cards/              21 张复核卡 + README
 reference/                 13 篇参考：命名、方言、地名、历法、OCR、迁徙、证据、隐私、维护、数据模型、GEDCOM、引用、AI 边界
-schema/                    huaren-frontmatter.schema.json
+schema/                    uRoot-frontmatter.schema.json
 scripts/                   校验器、历法/姓名/地名工具、GEDCOM、OCR、质量报告
 spec/                      00–07 规格与 acceptance-report
 vault-template/            可复制的 Obsidian 研究库模板
@@ -113,7 +117,7 @@ workflows/                 10 个端到端工作流
 
 ## 档案覆盖
 
-- **国际（上游 24 篇，逐字节保留）**：欧洲 14 篇、美洲 8 篇、大洋洲与跨国 2 篇。原始入口见 [archives/README.md](archives/README.md)。
+- **国际（原有 24 篇，逐字节保留）**：欧洲 14 篇、美洲 8 篇、大洋洲与跨国 2 篇。原始入口见 [archives/README.md](archives/README.md)。
 - **中国大陆 6 篇**：综合档案馆、族谱收藏、地方志、户籍/民事/公证、宗族祠堂侨乡社团、碑刻墓碑。
 - **港澳台 3 篇**：香港、澳门、台湾（含日治户籍）。
 - **海外华人 12 篇**：总论、新加坡、马来西亚、印度尼西亚、泰国、菲律宾、越南与柬埔寨、美国、加拿大、澳大利亚、欧洲、拉丁美洲与加勒比。
@@ -125,7 +129,7 @@ workflows/                 10 个端到端工作流
 ```bash
 scripts/validate-repo          # 全套仓库校验（含链接、隐私、模板、提示词、档案）
 scripts/validate-vault         # 默认检查 fixtures 两个库
-scripts/validate-archives      # 上游 24 篇哈希 + 21 篇新指南规则
+scripts/validate-archives      # 原有 24 篇 + 21 篇新指南规则
 scripts/validate-prompts       # 21 提示词 + 21 复核卡 + 4 模板
 scripts/privacy-audit-repo     # PII 规则 + fixtures 虚构标记
 python3 -m pytest -q scripts/tests
@@ -134,15 +138,14 @@ scripts/quality-report --out quality-report.md
 
 可选：`lunardate` 仅用于 1900 年以后的农历精确日期换算（延迟导入，非必需依赖）；未安装时相关换算会明确提示不可用，而不是猜测。
 
-## 贡献与上游
+## 贡献
 
-- 上游来源、提交与逐字节保留策略见 [UPSTREAM.md](UPSTREAM.md)。
 - 贡献规则见 [CONTRIBUTING.md](CONTRIBUTING.md)。
 - 变更记录见 [CHANGELOG.md](CHANGELOG.md)。
 
 ## 许可
 
-本仓库保留上游 MIT `LICENSE` 原文。新增内容同样按 MIT 许可发布；引用第三方网页、档案影像与出版物时请遵守各自版权与机构条款。
+本仓库保留 MIT `LICENSE` 原文。新增内容同样按 MIT 许可发布；引用第三方网页、档案影像与出版物时请遵守各自版权与机构条款。
 
 ## 重要限制
 

@@ -7,7 +7,7 @@ from pathlib import Path
 SCRIPTS = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(SCRIPTS))
 
-from huaren.gedcom import (  # noqa: E402
+from uRoot.gedcom import (  # noqa: E402
     SUPPORTED_5,
     SUPPORTED_7,
     completeness_report,

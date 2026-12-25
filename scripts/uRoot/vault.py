@@ -756,7 +756,7 @@ def load_vault(vault_dir: str | Path) -> Vault:
     if not root.is_dir():
         raise FileNotFoundError(f"vault directory not found: {root}")
     load_errors: list[str] = []
-    meta_path = root / "_meta" / "huaren-vault.yml"
+    meta_path = root / "_meta" / "uRoot-vault.yml"
     meta: dict = {}
     if meta_path.exists():
         try:
@@ -827,7 +827,7 @@ def validate_vault(vault: str | Vault | Path) -> Result:
 
     meta = v.meta
     if not meta:
-        res.err("_meta/huaren-vault.yml: missing or empty")
+        res.err("_meta/uRoot-vault.yml: missing or empty")
     else:
         for key in ("schema_version", "vault_id", "title"):
             if not isinstance(meta.get(key), str) or not meta.get(key, "").strip():

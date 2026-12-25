@@ -33,7 +33,7 @@ cp -r vault-template ~/Documents/my-roots
 - `Research_Strategy.md`：最想回答的 3 个问题、已知事实、未知缺口；
 - `Privacy_and_Sharing.md`：家族中谁能看、哪些内容不能公开、如何匿名化；
 - `Open_Questions.md`：待问长辈、待查档案、待核对文献；
-- `_meta/huaren-vault.yml`：把 `fictional` 保持为 `false`，填你自己的 `vault_id`。
+- `_meta/uRoot-vault.yml`：把 `fictional` 保持为 `false`，填你自己的 `vault_id`。
 
 对照 [第一周清单](checklists/first-week.md) 完成后再添加第一位祖先；添加每一人前先过一遍 [添加祖先之前](checklists/before-you-add-an-ancestor.md)。
 

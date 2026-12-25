@@ -22,5 +22,5 @@
 
 ## 维护提示
 
-- 新增实体后更新本页只是方便浏览；校验以 `_meta/huaren-vault.yml` 与各实体 frontmatter 为准。
+- 新增实体后更新本页只是方便浏览；校验以 `_meta/uRoot-vault.yml` 与各实体 frontmatter 为准。
 - 不要把未核实的馆藏、网址、价格或卷数写进“已确认”栏。使用 `needs_verification` 标记待查项。

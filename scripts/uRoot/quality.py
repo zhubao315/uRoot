@@ -72,11 +72,9 @@ def build_quality_report(root: str | Path = ROOT, *, generated_at: str | None = 
 
     demo_stats = vault_results.get("demo-vault").stats if vault_results.get("demo-vault") else {}
     counts = demo_stats.get("counts", {})
-    manifest = root / "spec" / "upstream_archives_sha256.txt"
-    manifest_sha = hashlib.sha256(manifest.read_bytes()).hexdigest() if manifest.is_file() else "missing"
 
     lines: list[str] = []
-    lines.append("# 华人寻根 · Release Quality Report")
+    lines.append("# 全球寻根 · Release Quality Report")
     lines.append("")
     lines.append(f"- Generated: {generated_at}")
     lines.append(f"- Kit version: `{__version__}` · schema `{SCHEMA_VERSION}`")
@@ -99,7 +97,7 @@ def build_quality_report(root: str | Path = ROOT, *, generated_at: str | None = 
         _check_line(
             "validate-archives",
             archive_res.ok,
-            f"{archive_res.stats.get('upstream_guides')} upstream guides byte-preserved; "
+            f"{archive_res.stats.get('preserved_guides')} preserved guides; "
             f"{archive_res.stats.get('new_guides')} new guides; total {archive_res.stats.get('total_guides')}",
         )
     )
@@ -130,10 +128,9 @@ def build_quality_report(root: str | Path = ROOT, *, generated_at: str | None = 
     )
 
     lines.append("")
-    lines.append("## Archive preservation")
+    lines.append("## Archive guide coverage")
     lines.append("")
-    lines.append(f"- Baseline manifest: `spec/upstream_archives_sha256.txt` (SHA-256 `{manifest_sha}`)")
-    lines.append(f"- Upstream archive guides preserved byte-for-byte: **{archive_res.stats.get('upstream_guides', 0)} / 24**")
+    lines.append(f"- Preserved international archive guides: **{archive_res.stats.get('preserved_guides', 0)} / 24**")
     lines.append(f"- New Chinese/diaspora archive guides validated: **{archive_res.stats.get('new_guides', 0)} / 21**")
     lines.append(f"- Total archive guides: **{archive_res.stats.get('total_guides', 0)} / 45**")
     lines.append(f"- New guides with `verification_status: verified`: {archive_res.stats.get('verified_new_guides', 0)}")
@@ -184,7 +181,7 @@ def build_quality_report(root: str | Path = ROOT, *, generated_at: str | None = 
     lines.append("")
     lines.append("## Privacy and synthetic markers")
     lines.append("")
-    lines.append(f"- Files scanned (excluding upstream archive baseline and private denylist): {privacy_res['scanned_files']}")
+    lines.append(f"- Files scanned (excluding private denylist): {privacy_res['scanned_files']}")
     lines.append(f"- PII-pattern findings: {len(privacy_res['findings'])}")
     lines.append(f"- Fixture files missing synthetic markers: {len(privacy_res['fixture_files_missing_marker'])}")
     lines.append(f"- Optional private denylist terms loaded: {privacy_res['denylist_terms']}")

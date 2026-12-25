@@ -22,7 +22,7 @@
 | 商号 / 堂号 | 店铺、商行、堂名可替代人名出现在档案中 | 记录为 `alias` 并注明性质 |
 | 罗马字 / 外文拼写 | 方言、教会罗马字、殖民听写、当地拼写 | `variants[].type: romanized` + `dialect`/`romanization_scheme`/`variety` |
 
-`scripts/huaren/vault.py` 允许的变体 `type`：`simplified`、`traditional`、`alias`、`courtesy`、`art_name`、`childhood`、`genealogical_form`、`married`、`maiden`、`immigrant_name`、`romanized`、`dialect`、`official`、`other`。注：模型里没有单独的 `zi`/`hao` 顶层键；字、号通过 `variants` 的 `type` 记录（`courtesy`、`art_name` 等）。
+`scripts/uRoot/vault.py` 允许的变体 `type`：`simplified`、`traditional`、`alias`、`courtesy`、`art_name`、`childhood`、`genealogical_form`、`married`、`maiden`、`immigrant_name`、`romanized`、`dialect`、`official`、`other`。注：模型里没有单独的 `zi`/`hao` 顶层键；字、号通过 `variants` 的 `type` 记录（`courtesy`、`art_name` 等）。
 
 ## 字段建议
 

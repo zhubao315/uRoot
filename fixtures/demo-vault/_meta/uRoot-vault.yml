@@ -1,6 +1,6 @@
 schema_version: "1.0"
 vault_id: "demo-fictional-vault"
-title: "华人寻根演示库（纯虚构示例）"
+title: "全球寻根演示库（纯虚构示例）"
 fictional: true
 synthetic_marker: "SYNTHETIC FICTIONAL DEMO VAULT — 所有人物、宗族、档案、机构与事件均为虚构，不对应任何真实个人或馆藏。"
 created: 2026-12-24

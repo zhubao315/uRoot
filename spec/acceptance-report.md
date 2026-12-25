@@ -1,4 +1,4 @@
-# 验收报告 · huaren-roots
+# 验收报告 · uRoot
 
 > **纯虚构说明**：本报告只记录工具与虚构示例的实际验证结果；所有人物、宗族、机构、馆藏、档号与事件均为虚构示例，不对应任何真实个人或机构。
 
@@ -13,18 +13,15 @@
 - 隐私审计：`audit_repo` ok，0 条 PII 命中，0 个 fixture 缺合成标记。
 - 测试模块：6 个（`scripts/tests/`）。
 
-上游 24 篇 `archives/*.md` 逐字节保留（SHA-256 基线见 `spec/upstream_archives_sha256.txt`）；新增 21 篇均为 `desk_checked`，`last_verified: null`，没有声称逐馆实测。
+24 篇 `archives/*.md` 逐字节保留（原路径与内容不变）；新增 21 篇均为 `desk_checked`，`last_verified: null`，没有声称逐馆实测。
 
-## 2. 上游审计
+## 2. 档案指南保留
 
 | 项目 | 结果 |
 |---|---|
-| 上游仓库 | `mattprusak/autoresearch-genealogy`（remote `upstream`） |
-| 上游 HEAD | `33da6f18e1458fb27d92d2e3ea9c53a14642cb75` |
-| 保留上游文件 | LICENSE + 24 篇 `archives/*.md` |
+| 保留文件 | LICENSE + 24 篇 `archives/*.md` |
 | LICENSE SHA-256 | `3fdc90d2fa46e6412b9e612fb7ada2e1365882570d12747b82a26fb5c1e5af79` |
-| 基线 manifest | `spec/upstream_archives_sha256.txt`（2149 字节） |
-| 上游指南校验 | 24/24 字节一致，0 错误 |
+| 原有国际指南 | 24/24 路径与内容逐字节保留 |
 | 新增指南 | 21/21，`verification_status: desk_checked`，`last_verified: null` |
 | 总指南数 | 45/45（`validated_new_guides=0`） |
 
@@ -33,7 +30,7 @@
 | 目录 | 数量 | 说明 |
 |---|---|---|
 | 顶层文档（README 等 + LICENSE + .gitignore） | 12 | 见 `REQUIRED_TOP` |
-| spec 文档 | 8 | 00–07 规格 + acceptance-report + hash 基线 |
+| spec 文档 | 8 | 00–07 规格 + acceptance-report |
 | reference 文档 | 13 | 13 篇 |
 | workflow 文档 | 10 | 10 个端到端工作流 |
 | guide/教程 | 10 | 初学者 6 篇 + 无 Obsidian + 3 个虚构教程 |
@@ -52,7 +49,7 @@
 | 检查 | 结果 | 详情 |
 |---|---|---|
 | `validate-repo` | PASS | 顶层文档、模板、16 个 spec、13 reference、10 workflow、10 guide、7 checklist、4 example、12 script、2 CI、5 fixture 资产、≥5 测试模块、链接检查 |
-| `validate-archives` | PASS | upstream=24, new=21, total=45, verified_new=0 |
+| `validate-archives` | PASS | preserved=24, new=21, total=45, verified_new=0 |
 | `validate-prompts` | PASS | numbered_prompts=21, review_cards=21, user_templates=4 |
 | `validate-vault`（demo-vault） | PASS | 61 实体；person=21, family=7, clan=2, surname=2, jiapu=2, place=5, source=8, document=2, transcription=2, migration=3, event=2, archive_request=1, interview=1, hypothesis=3 |
 | `validate-vault`（minimal-vault） | PASS | person=1, family=1, source=1 |
@@ -88,8 +85,8 @@
 
 ## 8. 架构
 
-- 母版：Markdown + YAML frontmatter（`schema/huaren-frontmatter.schema.json`）；Obsidian 只是编辑器/查看器，不改变母版。
-- 包 `scripts/huaren/`：vault、日期、姓名、地名、GEDCOM、OCR、隐私、提示词、档案与仓库校验模块；入口脚本在 `scripts/`。
+- 母版：Markdown + YAML frontmatter（`schema/uRoot-frontmatter.schema.json`）；Obsidian 只是编辑器/查看器，不改变母版。
+- 包 `scripts/uRoot/`：vault、日期、姓名、地名、GEDCOM、OCR、隐私、提示词、档案与仓库校验模块；入口脚本在 `scripts/`。
 - 证据三级 `strong_signal` / `moderate_signal` / `speculative`；状态六级 `lead` → `transcribed` → `reviewed` → `corroborated` → `verified`，另有 `rejected`。
 - 14 类实体、稳定 ID（`P000001`、`FAM000001`、`CLAN0001`、`JIAPU0001`、`PLACE0001`、`SRC0001`、`DOC0001`、`TRN0001`、`MIG0001`、`EVT0001`、`SUR0001`、`REQ0001`、`INT0001`、`HYP0001`）。
 - 关系不默认亲生：子女关系类型含 `biological`、`adopted`、`step`、`foster`、`jisi`、`lineage_designated`、`unknown`；非亲生类型必须写 `note`。

@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://huaren-roots.example/schema/huaren-frontmatter.schema.json",
-  "title": "huaren-roots Markdown/YAML frontmatter",
+  "$id": "https://uRoot.example/schema/uRoot-frontmatter.schema.json",
+  "title": "uRoot Markdown/YAML frontmatter",
   "description": "Structural schema for vault entities. Cross-file reference integrity, reciprocal family membership, privacy and evidence rules are enforced by scripts/validate-vault in addition to this schema.",
   "type": "object",
   "required": [

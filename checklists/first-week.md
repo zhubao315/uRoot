@@ -6,7 +6,7 @@
 ## Day 1：建库与边界（30 分钟）
 
 - [ ] 复制 `vault-template/` 到私人目录，改名；**不**在仓库模板/示例里写真实资料。
-- [ ] 编辑 `_meta/huaren-vault.yml`：`title`、`vault_id`；真实库保持 `fictional: false`、`synthetic_marker: ""`。
+- [ ] 编辑 `_meta/uRoot-vault.yml`：`title`、`vault_id`；真实库保持 `fictional: false`、`synthetic_marker: ""`。
 - [ ] 读 [隐私与在世者](../reference/privacy-and-living-persons.md) 前两节；写下一句话隐私规则（例如：“在世者与收养/过继信息一律 private，不贴外部 AI”）。
 - [ ] 在 `Privacy_and_Sharing.md` 写下分享边界：什么只自己看、什么可家庭分享、什么绝不公开。
 

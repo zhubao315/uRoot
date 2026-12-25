@@ -7,7 +7,7 @@ from pathlib import Path
 SCRIPTS = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(SCRIPTS))
 
-from huaren.ocr import run_ocr  # noqa: E402
+from uRoot.ocr import run_ocr  # noqa: E402
 
 ROOT = SCRIPTS.parent
 
@@ -29,7 +29,7 @@ def test_ocr_mock_pipeline_produces_lead_drafts(tmp_path: Path) -> None:
     import json
 
     payload = json.loads(data.read_text(encoding="utf-8"))
-    assert payload["schema"] == "huaren-ocr-manifest/1"
+    assert payload["schema"] == "uRoot-ocr-manifest/1"
     assert payload["synthetic"] is True
     assert len(payload["pages"]) == 2
     low = payload["pages"][0]["low_confidence_tokens"]

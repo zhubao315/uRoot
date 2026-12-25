@@ -1,13 +1,13 @@
-# 华人寻根研究库模板（Vault Template）
+# 全球寻根研究库模板（Vault Template）
 
-这是 `huaren-roots` 的 Obsidian 原生研究库模板。**Markdown + YAML 是唯一母版**，数据库、GEDCOM、网页和 AI 回答都只是派生视图。
+这是 `uRoot` 的 Obsidian 原生研究库模板。**Markdown + YAML 是唯一母版**，数据库、GEDCOM、网页和 AI 回答都只是派生视图。
 
 ## 五分钟开始
 
 1. 把整个 `vault-template/` 复制到你自己的私有目录，例如 `~/Documents/my-roots`（不要直接在模板目录里写真实家族资料）。
 2. 用 Obsidian 打开副本（或直接使用任意文本编辑器 / VS Code / Logseq 等支持 Markdown 的工具）。
 3. 阅读 `START_HERE.md`；先写 `Research_Strategy.md` 与 `Privacy_and_Sharing.md`，再添加第一位祖先。
-4. 在 `_meta/huaren-vault.yml` 填入你的 `vault_id` 与标题，把 `fictional` 保持为 `false`（只有测试用虚构库才设为 `true`）。
+4. 在 `_meta/uRoot-vault.yml` 填入你的 `vault_id` 与标题，把 `fictional` 保持为 `false`（只有测试用虚构库才设为 `true`）。
 5. 从 `_templates/` 复制模板，按 ID 规则命名文件，保存到对应文件夹。
 6. 运行 `scripts/validate-vault <你的库目录>` 检查结构、引用、日期、隐私规则。
 

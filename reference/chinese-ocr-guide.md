@@ -46,7 +46,7 @@
 
 ```bash
 scripts/ocr_pipeline --input fixtures/ocr/sample_pages.json \
-  --output /tmp/huaren-ocr-out --backend mock --synthetic \
+  --output /tmp/uRoot-ocr-out --backend mock --synthetic \
   --document-id DOC0001 --start-id TRN0001
 ```
 

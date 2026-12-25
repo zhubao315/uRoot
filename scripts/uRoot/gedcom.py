@@ -331,7 +331,7 @@ def _write_source_record(w: _Writer, src: Entity, version: str) -> None:
         note_parts.append(f"访问日期：{m.get('accessed_date')}")
     if note_parts:
         w.add(1, "NOTE", _one_line("；".join(note_parts), 240))
-    w.add(1, "NOTE", f"[huaren:{src.id}] status={m.get('status')}; tier={m.get('evidence_tier')}")
+    w.add(1, "NOTE", f"[uRoot:{src.id}] status={m.get('status')}; tier={m.get('evidence_tier')}")
 
 
 def export_gedcom(
@@ -386,7 +386,7 @@ def export_gedcom(
     if not w.is_v7:
         w.add(1, "CHAR", "UTF-8")
     w.add(1, "SOUR", "HUAREN_ROOTS")
-    w.add(2, "NAME", "华人寻根 Chinese Roots Research Kit")
+    w.add(2, "NAME", "全球寻根 Global Genealogy & Family History Research")
     w.add(2, "VERS", __version__)
     w.add(1, "SUBM", SUBMITTER_XREF)
     w.add(1, "DATE", export_date)
@@ -399,9 +399,9 @@ def export_gedcom(
     if w.is_v7:
         w.add(1, "SCHMA")
         for tag in CUSTOM_TAGS:
-            w.add(2, "TAG", f"{tag} https://huaren-roots.example/gedcom/{tag.lstrip('_')}")
+            w.add(2, "TAG", f"{tag} https://uRoot.example/gedcom/{tag.lstrip('_')}")
     w.record(SUBMITTER_XREF.strip("@"), "SUBM")
-    w.add(1, "NAME", "华人寻根 Huaren Roots")
+    w.add(1, "NAME", "全球寻根 uRoot")
 
     # Sources (all sources are bibliographic records; no living-person data)
     for sid in sorted(source_map):
@@ -508,7 +508,7 @@ def export_gedcom(
             w.add(1, "FAMS", f"@{fid}@")
         # Sources attached to the person
         _write_sources(w, p.get("source_ids") or [])
-        w.add(1, "NOTE", f"[huaren:{pid}] status={p.get('status')}; tier={p.get('evidence_tier')}")
+        w.add(1, "NOTE", f"[uRoot:{pid}] status={p.get('status')}; tier={p.get('evidence_tier')}")
 
     # Families
     for fid in sorted(fam_included):
@@ -553,7 +553,7 @@ def export_gedcom(
                 ),
             )
         _write_sources(w, fm.get("source_ids") or [])
-        w.add(1, "NOTE", f"[huaren:{fid}] status={fm.get('status')}; tier={fm.get('evidence_tier')}")
+        w.add(1, "NOTE", f"[uRoot:{fid}] status={fm.get('status')}; tier={fm.get('evidence_tier')}")
 
     w.add(0, "TRLR")
 

@@ -13,7 +13,7 @@
 
 1. 找到本仓库的 `vault-template/` 文件夹。
 2. 复制整份到你的私人位置（如文档目录下的 `my-family-vault/`），**不要**直接改仓库里的模板。
-3. 打开 `my-family-vault/_meta/huaren-vault.yml`，改 `title`、`vault_id`（保留 `schema_version: "1.0"`、`fictional: false`、`synthetic_marker: ""`）。
+3. 打开 `my-family-vault/_meta/uRoot-vault.yml`，改 `title`、`vault_id`（保留 `schema_version: "1.0"`、`fictional: false`、`synthetic_marker: ""`）。
 
 ## 2. 在 Obsidian 打开库
 
@@ -35,7 +35,7 @@
 | 位置 | 用途 |
 |---|---|
 | `Home.md` | 导航首页（研究问题、活跃人物、最近更新） |
-| `_meta/huaren-vault.yml` | 库级元数据（不要删） |
+| `_meta/uRoot-vault.yml` | 库级元数据（不要删） |
 | `people/` `families/` `clans/` … | 每实体一个 Markdown 文件（文件名以 ID 开头） |
 | `_templates/` | 14 类实体模板（复制到对应文件夹再改，不直接改模板文件） |
 | `attachments/originals/` | 原件扫描/照片（不改写） |
@@ -50,7 +50,7 @@
 - `privacy`、`name`/`date` 等嵌套对象至少保留模板里的键；不确定的可写 `null`（按校验器允许）。
 - 每次编辑后可在终端跑校验（Obsidian 内不会自动校验）：
   ```bash
-  /path/to/huaren-roots/scripts/validate-vault /path/to/my-family-vault
+  /path/to/uRoot/scripts/validate-vault /path/to/my-family-vault
   ```
 
 ## 6. 附件与命名

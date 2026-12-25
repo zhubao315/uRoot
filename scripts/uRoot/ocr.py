@@ -330,7 +330,7 @@ def run_ocr(
 
     input_bytes = input_path.read_bytes() if input_path.is_file() else b""
     manifest = {
-        "schema": "huaren-ocr-manifest/1",
+        "schema": "uRoot-ocr-manifest/1",
         "synthetic": bool(synthetic or meta.get("synthetic")),
         "date": date,
         "document_id": document_id,

@@ -10,8 +10,59 @@ from urllib.parse import urlparse
 from .constants import ROOT, iso_date
 from .frontmatter import FrontmatterError, load_markdown
 
-MANIFEST_REL = "spec/upstream_archives_sha256.txt"
-EXPECTED_UPSTREAM_COUNT = 24
+PRESERVED_ARCHIVES = [
+    "archives/african-american.md",
+    "archives/australia-nz.md",
+    "archives/austria.md",
+    "archives/canada.md",
+    "archives/england-wales.md",
+    "archives/france.md",
+    "archives/germany.md",
+    "archives/hungary.md",
+    "archives/ireland.md",
+    "archives/italy.md",
+    "archives/jewish-genealogy.md",
+    "archives/mexico-latin-america.md",
+    "archives/netherlands.md",
+    "archives/norway.md",
+    "archives/poland.md",
+    "archives/russia-ukraine.md",
+    "archives/scotland.md",
+    "archives/spain-portugal.md",
+    "archives/sweden.md",
+    "archives/usa-colonial.md",
+    "archives/usa-immigration.md",
+    "archives/usa-census.md",
+    "archives/usa-military.md",
+    "archives/usa-vital-records.md",
+]
+
+PRESERVED_SHA256 = {
+    "archives/african-american.md": "9a661a0cc358c305041dd6fd23b4d7278a4698119447e74d27d9173477371e35",
+    "archives/australia-nz.md": "26f742bbf9a0411179fd3b1e0cd89fd58427d9aaaec7d01b5f793cb40ce676d0",
+    "archives/austria.md": "53f50a10660a9f445de50f80a4c94a1a4a6f0f981487b509bedc2b27b90616a7",
+    "archives/canada.md": "ff1d5785c4b52472fa953e96cc533f7c101147c4608fee1b14c81aa877dca2cc",
+    "archives/england-wales.md": "1e75bd30965d04e75363bcc0f8f66f06d925abc0968e279bb078f11f902fb22a",
+    "archives/france.md": "ca07a9f285498d14a7c755de827f0e7d8533203e8d11f753944ac885c4c92c6a",
+    "archives/germany.md": "5c8a0e29a47d04ec6145cd594fc6f8a43bae7034bdbc613c3f15c5ae80ab07d4",
+    "archives/hungary.md": "8d5460ccc33bb9312359430808c76c1229b7c79c4a1f6a084dbb813d312802ef",
+    "archives/ireland.md": "fc13509a2378ebed970c61c62d455e432bc1ad6812f535fdd678839da95c9ebd",
+    "archives/italy.md": "1fe9884722a9199b3586aa75e028d07fb6c86b9797303189c0632b44305a9245",
+    "archives/jewish-genealogy.md": "c1ad7ee01977223de68f097d9aeaeb7e696bbe5d9d841e4b1db095f3e2aec023",
+    "archives/mexico-latin-america.md": "a0c154fff298ca76d76d7e7e9d15c5ed4c9816e59dea69df57f6d4ffb2524446",
+    "archives/netherlands.md": "0e754a036875084530d864ab1ee1b8b97f1ae126e0bf31398db05fc7acf34405",
+    "archives/norway.md": "e5655ef5a15a7f2d2dc8711d367732a2f9d2c49c29bc7892be4ca42f957fe56c",
+    "archives/poland.md": "cea16b908dcd883fa23bfd66ccc5aff8db6bc4084cc0db2d3bfa91f59fd28cfb",
+    "archives/russia-ukraine.md": "a39bb903fb68f568254aa137b8adb3ecc4b3497f83e37a60b8e794c7c991a149",
+    "archives/scotland.md": "d01726d631b564ae52c6be87e8c2032dc3b9d6520a5eb6657b8c22ce19abbcf5",
+    "archives/spain-portugal.md": "28a4c881d97059505284d657fdd166ae0b60bc385d4e94b6aacbb8381973384c",
+    "archives/sweden.md": "bce701ee1130cc8ae1e0bc7064c6d9bc99bbdb47af27600cbcceb260346b2082",
+    "archives/usa-census.md": "02f50fc2cbf7aa716b3ca1711a879fbdb313a73b2fa3264d07955c88bb240898",
+    "archives/usa-colonial.md": "999e8473df6ece4f5561fd0c2537a7be2ddd3a96598e6b5a5e7cb572c362199d",
+    "archives/usa-immigration.md": "4f5bb49fea8e0ad4d24afa9cf77e62060646ca9c5c030f77243bd9267fabfd78",
+    "archives/usa-military.md": "0785b782e80af2a69f3f2759bb563dca1bfb87809bebcc45f6ae9289e4370bd0",
+    "archives/usa-vital-records.md": "8bd2a6417fa89fb5562346c6a5a808d79fbe3bb401eebdab64c9fdd86d612b7a",
+}
 EXPECTED_NEW_COUNT = 21
 
 REQUIRED_NEW_ARCHIVES = [
@@ -89,60 +140,29 @@ def sha256_file(path: Path) -> str:
     return h.hexdigest()
 
 
-def load_manifest(root: Path) -> tuple[list[tuple[str, str]], list[str]]:
-    errors: list[str] = []
-    path = root / MANIFEST_REL
-    if not path.is_file():
-        return [], [f"missing baseline manifest {MANIFEST_REL}"]
-    entries: list[tuple[str, str]] = []
-    seen_paths: set[str] = set()
-    for lineno, raw in enumerate(path.read_text(encoding="utf-8").splitlines(), start=1):
-        if not raw.strip():
-            continue
-        parts = raw.strip().split(None, 1)
-        if len(parts) != 2 or not re.fullmatch(r"[0-9a-f]{64}", parts[0]):
-            errors.append(f"{MANIFEST_REL}:{lineno}: expected '<sha256>  <path>'")
-            continue
-        digest, rel = parts[0], parts[1].strip()
-        if rel in seen_paths:
-            errors.append(f"{MANIFEST_REL}:{lineno}: duplicate path {rel}")
-        seen_paths.add(rel)
-        entries.append((digest, rel))
-    return entries, errors
-
-
-def check_upstream(root: Path, res: ArchiveResult) -> list[tuple[str, str]]:
-    entries, errors = load_manifest(root)
-    for e in errors:
-        res.err(e)
-    if len(entries) != EXPECTED_UPSTREAM_COUNT:
-        res.err(
-            f"{MANIFEST_REL}: expected {EXPECTED_UPSTREAM_COUNT} upstream archive entries, found {len(entries)}"
-        )
-    manifest_paths = set()
-    for digest, rel in entries:
-        manifest_paths.add(rel)
-        if rel == "archives/README.md":
-            res.err("manifest must not include archives/README.md")
-        if not rel.startswith("archives/") or not rel.endswith(".md"):
-            res.err(f"manifest path must be an upstream guide under archives/: {rel}")
+def check_preserved_archives(root: Path, res: ArchiveResult) -> int:
+    if len(PRESERVED_ARCHIVES) != 24 or set(PRESERVED_SHA256) != set(PRESERVED_ARCHIVES):
+        res.err("preserved sha256 table must cover exactly the 24 preserved guides")
+    count = 0
+    for rel in PRESERVED_ARCHIVES:
         path = root / rel
         if not path.is_file():
-            res.err(f"manifest archive guide missing: {rel}")
+            res.err(f"missing preserved archive guide: {rel}")
             continue
-        actual = sha256_file(path)
-        if actual != digest:
-            res.err(f"upstream archive guide modified (sha256 mismatch): {rel}")
-    # Any extra guide directly under archives/ that is not in the manifest is an upstream change.
+        expected = PRESERVED_SHA256.get(rel)
+        if expected and sha256_file(path) != expected:
+            res.err(f"preserved archive guide modified (sha256 mismatch): {rel}")
+            continue
+        count += 1
     archives_dir = root / "archives"
     if archives_dir.is_dir():
         for path in sorted(archives_dir.glob("*.md")):
             rel = path.relative_to(root).as_posix()
             if rel == "archives/README.md":
                 continue
-            if rel not in manifest_paths:
-                res.err(f"unexpected top-level archive guide not in baseline manifest: {rel}")
-    return entries
+            if rel not in PRESERVED_ARCHIVES:
+                res.err(f"unexpected top-level archive guide: {rel}")
+    return count
 
 
 def check_archive_readme(root: Path, res: ArchiveResult) -> None:
@@ -197,7 +217,7 @@ def _validate_urls(body: str, rel: str, res: ArchiveResult) -> list[str]:
 def validate_archives(root: str | Path = ROOT) -> ArchiveResult:
     root = Path(root)
     res = ArchiveResult()
-    entries = check_upstream(root, res)
+    preserved_count = check_preserved_archives(root, res)
     check_archive_readme(root, res)
 
     seen_paths: set[str] = set()
@@ -287,14 +307,13 @@ def validate_archives(root: str | Path = ROOT) -> ArchiveResult:
     if extra:
         res.warn(f"additional new archive guides found (not in required set): {', '.join(extra)}")
 
-    upstream_count = len(entries)
-    total_guides = upstream_count + len(seen_paths)
     if len(seen_paths) != EXPECTED_NEW_COUNT:
         res.err(f"expected {EXPECTED_NEW_COUNT} new archive guides, found {len(seen_paths)}")
+    total_guides = preserved_count + len(seen_paths)
     if total_guides != 45:
-        res.err(f"expected 45 archive guides total (24 upstream + 21 new), found {total_guides}")
+        res.err(f"expected 45 archive guides total (24 preserved + 21 new), found {total_guides}")
     res.stats = {
-        "upstream_guides": upstream_count,
+        "preserved_guides": preserved_count,
         "new_guides": len(seen_paths),
         "total_guides": total_guides,
         "verified_new_guides": verified_count,

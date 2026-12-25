@@ -1,11 +1,24 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120" role="img" aria-label="huaren-roots">
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120" role="img" aria-label="uRoot">
   <!-- SYNTHETIC FICTIONAL BRAND ASSET -->
   <rect width="120" height="120" rx="12" fill="#F7F4EC"/>
-  <g stroke="#1F2A44" stroke-width="3" fill="none" stroke-linecap="round">
-    <path d="M30 88 L30 50"/>
-    <path d="M30 50 L18 66 L46 66"/>
-    <path d="M30 50 L46 34 L62 50 L46 66"/>
+  <!-- 地图经纬线（map graticule） -->
+  <g stroke="#2E5AA8" stroke-opacity="0.25" stroke-width="1">
+    <path d="M18 18 H102"/>
+    <path d="M18 60 H102"/>
+    <path d="M18 102 H102"/>
+    <path d="M60 18 V102"/>
   </g>
-  <circle cx="30" cy="50" r="6" fill="#C0392B"/>
-  <path d="M30 66 L30 88" stroke="#B08D57" stroke-width="3"/>
+  <!-- 根系（root tree）：从中心节点向外分叉 -->
+  <g stroke="#1B2A44" stroke-width="3" fill="none" stroke-linecap="round">
+    <path d="M60 36 L60 56"/>
+    <path d="M60 56 L44 64 L76 64"/>
+    <path d="M60 56 L44 72 L76 72"/>
+  </g>
+  <!-- 家族谱系节点 -->
+  <circle cx="44" cy="64" r="4" fill="#2E5AA8"/>
+  <circle cx="76" cy="64" r="4" fill="#2E5AA8"/>
+  <circle cx="44" cy="72" r="4" fill="#2E5AA8"/>
+  <circle cx="76" cy="72" r="4" fill="#2E5AA8"/>
+  <!-- 迁徙路线 -->
+  <path d="M60 36 L92 96" stroke="#8B7D5A" stroke-width="2" stroke-dasharray="4 4"/>
 </svg>

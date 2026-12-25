@@ -30,6 +30,8 @@ build/
 # Local generated GEDCOM / OCR drafts
 *.ged
 !fixtures/golden-runs/**/*.ged
+# Synthetic demo bundled with Family Atlas tests/UI
+!apps/family-atlas/src/demo.ged
 
 # OS / editor noise
 .DS_Store
@@ -38,3 +40,6 @@ Thumbs.db
 .obsidian/workspace-mobile.json
 *.swp
 *~
+
+# JavaScript build dependencies
+node_modules/

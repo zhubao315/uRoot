@@ -5,7 +5,7 @@
 #   2. “南洋”“金山”“唐山”等是泛称或历史俗称，不能直接当作唯一现代地名。
 #   3. 正式引用请核对地方志、民政部/地方政府区划资料、历史地图集及档案原文。
 #   4. 表中 certainty 为 approximate / split / umbrella 的条目必须人工复核。
-schema: huaren-place-hints/1
+schema: uRoot-place-hints/1
 last_checked: "2026-12-24"
 notice: "检索提示；所有匹配均 requires_verification=true，不自动改写族谱原文地名。"
 places:

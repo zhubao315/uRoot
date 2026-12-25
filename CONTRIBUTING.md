@@ -1,6 +1,6 @@
 # 贡献指南 / CONTRIBUTING
 
-感谢你愿意改进 `huaren-roots`。本仓库的核心目标是**可复核、诚实、隐私优先**的华人寻根工具；我们欢迎档案指南、方言/地名资料、提示词、翻译、校验规则、测试与文档改进。
+感谢你愿意改进 `uRoot`。本仓库的核心目标是**可复核、诚实、隐私优先**的全球寻根工具；我们欢迎档案指南、方言/地名资料、提示词、翻译、校验规则、测试与文档改进。
 
 ## 开始之前
 
@@ -19,8 +19,8 @@ python3 -m pytest -q scripts/tests
 
 ## 可以贡献什么
 
-- **新增/修订华人档案指南**（`archives/chinese/`、`archives/diaspora/`）：必须覆盖 `scripts/huaren/archives.py` 规定的 19 个二级标题；提供 `official_domains` 且在正文出现对应 URL；诚实填写 `verification_status`、`last_checked`、`last_verified` 与 `verification_note`。只有真正在线或实地核验后才可标 `verified` 并填 `last_verified`。
-- **修订上游同步**：上游 24 篇指南与 `LICENSE` 默认不得改写；如确需同步上游更新，必须单独说明、更新 `spec/upstream_archives_sha256.txt` 与 `UPSTREAM.md`，并经维护者审查。
+- **新增/修订华人档案指南**（`archives/chinese/`、`archives/diaspora/`）：必须覆盖 `scripts/uRoot/archives.py` 规定的 19 个二级标题；提供 `official_domains` 且在正文出现对应 URL；诚实填写 `verification_status`、`last_checked`、`last_verified` 与 `verification_note`。只有真正在线或实地核验后才可标 `verified` 并填 `last_verified`。
+- **原有指南冻结**：原有 24 篇指南与 `LICENSE` 默认不得改写；如确需调整，必须单独说明并经维护者审查。
 - **数据表**：`data/calendar/era-years.yml`、`data/names/dialect-romanizations.yml`、`data/places/historical-places.yml` 的增补必须附来源或明确标注为“仅检索线索、非鉴定结论”。
 - **提示词/复核卡/模板**：保持 21 个编号与七字段；同步更新对应复核卡与 `prompts/README.md`。新增用户模板须含 `{{占位符}}`、`不得编造`、`人工复核` 与可复制代码块。
 - **脚本与测试**：任何行为变化必须有测试；不得削弱校验规则来迁就数据。
@@ -32,13 +32,13 @@ python3 -m pytest -q scripts/tests
 - 不得在 `fixtures/`、`examples/` 中写真实人物、家族或真实档案号冒充示例；必须纯虚构并带虚构标记。
 - 不得编造机构、网址、档号、费用或馆藏；不得把 AI 生成内容当来源。
 - 不得提交邮箱地址、手机号、访问令牌或含用户名的绝对路径；隐私审计会拦截并在 CI 失败。
-- 不得改写上游 24 篇指南或 `LICENSE`；不得使用 `git push --force` 改写公共历史。
+- 不得改写原有 24 篇指南或 `LICENSE`；不得使用 `git push --force` 改写公共历史。
 
 ## 提交流程
 
 1. Fork 并从 `main` 建分支。
 2. 做最小、聚焦的修改；新文件遵循现有目录、命名与 frontmatter 约定。
-3. 所有 `fixtures/` 文件包含虚构标记；如新增 fixture 库，在 `fixtures/<name>/_meta/huaren-vault.yml` 设置 `fictional: true` 与 `synthetic_marker`。
+3. 所有 `fixtures/` 文件包含虚构标记；如新增 fixture 库，在 `fixtures/<name>/_meta/uRoot-vault.yml` 设置 `fictional: true` 与 `synthetic_marker`。
 4. 运行全部校验与测试；如果某官方网站在你的环境不可达，在指南的 `## 最近核验` 中如实记录，不要写成“已验证”。
 5. 在 PR 描述中写明：改了什么、为什么、如何验证、仍有哪些限制。涉及隐私、数据模型或 GEDCOM 关系语义的改动，请额外说明兼容性与迁移方式。
 
@@ -56,4 +56,4 @@ python3 -m pytest -q scripts/tests
 
 ## 安全问题与隐私报告
 
-如发现仓库中意外包含真实个人资料、秘密令牌或可被滥用的隐私缺陷，请不要在公开 issue 中粘贴具体内容；仅说明影响范围与复现条件，联系维护者私下处理。`zhubao315/huaren-roots` 为本仓库维护地址。
+如发现仓库中意外包含真实个人资料、秘密令牌或可被滥用的隐私缺陷，请不要在公开 issue 中粘贴具体内容；仅说明影响范围与复现条件，联系维护者私下处理。`zhubao315/uRoot` 为本仓库维护地址。

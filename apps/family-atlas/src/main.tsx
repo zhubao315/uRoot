@@ -1,0 +1,723 @@
+import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { createRoot } from 'react-dom/client';
+import demoGedcom from './demo.ged?raw';
+import {
+  eventYear,
+  familyRelationLabel,
+  parseGedcom,
+  parseGedcomBytes,
+  type AtlasData,
+  type EvidenceSource,
+  type Family,
+  type Person,
+  type PersonEvent,
+} from './gedcom';
+import { deleteWorkspace, loadWorkspace, saveWorkspace } from './local-store';
+import { parseVaultMarkdown, readMarkdownHead, readVaultDirectory, type VaultDirectoryHandle, type VaultMarkdownInput } from './vault-import';
+import './styles.css';
+
+type View = 'tree' | 'timeline' | 'map' | 'sources' | 'story';
+type IconName = 'tree' | 'clock' | 'map' | 'archive' | 'book' | 'upload' | 'search' | 'chevron' | 'shield' | 'person' | 'pin' | 'external';
+
+const views: { id: View; label: string; icon: IconName; ready: boolean }[] = [
+  { id: 'tree', label: '家族树', icon: 'tree', ready: true },
+  { id: 'timeline', label: '家族时间线', icon: 'clock', ready: true },
+  { id: 'map', label: '迁徙地图', icon: 'map', ready: true },
+  { id: 'sources', label: '档案探索', icon: 'archive', ready: true },
+  { id: 'story', label: '家族故事', icon: 'book', ready: false },
+];
+
+function Icon({ name, size = 18 }: { name: IconName; size?: number }) {
+  const paths: Record<IconName, React.ReactNode> = {
+    tree: <><path d="M12 20v-7"/><path d="M7 20h10"/><path d="M12 13 7 8m5 5 5-5"/><circle cx="12" cy="5" r="2.5"/><circle cx="5.5" cy="7.5" r="2"/><circle cx="18.5" cy="7.5" r="2"/></>,
+    clock: <><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></>,
+    map: <><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3z"/><path d="M9 3v15m6-12v15"/></>,
+    archive: <><path d="M4 5h16v15H4z"/><path d="M3 3h18v4H3zm6 8h6"/></>,
+    book: <><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 0 4 22z"/><path d="M4 5.5v14A2.5 2.5 0 0 1 6.5 17H20M8 7h8"/></>,
+    upload: <><path d="M12 16V4m-4 4 4-4 4 4"/><path d="M4 14v5h16v-5"/></>,
+    search: <><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></>,
+    chevron: <path d="m9 18 6-6-6-6"/>,
+    shield: <><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11z"/><path d="m9 12 2 2 4-4"/></>,
+    person: <><circle cx="12" cy="8" r="3.5"/><path d="M5 21a7 7 0 0 1 14 0"/></>,
+    pin: <><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></>,
+    external: <><path d="M14 4h6v6m0-6-9 9"/><path d="M18 13v6a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h6"/></>,
+  };
+  return <svg aria-hidden="true" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">{paths[name]}</svg>;
+}
+
+function personRef(id: string, people: Person[]) {
+  return people.find((person) => person.id === id || person.xref === id);
+}
+
+function familyRef(id: string, families: Family[]) {
+  return families.find((family) => family.id === id || family.xref === id);
+}
+
+function sourceFor(id: string, sources: EvidenceSource[]) {
+  return sources.find((source) => source.id === id || source.id === `GEDCOM:${id}`);
+}
+
+function sourceIdsForEvent(event: PersonEvent) {
+  return [...new Set(event.sourceIds)];
+}
+
+function sourceCountLabel(count: number) {
+  return count === 1 ? '1 条来源' : `${count} 条来源`;
+}
+
+function privacyLabel(status: Person['livingStatus']) {
+  if (status === 'deceased') return '已故记录';
+  return status === 'living' ? '在世记录' : '生存状态未知';
+}
+
+function researchStatusLabel(status?: string) {
+  const labels: Record<string, string> = {
+    lead: '线索',
+    transcribed: '已转录',
+    reviewed: '已复核',
+    corroborated: '多来源印证',
+    verified: '已验证',
+    rejected: '已否定',
+  };
+  return status ? `${labels[status] ?? status} · 原文件状态` : '';
+}
+
+function evidenceTierLabel(tier?: string) {
+  const labels: Record<string, string> = { strong_signal: '强信号', moderate_signal: '中信号', speculative: '推测' };
+  return tier ? `${labels[tier] ?? tier} · 原文件层级` : '';
+}
+
+function compactRelationLabel(relation: string) {
+  const labels: Record<string, string> = {
+    biological: '生物学标记',
+    adopted: '收养标记',
+    foster: '寄养标记',
+    jisi: '嗣亲标记',
+    lineage_designated: '承祧标记',
+    step: '继亲标记',
+    unknown: '关系未详',
+  };
+  return labels[relation] ?? `${relation}（原文件）`;
+}
+
+function storageMessage(state: 'checking' | 'empty' | 'saved' | 'unavailable', matchesCurrent: boolean) {
+  if (state === 'checking') return '正在检查此浏览器中是否有已保存副本。';
+  if (state === 'saved' && matchesCurrent) return '你已选择将当前资料保存在此浏览器；副本未加密，不会同步到其他设备。';
+  if (state === 'saved') return '当前资料只在此标签页内存中；浏览器里还保留着另一份先前保存的副本。';
+  if (state === 'unavailable') return '当前资料只在此标签页内存中；此浏览器的本地保存不可用。';
+  return '当前资料只在此标签页内存中；刷新或关闭页面即清除。你可以选择保存到此浏览器。';
+}
+
+function App() {
+  const [atlas, setAtlas] = useState<AtlasData>(() => parseGedcom(demoGedcom, 'synthetic-demo.ged'));
+  const [view, setView] = useState<View>('tree');
+  const [selectedId, setSelectedId] = useState('P000003');
+  const [query, setQuery] = useState('');
+  const [error, setError] = useState('');
+  const [notice, setNotice] = useState('虚构演示数据已载入。你可以导入自己的 UTF-8 GEDCOM；文件只在当前标签页内存中处理。');
+  const [online, setOnline] = useState(navigator.onLine);
+  const [offlineStatus, setOfflineStatus] = useState<'preparing' | 'ready' | 'unavailable'>('preparing');
+  const [storageState, setStorageState] = useState<'checking' | 'empty' | 'saved' | 'unavailable'>('checking');
+  const [currentMatchesSaved, setCurrentMatchesSaved] = useState(false);
+  const [saveConsent, setSaveConsent] = useState(false);
+  const [saving, setSaving] = useState(false);
+  const [deleting, setDeleting] = useState(false);
+  const [pendingVaultFiles, setPendingVaultFiles] = useState<VaultMarkdownInput[]>([]);
+  const fileInput = useRef<HTMLInputElement>(null);
+  const vaultFileInput = useRef<HTMLInputElement>(null);
+  const saveDialog = useRef<HTMLDialogElement>(null);
+  const deleteDialog = useRef<HTMLDialogElement>(null);
+  const userChangedWorkspace = useRef(false);
+
+  useEffect(() => {
+    const onlineHandler = () => setOnline(true);
+    const offlineHandler = () => setOnline(false);
+    window.addEventListener('online', onlineHandler);
+    window.addEventListener('offline', offlineHandler);
+    return () => {
+      window.removeEventListener('online', onlineHandler);
+      window.removeEventListener('offline', offlineHandler);
+    };
+  }, []);
+
+  useEffect(() => {
+    let active = true;
+    loadWorkspace().then((stored) => {
+      if (!active) return;
+      if (stored) {
+        setStorageState('saved');
+        if (userChangedWorkspace.current) {
+          setCurrentMatchesSaved(false);
+          return;
+        }
+        setAtlas(stored.atlas);
+        setSelectedId(stored.atlas.people[0]?.id ?? '');
+        setCurrentMatchesSaved(true);
+        setNotice(`已从此浏览器恢复 ${stored.atlas.fileName}。这是你先前选择保存的本地副本；请注意它未加密。`);
+      } else {
+        setStorageState('empty');
+      }
+    }).catch((cause: unknown) => {
+      if (!active) return;
+      setStorageState('unavailable');
+      setNotice(cause instanceof Error ? `未能读取本地保存空间；仍可临时浏览。${cause.message}` : '未能读取本地保存空间；仍可临时浏览。');
+    });
+    return () => { active = false; };
+  }, []);
+
+  useEffect(() => {
+    if (!('serviceWorker' in navigator)) {
+      setOfflineStatus('unavailable');
+      return;
+    }
+    const swUrl = new URL('sw.js', document.baseURI);
+    const scope = new URL('./', document.baseURI).pathname;
+    navigator.serviceWorker.register(swUrl, { scope })
+      .then(() => navigator.serviceWorker.ready)
+      .then(() => setOfflineStatus('ready'))
+      .catch(() => setOfflineStatus('unavailable'));
+  }, []);
+
+  const selected = atlas.people.find((person) => person.id === selectedId) ?? atlas.people[0];
+  const filteredPeople = useMemo(() => atlas.people
+    .filter((person) => `${person.name} ${person.rawName} ${person.xref}`.toLocaleLowerCase().includes(query.trim().toLocaleLowerCase()))
+    .toSorted((a, b) => a.name.localeCompare(b.name, 'zh-Hans')),
+  [atlas.people, query]);
+
+  const handleImport = async (event: React.ChangeEvent<HTMLInputElement>) => {
+    const file = event.currentTarget.files?.[0];
+    event.currentTarget.value = '';
+    if (!file) return;
+    setError('');
+    if (file.size > 20 * 1024 * 1024) {
+      setError('文件超过 20 MB。为避免浏览器内存压力，当前版本暂不导入更大的 GEDCOM。');
+      return;
+    }
+    userChangedWorkspace.current = true;
+    try {
+      const imported = parseGedcomBytes(await file.arrayBuffer(), file.name);
+      setAtlas(imported);
+      setCurrentMatchesSaved(false);
+      setPendingVaultFiles([]);
+      setSelectedId(imported.people[0]?.id ?? '');
+      setView('tree');
+      setQuery('');
+      setNotice(`已在本地载入 ${file.name}。共识别 ${imported.people.length} 位人物、${imported.families.length} 个家庭、${imported.sources.length} 条来源；未上传、未保存。`);
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : '无法读取这个 GEDCOM 文件。');
+    }
+  };
+
+  const applyImportedVault = (imported: AtlasData, importedFileName: string, retainStagedFiles = false) => {
+    setAtlas({ ...imported, fileName: importedFileName });
+    setCurrentMatchesSaved(false);
+    setSelectedId(imported.people[0]?.id ?? '');
+    setView('tree');
+    setQuery('');
+    setError('');
+    if (!retainStagedFiles) setPendingVaultFiles([]);
+    setNotice(`已在本地读取 ${importedFileName}：${imported.people.length} 位人物、${imported.families.length} 个家庭、${imported.sources.length} 条来源、${imported.migrations?.length ?? 0} 条迁徙记录。只读 frontmatter，未上传或修改原 Vault。`);
+  };
+
+  const openVaultPicker = async () => {
+    setError('');
+    const pickerWindow = window as Window & { showDirectoryPicker?: (options?: { mode: 'read' }) => Promise<VaultDirectoryHandle> };
+    if (!pickerWindow.showDirectoryPicker) {
+      vaultFileInput.current?.click();
+      return;
+    }
+    try {
+      const directory = await pickerWindow.showDirectoryPicker.call(window, { mode: 'read' });
+      userChangedWorkspace.current = true;
+      const { files, directoryName } = await readVaultDirectory(directory);
+      const imported = parseVaultMarkdown(files, directoryName);
+      applyImportedVault(imported, directoryName);
+    } catch (cause) {
+      if (cause instanceof DOMException && cause.name === 'AbortError') return;
+      setError(cause instanceof Error ? cause.message : '无法读取这个 Vault 文件夹。');
+    }
+  };
+
+  const handleVaultFileInput = async (event: React.ChangeEvent<HTMLInputElement>) => {
+    const selectedFiles = Array.from(event.currentTarget.files ?? []);
+    event.currentTarget.value = '';
+    if (!selectedFiles.length) return;
+    if (selectedFiles.length + pendingVaultFiles.length > 10_000) {
+      setError('Markdown 文件总数超过 10,000 个限制。');
+      return;
+    }
+    const supportedFiles = selectedFiles.filter((file) => /^(?:P\d{6}|FAM\d{6}|SRC\d{4}|PLACE\d{4}|MIG\d{4}|EVT\d{4})-.+\.md$/i.test(file.name)
+      || /^uRoot-vault\.ya?ml$/i.test(file.name));
+    if (!supportedFiles.length) {
+      setError('所选批次中没有带 uRoot 实体 ID 的 Markdown 文件或 uRoot-vault.yml。');
+      return;
+    }
+    const pendingBytes = pendingVaultFiles.reduce((sum, input) => sum + new TextEncoder().encode(input.text).byteLength, 0);
+    const nextBytes = supportedFiles.reduce((sum, file) => sum + Math.min(file.size, 256 * 1024), 0);
+    if (pendingBytes + nextBytes > 24 * 1024 * 1024) {
+      setError('Vault frontmatter 超过 24 MB 限制；请缩小选择范围后分批导入。');
+      return;
+    }
+    userChangedWorkspace.current = true;
+    setError('');
+    try {
+      const additions: VaultMarkdownInput[] = [];
+      for (const file of supportedFiles) {
+        const relativePath = (file as File & { webkitRelativePath?: string }).webkitRelativePath;
+        additions.push(await readMarkdownHead(file, relativePath || file.name));
+      }
+      const combined = new Map(pendingVaultFiles.map((input) => [input.path, input]));
+      for (const input of additions) combined.set(input.path, input);
+      const allInputs = [...combined.values()];
+      const imported = parseVaultMarkdown(allInputs, `选取的 Vault Markdown（${allInputs.length} 个文件）`, { allowPartial: true });
+      setPendingVaultFiles(allInputs);
+      if (imported.missingRequired?.length) {
+        setNotice(`已暂存 ${allInputs.length} 个文件；还需要${imported.missingRequired.join('、')}记录。可继续选择其他文件夹中的实体 Markdown。`);
+        return;
+      }
+      applyImportedVault(imported, `本地 Vault（${allInputs.length} 个文件）`, true);
+      setPendingVaultFiles(allInputs);
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : '无法解析所选 Vault Markdown 文件。');
+    }
+  };
+
+  const loadDemo = () => {
+    userChangedWorkspace.current = true;
+    const demo = parseGedcom(demoGedcom, 'synthetic-demo.ged');
+    setAtlas(demo);
+    setCurrentMatchesSaved(false);
+    setPendingVaultFiles([]);
+    setSelectedId('P000003');
+    setView('tree');
+    setQuery('');
+    setError('');
+    setNotice('虚构演示数据已载入。人物、关系与来源均为合成内容，不对应真实家庭或档案。');
+  };
+
+  const openSaveDialog = () => {
+    setSaveConsent(false);
+    if (saveDialog.current && !saveDialog.current.open) saveDialog.current.showModal();
+  };
+
+  const openDeleteDialog = () => {
+    if (deleteDialog.current && !deleteDialog.current.open) deleteDialog.current.showModal();
+  };
+
+  const saveCurrentWorkspace = async () => {
+    if (!saveConsent || saving) return;
+    setSaving(true);
+    userChangedWorkspace.current = true;
+    try {
+      await saveWorkspace(atlas);
+      setStorageState('saved');
+      setCurrentMatchesSaved(true);
+      setError('');
+      setNotice(`已将 ${atlas.fileName} 保存到此浏览器。保存副本未加密；不会上传或同步。`);
+      saveDialog.current?.close('saved');
+    } catch (cause) {
+      setError(cause instanceof Error ? `本地保存失败：${cause.message}` : '本地保存失败；当前标签页中的资料仍可继续浏览。');
+      saveDialog.current?.close('error');
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  const removeSavedWorkspace = async () => {
+    if (deleting) return;
+    setDeleting(true);
+    userChangedWorkspace.current = true;
+    try {
+      await deleteWorkspace();
+      setStorageState('empty');
+      setCurrentMatchesSaved(false);
+      setError('');
+      setNotice('已删除浏览器中的保存副本；当前页面内存中的资料仍保留到你刷新或关闭页面。');
+      deleteDialog.current?.close('deleted');
+    } catch (cause) {
+      setError(cause instanceof Error ? `删除保存副本失败：${cause.message}` : '删除保存副本失败。');
+      deleteDialog.current?.close('error');
+    } finally {
+      setDeleting(false);
+    }
+  };
+
+  const resetSaveDialog = () => {
+    if (saveDialog.current) saveDialog.current.returnValue = '';
+    setSaveConsent(false);
+  };
+
+  const resetDeleteDialog = () => {
+    if (deleteDialog.current) deleteDialog.current.returnValue = '';
+  };
+
+  const filteredSourceCount = atlas.sources.length;
+
+  return (
+    <div className="app-shell">
+      <a className="skip-link" href="#main-content">跳到主要内容</a>
+      <aside className="sidebar" aria-label="Family Atlas 工作区">
+        <a className="brand" href="#main-content" aria-label="uRoot Family Atlas 首页">
+          <span className="brand-mark"><Icon name="tree" size={22} /></span>
+          <span className="brand-copy"><strong>uRoot</strong><small>GLOBAL GENEALOGY</small></span>
+        </a>
+        <div className="workspace-label">研究工作区 <span>LOCAL</span></div>
+        <nav className="side-nav" aria-label="Family Atlas 功能导航">
+          {views.map((item) => (
+            <button
+              className={`nav-item ${view === item.id ? 'is-active' : ''} ${!item.ready ? 'is-planned' : ''}`}
+              key={item.id}
+              type="button"
+              aria-current={view === item.id ? 'page' : undefined}
+              onClick={() => { setView(item.id); setError(''); }}
+            >
+              <Icon name={item.icon} />
+              <span>{item.label}</span>
+              {item.id === 'tree' && <span className="nav-count">{atlas.people.length}</span>}
+              {!item.ready && <span className="soon-dot" aria-label="规划中" />}
+            </button>
+          ))}
+        </nav>
+        <div className="sidebar-bottom">
+          <div className="vault-card">
+            <div className="vault-icon"><Icon name="shield" size={16} /></div>
+            <div><strong>本地优先</strong><p>导入资料不会离开此设备。</p></div>
+          </div>
+          <div className="sidebar-foot"><span className={`status-dot ${online ? 'is-online' : ''}`} />{online ? '当前在线' : '离线浏览'}<span className="foot-divider">·</span>{offlineStatus === 'ready' ? '缓存已就绪' : offlineStatus === 'preparing' ? '正在准备缓存' : '离线缓存不可用'}</div>
+        </div>
+      </aside>
+
+      <div className="main-column">
+        <header className="topbar">
+          <div className="breadcrumb"><span>uRoot</span><Icon name="chevron" size={14} /><strong>Family Atlas</strong></div>
+          <div className="topbar-actions">
+            <span className="local-pill"><span className={`status-dot ${online ? 'is-online' : ''}`} />{online ? '本地研究空间' : '离线研究空间'}</span>
+            <button className="avatar-button" type="button" aria-label="本地研究者设置未开放">研</button>
+          </div>
+        </header>
+
+        <main id="main-content" className="main-content">
+          <section className="page-intro" aria-labelledby="page-title">
+            <div>
+              <div className="eyebrow"><span className="eyebrow-rule" />FAMILY ATLAS <span className="eyebrow-divider">/</span> 全球家族探索</div>
+              <h1 id="page-title">让每一条家族线索，<em>都有迹可循。</em></h1>
+              <p>以来源为起点，梳理人物、关系与迁徙。未知保留为未知，判断始终可以回到原始依据。</p>
+            </div>
+            <div className="intro-actions">
+              <button className="button button-primary" type="button" onClick={() => fileInput.current?.click()}>
+                <Icon name="upload" size={17} />导入 GEDCOM
+              </button>
+              <input ref={fileInput} className="visually-hidden" type="file" tabIndex={-1} accept=".ged,.gedcom,.txt,text/plain,application/octet-stream" onChange={handleImport} aria-label="选择 GEDCOM 文件" />
+              <button className="button button-secondary" type="button" aria-describedby="vault-import-help" onClick={openVaultPicker}><Icon name="book" size={16} />{pendingVaultFiles.length ? `继续添加 (${pendingVaultFiles.length})` : '导入 Vault'}</button>
+              <input ref={vaultFileInput} className="visually-hidden" type="file" tabIndex={-1} multiple accept=".md,.yml,.yaml,text/markdown,text/yaml" onChange={handleVaultFileInput} aria-label="选择 Vault Markdown 与元数据文件" />
+              <button className="button button-secondary" type="button" onClick={loadDemo}>载入虚构样例</button>
+              {pendingVaultFiles.length > 0 && <button className="text-button clear-vault-staging" type="button" onClick={() => { setPendingVaultFiles([]); setNotice('已清除分批导入暂存文件；当前浏览资料未改变。'); }}>清空 Vault 暂存</button>}
+              <span className="import-help" id="vault-import-help">Vault 只读 frontmatter；不支持文件夹选择时，可分批选择实体 .md 文件。</span>
+            </div>
+          </section>
+
+          <div className="privacy-banner" role="note">
+            <Icon name="shield" size={17} />
+            <span><strong>隐私提醒</strong>　{storageMessage(storageState, currentMatchesSaved)} 本版本不上传，也不执行公开分享。</span>
+            <span className="privacy-status">{offlineStatus === 'ready' ? '离线应用已就绪' : offlineStatus === 'preparing' ? '离线缓存准备中' : '离线功能不可用'}</span>
+          </div>
+
+          {(notice || error) && (
+            <div className={`live-message ${error ? 'message-error' : ''}`} role={error ? 'alert' : 'status'} aria-live={error ? 'assertive' : 'polite'}>
+              <span className="message-symbol">{error ? '!' : '✓'}</span><span>{error || notice}</span>
+              <button type="button" className="message-close" aria-label="关闭提示" onClick={() => { setError(''); setNotice(''); }}>×</button>
+            </div>
+          )}
+
+          {atlas.warnings.length > 0 && (
+            <details className="warning-details">
+              <summary><span className="warning-icon">!</span>导入检查：{atlas.warnings.length} 条提示 <span className="summary-hint">打开查看</span></summary>
+              <ul>{atlas.warnings.map((warning, index) => <li key={`${index}-${warning}`}>{warning}</li>)}</ul>
+            </details>
+          )}
+
+          <section className="metrics" aria-label="当前资料概览">
+            <Metric icon="person" label="人物" value={atlas.people.length} detail="本地记录" />
+            <Metric icon="tree" label="家庭关系" value={atlas.families.length} detail="保留原始类型" />
+            <Metric icon="archive" label="来源记录" value={filteredSourceCount} detail="可回溯引用" />
+            <div className="metric-card import-metric">
+              <div className="metric-icon"><Icon name="shield" size={17} /></div>
+              <div><div className="metric-value small-value">{atlas.fictional ? '虚构样例' : '本地导入'}</div><div className="metric-label">资料状态</div><div className="metric-detail">不会自动写入 Vault</div></div>
+            </div>
+          </section>
+
+          <div className="workbench-heading">
+            <div><span className="section-kicker">YOUR FAMILY RESEARCH</span><h2>{views.find((item) => item.id === view)?.label ?? 'Family Atlas'}</h2></div>
+            <div className="workbench-tools">
+              <span className="file-label"><span className="file-type">{atlas.importKind === 'vault' ? 'VAULT' : 'GED'}</span>{atlas.fileName}</span>
+              <button className="icon-button" type="button" onClick={() => fileInput.current?.click()} aria-label="更换 GEDCOM 文件"><Icon name="upload" /></button>
+              <div className="storage-actions">
+                <span className={`storage-state storage-${storageState}`}><span className="storage-state-dot" />{storageState === 'checking' ? '检查本地保存' : storageState === 'saved' ? currentMatchesSaved ? '当前副本已保存' : '存在较早保存副本' : storageState === 'unavailable' ? '本地保存不可用' : '仅当前页面'}</span>
+                <button className="storage-save-button" type="button" disabled={storageState === 'checking' || storageState === 'unavailable'} onClick={openSaveDialog}>{storageState === 'saved' ? '更新保存副本' : '保存到此浏览器'}</button>
+                {storageState === 'saved' && <button className="storage-delete-button" type="button" onClick={openDeleteDialog}>删除副本</button>}
+              </div>
+            </div>
+          </div>
+
+          {view === 'tree' && selected && (
+            <div className="tree-layout">
+              <section className="tree-panel panel" aria-labelledby="tree-heading">
+                <div className="panel-heading tree-panel-heading">
+                  <div><h3 id="tree-heading">世系视图</h3><p>关系仅按导入文件展示；点击人物查看其档案与来源。</p></div>
+                  <div className="tree-heading-tools">
+                    <div className="person-search"><Icon name="search" size={16} /><label className="visually-hidden" htmlFor="person-search">搜索人物</label><input id="person-search" type="search" list="person-options" placeholder="搜索姓名或 ID" value={query} onChange={(event) => {
+                      const value = event.currentTarget.value;
+                      setQuery(value);
+                      const match = atlas.people.find((person) => person.name.toLocaleLowerCase() === value.trim().toLocaleLowerCase() || person.xref.toLocaleLowerCase() === value.trim().toLocaleLowerCase() || person.id.toLocaleLowerCase() === value.trim().toLocaleLowerCase());
+                      if (match) setSelectedId(match.id);
+                    }} /><datalist id="person-options">{filteredPeople.map((person) => <option key={person.id} value={person.name}>{person.id}</option>)}</datalist></div>
+                    <div className="tree-legend"><span><i className="legend-node" />人物</span><span><i className="legend-line" />文件记录的关系</span></div>
+                  </div>
+                </div>
+                <FamilyTree atlas={atlas} selected={selected} onSelect={setSelectedId} />
+                <div className="tree-footnote"><span className="footnote-mark">i</span>树形关系来自 GEDCOM 的 FAM / FAMC 记录，不据姓名推断或合并人物。</div>
+              </section>
+              <aside className="profile-panel panel" aria-labelledby="profile-heading">
+                <PersonProfile atlas={atlas} person={selected} onSelectSource={() => setView('sources')} />
+              </aside>
+            </div>
+          )}
+
+          {view === 'timeline' && <TimelineView atlas={atlas} onSelectPerson={(id) => { setSelectedId(id); setView('tree'); }} />}
+          {view === 'sources' && <SourcesView atlas={atlas} onSelectPerson={(id) => { setSelectedId(id); setView('tree'); }} />}
+          {view === 'map' && <MapView atlas={atlas} />}
+          {view === 'story' && <PlannedView />}
+
+          <dialog ref={saveDialog} className="privacy-dialog" aria-labelledby="save-dialog-title" aria-describedby="save-dialog-description" onClose={resetSaveDialog}>
+            <div className="dialog-eyebrow"><Icon name="shield" size={16} />LOCAL STORAGE · OPTIONAL</div>
+            <h1 id="save-dialog-title">保存到此浏览器</h1>
+            <p id="save-dialog-description">Family Atlas 会将{atlas.importKind === 'vault' ? '解析后的 Vault 视图' : '解析后的资料和完整原始 GEDCOM 文本'}保存在此网站来源下的浏览器 IndexedDB 中，以便下次打开时恢复。{atlas.importKind === 'vault' && '原 Vault 文件保持不变；本地副本只包含 Atlas 视图数据。'}资料不会上传或同步到其他设备。{storageState === 'saved' && <strong>确认后会覆盖此浏览器中现有的保存副本。</strong>}</p>
+            <div className="dialog-warning"><strong>请注意：保存副本未加密。</strong>能使用此浏览器配置文件或设备的人，以及此网站来源上运行的脚本，都可能访问这些资料。浏览器也可能因用户设置或空间不足而清除站点数据；这不能代替加密备份。</div>
+            <label className="save-consent"><input type="checkbox" checked={saveConsent} onChange={(event) => setSaveConsent(event.currentTarget.checked)} /><span>我理解此副本保存在本设备的浏览器中，未加密，并希望继续。</span></label>
+            <div className="dialog-actions">
+              <form method="dialog"><button className="button button-secondary" type="submit" value="cancel" autoFocus>暂不保存</button></form>
+              <button className="button button-primary" type="button" disabled={!saveConsent || saving} onClick={saveCurrentWorkspace}>{saving ? '正在保存…' : '确认保存到此浏览器'}</button>
+            </div>
+          </dialog>
+
+          <dialog ref={deleteDialog} className="privacy-dialog" aria-labelledby="delete-dialog-title" aria-describedby="delete-dialog-description" onClose={resetDeleteDialog}>
+            <div className="dialog-eyebrow dialog-eyebrow-danger"><Icon name="shield" size={16} />LOCAL DATA CONTROL</div>
+            <h1 id="delete-dialog-title">删除已保存副本？</h1>
+            <p id="delete-dialog-description">这会从浏览器 IndexedDB 删除保存副本。当前页面内存中的资料不会被删除，仍会保留到你刷新或关闭页面。</p>
+            <div className="dialog-actions">
+              <form method="dialog"><button className="button button-secondary" type="submit" value="cancel" autoFocus disabled={deleting}>保留副本</button></form>
+              <button className="button button-danger" type="button" disabled={deleting} onClick={removeSavedWorkspace}>{deleting ? '正在删除…' : '删除已保存副本'}</button>
+            </div>
+          </dialog>
+
+          <footer className="app-footer"><span>uRoot · Global Genealogy &amp; Family History Research</span><span>Family Atlas <i>Preview</i></span></footer>
+        </main>
+      </div>
+    </div>
+  );
+}
+
+function Metric({ icon, label, value, detail }: { icon: IconName; label: string; value: number; detail: string }) {
+  return <div className="metric-card"><div className="metric-icon"><Icon name={icon} size={17} /></div><div><div className="metric-value">{value.toLocaleString('zh-Hans')}</div><div className="metric-label">{label}</div><div className="metric-detail">{detail}</div></div></div>;
+}
+
+function FamilyTree({ atlas, selected, onSelect }: { atlas: AtlasData; selected: Person; onSelect: (id: string) => void }) {
+  const selectedRef = selected.xref;
+  const parentFamilies = selected.parentages.map((parentage) => ({ parentage, family: familyRef(parentage.familyId, atlas.families) }))
+    .filter((entry): entry is { parentage: Person['parentages'][number]; family: Family } => Boolean(entry.family));
+  const parents = parentFamilies.flatMap(({ parentage, family }) => family.partners
+    .map((ref) => ({ person: personRef(ref, atlas.people), family, parentage }))
+    .filter((entry): entry is { person: Person; family: Family; parentage: Person['parentages'][number] } => Boolean(entry.person)));
+  const unions = atlas.families.filter((family) => family.partners.includes(selectedRef));
+  const partners = unions.flatMap((family) => family.partners
+    .filter((ref) => ref !== selectedRef)
+    .map((ref) => ({ person: personRef(ref, atlas.people), family }))
+    .filter((entry): entry is { person: Person; family: Family } => Boolean(entry.person)));
+  const children = unions.flatMap((family) => family.children.map((child) => ({ child, family })));
+
+  return (
+    <div className="tree-canvas">
+      <div className="tree-column ancestors">
+        <div className="tree-column-label">上一代 <span>{parents.length || '—'}</span></div>
+        {parents.length ? parents.map(({ person, family, parentage }) => <PersonNode key={`${family.id}-${person.id}`} person={person} role={`上一代 · ${compactRelationLabel(parentage.relation)}`} sources={parentage.sourceIds.length ? parentage.sourceIds : family.sourceIds} note={parentage.note} onClick={() => onSelect(person.id)} />) : <EmptyNode title={selected.parentages.length ? '父母家庭未解析' : '未见父母记录'} detail="未知信息不会自动补全" />}
+      </div>
+      <div className="connector-column"><span className="connector-line" /><span className="connector-dot" /></div>
+      <div className="tree-column focus-column">
+        <div className="tree-column-label">当前人物 <span>已选中</span></div>
+        <PersonNode person={selected} role="人物档案" sources={selected.sourceIds} selected onClick={() => undefined} />
+        {partners.map(({ person, family }) => <div className="partner-chip" key={`${family.id}-${person.id}`}><span className="partner-link" />伴侣记录：{person.name}<SourceBadges ids={family.sourceIds} sources={atlas.sources} /></div>)}
+      </div>
+      <div className="connector-column"><span className="connector-line" /><span className="connector-dot" /></div>
+      <div className="tree-column descendants">
+        <div className="tree-column-label">下一代 <span>{children.length || '—'}</span></div>
+        {children.length ? children.map(({ child, family }) => {
+          const person = personRef(child.personId, atlas.people);
+          if (!person) return <EmptyNode key={child.personId} title={`缺失人物 ${child.personId}`} detail="原文件引用未解析" />;
+          return <PersonNode key={`${family.id}-${person.id}`} person={person} role={familyRelationLabel(child.relation)} sources={child.sourceIds.length ? child.sourceIds : family.sourceIds} note={child.note} onClick={() => onSelect(person.id)} />;
+        }) : <EmptyNode title="未见子女记录" detail="不代表没有子女" />}
+      </div>
+    </div>
+  );
+}
+
+function PersonNode({ person, role, sources, note, selected = false, onClick }: { person: Person; role: string; sources: string[]; note?: string; selected?: boolean; onClick: () => void }) {
+  return (
+    <button className={`person-node ${selected ? 'node-selected' : ''}`} type="button" onClick={onClick} aria-current={selected ? 'true' : undefined}>
+      <span className="node-topline"><span className={`node-avatar ${person.sex === 'F' ? 'avatar-rose' : ''}`}><Icon name="person" size={18} /></span><span className="node-role">{role}</span><Icon name="chevron" size={14} /></span>
+      <strong>{person.name}</strong>
+      <span className="node-meta">{person.events.find((event) => event.type === 'birth')?.date || '出生日期未载'}</span>
+      <span className={`node-evidence ${sources.length ? '' : 'no-evidence'}`}><span className="evidence-dot" />{sources.length ? sourceCountLabel(sources.length) : '未附来源'}</span>
+      {note && <span className="node-note">关系说明已保留</span>}
+    </button>
+  );
+}
+
+function EmptyNode({ title, detail }: { title: string; detail: string }) {
+  return <div className="empty-node"><span className="empty-node-icon">—</span><strong>{title}</strong><small>{detail}</small></div>;
+}
+
+function PersonProfile({ atlas, person, onSelectSource }: { atlas: AtlasData; person: Person; onSelectSource: () => void }) {
+  const birth = person.events.find((event) => event.type === 'birth');
+  const death = person.events.find((event) => event.type === 'death');
+  const lifeSources = [...new Set(person.sourceIds)];
+  const relationRows = person.parentages;
+
+  return (
+    <>
+      <div className="profile-cover"><div className="cover-mark"><Icon name="tree" size={30} /></div><span>PERSON RECORD</span><button type="button" aria-label="个人档案操作尚未开放">•••</button></div>
+      <div className="profile-body">
+        <span className="profile-avatar"><Icon name="person" size={26} /></span>
+        <div className="profile-title-row"><div><h3 id="profile-heading">{person.name}</h3><span className="profile-subtitle">{person.rawName !== person.name ? `原始姓名：${person.rawName}` : '原始姓名记录'}</span>{(person.researchStatus || person.evidenceTier) && <div className="record-statuses">{person.researchStatus && <span>{researchStatusLabel(person.researchStatus)}</span>}{person.evidenceTier && <span>{evidenceTierLabel(person.evidenceTier)}</span>}</div>}</div><span className="id-chip">{person.id}</span></div>
+        {person.alternateNames.length > 0 && <div className="variant-list"><span className="field-label">其他姓名</span><span>{person.alternateNames.join(' · ')}</span></div>}
+        <div className={`privacy-state ${person.livingStatus === 'deceased' ? 'state-deceased' : ''}`}><Icon name="shield" size={15} />{privacyLabel(person.livingStatus)}<small>{person.livingStatus === 'deceased' ? '来源文件载有逝世记录' : '默认按在世隐私规则处理'}</small></div>
+        <div className="profile-section"><div className="profile-section-heading"><h4>生平线索</h4><span>原文展示</span></div>
+          <div className="fact-row"><span className="fact-label">出生</span><span>{birth ? <>{birth.date || '日期未载'}{birth.place && <small><Icon name="pin" size={12} />{birth.place}</small>}</> : '未记录'}</span></div>
+          <div className="fact-row"><span className="fact-label">逝世</span><span>{death ? <>{death.date || '日期未载'}{death.place && <small><Icon name="pin" size={12} />{death.place}</small>}</> : '未记录'}</span></div>
+          <div className="fact-row"><span className="fact-label">性别字段</span><span>{person.sex === 'M' ? '男性' : person.sex === 'F' ? '女性' : person.sex === 'O' ? '其他' : '原文件未标注'}</span></div>
+        </div>
+        <div className="profile-section"><div className="profile-section-heading"><h4>关系证据</h4><span>{relationRows.length} 条关系记录</span></div>
+          {relationRows.length ? relationRows.map((relation, index) => (
+            <div className="relation-evidence" key={`${relation.familyId}-${index}`}>
+              <div className="relation-heading"><span className="relation-node" />作为子女 · {familyRelationLabel(relation.relation)}</div>
+              <div className="relation-id">家庭记录 {relation.familyId}</div>
+              {relation.note && <p className="relation-note">{relation.note}</p>}
+              <SourceBadges ids={relation.sourceIds} sources={atlas.sources} />
+            </div>
+          )) : <p className="quiet-copy">未发现可显示的父母/监护家庭记录。</p>}
+        </div>
+        <div className="profile-section source-section"><div className="profile-section-heading"><h4>关联来源</h4><button className="text-button" type="button" onClick={onSelectSource}>查看全部 <Icon name="chevron" size={13} /></button></div>
+          {lifeSources.length ? <div className="source-mini-list">{lifeSources.slice(0, 3).map((id) => {
+            const source = sourceFor(id, atlas.sources);
+            return <div className="source-mini" key={id}><span className="source-mark">S</span><span><strong>{source?.title ?? id}</strong><small>{id}</small></span></div>;
+          })}{lifeSources.length > 3 && <p className="quiet-copy">另有 {lifeSources.length - 3} 条来源</p>}</div> : <p className="quiet-copy">此人物在导入文件中未附来源。关系或人物信息仍待核验。</p>}
+        </div>
+      </div>
+    </>
+  );
+}
+
+function SourceBadges({ ids, sources }: { ids: string[]; sources: EvidenceSource[] }) {
+  if (!ids.length) return <span className="no-citation">未附来源</span>;
+  return <div className="citation-chips">{ids.map((id) => <span className="citation-chip" key={id}><span />{sourceFor(id, sources)?.title ?? id}</span>)}</div>;
+}
+
+function TimelineView({ atlas, onSelectPerson }: { atlas: AtlasData; onSelectPerson: (id: string) => void }) {
+  const events = atlas.people.flatMap((person) => person.events.filter((event) => ['birth', 'death', 'residence', 'other'].includes(event.type)).map((event) => ({ person, event, year: eventYear(event.date) })))
+    .concat(atlas.families.filter((family) => family.marriageDate).map((family) => ({
+      person: personRef(family.partners[0] ?? '', atlas.people) ?? atlas.people[0],
+      event: { type: 'other' as const, label: '婚姻', date: family.marriageDate, place: family.marriagePlace, sourceIds: family.sourceIds },
+      year: eventYear(family.marriageDate),
+    })).filter((item) => Boolean(item.person)))
+    .concat((atlas.migrations ?? []).flatMap((migration) => migration.personIds.flatMap((id) => {
+      const person = personRef(id, atlas.people);
+      if (!person) return [];
+      return [{
+        person,
+        event: { type: 'other' as const, label: `迁徙 · ${migration.migrationType}`, date: migration.date, place: [migration.fromPlace, migration.toPlace].filter(Boolean).join(' → '), sourceIds: migration.sourceIds },
+        year: eventYear(migration.date),
+      }];
+    })))
+    .toSorted((a, b) => (a.year ?? Number.MAX_SAFE_INTEGER) - (b.year ?? Number.MAX_SAFE_INTEGER));
+
+  return (
+    <section className="panel timeline-panel" aria-labelledby="timeline-title">
+      <div className="panel-heading"><div><h3 id="timeline-title">家族时间线</h3><p>保留文件中的日期原文；无法可靠排序的记录标为“年代未解析”。</p></div><span className="timeline-count">{events.length} 条时间线索</span></div>
+      {events.length ? <ol className="timeline-list">{events.map(({ person, event, year }, index) => (
+        <li className="timeline-item" key={`${person.id}-${event.label}-${event.date}-${index}`}>
+          <div className="timeline-year">{year ?? '—'}<small>{year ? '原文年代' : '未解析'}</small></div>
+          <span className="timeline-rail"><i /></span>
+          <button className="timeline-card" type="button" onClick={() => onSelectPerson(person.id)}>
+            <span className="timeline-card-top"><span className="event-type">{event.label}</span><span className="timeline-raw-date">{event.date || '日期未载'}</span></span>
+            <strong>{person.name}</strong>
+            <span className="timeline-place">{event.place || '地点未载'}</span>
+            <SourceBadges ids={sourceIdsForEvent(event)} sources={atlas.sources} />
+          </button>
+        </li>
+      ))}</ol> : <div className="empty-state"><span className="empty-state-icon"><Icon name="clock" size={24} /></span><h3>还没有时间线索</h3><p>导入含日期记录的 GEDCOM 或 Vault 后，这里会按原文展示生平事件。</p></div>}
+    </section>
+  );
+}
+
+function SourcesView({ atlas, onSelectPerson }: { atlas: AtlasData; onSelectPerson: (id: string) => void }) {
+  return (
+    <section className="panel sources-panel" aria-labelledby="sources-title">
+      <div className="panel-heading"><div><h3 id="sources-title">档案探索</h3><p>查看 GEDCOM 或 Vault 中的来源记录及其链接；来源文本保留导入值，不代表已独立核验。</p></div><span className="timeline-count">{atlas.sources.length} 条来源</span></div>
+      {atlas.sources.length ? <div className="source-grid">{atlas.sources.map((source) => {
+        const migrations = (atlas.migrations ?? []).filter((migration) => migration.sourceIds.includes(source.id));
+        const places = (atlas.places ?? []).filter((place) => place.sourceIds.includes(source.id));
+        const people = atlas.people.filter((person) => person.sourceIds.includes(source.id)
+          || person.parentages.some((parentage) => parentage.sourceIds.includes(source.id))
+          || migrations.some((migration) => migration.personIds.includes(person.id)));
+        const families = atlas.families.filter((family) => family.sourceIds.includes(source.id));
+        return <article className="source-card" key={source.id}>
+          <div className="source-card-top"><span className="source-mark">S</span><span className="source-id">{source.id}</span><span className="source-status">导入记录</span></div>
+          <h4>{source.title}</h4>
+          {source.note && <p>{source.note}</p>}
+          <div className="source-related"><span>关联人物与记录</span><div>{people.slice(0, 4).map((person) => <button type="button" key={person.id} onClick={() => onSelectPerson(person.id)}>{person.name}</button>)}{families.slice(0, 2).map((family) => <span className="family-token" key={family.id}>{family.id}</span>)}{migrations.slice(0, 2).map((migration) => <span className="family-token" key={migration.id}>{migration.id}</span>)}{places.slice(0, 2).map((place) => <span className="family-token" key={place.id}>{place.id}</span>)}{!people.length && !families.length && !migrations.length && !places.length && <small>尚无解析出的关联</small>}</div></div>
+        </article>;
+      })}</div> : <div className="empty-state"><span className="empty-state-icon"><Icon name="archive" size={24} /></span><h3>文件中没有来源记录</h3><p>没有来源的结论会明确显示为“未附来源”，不会自动补造引用。</p></div>}
+    </section>
+  );
+}
+
+function MapView({ atlas }: { atlas: AtlasData }) {
+  const migrations = atlas.migrations ?? [];
+  const placeNames = [...new Set([
+    ...atlas.people.flatMap((person) => person.events.map((event) => event.place).filter(Boolean)),
+    ...atlas.families.map((family) => family.marriagePlace).filter(Boolean),
+    ...migrations.flatMap((migration) => [migration.fromPlace, migration.toPlace].filter(Boolean)),
+  ])];
+  const places = atlas.places ?? [];
+
+  return (
+    <section className="panel map-panel" aria-labelledby="map-title">
+      <div className="panel-heading"><div><h3 id="map-title">迁徙地图</h3><p>{migrations.length ? `已载入 ${migrations.length} 条 Vault 迁徙记录；目前以来源记录列表呈现。` : '目前没有明确的 Vault 迁徙实体；不会从两处地名之间推断路线。'}</p></div><span className="map-not-ready">未绘制地理节点</span></div>
+      <div className="map-empty">
+        <div className="map-grid-art" aria-hidden="true"><span className="map-cross cross-one" /><span className="map-cross cross-two" /></div>
+        <div className="map-copy"><span className="eyebrow">NO GEOCODING · NO GUESSING</span><h3>地名先留在原文里</h3><p>Family Atlas 不会自动搜索或猜测坐标，也不会把地点直线伪装成历史迁徙路线。地图节点须等到地点、精度、来源和核验状态有明确依据后再绘制。</p><div className="map-place-list"><strong>已读到的地点原文</strong>{placeNames.length ? placeNames.slice(0, 8).map((place) => <span key={place}><Icon name="pin" size={14} />{place}</span>) : <span className="map-empty-place">当前文件未记录地点</span>}</div></div>
+      </div>
+      {migrations.length > 0 && <div className="route-section"><div className="route-section-heading"><h4>迁徙记录</h4><span>只呈现 Vault 明确记录的路线端点</span></div><div className="route-grid">{migrations.map((migration) => (
+        <article className="route-card" key={migration.id}>
+          <div className="route-card-top"><span className="source-id">{migration.id}</span><span className="source-status">{migration.migrationType}</span></div>
+          <h4>{migration.title}</h4>
+          {(migration.researchStatus || migration.evidenceTier) && <div className="record-statuses">{migration.researchStatus && <span>{researchStatusLabel(migration.researchStatus)}</span>}{migration.evidenceTier && <span>{evidenceTierLabel(migration.evidenceTier)}</span>}</div>}
+          <div className="route-endpoints"><span>{migration.fromPlace || '出发地未载'}</span><Icon name="chevron" size={14} /><span>{migration.toPlace || '目的地未载'}</span></div>
+          <div className="route-meta">{migration.date || '日期未载'}{migration.personIds.length > 0 && ` · ${migration.personIds.map((id) => personRef(id, atlas.people)?.name ?? id).join('、')}`}</div>
+          {migration.note && <p>{migration.note}</p>}
+          <SourceBadges ids={migration.sourceIds} sources={atlas.sources} />
+        </article>
+      ))}</div></div>}
+      {places.length > 0 && <div className="place-section"><div className="route-section-heading"><h4>历史地点档案</h4><span>现代映射仍按原始核验状态展示</span></div><div className="place-grid">{places.map((place) => <article className="place-card" key={place.id}><span className="source-id">{place.id}</span><h4>{place.title}</h4>{place.hierarchy.length > 0 && <p>{place.hierarchy.join(' · ')}</p>}{place.names.length > 0 && <div className="place-name-list">{place.names.map((name) => <span key={name}>{name}</span>)}</div>}{place.modernMappings.map((mapping, index) => <p className="place-mapping" key={`${place.id}-${index}`}>今地映射：{mapping}</p>)}<SourceBadges ids={place.sourceIds} sources={atlas.sources} /></article>)}</div></div>}
+    </section>
+  );
+}
+
+function PlannedView() {
+  return <section className="panel planned-panel"><span className="planned-icon"><Icon name="book" size={25} /></span><span className="eyebrow">IN DEVELOPMENT</span><h3>家族故事将在证据整理之后展开。</h3><p>此模块尚未启用。未来只会使用已审阅的人物、关系与来源，生成可编辑草稿；AI 不会直接写入正式家谱。</p><span className="planned-tag">规划中 · 尚无自动生成</span></section>;
+}
+
+function AppRoot() {
+  return <App />;
+}
+
+createRoot(document.getElementById('root')!).render(<React.StrictMode><AppRoot /></React.StrictMode>);

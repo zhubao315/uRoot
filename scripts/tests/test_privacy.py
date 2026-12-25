@@ -8,7 +8,7 @@ from pathlib import Path
 SCRIPTS = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(SCRIPTS))
 
-from huaren.privacy import audit_repo, scan_text  # noqa: E402
+from uRoot.privacy import audit_repo, scan_text  # noqa: E402
 
 ROOT = SCRIPTS.parent
 
@@ -46,7 +46,7 @@ def test_fixture_meta_requires_fictional_true(tmp_path: Path) -> None:
     (root / "fixtures").mkdir()
     meta = root / "fixtures" / "_meta"
     meta.mkdir()
-    (meta / "huaren-vault.yml").write_text("fictional: false\nsynthetic_marker: x\n", encoding="utf-8")
+    (meta / "uRoot-vault.yml").write_text("fictional: false\nsynthetic_marker: x\n", encoding="utf-8")
     report = audit_repo(root)
     assert not report["ok"]
     assert any("fictional must be true" in e for e in report["fixture_meta_errors"])

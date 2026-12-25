@@ -18,7 +18,7 @@ jobs:
         run: scripts/validate-repo
       - name: Validate fixture vaults
         run: scripts/validate-vault
-      - name: Validate archives (upstream hashes + new guides)
+      - name: Validate archives (preserved + new guides)
         run: scripts/validate-archives
       - name: Validate prompts, review cards and user templates
         run: scripts/validate-prompts

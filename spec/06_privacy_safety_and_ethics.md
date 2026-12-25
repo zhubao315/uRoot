@@ -58,7 +58,7 @@ privacy:
 
 ## 仓库级隐私审计
 
-`scripts/privacy-audit-repo`（库：`scripts/huaren/privacy.py`）扫描所有文本文件，跳过 `.git/`、`.private/`、缓存/虚拟环境等，并**跳过 24 篇上游档案指南基准**（它们是上游已发布内容，不改写；若其中含示例格式也由其原作者负责）。规则：
+`scripts/privacy-audit-repo`（库：`scripts/uRoot/privacy.py`）扫描所有文本文件，跳过 `.git/`、`.private/`、缓存/虚拟环境等，并**跳过 24 篇原有国际档案指南**（它们为原有内容，不改写；若其中含示例格式也由其原作者负责）。规则：
 
 - 中国大陆手机号形态（可带 +86，11 位）；
 - 校验位有效的 18 位居民身份证号形态；
@@ -71,7 +71,7 @@ privacy:
 同时检查：
 
 - `fixtures/` 下每个文本文件必须含至少一个合成标记（`虚构`、`synthetic`、`fictional`、`示例数据` 等）；
-- 每个 `fixtures/**/_meta/huaren-vault.yml` 必须 `fictional: true` 且有非空 `synthetic_marker`。
+- 每个 `fixtures/**/_meta/uRoot-vault.yml` 必须 `fictional: true` 且有非空 `synthetic_marker`。
 
 限制：正则审计只能发现明显形态，不能替代人工审查；它可能漏掉姓名、住址、稀有职业、照片、上下文可识别信息。不要在测试或文档中写入真实 PII 来“演示”规则；测试用字符串拼接构造。
 

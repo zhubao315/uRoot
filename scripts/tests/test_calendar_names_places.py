@@ -7,10 +7,10 @@ from pathlib import Path
 SCRIPTS = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(SCRIPTS))
 
-from huaren.dates import era_to_gregorian, normalize_date, republic_to_gregorian  # noqa: E402
-from huaren.names import compare_names, compare_person_names  # noqa: E402
-from huaren.places import resolve_place  # noqa: E402
-from huaren.vault import load_vault  # noqa: E402
+from uRoot.dates import era_to_gregorian, normalize_date, republic_to_gregorian  # noqa: E402
+from uRoot.names import compare_names, compare_person_names  # noqa: E402
+from uRoot.places import resolve_place  # noqa: E402
+from uRoot.vault import load_vault  # noqa: E402
 
 ROOT = SCRIPTS.parent
 

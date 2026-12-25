@@ -1,6 +1,6 @@
 # 什么是 AI 能做的与不能做的 / What AI Can and Cannot Do
 
-> 适用：使用 21 个提示词、4 个可复制模板或任意外部 AI 助手进行华人寻根研究时，了解边界、核验步骤与安全用法。  
+> 适用：使用 21 个提示词、4 个可复制模板或任意外部 AI 助手进行全球寻根研究时，了解边界、核验步骤与安全用法。  
 > 相关：[提示词索引](../prompts/README.md)、[复核卡索引](../review-cards/README.md)、[验证 AI 发现清单](../checklists/verify-ai-findings.md)、[隐私与在世者](privacy-and-living-persons.md)
 
 ## 一句话版本

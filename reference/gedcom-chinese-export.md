@@ -39,7 +39,7 @@ scripts/gedcom_validate /tmp/demo-7.ged --completeness-vault fixtures/demo-vault
 
 ## 头部与版本差异
 
-- **7.0.18**：`1 GEDC` 下 `2 VERS 7.0.18`（实际导出的补丁版本）、`2 FORM LINEAGE-LINKED`；不写 `CHAR`（UTF-8 隐含）；LF 换行；`1 SCHMA` 声明三个自定义标签 schema（`_HRPL`、`_HRRL`、`_HRPT`，其 URI 使用保留示例域 `https://huaren-roots.example/gedcom/…`，仅作标签标识）。`1 SOUR HUAREN_ROOTS` 带 `NAME`/`VERS 1.0.0`；`1 LANG zh-Hans`；`1 PLAC` 定义 `FORM City, County, State, Country`。
+- **7.0.18**：`1 GEDC` 下 `2 VERS 7.0.18`（实际导出的补丁版本）、`2 FORM LINEAGE-LINKED`；不写 `CHAR`（UTF-8 隐含）；LF 换行；`1 SCHMA` 声明三个自定义标签 schema（`_HRPL`、`_HRRL`、`_HRPT`，其 URI 使用保留示例域 `https://uRoot.example/gedcom/…`，仅作标签标识）。`1 SOUR HUAREN_ROOTS` 带 `NAME`/`VERS 1.0.0`；`1 LANG zh-Hans`；`1 PLAC` 定义 `FORM City, County, State, Country`。
 - **5.5.1**：`2 VERS 5.5.1`；`1 CHAR UTF-8`；CRLF 换行；不使用 `SCHMA`（校验器会拒绝 5.5.1 中的 `SCHMA`）；其余结构尽量与 7.0.18 对应。
 - 两版本都保留 `HEAD`、`SUBM`、`INDI`、`FAM`、`SOUR`、`TRLR`，并写入导出日期（`1 DATE`，CLI 默认 `24 DEC 2026`，可用 `--export-date` 覆盖；示例为 2026-12-24）。
 - xref 使用稳定业务 ID：`@P000001@`、`@FAM000001@`、`@SRC0001@`（如导出）。`_HRPL`/`_HRRL`/`_HRPT` 等自定义下划线标签在 GEDCOM 中允许保留，阅读软件可能忽略或显示为自定义项；关键语义同时写入 `NOTE`。
@@ -112,8 +112,8 @@ scripts/gedcom_validate /tmp/demo-7.ged --completeness-vault fixtures/demo-vault
 
 ## 来源与引用
 
-- 每个 `source` 导出为 `0 @SRC0001@ SOUR`，包含 `1 TITL`（题名）、`1 PUBL`（出版/来源说明，如有）、`1 REPO`/`1 CALN`（馆藏与档号，如有）、`1 NOTE`（完整中文引用、类型、可靠性、访问日期与 URL 如为 http(s)）；并另附 `1 NOTE [huaren:SRC0001] status=…; tier=…` 保留来源记录在库中的状态与证据层级。
-- 人物/家庭/事件上的来源引用写入 `1 SOUR @SRC0001@`；无法确定具体事件时附在人物或家庭 `NOTE`。人物另有 `NOTE [huaren:P000001] status=…; tier=…`。
+- 每个 `source` 导出为 `0 @SRC0001@ SOUR`，包含 `1 TITL`（题名）、`1 PUBL`（出版/来源说明，如有）、`1 REPO`/`1 CALN`（馆藏与档号，如有）、`1 NOTE`（完整中文引用、类型、可靠性、访问日期与 URL 如为 http(s)）；并另附 `1 NOTE [uRoot:SRC0001] status=…; tier=…` 保留来源记录在库中的状态与证据层级。
+- 人物/家庭/事件上的来源引用写入 `1 SOUR @SRC0001@`；无法确定具体事件时附在人物或家庭 `NOTE`。人物另有 `NOTE [uRoot:P000001] status=…; tier=…`。
 - 不编造 `REPO`、`CALN`、URL；`source.url` 为空时省略或写“无 URL”。
 - 完整中文引用格式见 [来源引用](source-citation-zh.md)。
 

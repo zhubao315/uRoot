@@ -5,7 +5,7 @@
 #   1. 同一罗马字可能对应多个汉字姓（如 Tan 可对应 陈、谭、谈等）；不可仅凭拼写合并人物。
 #   2. 同一姓氏在不同方言、不同拼写方案、不同家族习惯下会有多种拼法。
 #   3. 此表仅列常见检索式，正式引用应核对族谱、乡音、身份证件或档案原文。
-schema: huaren-romanization-hints/1
+schema: uRoot-romanization-hints/1
 notice: "检索提示，不是同一人证据；禁止仅凭罗马字相似合并人物。"
 groups:
   - han: 陈

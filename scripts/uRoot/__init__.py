@@ -1,4 +1,4 @@
-"""华人寻根 · Chinese Roots Research Kit — core library.
+"""全球寻根 · Global Genealogy & Family History Research — core library.
 
 The package contains the deterministic pieces of the kit:
 

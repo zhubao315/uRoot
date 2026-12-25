@@ -12,7 +12,7 @@ from .privacy import audit_repo
 from .prompts import validate_prompts
 from .vault import validate_vault
 
-UPSTREAM_LICENSE_SHA256 = "3fdc90d2fa46e6412b9e612fb7ada2e1365882570d12747b82a26fb5c1e5af79"
+LICENSE_SHA256 = "3fdc90d2fa46e6412b9e612fb7ada2e1365882570d12747b82a26fb5c1e5af79"
 
 REQUIRED_TOP = [
     "README.md",
@@ -21,7 +21,6 @@ REQUIRED_TOP = [
     "START_HERE.zh-TW.md",
     "AGENTS.md",
     "CLAUDE.md",
-    "UPSTREAM.md",
     "CHANGELOG.md",
     "CONTRIBUTING.md",
     "LICENSE",
@@ -38,7 +37,6 @@ REQUIRED_SPEC = [
     "spec/06_privacy_safety_and_ethics.md",
     "spec/07_implementation_roadmap.md",
     "spec/acceptance-report.md",
-    "spec/upstream_archives_sha256.txt",
 ]
 
 REQUIRED_TEMPLATE_ROOT = [
@@ -51,7 +49,7 @@ REQUIRED_TEMPLATE_ROOT = [
     "vault-template/Source_Register.md",
     "vault-template/Timeline.md",
     "vault-template/Privacy_and_Sharing.md",
-    "vault-template/_meta/huaren-vault.yml",
+    "vault-template/_meta/uRoot-vault.yml",
 ]
 
 TEMPLATE_ENTITIES = {
@@ -75,7 +73,7 @@ REQUIRED_DATA = [
     "data/calendar/era-years.yml",
     "data/names/dialect-romanizations.yml",
     "data/places/historical-places.yml",
-    "schema/huaren-frontmatter.schema.json",
+    "schema/uRoot-frontmatter.schema.json",
 ]
 
 REQUIRED_REFERENCES = [
@@ -232,12 +230,6 @@ def _strip_code(text: str) -> str:
 
 def check_markdown_links(root: Path, res: RepoResult) -> None:
     skip = set()
-    manifest = root / "spec" / "upstream_archives_sha256.txt"
-    if manifest.is_file():
-        for line in manifest.read_text(encoding="utf-8").splitlines():
-            parts = line.split(None, 1)
-            if len(parts) == 2:
-                skip.add(parts[1].strip())
     checked = 0
     broken = 0
     for path in sorted(root.rglob("*.md")):
@@ -300,17 +292,17 @@ def validate_repo(
     _check_file_exists(root, REQUIRED_WORKFLOWS_CI, res, "CI workflow")
     _check_file_exists(root, REQUIRED_FIXTURES, res, "fixture asset")
 
-    # LICENSE must remain the upstream MIT license, byte-for-byte.
+    # LICENSE must remain the MIT license, byte-for-byte.
     lic = root / "LICENSE"
     if lic.is_file():
         import hashlib
 
         actual = hashlib.sha256(lic.read_bytes()).hexdigest()
-        if actual != UPSTREAM_LICENSE_SHA256:
-            res.err("LICENSE byte content changed from the upstream MIT license baseline")
+        if actual != LICENSE_SHA256:
+            res.err("LICENSE byte content changed from the MIT license baseline")
         text = lic.read_text(encoding="utf-8")
         if "Copyright (c) 2026 Matt Prusak" not in text:
-            res.err("LICENSE must preserve upstream copyright notice")
+            res.err("LICENSE must preserve copyright notice")
 
     # Top-level docs sanity: must not be empty and should be substantive.
     for rel in REQUIRED_TOP:
@@ -346,12 +338,12 @@ def validate_repo(
     # Schema JSON parses
     import json
 
-    schema_path = root / "schema" / "huaren-frontmatter.schema.json"
+    schema_path = root / "schema" / "uRoot-frontmatter.schema.json"
     if schema_path.is_file():
         try:
             json.loads(schema_path.read_text(encoding="utf-8"))
         except Exception as exc:
-            res.err(f"schema/huaren-frontmatter.schema.json: invalid JSON: {exc}")
+            res.err(f"schema/uRoot-frontmatter.schema.json: invalid JSON: {exc}")
 
     # Data YAML loads
     from .frontmatter import load_yaml

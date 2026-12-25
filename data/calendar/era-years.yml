@@ -2,7 +2,7 @@
 # start/end 为该年号在中国历史纪年中的公历起止年（元年 = start）。
 # 说明：年号年对应农历年，若仅有年份，只能定位到该农历年开始的公历年份；
 # 月/日换算需要农历库或人工核对。表内数据用于工具计算，研究引用请核对原始文献。
-schema: huaren-era-table/1
+schema: uRoot-era-table/1
 note: "年号年份换算表；月日不由此表换算。"
 eras:
   - {name: 順治, aliases: [顺治], dynasty: 清, start: 1644, end: 1661}
