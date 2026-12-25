@@ -7,6 +7,8 @@
 #   4. 表中 certainty 为 approximate / split / umbrella 的条目必须人工复核。
 schema: uRoot-place-hints/1
 last_checked: "2026-12-24"
+data_updated: "2026-12-25"
+source_note: "2026-12-25 新增省级区划沿革与撤并县条目，依据公开行政区划沿革资料整理；未在线逐条复核，故 last_checked 保持原核验日期不变。所有条目仅作检索线索。"
 notice: "检索提示；所有匹配均 requires_verification=true，不自动改写族谱原文地名。"
 places:
   - key: tongan
@@ -145,3 +147,89 @@ places:
     mapping_type: umbrella
     certainty: umbrella
     note: "华侨口述中的“回唐山”通常泛指中国故乡，并非河北省唐山市；需结合方言群与家族口述锁定具体县乡。"
+  - key: zhili
+    historical_name: 直隸省
+    aliases:
+    - 直隶
+    - 直隶省
+    - 直隸
+    - 直隶
+    historical_hierarchy:
+    - 直隶省
+    modern_mapping:
+    - 河北省
+    mapping_type: renamed
+    certainty: approximate
+    note: 1928 年直隶省改名河北省；清代直隶所辖承德、张家口及北京周边州县近现代多次调整，旧“直隶”不可直接等同今河北全省界。
+  - key: fengtian
+    historical_name: 奉天省
+    aliases:
+    - 奉天
+    - 奉天省
+    historical_hierarchy:
+    - 奉天省
+    modern_mapping:
+    - 辽宁省
+    mapping_type: renamed_and_reassigned
+    certainty: approximate
+    note: 清末设奉天省，1929 年改称辽宁省，伪满时期省制曾被拆分；族谱“奉天”有时指省城沈阳（奉天市），需区分省与城。
+  - key: rehe
+    historical_name: 熱河省
+    aliases:
+    - 热河
+    - 热河省
+    - 热河特别区
+    historical_hierarchy:
+    - 热河省
+    modern_mapping:
+    - 河北省承德市
+    - 内蒙古自治区赤峰市
+    - 辽宁省朝阳市
+    mapping_type: split
+    certainty: split
+    note: 热河 1955 年撤省，辖区分属河北、内蒙古、辽宁三地；查档须按具体县名（如平泉、凌源、赤峰等）定位现行归属。
+  - key: chahar
+    historical_name: 察哈爾省
+    aliases:
+    - 察哈尔
+    - 察哈尔省
+    - 察哈尔特别区
+    historical_hierarchy:
+    - 察哈尔省
+    modern_mapping:
+    - 河北省张家口市
+    - 内蒙古自治区乌兰察布市
+    - 山西省大同市
+    mapping_type: split
+    certainty: split
+    note: 察哈尔 1952 年撤省，辖区主要并入河北与内蒙古，部分周边区域历史上涉山西调整；具体县份以地方志沿革为准。
+  - key: suiyuan
+    historical_name: 綏遠省
+    aliases:
+    - 绥远
+    - 绥远省
+    historical_hierarchy:
+    - 绥远省
+    modern_mapping:
+    - 内蒙古自治区
+    mapping_type: renamed_and_reassigned
+    certainty: approximate
+    note: 绥远 1954 年撤省并入内蒙古自治区，今主要对应呼和浩特、包头、乌兰察布一带；旧绥远县名与今旗县名存在多套并存时期。
+  - key: chaoyang_county
+    historical_name: 潮陽縣
+    aliases:
+    - 潮阳
+    - 潮阳县
+    - 潮陽
+    - 广东潮阳
+    - 廣東潮陽
+    historical_hierarchy:
+    - 广东省
+    - 潮州府
+    - 潮阳县
+    modern_mapping:
+    - 广东省汕头市潮阳区
+    - 广东省汕头市潮南区
+    mapping_type: split
+    certainty: split
+    note: 原潮阳县 1993 年改潮阳市，2003 年分设汕头市潮阳区与潮南区；侨批常只写“潮阳”，须核对乡村名与原区划归属。

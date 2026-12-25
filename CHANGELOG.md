@@ -10,6 +10,13 @@
 - 移除 `UPSTREAM.md` 与 `spec/upstream_archives_sha256.txt` 外部基线文件；24 篇原有国际档案指南仍逐字节不改，完整性校验改为在 `scripts/uRoot/archives.py` 内嵌 SHA-256 表核对（与“不削弱校验规则”要求对齐），21 篇新增华人指南规则不变。
 - 新增可选本地可视化模块 `apps/family-atlas`（Family Atlas MVP，React + Vite + TypeScript）：只读导入 GEDCOM 或 uRoot/Obsidian Vault frontmatter，浏览家族树、人物档案、来源、时间线与迁徙路线端点；不凭姓名合并人物、不补造事实、不做地图地理编码；IndexedDB 离线副本为未加密的用户主动确认选项，默认不上传、刷新即清除；提供独立 CI `family-atlas.yml`（仅本地构建产物，不入库 `dist/`）。
 
+### v1.1 数据表首批扩展（数据子集先行，档案指南扩展未做）
+
+- `data/calendar/era-years.yml`：由 14 个年号扩充至 34 个（补明代 13 个常用年号、后金/清入关前 3 个年号，以及台湾日治文书常见的明治/大正/昭和公历改元纪年与伪满洲国康德纪年）；新增 `calendar_kind` 与逐条 `source` 字段，`era_to_gregorian`/`normalize_date` 对公历改元纪年输出公历提示而非农历年提示（原农历年号提示不变）。汪伪时期沿用民国纪年不另造年号；重名易误配的伪满“大同”暂不收录；新增数据未逐页核对原书，已在表内注明。
+- `data/names/dialect-romanizations.yml`：由 21 组增至 25 组（新增 曾、钟/鍾、冯/馮、潘，补粤语、客家、闽南及威妥玛旧拼提示；同形异姓处标注混淆风险，不用于自动合并）。
+- `data/places/historical-places.yml`：由 17 条增至 23 条（新增 直隶、奉天、热河、察哈尔、绥远 省级沿革与 潮阳县 撤并拆分条目）；保留原 `last_checked` 并另加 `data_updated` 与 `source_note`，如实标注未做在线复核。
+- 新增 3 个可复现 golden runs（日治明治纪年换算、曾姓罗马字候选提示、潮阳县拆分地名解析）；新增 `scripts/tests/test_golden_runs.py` 对 9 个纯函数 golden 文件做自动重放（此前 golden-runs 仅检查目录存在、无测试重放；GEDCOM/OCR/Vault 类 golden 因涉及打包、外部后端或绝对路径不在本重放范围，已注明）。
+
 ## [1.0.0] — 2026-12-24
 
 ### 首次发布：全球寻根研究工具箱

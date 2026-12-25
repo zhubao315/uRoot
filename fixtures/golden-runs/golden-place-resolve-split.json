@@ -1,0 +1,40 @@
+{
+  "synthetic": true,
+  "case": "golden-place-resolve-split.json",
+  "input": {
+    "query": "潮阳县"
+  },
+  "result": {
+    "query": "潮阳县",
+    "normalized": "潮阳县",
+    "matches": [
+      {
+        "historical_name": "潮陽縣",
+        "aliases": [
+          "潮阳",
+          "潮阳县",
+          "潮陽",
+          "广东潮阳",
+          "廣東潮陽"
+        ],
+        "historical_hierarchy": [
+          "广东省",
+          "潮州府",
+          "潮阳县"
+        ],
+        "modern_mapping": [
+          "广东省汕头市潮阳区",
+          "广东省汕头市潮南区"
+        ],
+        "mapping_type": "split",
+        "certainty": "split",
+        "note": "原潮阳县 1993 年改潮阳市，2003 年分设汕头市潮阳区与潮南区；侨批常只写“潮阳”，须核对乡村名与原区划归属。",
+        "requires_verification": true
+      }
+    ],
+    "substring_matches": [],
+    "requires_verification": true,
+    "warning": "该地名属于拆分或泛称类条目，不能自动定位为单一现代地点。",
+    "raw_preserved": "潮阳县"
+  }
+}

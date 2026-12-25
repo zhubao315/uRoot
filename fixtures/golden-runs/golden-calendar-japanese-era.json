@@ -1,0 +1,20 @@
+{
+  "synthetic": true,
+  "case": "golden-calendar-japanese-era.json",
+  "input": {
+    "raw": "明治三十五年"
+  },
+  "result": {
+    "gregorian": {
+      "year": 1902,
+      "month": null,
+      "day": null,
+      "certainty": "inferred"
+    },
+    "warnings": [],
+    "notes": [
+      "明治35年 → 公曆 1902 年（公曆紀年，元年 = 1868）；改元交界月日需核對原文。"
+    ],
+    "calendar": "regnal"
+  }
+}

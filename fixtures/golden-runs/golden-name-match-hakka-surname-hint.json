@@ -1,0 +1,22 @@
+{
+  "synthetic": true,
+  "case": "golden-name-match-hakka-surname-hint.json",
+  "input": {
+    "a": "Tsang Kim Bok",
+    "b": "曾金木"
+  },
+  "verdict": "weak_candidate",
+  "score": 0.35,
+  "kind": "surname_romanization_hint",
+  "reasons": [
+    "汉字姓“曾”的罗马字提示 Tsang 出现在另一写法中；这只是检索线索，同拼写可能对应多个汉字姓。",
+    "不得据此合并人物。"
+  ],
+  "requires_human_review": true,
+  "auto_merge_allowed": false,
+  "romanization_only": true,
+  "surname_romanization_hits": [
+    "Tsang"
+  ],
+  "can_merge_people": false
+}

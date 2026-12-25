@@ -110,7 +110,12 @@ def era_to_gregorian(era: str, era_year: int) -> dict:
         "era_year": int(era_year),
         "gregorian_year": gregorian,
         "within_recorded_reign": int(era_year) <= int(entry["end"]) - int(entry["start"]) + 1,
-        "note": "年号年按农历年计；此年份为农历年开始的公历年份，月日需另换算。",
+        "calendar_kind": entry.get("calendar_kind", "lunar"),
+        "note": (
+            "该纪年按公历改元；此年份按元年所在公历年推算，改元当年交界月日仍需核对原文。"
+            if entry.get("calendar_kind") == "gregorian"
+            else "年号年按农历年计；此年份为农历年开始的公历年份，月日需另换算。"
+        ),
     }
 
 
@@ -359,10 +364,16 @@ def normalize_date(record: dict | None, *, near_year: int | None = None) -> dict
                         gregorian = {"year": y, "month": None, "day": None, "certainty": "inferred"}
                 else:
                     gregorian = {"year": y, "month": None, "day": None, "certainty": "inferred"}
-                    notes.append(
-                        f"{conv['era']}{ey}年 → 公曆 {y} 年（年號元年 = {y - int(ey) + 1}）；"
-                        "年號年為農曆年，月日未補全。"
-                    )
+                    if conv.get("calendar_kind") == "gregorian":
+                        notes.append(
+                            f"{conv['era']}{ey}年 → 公曆 {y} 年（公曆紀年，元年 = {y - int(ey) + 1}）；"
+                            "改元交界月日需核對原文。"
+                        )
+                    else:
+                        notes.append(
+                            f"{conv['era']}{ey}年 → 公曆 {y} 年（年號元年 = {y - int(ey) + 1}）；"
+                            "年號年為農曆年，月日未補全。"
+                        )
             except ValueError as exc:
                 warnings.append(str(exc))
 

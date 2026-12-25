@@ -154,3 +154,28 @@ groups:
       - {text: Law, variety: 粤语, scheme: 香港拼法}
       - {text: Loh, variety: 闽南语/潮州话, scheme: 东南亚拼法}
       - {text: La, variety: 越南语, scheme: 越南拼写, caution: "亦为常见越南姓"}
+  - han: 曾
+    traditional: 曾
+    pinyin: Zeng
+    hints:
+      - {scheme: 香港常见拼法, text: Tsang, variety: 粤语}
+      - {scheme: 威妥玛拼音（Tsêng 去变音符号）, text: Tseng, variety: 旧式拉丁拼法}
+      - {caution: 亦可能对应 陈、覃 等姓, scheme: 部分客家/华南拼法, text: Chan, variety: 客家话}
+  - han: 钟
+    traditional: 鍾
+    pinyin: Zhong
+    hints:
+      - {scheme: 香港及客家地区常见拼法, text: Chung, variety: 粤语/客家话}
+      - {caution: 亦可能对应 庄、张 等姓的变体拼法, scheme: 马来西亚/华南常见拼法, text: Chong, variety: 客家话/粤语}
+  - han: 冯
+    traditional: 馮
+    pinyin: Feng
+    hints:
+      - {scheme: 香港常见拼法, text: Fung, variety: 粤语}
+      - {caution: 亦可能对应 彭 等姓, scheme: 客家地区/马来西亚常见拼法, text: Pang, variety: 客家话}
+  - han: 潘
+    traditional: 潘
+    pinyin: Pan
+    hints:
+      - {scheme: 香港常见拼法, text: Poon, variety: 粤语}
+      - {scheme: 新加坡/马来西亚常见拼法, text: Phua, variety: 闽南语/潮州话}

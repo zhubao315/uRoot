@@ -4,6 +4,11 @@
 # 月/日换算需要农历库或人工核对。表内数据用于工具计算，研究引用请核对原始文献。
 schema: uRoot-era-table/1
 note: "年号年份换算表；月日不由此表换算。"
+# 补充说明（2026-12-25 数据扩充）：补入明代 13 个年号、后金/清入关前 3 个年号，以及台湾日治文书常见的明治/大正/昭和公历改元纪年与伪满洲国康德纪年。
+# calendar_kind: gregorian 表示按公历改元，year 公式为 start + n - 1，但改元当年交界月份仍需核对原文；未标 gregorian 的按传统农历年理解。
+# 汪伪时期文书多沿用民国纪年、不另立年号，故不单独造年号条目；“大同”与辽代年号重名易误配，本表暂不收伪满大同。
+# 新增纪年年份依据通行纪年资料（万国鼎《中国历史纪年表》纪年体系及日本改元年历常识）整理，本次未逐页核对原书，正式引用请复核原始文献。
+# 表中纪年仅用于历史文书换算线索，不代表对任何政权合法性的立场。
 eras:
   - {name: 順治, aliases: [顺治], dynasty: 清, start: 1644, end: 1661}
   - {name: 康熙, aliases: [], dynasty: 清, start: 1662, end: 1722}
@@ -19,6 +24,26 @@ eras:
   - {name: 永樂, aliases: [永乐], dynasty: 明, start: 1403, end: 1424}
   - {name: 萬曆, aliases: [万历], dynasty: 明, start: 1573, end: 1620}
   - {name: 崇禎, aliases: [崇祯], dynasty: 明, start: 1628, end: 1644}
+  - {aliases: [], dynasty: 明, end: 1402, name: 建文, start: 1399}
+  - {aliases: [], dynasty: 明, end: 1425, name: 洪熙, start: 1425}
+  - {aliases: [], dynasty: 明, end: 1435, name: 宣德, start: 1426}
+  - {aliases: [正统], dynasty: 明, end: 1449, name: 正統, start: 1436}
+  - {aliases: [], dynasty: 明, end: 1456, name: 景泰, start: 1450}
+  - {aliases: [天顺], dynasty: 明, end: 1464, name: 天順, start: 1457}
+  - {aliases: [], dynasty: 明, end: 1487, name: 成化, start: 1465}
+  - {aliases: [], dynasty: 明, end: 1505, name: 弘治, start: 1488}
+  - {aliases: [], dynasty: 明, end: 1521, name: 正德, start: 1506}
+  - {aliases: [], dynasty: 明, end: 1566, name: 嘉靖, start: 1522}
+  - {aliases: [隆庆], dynasty: 明, end: 1572, name: 隆慶, start: 1567}
+  - {aliases: [], dynasty: 明, end: 1620, name: 泰昌, start: 1620}
+  - {aliases: [天启], dynasty: 明, end: 1627, name: 天啟, start: 1621}
+  - {aliases: [], dynasty: 后金, end: 1626, name: 天命, start: 1616}
+  - {aliases: [天聪], dynasty: 后金, end: 1635, name: 天聰, start: 1627}
+  - {aliases: [], dynasty: 清, end: 1643, name: 崇德, start: 1636}
+  - {aliases: [], calendar_kind: gregorian, dynasty: 日本（日治时期）, end: 1912, name: 明治, source: 日本明治改元诏令与年历（公历改元）, start: 1868}
+  - {aliases: [], calendar_kind: gregorian, dynasty: 日本（日治时期）, end: 1926, name: 大正, source: 日本大正改元诏令与年历（公历改元）, start: 1912}
+  - {aliases: [], calendar_kind: gregorian, dynasty: 日本（日治时期）, end: 1989, name: 昭和, source: 日本昭和改元诏令与年历（公历改元）, start: 1926}
+  - {aliases: [], calendar_kind: gregorian, dynasty: 伪满洲国（傀儡政权纪年，仅作换算线索）, end: 1945, name: 康德, source: 伪满洲国康德年号纪年（1934–1945），仅作历史文书年份线索, start: 1934}
 republic:
   name: 民國
   aliases: [民国]
