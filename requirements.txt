@@ -1,0 +1,8 @@
+# uRoot runtime & test dependencies
+# Minimum Python: 3.10
+pyyaml>=6.0
+pytest>=7.0
+pillow>=10.0
+
+# Optional: precise lunar date conversion for years >= 1900
+# lunardate>=0.2.0

@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 520" width="640" height="520" role="img" aria-label="根系、地图经纬线与家族谱系节点构成的寻根主题插画">
+  <defs>
+    <linearGradient id="paper" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FCFBF7"/>
+      <stop offset="1" stop-color="#F2EDE1"/>
+    </linearGradient>
+    <radialGradient id="halo" cx="50%" cy="42%" r="52%">
+      <stop offset="0" stop-color="#2E5AA8" stop-opacity="0.10"/>
+      <stop offset="1" stop-color="#2E5AA8" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="route" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#8B7D5A" stop-opacity="0.15"/>
+      <stop offset="0.5" stop-color="#8B7D5A" stop-opacity="0.9"/>
+      <stop offset="1" stop-color="#8B7D5A" stop-opacity="0.15"/>
+    </linearGradient>
+    <pattern id="graticule" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M48 0 H0 V48" fill="none" stroke="#2E5AA8" stroke-opacity="0.10" stroke-width="0.8"/>
+    </pattern>
+  </defs>
+
+  <!-- 纸色底 -->
+  <rect width="640" height="520" rx="20" fill="url(#paper)"/>
+  <rect width="640" height="520" rx="20" fill="url(#graticule)"/>
+  <rect width="640" height="520" rx="20" fill="url(#halo)"/>
+  <rect x="10" y="10" width="620" height="500" rx="14" fill="none" stroke="#8B7D5A" stroke-opacity="0.35" stroke-width="1"/>
+
+  <!-- 经纬弧线（全球坐标骨架） -->
+  <g fill="none" stroke="#2E5AA8" stroke-opacity="0.16" stroke-width="1">
+    <ellipse cx="320" cy="250" rx="250" ry="86"/>
+    <ellipse cx="320" cy="250" rx="250" ry="168"/>
+    <ellipse cx="320" cy="250" rx="120" ry="210"/>
+    <ellipse cx="320" cy="250" rx="210" ry="210"/>
+    <path d="M70 250 H570"/>
+    <path d="M320 40 V460"/>
+  </g>
+
+  <!-- 迁徙路线（古铜金虚线，连接节点） -->
+  <g fill="none" stroke="url(#route)" stroke-width="1.8" stroke-dasharray="5 5" stroke-linecap="round">
+    <path d="M132 356 C 190 300, 240 300, 320 300"/>
+    <path d="M320 300 C 400 300, 452 286, 512 232"/>
+    <path d="M320 300 C 380 336, 430 372, 498 392"/>
+    <path d="M132 356 C 178 396, 226 412, 286 412"/>
+  </g>
+
+  <!-- 根系主干（深海军蓝） -->
+  <g fill="none" stroke="#1B2A44" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M320 96 V164"/>
+    <path d="M320 164 C320 196, 320 214, 320 244"/>
+    <path d="M320 244 C282 262, 258 282, 226 308"/>
+    <path d="M320 244 C358 262, 384 282, 416 308"/>
+    <path d="M320 244 C320 286, 320 318, 320 354"/>
+    <path d="M226 308 C196 326, 172 340, 132 356"/>
+    <path d="M226 308 C214 340, 206 366, 200 398"/>
+    <path d="M416 308 C448 326, 478 340, 512 356"/>
+    <path d="M416 308 C430 340, 442 368, 452 396"/>
+    <path d="M320 354 C286 376, 258 396, 228 412"/>
+    <path d="M320 354 C354 376, 382 396, 412 412"/>
+    <path d="M320 354 C320 390, 320 416, 320 444"/>
+  </g>
+
+  <!-- 细根须 -->
+  <g fill="none" stroke="#8B7D5A" stroke-opacity="0.6" stroke-width="1.3" stroke-linecap="round">
+    <path d="M132 356 C112 368, 100 384, 92 402"/>
+    <path d="M132 356 C118 344, 106 338, 88 336"/>
+    <path d="M512 356 C534 368, 546 384, 554 402"/>
+    <path d="M512 356 C528 344, 540 338, 556 336"/>
+    <path d="M200 398 C190 414, 182 426, 174 438"/>
+    <path d="M452 396 C462 414, 470 426, 478 438"/>
+    <path d="M320 444 C308 458, 300 466, 292 474"/>
+    <path d="M320 444 C332 458, 340 466, 348 474"/>
+  </g>
+
+  <!-- 家族谱系节点 -->
+  <g>
+    <circle cx="320" cy="96" r="9" fill="#1B2A44"/>
+    <circle cx="320" cy="96" r="15" fill="none" stroke="#8B7D5A" stroke-width="1.2" stroke-opacity="0.7"/>
+    <circle cx="320" cy="244" r="7" fill="#2E5AA8"/>
+    <circle cx="226" cy="308" r="6" fill="#2E5AA8"/>
+    <circle cx="416" cy="308" r="6" fill="#2E5AA8"/>
+    <circle cx="320" cy="354" r="6" fill="#2E5AA8"/>
+    <circle cx="132" cy="356" r="5.5" fill="#8B7D5A"/>
+    <circle cx="512" cy="356" r="5.5" fill="#8B7D5A"/>
+    <circle cx="200" cy="398" r="4.5" fill="#2E5AA8"/>
+    <circle cx="452" cy="396" r="4.5" fill="#2E5AA8"/>
+    <circle cx="228" cy="412" r="4.5" fill="#2E5AA8"/>
+    <circle cx="412" cy="412" r="4.5" fill="#2E5AA8"/>
+    <circle cx="320" cy="444" r="4.5" fill="#8B7D5A"/>
+  </g>
+
+  <!-- 文献卡片（历史档案） -->
+  <g transform="translate(74, 126)">
+    <rect x="0" y="0" width="86" height="108" rx="5" fill="#FCFBF7" stroke="#8B7D5A" stroke-opacity="0.65" stroke-width="1.3"/>
+    <path d="M12 22 H74 M12 34 H66 M12 46 H72 M12 58 H56 M12 70 H70 M12 82 H48" stroke="#1B2A44" stroke-opacity="0.35" stroke-width="2" stroke-linecap="round"/>
+    <rect x="12" y="92" width="30" height="6" rx="3" fill="#2E5AA8" fill-opacity="0.55"/>
+  </g>
+  <g transform="translate(480, 104) rotate(4)">
+    <rect x="0" y="0" width="78" height="96" rx="5" fill="#FCFBF7" stroke="#8B7D5A" stroke-opacity="0.65" stroke-width="1.3"/>
+    <path d="M11 20 H67 M11 32 H60 M11 44 H65 M11 56 H52 M11 68 H62" stroke="#1B2A44" stroke-opacity="0.35" stroke-width="2" stroke-linecap="round"/>
+    <circle cx="58" cy="80" r="9" fill="none" stroke="#8B7D5A" stroke-width="1.2"/>
+    <path d="M58 74 V86 M52 80 H64" stroke="#8B7D5A" stroke-width="1"/>
+  </g>
+
+  <!-- 指南针 / 刻度点缀 -->
+  <g transform="translate(544, 434)" stroke="#8B7D5A" fill="none" stroke-width="1.2" stroke-opacity="0.8">
+    <circle r="24"/>
+    <circle r="18" stroke-opacity="0.4"/>
+    <path d="M0 -28 V-20 M0 20 V28 M-28 0 H-20 M20 0 H28"/>
+    <path d="M0 -14 L4 0 L0 14 L-4 0 Z" fill="#2E5AA8" fill-opacity="0.6" stroke="none"/>
+  </g>
+
+  <!-- 角落标签 -->
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" fill="#8B7D5A" letter-spacing="1.4">
+    <text x="30" y="38">ROOTS · GRATICULE · MIGRATION</text>
+    <text x="30" y="492">SYNTHETIC ILLUSTRATION · uRoot 0.0.1</text>
+  </g>
+</svg>

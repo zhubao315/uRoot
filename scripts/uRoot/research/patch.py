@@ -537,7 +537,9 @@ def apply_patch(
     bdir.mkdir(parents=True, exist_ok=True)
     backups = []
     for idx, (relp, (new_text, raw, _)) in enumerate(sorted(updates.items())):
-        bname = f"{idx:02d}-{relp.replace('/', '__')}.orig"
+        # Normalize Windows separators so backup filenames never contain path
+        # separators (otherwise bdir / bname creates a missing subdirectory).
+        bname = f"{idx:02d}-{relp.replace(chr(92), '/').replace('/', '__')}.orig"
         if raw is not None:
             (bdir / bname).write_bytes(raw)
         else:

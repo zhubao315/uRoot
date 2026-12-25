@@ -8,6 +8,8 @@
 
 [![validate](https://github.com/zhubao315/uRoot/actions/workflows/validate.yml/badge.svg)](https://github.com/zhubao315/uRoot/actions/workflows/validate.yml)
 
+> **项目主页 / Landing Page**：<https://zhubao315.github.io/uRoot/> · 源码与静态页均在本仓库（`docs/`）。
+
 ## 这是什么
 
 `uRoot` 把“找祖先”从零散搜索变成可复核的研究流程。它提供：
@@ -134,6 +136,13 @@ workflows/                 10 个端到端工作流
 
 > **核验声明**：新增 21 篇全部为 `verification_status: desk_checked`、`last_verified: null`。测试环境常无法访问部分官网（DNS、403、超时），各指南在 `## 最近核验` 中如实记录了测试情况与未验证事项。费用、账号、复制许可、开放年份与地方馆藏必须以机构最新答复为准。指南不构成法律意见。
 
+## 安装与环境
+
+- 最低 Python **3.10**（CI 使用 3.14）；核心依赖见 `requirements.txt`：`pyyaml`、`pytest`、`pillow`。
+- 一键安装：`python -m pip install -r requirements.txt`
+- 可选：`lunardate` 仅用于 1900 年以后的农历精确日期换算（延迟导入，非必需依赖）。
+- 也可直接 clone 后用 `scripts/*` 入口（脚本自带 `sys.path` bootstrap，无需安装包）。
+
 ## 校验与质量报告
 
 ```bash
@@ -146,7 +155,7 @@ python3 -m pytest -q scripts/tests
 scripts/quality-report --out quality-report.md
 ```
 
-可选：`lunardate` 仅用于 1900 年以后的农历精确日期换算（延迟导入，非必需依赖）；未安装时相关换算会明确提示不可用，而不是猜测。
+`quality-report.md` 为生成物（已在 `.gitignore` 中），发布时由 CI 重新生成；其中 2 条 `living_status unknown` 警告属预期提示（默认排除于可分享 GEDCOM），非错误。
 
 ## 贡献
 

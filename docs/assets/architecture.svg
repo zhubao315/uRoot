@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" width="720" height="420" role="img" aria-label="uRoot 六层 Global Genealogy AI Research Engine 架构图">
+  <defs>
+    <pattern id="g" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0 H0 V40" fill="none" stroke="#2E5AA8" stroke-opacity="0.07" stroke-width="0.8"/>
+    </pattern>
+  </defs>
+  <rect width="720" height="420" rx="16" fill="#FCFBF7"/>
+  <rect width="720" height="420" rx="16" fill="url(#g)"/>
+  <text x="28" y="36" font-family="ui-sans-serif, system-ui, sans-serif" font-size="15" font-weight="600" fill="#1B2A44">六层研究引擎 · Global Genealogy AI Research Engine</text>
+  <text x="28" y="56" font-family="ui-monospace, monospace" font-size="10" fill="#8B7D5A" letter-spacing="1">MODEL-AGNOSTIC · LOCAL-FIRST · HUMAN-APPROVED</text>
+
+  <!-- 六层条带 -->
+  <g font-family="ui-sans-serif, system-ui, 'PingFang SC', 'Microsoft YaHei', sans-serif">
+    <!-- L1 -->
+    <g transform="translate(28, 78)">
+      <rect width="664" height="46" rx="8" fill="#F7F4EC" stroke="#8B7D5A" stroke-opacity="0.5"/>
+      <rect x="0" y="0" width="46" height="46" rx="8" fill="#1B2A44"/>
+      <text x="23" y="29" text-anchor="middle" font-family="ui-monospace, monospace" font-size="14" font-weight="700" fill="#F7F4EC">01</text>
+      <text x="62" y="28" font-size="14" font-weight="600" fill="#1B2A44">Family Knowledge Intake</text>
+      <text x="646" y="28" text-anchor="end" font-size="11" fill="#2E5AA8">口述 · 家谱 · 档案 · 文献入库</text>
+    </g>
+    <!-- L2 -->
+    <g transform="translate(28, 132)">
+      <rect width="664" height="46" rx="8" fill="#F7F4EC" stroke="#8B7D5A" stroke-opacity="0.5"/>
+      <rect x="0" y="0" width="46" height="46" rx="8" fill="#2E5AA8"/>
+      <text x="23" y="29" text-anchor="middle" font-family="ui-monospace, monospace" font-size="14" font-weight="700" fill="#F7F4EC">02</text>
+      <text x="62" y="28" font-size="14" font-weight="600" fill="#1B2A44">AI Research Orchestrator</text>
+      <text x="646" y="28" text-anchor="end" font-size="11" fill="#2E5AA8">8 角色 · DAG 规划 · 有界并发</text>
+    </g>
+    <!-- L3 -->
+    <g transform="translate(28, 186)">
+      <rect width="664" height="46" rx="8" fill="#F7F4EC" stroke="#8B7D5A" stroke-opacity="0.5"/>
+      <rect x="0" y="0" width="46" height="46" rx="8" fill="#1B2A44"/>
+      <text x="23" y="29" text-anchor="middle" font-family="ui-monospace, monospace" font-size="14" font-weight="700" fill="#F7F4EC">03</text>
+      <text x="62" y="28" font-size="14" font-weight="600" fill="#1B2A44">Evidence &amp; Proof Engine</text>
+      <text x="646" y="28" text-anchor="end" font-size="11" fill="#2E5AA8">GPS 五级 · 来源独立性并查集 · 红队</text>
+    </g>
+    <!-- L4 -->
+    <g transform="translate(28, 240)">
+      <rect width="664" height="46" rx="8" fill="#F7F4EC" stroke="#8B7D5A" stroke-opacity="0.5"/>
+      <rect x="0" y="0" width="46" height="46" rx="8" fill="#8B7D5A"/>
+      <text x="23" y="29" text-anchor="middle" font-family="ui-monospace, monospace" font-size="14" font-weight="700" fill="#FCFBF7">04</text>
+      <text x="62" y="28" font-size="14" font-weight="600" fill="#1B2A44">Research Knowledge Base</text>
+      <text x="646" y="28" text-anchor="end" font-size="11" fill="#2E5AA8">Case · 断点恢复 · 审批补丁链</text>
+    </g>
+    <!-- L5 -->
+    <g transform="translate(28, 294)">
+      <rect width="664" height="46" rx="8" fill="#F7F4EC" stroke="#8B7D5A" stroke-opacity="0.5"/>
+      <rect x="0" y="0" width="46" height="46" rx="8" fill="#2E5AA8"/>
+      <text x="23" y="29" text-anchor="middle" font-family="ui-monospace, monospace" font-size="14" font-weight="700" fill="#F7F4EC">05</text>
+      <text x="62" y="28" font-size="14" font-weight="600" fill="#1B2A44">Family Atlas 衔接</text>
+      <text x="646" y="28" text-anchor="end" font-size="11" fill="#2E5AA8">GEDCOM · 只读本地可视化</text>
+    </g>
+    <!-- L6 -->
+    <g transform="translate(28, 348)">
+      <rect width="664" height="46" rx="8" fill="#F7F4EC" stroke="#8B7D5A" stroke-opacity="0.5"/>
+      <rect x="0" y="0" width="46" height="46" rx="8" fill="#1B2A44"/>
+      <text x="23" y="29" text-anchor="middle" font-family="ui-monospace, monospace" font-size="14" font-weight="700" fill="#F7F4EC">06</text>
+      <text x="62" y="28" font-size="14" font-weight="600" fill="#1B2A44">Family Heritage Deliverables</text>
+      <text x="646" y="28" text-anchor="end" font-size="11" fill="#2E5AA8">离线 HTML / MD / PDF · 在世者脱敏</text>
+    </g>
+  </g>
+
+  <!-- 侧边安全链标注 -->
+  <g font-family="ui-monospace, monospace" font-size="9" fill="#8B7D5A" letter-spacing="0.8">
+    <text x="28" y="412">HUMAN-IN-THE-LOOP · AI NEVER WRITES MASTER VAULT WITHOUT APPROVAL</text>
+  </g>
+</svg>

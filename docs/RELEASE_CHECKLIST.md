@@ -1,0 +1,32 @@
+# uRoot 发布检查清单 / Release Checklist
+
+固化 `0.0.1` 及后续版本的发布流程，避免版本缓存与 CI 依赖不一致。
+
+## 发布前
+
+1. **版本归一**：确认 `scripts/uRoot/__init__.py` 的 `__version__`、`CHANGELOG.md` 首版条目、README badge 与仓库名一致；`SCHEMA_VERSION` 与产品版本解耦。
+2. **依赖齐备**：`requirements.txt`、`.github/workflows/validate.yml`、`.github/workflows/release.yml` 均含 `pyyaml pytest pillow`，与 `test_docintel.py` / `pdf_report` 的实际需求一致。
+3. **全量校验**：
+   ```bash
+   scripts/validate-repo
+   scripts/validate-vault
+   scripts/validate-archives
+   scripts/validate-prompts
+   scripts/privacy-audit-repo
+   scripts/validate-research
+   python3 -m pytest -q scripts/tests
+   ```
+   预期 0 errors；`quality-report.md` 的 2 条 `living_status unknown` 警告属预期提示。
+4. **隐私复检**：确认私有真实姓名、地点、档案号、在世者信息 0 命中；`examples/` 与 `fixtures/` 全为纯虚构并带合成标记。
+5. **落地页**：`docs/index.html`、`docs/styles.css`、`docs/assets/*.svg` 链接有效，配图为纯虚构合成矢量插画，不含真实个人资料。
+
+## 发布
+
+1. `git push -u origin main` → 触发 `validate.yml`。
+2. `git tag vX.Y.Z && git push origin vX.Y.Z` → 触发 `release.yml`，重新生成 `quality-report.md` 并创建 GitHub Release。
+3. GitHub Pages：仓库 Settings → Pages → Source 选 `main` 分支 `/docs` 目录；验证 <https://zhubao315.github.io/uRoot/> 可访问。
+
+## 发布后
+
+- 核对 Release 附件中的 `quality-report.md` 版本号与 `__version__` 一致。
+- 核对 landing page 主视觉、架构图、GPS 阶梯图加载正常。

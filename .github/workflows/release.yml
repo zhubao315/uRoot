@@ -17,7 +17,7 @@ jobs:
         with:
           python-version: "3.14"
       - name: Install Python dependencies
-        run: python -m pip install --upgrade pip pyyaml pytest
+        run: python -m pip install --upgrade pip pyyaml pytest pillow
       - name: Generate quality report
         run: python3 scripts/quality-report --root "$GITHUB_WORKSPACE" --output quality-report.md
       - name: Run test suite before release

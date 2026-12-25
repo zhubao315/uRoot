@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" width="640" height="300" role="img" aria-label="GPS 五级证据评级阶梯：Proven、Probable、Possible、Unresolved、Disproven">
+  <rect width="640" height="300" rx="16" fill="#FCFBF7"/>
+  <text x="26" y="34" font-family="ui-sans-serif, system-ui, sans-serif" font-size="15" font-weight="600" fill="#1B2A44">GPS 五级证据评级</text>
+  <text x="26" y="52" font-family="ui-sans-serif, system-ui, 'PingFang SC', sans-serif" font-size="11" fill="#8B7D5A">只对 Claim 与 Relationship 分别评级，不给人物打总分</text>
+
+  <g font-family="ui-sans-serif, system-ui, sans-serif">
+    <!-- Proven -->
+    <g transform="translate(26, 76)">
+      <rect width="588" height="36" rx="6" fill="#1B2A44"/>
+      <rect x="0" y="0" width="112" height="36" rx="6" fill="#1B2A44"/>
+      <text x="16" y="23" font-family="ui-monospace, monospace" font-size="12" font-weight="700" fill="#F7F4EC">PROVEN</text>
+      <text x="128" y="23" font-size="12" fill="#F7F4EC">已证 · 五要素齐全 + 至少一条原件/影像/官方副本级已核验来源</text>
+    </g>
+    <!-- Probable -->
+    <g transform="translate(26, 120)">
+      <rect width="530" height="36" rx="6" fill="#2E5AA8"/>
+      <text x="16" y="23" font-family="ui-monospace, monospace" font-size="12" font-weight="700" fill="#F7F4EC">PROBABLE</text>
+      <text x="128" y="23" font-size="12" fill="#F7F4EC">较可能 · 多独立来源一致，缺原件级核验</text>
+    </g>
+    <!-- Possible -->
+    <g transform="translate(26, 164)">
+      <rect width="455" height="36" rx="6" fill="#8B7D5A"/>
+      <text x="16" y="23" font-family="ui-monospace, monospace" font-size="12" font-weight="700" fill="#FCFBF7">POSSIBLE</text>
+      <text x="128" y="23" font-size="12" fill="#FCFBF7">可能 · 仅 index/transcript 或单一线索</text>
+    </g>
+    <!-- Unresolved -->
+    <g transform="translate(26, 208)">
+      <rect width="360" height="36" rx="6" fill="#F7F4EC" stroke="#8B7D5A" stroke-opacity="0.6"/>
+      <text x="16" y="23" font-family="ui-monospace, monospace" font-size="12" font-weight="700" fill="#1B2A44">UNRESOLVED</text>
+      <text x="128" y="23" font-size="12" fill="#2B2B2B">待考 · 空白不等于否定</text>
+    </g>
+    <!-- Disproven -->
+    <g transform="translate(26, 252)">
+      <rect width="290" height="36" rx="6" fill="#F7F4EC" stroke="#8B7D5A" stroke-opacity="0.6" stroke-dasharray="4 3"/>
+      <text x="16" y="23" font-family="ui-monospace, monospace" font-size="12" font-weight="700" fill="#8B7D5A">DISPROVEN</text>
+      <text x="128" y="23" font-size="12" fill="#8B7D5A">已否 · 保留反证理由</text>
+    </g>
+  </g>
+</svg>

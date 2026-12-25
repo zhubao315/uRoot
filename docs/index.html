@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>uRoot · 全球寻根研究工具箱</title>
+  <meta name="description" content="中文优先、国际兼容、本地优先、Obsidian 原生、AI 辅助的全球寻根研究工具箱。不编造祖先，不凭罗马字相同合并人物，不把 AI 输出当作已证事实。"/>
+  <link rel="icon" href="assets/hero-roots.svg" type="image/svg+xml"/>
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+  <a class="skip" href="#main">跳到正文</a>
+
+  <!-- 顶栏 -->
+  <header class="topbar">
+    <div class="wrap topbar-in">
+      <a class="brand" href="#top" aria-label="uRoot 首页">
+        <svg class="brand-mark" viewBox="0 0 40 40" width="34" height="34" aria-hidden="true">
+          <rect width="40" height="40" rx="8" fill="none" stroke="#8B7D5A" stroke-opacity="0.6"/>
+          <g stroke="#2E5AA8" stroke-opacity="0.28" stroke-width="0.8">
+            <path d="M6 14 H34 M6 26 H34 M20 6 V34"/>
+          </g>
+          <g stroke="#1B2A44" stroke-width="2" fill="none" stroke-linecap="round">
+            <path d="M20 10 V19 M20 19 L13 23 M20 19 L27 23 M20 19 V28 M20 28 L15 32 M20 28 L25 32"/>
+          </g>
+          <circle cx="13" cy="23" r="1.8" fill="#2E5AA8"/>
+          <circle cx="27" cy="23" r="1.8" fill="#2E5AA8"/>
+          <circle cx="15" cy="32" r="1.8" fill="#2E5AA8"/>
+          <circle cx="25" cy="32" r="1.8" fill="#2E5AA8"/>
+        </svg>
+        <span class="brand-name">uRoot</span>
+        <span class="brand-sub">全球寻根</span>
+      </a>
+      <nav class="nav" aria-label="主导航">
+        <a href="#features">能力</a>
+        <a href="#engine">研究引擎</a>
+        <a href="#evidence">证据</a>
+        <a href="#start">快速开始</a>
+        <a href="#limits">边界</a>
+      </nav>
+      <a class="btn btn-ghost topbar-cta" href="https://github.com/zhubao315/uRoot" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero -->
+    <section id="top" class="hero">
+      <div class="wrap hero-in">
+        <div class="hero-copy">
+          <div class="eyebrow">VERSION 0.0.1 · OPEN SOURCE · MIT</div>
+          <h1>探索家族根源，<br/><em>发现历史脉络</em></h1>
+          <p class="lead">
+            一个中文优先、国际兼容、本地优先、Obsidian 原生、AI 辅助的全球寻根研究工具箱。
+            覆盖中国大陆、香港、澳门、台湾与全球华人社群，把零散搜索变成可复核的研究流程。
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#start">开始研究</a>
+            <a class="btn btn-ghost" href="https://github.com/zhubao315/uRoot" target="_blank" rel="noopener">查看源码 ↗</a>
+          </div>
+          <p class="pledge">
+            <span class="dot"></span> 不编造祖先 · 不凭罗马字相同合并人物 · 不把 AI 输出当作已证事实
+          </p>
+        </div>
+        <div class="hero-art">
+          <img src="assets/hero-roots.svg" alt="根系、地图经纬线与家族谱系节点构成的寻根主题插画" width="640" height="520"/>
+        </div>
+      </div>
+      <div class="wrap">
+        <div class="stats">
+          <div class="stat"><b>45</b><span>档案指南</span></div>
+          <div class="stat"><b>21</b><span>编号提示词</span></div>
+          <div class="stat"><b>8</b><span>模型无关角色</span></div>
+          <div class="stat"><b>6</b><span>研究引擎层</span></div>
+          <div class="stat"><b>77</b><span>自动化测试</span></div>
+          <div class="stat"><b>0</b><span>自动合并人物</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 能力 -->
+    <section id="features" class="section">
+      <div class="wrap">
+        <div class="sec-head">
+          <div class="eyebrow">WHAT IS IN THE KIT</div>
+          <h2>一套可复核的寻根工具箱</h2>
+          <p>从档案指南、研究库模型，到校验器、GEDCOM 与本地可视化，每一步都留痕、可追溯。</p>
+        </div>
+        <div class="grid">
+          <article class="card">
+            <div class="card-ico" aria-hidden="true">
+              <svg viewBox="0 0 32 32" width="28" height="28"><rect x="6" y="4" width="20" height="24" rx="2" fill="none" stroke="#1B2A44" stroke-width="1.6"/><path d="M10 10 H22 M10 15 H20 M10 20 H22" stroke="#8B7D5A" stroke-width="1.6" stroke-linecap="round"/></svg>
+            </div>
+            <h3>45 篇档案指南</h3>
+            <p>24 篇国际原有指南逐字节保留，21 篇新增华人档案指南，覆盖大陆、港澳台与海外 11 个分国/区域。</p>
+          </article>
+          <article class="card">
+            <div class="card-ico" aria-hidden="true">
+              <svg viewBox="0 0 32 32" width="28" height="28"><path d="M16 4 V11 M16 11 L8 17 M16 11 L24 17 M16 11 V17 M8 17 V26 M24 17 V26 M16 17 V26" fill="none" stroke="#1B2A44" stroke-width="1.6" stroke-linecap="round"/><circle cx="8" cy="17" r="2.2" fill="#2E5AA8"/><circle cx="24" cy="17" r="2.2" fill="#2E5AA8"/><circle cx="16" cy="11" r="2.4" fill="#1B2A44"/></svg>
+            </div>
+            <h3>Markdown / YAML 研究库</h3>
+            <p>14 类实体、稳定 ID、原始值与规范化值分离、证据三级、研究状态六级、非亲生关系显式标注。</p>
+          </article>
+          <article class="card">
+            <div class="card-ico" aria-hidden="true">
+              <svg viewBox="0 0 32 32" width="28" height="28"><path d="M8 6 H20 L24 10 V26 H8 Z" fill="none" stroke="#1B2A44" stroke-width="1.6"/><path d="M12 15 H20 M12 19 H18" stroke="#8B7D5A" stroke-width="1.6" stroke-linecap="round"/><circle cx="22" cy="22" r="4" fill="none" stroke="#2E5AA8" stroke-width="1.6"/></svg>
+            </div>
+            <h3>21 提示词 + 21 复核卡</h3>
+            <p>覆盖研究启动、祖籍地、族谱释读、姓名变体、历史地名、历法换算、迁徙、查档、同名辨析与隐私。</p>
+          </article>
+          <article class="card">
+            <div class="card-ico" aria-hidden="true">
+              <svg viewBox="0 0 32 32" width="28" height="28"><circle cx="16" cy="16" r="11" fill="none" stroke="#2E5AA8" stroke-width="1.4"/><path d="M5 16 H27 M16 5 C20 10 20 22 16 27 M16 5 C12 10 12 22 16 27" fill="none" stroke="#2E5AA8" stroke-opacity="0.55" stroke-width="1.2"/><path d="M9 21 Q16 14 23 19" fill="none" stroke="#8B7D5A" stroke-width="1.6" stroke-dasharray="3 2"/></svg>
+            </div>
+            <h3>可运行的工具与校验</h3>
+            <p>JSON Schema、历法/姓名/地名辅助、复核优先 OCR、GEDCOM 7.0.18 与 5.5.1 导出校验、隐私审计。</p>
+          </article>
+          <article class="card">
+            <div class="card-ico" aria-hidden="true">
+              <svg viewBox="0 0 32 32" width="28" height="28"><rect x="4" y="6" width="24" height="18" rx="2" fill="none" stroke="#1B2A44" stroke-width="1.6"/><path d="M9 19 L13 14 L17 17 L22 11" fill="none" stroke="#2E5AA8" stroke-width="1.6"/><path d="M11 27 H21" stroke="#8B7D5A" stroke-width="1.6" stroke-linecap="round"/></svg>
+            </div>
+            <h3>Family Atlas 本地可视化</h3>
+            <p>可选只读模块，本地导入 GEDCOM 或 Vault，浏览家族树、人物、来源与时间线；默认不上传、不做地理编码。</p>
+          </article>
+          <article class="card">
+            <div class="card-ico" aria-hidden="true">
+              <svg viewBox="0 0 32 32" width="28" height="28"><path d="M16 4 L26 8 V16 C26 22 21 26 16 28 C11 26 6 22 6 16 V8 Z" fill="none" stroke="#1B2A44" stroke-width="1.6"/><path d="M11 16 L15 20 L22 12" fill="none" stroke="#8B7D5A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <h3>隐私默认从严</h3>
+            <p>在世者默认排除于可分享 GEDCOM，敏感记录强制私有，仓库自带 PII 审计与虚构标记检查。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 研究引擎 -->
+    <section id="engine" class="section section-tint">
+      <div class="wrap">
+        <div class="sec-head">
+          <div class="eyebrow">GLOBAL GENEALOGY AI RESEARCH ENGINE</div>
+          <h2>六层架构，把「找祖先」变成研究流程</h2>
+          <p>8 个模型无关角色协同，DAG 规划与有界并发执行，人工审批补丁链守护主库。</p>
+        </div>
+        <figure class="figure">
+          <img src="assets/architecture.svg" alt="uRoot 六层研究引擎架构图" width="720" height="420"/>
+          <figcaption>01 入库 → 02 编排 → 03 证据 → 04 知识库 → 05 Atlas 衔接 → 06 家族成果交付</figcaption>
+        </figure>
+        <div class="feature-list">
+          <div><b>Case 双模式</b><span>Light Mode 轻量问答；Case Mode 建完整目录树、7 张可再生审计 CSV、断点恢复。</span></div>
+          <div><b>来源独立性并查集</b><span>按 independence_group、derived_from 传递链与相同 sha256 归并，识别「看似多条实则同源」。</span></div>
+          <div><b>Proposed Patch 安全链</b><span>风险分级、证据门槛、人工审批、写前备份、写后校验失败自动回滚，merge_persons 永不自动执行。</span></div>
+          <div><b>红队独立反证</b><span>精确 9 字段反证报告，只写隔离目录不改主库；「空白不等于否定」。</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 证据 -->
+    <section id="evidence" class="section">
+      <div class="wrap">
+        <div class="sec-head">
+          <div class="eyebrow">EVIDENCE &amp; PROOF</div>
+          <h2>GPS 五级证据评级</h2>
+          <p>只对命题与关系分别评级，不给人物打总分；纯目录或转录线索封顶 Possible。</p>
+        </div>
+        <figure class="figure">
+          <img src="assets/gps-ladder.svg" alt="GPS 五级证据评级阶梯" width="640" height="300"/>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 快速开始 -->
+    <section id="start" class="section section-tint">
+      <div class="wrap">
+        <div class="sec-head">
+          <div class="eyebrow">QUICK START</div>
+          <h2>三步开始，先定边界</h2>
+          <p>最低 Python 3.10；仅需 PyYAML、pytest、Pillow（农历精确换算可选 lunardate）。</p>
+        </div>
+        <div class="start-grid">
+          <div class="code-card">
+            <div class="code-head"><span>bash</span><span>初始化自己的研究库</span></div>
+            <pre><code>git clone https://github.com/zhubao315/uRoot.git
+cd uRoot
+pip install -r requirements.txt
+
+# 复制模板到私有目录，不要直接写模板
+cp -r vault-template ~/Documents/my-roots
+
+# 校验你的库
+scripts/validate-vault ~/Documents/my-roots</code></pre>
+          </div>
+          <div class="start-notes">
+            <div class="note"><span class="note-num">01</span><div><b>先读 START_HERE.md</b><p>按第一周清单填写研究策略、隐私边界与开放问题。</p></div></div>
+            <div class="note"><span class="note-num">02</span><div><b>再添加第一位祖先</b><p>不要先建一棵看起来很完整的树，再去找来源。</p></div></div>
+            <div class="note"><span class="note-num">03</span><div><b>用 AI 时对照复核卡</b><p>把输出当草稿，逐项核对原始来源后才写入主库。</p></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 诚实边界 -->
+    <section id="limits" class="section">
+      <div class="wrap">
+        <div class="sec-head">
+          <div class="eyebrow">HONEST LIMITS</div>
+          <h2>诚实的边界，是可靠的开始</h2>
+        </div>
+        <div class="limits">
+          <div class="limit"><b>不能保证找到祖先</b><span>不替代档案机构、法律或专业历史研究；任何提示词输出都须人工核对原始来源。</span></div>
+          <div class="limit"><b>纯虚构示例</b><span>examples/ 与 fixtures/ 中的人物、宗族、档案号、机构、事件与日期均为纯虚构，不对应任何真实个人。</span></div>
+          <div class="limit"><b>指南为桌面核对</b><span>21 篇新增档案指南为 desk_checked、last_verified 为空，未逐馆实测在线检索、预约、收费与复制许可。</span></div>
+          <div class="limit"><b>模拟与盲评如实标注</b><span>本地多角色执行为确定性规则模拟（local_deterministic_simulation）；外部盲评未执行，仅产出未执行材料包。</span></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 页脚 -->
+  <footer class="footer">
+    <div class="wrap footer-in">
+      <div>
+        <div class="footer-brand">uRoot · 全球寻根</div>
+        <p>探索家族根源，发现历史脉络，连接世界记忆。</p>
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/zhubao315/uRoot" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://github.com/zhubao315/uRoot/blob/main/START_HERE.md" target="_blank" rel="noopener">快速上手</a>
+        <a href="https://github.com/zhubao315/uRoot/blob/main/CHANGELOG.md" target="_blank" rel="noopener">更新日志</a>
+        <a href="https://github.com/zhubao315/uRoot/blob/main/LICENSE" target="_blank" rel="noopener">MIT 许可</a>
+      </div>
+    </div>
+    <div class="wrap footer-bottom">
+      <span>uRoot 0.0.1 · 本页配图为纯虚构合成矢量插画，不含任何真实个人资料</span>
+      <span>MIT License</span>
+    </div>
+  </footer>
+</body>
+</html>
