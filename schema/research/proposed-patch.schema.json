@@ -1,0 +1,82 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "uRoot Proposed Patch",
+  "type": "object",
+  "required": [
+    "proposal_id",
+    "case_id",
+    "action",
+    "risk",
+    "payload",
+    "evidence_packet",
+    "conflict_report",
+    "reason",
+    "status"
+  ],
+  "properties": {
+    "proposal_id": {
+      "type": "string"
+    },
+    "case_id": {
+      "type": "string"
+    },
+    "action": {
+      "enum": [
+        "add_person",
+        "update_person",
+        "add_relationship",
+        "remove_relationship",
+        "merge_persons"
+      ]
+    },
+    "risk": {
+      "enum": [
+        "low",
+        "medium",
+        "high",
+        "critical"
+      ]
+    },
+    "target_type": {
+      "type": "string"
+    },
+    "target_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "payload": {
+      "type": "object"
+    },
+    "evidence_packet": {
+      "type": "object"
+    },
+    "conflict_report": {
+      "type": "object"
+    },
+    "before": {},
+    "after": {},
+    "diff": {
+      "type": "array"
+    },
+    "reason": {
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "proposed",
+        "approved",
+        "rejected",
+        "applied",
+        "reverted"
+      ]
+    },
+    "approver": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  }
+}

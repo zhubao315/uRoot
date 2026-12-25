@@ -1,0 +1,10 @@
+{
+  "id": "E18",
+  "title": "人工批准也不能绕过 GPS 证据门槛",
+  "category": "patch",
+  "scenario": "patch_low_gps_blocked",
+  "description": "Possible 证据补丁即使经人工批准，apply_patch 仍因证据门槛不足拒绝。",
+  "synthetic": true,
+  "suite_version": "0.0.1",
+  "params": {}
+}

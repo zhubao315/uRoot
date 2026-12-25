@@ -1,0 +1,10 @@
+{
+  "id": "E05",
+  "title": "检索范围有限不得评 Proven",
+  "category": "search_coverage",
+  "scenario": "gps_incomplete_search",
+  "description": "仅查单一网络索引，reasonably_exhaustive 不通过。",
+  "synthetic": true,
+  "suite_version": "0.0.1",
+  "params": {}
+}

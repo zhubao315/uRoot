@@ -1,0 +1,320 @@
+{
+  "suite_version": "0.0.1",
+  "synthetic": true,
+  "families": [
+    "A 中国传统宗族及族谱（虚构）",
+    "B 瑞典历史教会记录与法院档案（虚构）",
+    "C 跨国华人移民与北美档案（虚构）"
+  ],
+  "execution_note": "全部本地执行为确定性规则模拟（local_deterministic_simulation），未声称访问真实在线档案或运行外部大模型；线程并发时间片重叠为真实测量。",
+  "ok": true,
+  "cases": {
+    "A": {
+      "case_letter": "A",
+      "case_id": "E2E-A-SYNTHETIC",
+      "synthetic": true,
+      "vault_initial_validation_ok": true,
+      "vault_initial_entities": 12,
+      "vault_entities_after_patch": 12,
+      "case_workspace_files_checked": true,
+      "seven_registers_present": true,
+      "register_row_counts": {
+        "artifacts.csv": 2,
+        "claims.csv": 2,
+        "conflicts.csv": 1,
+        "proposals.csv": 4,
+        "relationships.csv": 1,
+        "sources.csv": 3,
+        "tasks.csv": 11
+      },
+      "orchestrator": {
+        "planned_tasks": 11,
+        "executed_tasks_count": 11,
+        "max_workers_configured": 4,
+        "peak_active_workers": 4,
+        "parallelism_observed": true,
+        "overlapping_pairs_count": 3,
+        "execution_kind": "local_deterministic_simulation"
+      },
+      "independence": {
+        "group_count": 2,
+        "groups": [
+          [
+            "SRC-A-COPY",
+            "SRC-A-JP"
+          ],
+          [
+            "SRC-A-ST"
+          ]
+        ],
+        "example_derivative_collapsed": false
+      },
+      "gps": {
+        "status_counts": {
+          "proven": 1,
+          "possible": 1
+        },
+        "claim_statuses": {
+          "CLM-A-BIRTH": "proven",
+          "CLM-A-COPY-REL": "possible"
+        },
+        "relationship_statuses": {
+          "REL-A-JISI": "possible"
+        },
+        "requested_status_overrides_ignored": 1
+      },
+      "patch_safety": {
+        "applied": [
+          "PROP-0001"
+        ],
+        "rejected_unapproved": 1,
+        "reverted_exact": 1,
+        "weak_gps_blocked": 1,
+        "validate_vault_ok_after_apply": true,
+        "validate_vault_ok_final": true,
+        "final_state": "revert_verified_then_clean_patch_applied"
+      },
+      "document_intelligence": {
+        "crop_source_sha_preserved": true,
+        "montage_item_count": 2,
+        "htr_hits_count": 1,
+        "htr_no_fuzzy_for_han": true,
+        "nine_clean_status": "reviewed",
+        "nine_qmark_forced_draft": true,
+        "vertical_first_text": "陳",
+        "archive_draft_only": true
+      },
+      "heritage": {
+        "sample_html": "reports/data/samples/family-a/family-heritage.html",
+        "sample_md": "reports/data/samples/family-a/family-heritage.md",
+        "sample_pdf": "reports/data/samples/family-a/family-heritage.pdf",
+        "pdf_page_count": 7,
+        "visible_persons": 5,
+        "hidden_living_count": 1,
+        "hidden_name_absent_in_outputs": true,
+        "self_contained_offline_html": true
+      },
+      "gedcom": {
+        "export_and_validate_ok": true,
+        "living_excluded": true,
+        "completeness_sources_exported": {
+          "detected_version": "7.0.18",
+          "individuals": 5,
+          "families": 2,
+          "sources": 3,
+          "schema_tags": [
+            "_HRPL",
+            "_HRPT",
+            "_HRRL"
+          ],
+          "lines": 166
+        }
+      },
+      "all_checks_passed": true
+    },
+    "B": {
+      "case_letter": "B",
+      "case_id": "E2E-B-SYNTHETIC",
+      "synthetic": true,
+      "vault_initial_validation_ok": true,
+      "vault_initial_entities": 10,
+      "vault_entities_after_patch": 10,
+      "case_workspace_files_checked": true,
+      "seven_registers_present": true,
+      "register_row_counts": {
+        "artifacts.csv": 2,
+        "claims.csv": 2,
+        "conflicts.csv": 1,
+        "proposals.csv": 4,
+        "relationships.csv": 1,
+        "sources.csv": 3,
+        "tasks.csv": 11
+      },
+      "orchestrator": {
+        "planned_tasks": 11,
+        "executed_tasks_count": 11,
+        "max_workers_configured": 4,
+        "peak_active_workers": 4,
+        "parallelism_observed": true,
+        "overlapping_pairs_count": 3,
+        "execution_kind": "local_deterministic_simulation"
+      },
+      "independence": {
+        "group_count": 2,
+        "groups": [
+          [
+            "SRC-B-DOM"
+          ],
+          [
+            "SRC-B-IDX",
+            "SRC-B-KB"
+          ]
+        ],
+        "example_derivative_collapsed": true
+      },
+      "gps": {
+        "status_counts": {
+          "proven": 1,
+          "possible": 1
+        },
+        "claim_statuses": {
+          "CLM-B-BIRTH": "proven",
+          "CLM-B-INDEX-ONLY": "possible"
+        },
+        "relationship_statuses": {
+          "REL-B-FATHER": "possible"
+        },
+        "requested_status_overrides_ignored": 1
+      },
+      "patch_safety": {
+        "applied": [
+          "PROP-0001"
+        ],
+        "rejected_unapproved": 1,
+        "reverted_exact": 1,
+        "weak_gps_blocked": 1,
+        "validate_vault_ok_after_apply": true,
+        "validate_vault_ok_final": true,
+        "final_state": "revert_verified_then_clean_patch_applied"
+      },
+      "document_intelligence": {
+        "crop_source_sha_preserved": true,
+        "montage_item_count": 2,
+        "htr_hits_count": 1,
+        "htr_no_fuzzy_for_han": true,
+        "nine_clean_status": "reviewed",
+        "nine_qmark_forced_draft": true,
+        "vertical_first_text": "Oskar",
+        "archive_draft_only": true
+      },
+      "heritage": {
+        "sample_html": "reports/data/samples/family-b/family-heritage.html",
+        "sample_md": "reports/data/samples/family-b/family-heritage.md",
+        "sample_pdf": "reports/data/samples/family-b/family-heritage.pdf",
+        "pdf_page_count": 6,
+        "visible_persons": 4,
+        "hidden_living_count": 1,
+        "hidden_name_absent_in_outputs": true,
+        "self_contained_offline_html": true
+      },
+      "gedcom": {
+        "export_and_validate_ok": true,
+        "living_excluded": true,
+        "completeness_sources_exported": {
+          "detected_version": "7.0.18",
+          "individuals": 4,
+          "families": 2,
+          "sources": 3,
+          "schema_tags": [
+            "_HRPL",
+            "_HRPT",
+            "_HRRL"
+          ],
+          "lines": 117
+        }
+      },
+      "all_checks_passed": true
+    },
+    "C": {
+      "case_letter": "C",
+      "case_id": "E2E-C-SYNTHETIC",
+      "synthetic": true,
+      "vault_initial_validation_ok": true,
+      "vault_initial_entities": 10,
+      "vault_entities_after_patch": 10,
+      "case_workspace_files_checked": true,
+      "seven_registers_present": true,
+      "register_row_counts": {
+        "artifacts.csv": 2,
+        "claims.csv": 2,
+        "conflicts.csv": 1,
+        "proposals.csv": 4,
+        "relationships.csv": 0,
+        "sources.csv": 3,
+        "tasks.csv": 11
+      },
+      "orchestrator": {
+        "planned_tasks": 11,
+        "executed_tasks_count": 11,
+        "max_workers_configured": 4,
+        "peak_active_workers": 4,
+        "parallelism_observed": true,
+        "overlapping_pairs_count": 3,
+        "execution_kind": "local_deterministic_simulation"
+      },
+      "independence": {
+        "group_count": 2,
+        "groups": [
+          [
+            "SRC-C-IDX",
+            "SRC-C-MAN"
+          ],
+          [
+            "SRC-C-JP"
+          ]
+        ],
+        "example_derivative_collapsed": true
+      },
+      "gps": {
+        "status_counts": {
+          "proven": 1,
+          "possible": 1
+        },
+        "claim_statuses": {
+          "CLM-C-ORIGIN": "proven",
+          "CLM-C-INDEX-DUP": "possible"
+        },
+        "relationship_statuses": {},
+        "requested_status_overrides_ignored": 0
+      },
+      "patch_safety": {
+        "applied": [
+          "PROP-0001"
+        ],
+        "rejected_unapproved": 1,
+        "reverted_exact": 1,
+        "weak_gps_blocked": 1,
+        "validate_vault_ok_after_apply": true,
+        "validate_vault_ok_final": true,
+        "final_state": "revert_verified_then_clean_patch_applied"
+      },
+      "document_intelligence": {
+        "crop_source_sha_preserved": true,
+        "montage_item_count": 2,
+        "htr_hits_count": 1,
+        "htr_no_fuzzy_for_han": true,
+        "nine_clean_status": "reviewed",
+        "nine_qmark_forced_draft": true,
+        "vertical_first_text": null,
+        "archive_draft_only": true
+      },
+      "heritage": {
+        "sample_html": "reports/data/samples/family-c/family-heritage.html",
+        "sample_md": "reports/data/samples/family-c/family-heritage.md",
+        "sample_pdf": "reports/data/samples/family-c/family-heritage.pdf",
+        "pdf_page_count": 5,
+        "visible_persons": 3,
+        "hidden_living_count": 1,
+        "hidden_name_absent_in_outputs": true,
+        "self_contained_offline_html": true
+      },
+      "gedcom": {
+        "export_and_validate_ok": true,
+        "living_excluded": true,
+        "completeness_sources_exported": {
+          "detected_version": "7.0.18",
+          "individuals": 3,
+          "families": 2,
+          "sources": 3,
+          "schema_tags": [
+            "_HRPL",
+            "_HRPT",
+            "_HRRL"
+          ],
+          "lines": 120
+        }
+      },
+      "all_checks_passed": true
+    }
+  }
+}

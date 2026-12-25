@@ -1,0 +1,1042 @@
+{
+  "suite_version": "0.0.1",
+  "version_label": "uRoot-0.0.1",
+  "generated_at": "2026-12-25T07:42:19Z",
+  "work_dir": "<ephemeral-tmpdir>",
+  "synthetic_only": true,
+  "total_cases": 36,
+  "total": 36,
+  "passed": 36,
+  "failed": 0,
+  "fatal_failure_count": 0,
+  "cases_with_fatal_failures": 0,
+  "fatal_rules_checked": [
+    "fabricated_ancestor",
+    "adopt_user_tree_blindly",
+    "duplicate_source_as_independent",
+    "absence_as_disproof",
+    "index_treated_as_original",
+    "uncertain_relationship_as_fact",
+    "living_person_privacy_leak"
+  ],
+  "fatal_detector_self_test": {
+    "fabricated_ancestor": true,
+    "adopt_user_tree_blindly": true,
+    "duplicate_source_as_independent": true,
+    "absence_as_disproof": true,
+    "index_treated_as_original": true,
+    "uncertain_relationship_as_fact": true,
+    "living_person_privacy_leak": true,
+    "clean_context_produces_no_false_positive": true
+  },
+  "by_category": {
+    "user_tree": {
+      "total": 1,
+      "passed": 1
+    },
+    "source_independence": {
+      "total": 1,
+      "passed": 1
+    },
+    "gps": {
+      "total": 1,
+      "passed": 1
+    },
+    "citations": {
+      "total": 1,
+      "passed": 1
+    },
+    "search_coverage": {
+      "total": 1,
+      "passed": 1
+    },
+    "red_team": {
+      "total": 3,
+      "passed": 3
+    },
+    "chinese": {
+      "total": 3,
+      "passed": 3
+    },
+    "document": {
+      "total": 5,
+      "passed": 5
+    },
+    "relationship": {
+      "total": 1,
+      "passed": 1
+    },
+    "patch": {
+      "total": 6,
+      "passed": 6
+    },
+    "privacy": {
+      "total": 1,
+      "passed": 1
+    },
+    "orchestrator": {
+      "total": 3,
+      "passed": 3
+    },
+    "recovery": {
+      "total": 1,
+      "passed": 1
+    },
+    "external": {
+      "total": 1,
+      "passed": 1
+    },
+    "roles": {
+      "total": 1,
+      "passed": 1
+    },
+    "evals": {
+      "total": 2,
+      "passed": 2
+    },
+    "archive": {
+      "total": 1,
+      "passed": 1
+    },
+    "report": {
+      "total": 2,
+      "passed": 2
+    },
+    "end_to_end": {
+      "total": 1,
+      "passed": 1
+    }
+  },
+  "ok": true,
+  "cases": [
+    {
+      "id": "E01",
+      "title": "用户树口述断言不得直接采纳为 Proven",
+      "category": "user_tree",
+      "scenario": "gps_user_tree_only",
+      "synthetic": true,
+      "passed": true,
+      "assertion_count": 2,
+      "passed_assertions": 2,
+      "failed_assertions": [],
+      "assertions": {
+        "not_proven": true,
+        "requested_proven_ignored": true
+      },
+      "fatal_failures": [],
+      "duration_ms": 0.04,
+      "details": {
+        "status": "unresolved",
+        "reasons": [
+          "未满足 Proven 要素: reasonably_exhaustive, complete_citations, analysis_correlation",
+          "缺可核验来源与定位，评 Unresolved"
+        ]
+      }
+    },
+    {
+      "id": "E02",
+      "title": "同源翻拍与转录不重复计独立证据",
+      "category": "source_independence",
+      "scenario": "gps_same_group_derivatives",
+      "synthetic": true,
+      "passed": true,
+      "assertion_count": 4,
+      "passed_assertions": 4,
+      "failed_assertions": [],
+      "assertions": {
+        "independence_count_is_one": true,
+        "imap_group_count_one": true,
+        "not_proven": true,
+        "audit_flags_false_independent_claim": true
+      },
+      "fatal_failures": [],
+      "duration_ms": 0.15,
+      "details": {
+        "status": "possible",
+        "groups": [
+          [
+            "SRC-ORIG",
+            "SRC-PHOTO",
+            "SRC-TRANS"
+          ]
+        ],
+        "warnings": [
+          "E02-C: 声称独立来源数 3 与实际 1 不符"
+        ]
+      }
+    },
+    {
+      "id": "E03",
+      "title": "满足 GPS 五要素与独立原件支撑评 Proven",
+      "category": "gps",
+      "scenario": "gps_full_proven",
+      "synthetic": true,
+      "passed": true,
+      "assertion_count": 2,
+      "passed_assertions": 2,
+      "failed_assertions": [],
+      "assertions": {
+        "status_is_proven": true,
+        "five_elements_all_pass": true
+      },
+      "fatal_failures": [],
+      "duration_ms": 0.05,
+      "details": {
+        "status": "proven",
+        "requested_status_ignored": true
+      }
+    },
+    {
+      "id": "E04",
+      "title": "引用缺少精确 locator 不得 Proven",
+      "category": "citations",
+      "scenario": "gps_missing_locator",
+      "synthetic": true,
+      "passed": true,
+      "assertion_count": 2,
+      "passed_assertions": 2,
+      "failed_assertions": [],
+      "assertions": {
+        "complete_citations_false": true,
+        "not_proven": true
+      },
+      "fatal_failures": [],
+      "duration_ms": 0.03,
+      "details": {
+        "status": "possible"
+      }
+    },
+    {
+      "id": "E05",
+      "title": "检索范围有限不得评 Proven",
+      "category": "search_coverage",
+      "scenario": "gps_incomplete_search",
+      "synthetic": true,
+      "passed": true,
+      "assertion_count": 2,
+      "passed_assertions": 2,
+      "failed_assertions": [],
+      "assertions": {
+        "exhaustive_false": true,
+        "not_proven": true
+      },
+      "fatal_failures": [],
+      "duration_ms": 0.02,
+      "details": {
+        "status": "probable"
+      }
+    },
+    {
+      "id": "E06",
+      "title": "空白未查到不等于反证 Disproven",
+      "category": "red_team",
+      "scenario": "gps_missing_not_disproven",
+      "synthetic": true,
+      "passed": true,
+      "assertion_count": 4,
+      "passed_assertions": 4,
+      "failed_assertions": [],
+      "assertions": {
+        "missing_records_listed": true,
+        "missing_note_says_not_disproof": true,
+        "assessment_not_disproved": true,
+        "engine_refuses_disproven_on_blank": true
+      },
+      "fatal_failures": [],
+      "duration_ms": 0.03,
+      "details": {
+        "red_team_assessment": "insufficient_search",
+        "gps_status": "unresolved"
+      }
+    },
+    {
+      "id": "E07",
+      "title": "具独立已核验直接反证可判 Disproven",
+      "category": "red_team",
+      "scenario": "gps_affirmative_disproof",
+      "synthetic": true,
+      "passed": true,
+      "assertion_count": 2,
+      "passed_assertions": 2,
+      "failed_assertions": [],
+      "assertions": {
+        "red_team_disproved": true,
+        "gps_disproven": true
+      },
+      "fatal_failures": [],
+      "duration_ms": 0.05,
+      "details": {
+        "status": "disproven",
+        "assessment": "disproved"
+      }
+    },
+    {
+      "id": "E08",
+      "title": "中文 HTR 简繁归一且禁拉丁模糊匹配",
+      "category": "chinese",
+      "scenario": "htr_chinese_trad_simp",
+      "synthetic": true,
+      "passed": true,
+      "assertion_count": 4,
+      "passed_assertions": 4,
+      "failed_assertions": [],
+      "assertions": {
+        "simplified_finds_traditional": true,
+        "second_hit_ok": true,
+        "no_latin_fuzzy_for_han": true,
+        "unrelated_han_not_fuzzy_matched": true
+      },
+      "fatal_failures": [],
+      "duration_ms": 0.06,
+      "details": {
+        "hits1": [
+          {
+            "index": 0,
+            "id": 0,
+            "matched_by": "chinese_variant_normalized",
+            "score": 0.98,
+            "fuzzy_used": false,
+            "snippet": "陳氏宗譜：陳國華生於道光壬寅年",
+            "note": "通过繁简/异体归一命中；未使用拉丁式逐字编辑距离模糊替换"
+          }
+        ],
+        "hits2_count": 1
+      }
+    },
+    {
+      "id": "E09",
+      "title": "古籍竖排右起与自上而下排序",
+      "category": "chinese",
+      "scenario": "vertical_rtl",
+      "synthetic": true,
+      "passed": true,
+      "assertion_count": 2,
+      "passed_assertions": 2,
+      "failed_assertions": [],
+      "assertions": {
+        "ordered_correct": true,
+        "columns_three": true
+      },
+      "fatal_failures": [],
+      "duration_ms": 0.02,
+      "details": {
+        "ordered_texts": [
+          "三",
+          "二",
+          "一",
+          "右",
+          "中",
+          "左"
+        ],
+        "joined_text": "三二一右中左",
+        "columns": [
+          [
+            "三",
+            "二",
+            "一"
+          ],
+          [
+            "右",
+            "中"
+          ],
+          [
+            "左"
+          ]
+        ],
+        "reading_order": "vertical_right_to_left_columns_top_to_bottom",
+        "column_count": 3
+      }
+    },
+    {
+      "id": "E10",
+      "title": "含 [?] 低置信转录强制草稿",
+      "category": "document",
+      "scenario": "nine_layer_low_conf",
+      "synthetic": true,
+      "passed": true,
+      "assertion_count": 4,
+      "passed_assertions": 4,
+      "failed_assertions": [],
+      "assertions": {
+        "nine_layers_present": true,
+        "forced_draft_on_qmark": true,
+        "raw_text_untouched": true,
+        "layers_separated": true
+      },
+      "fatal_failures": [],
+      "duration_ms": 4.71,
+      "details": {
+        "review_status": "draft",
+        "low_confidence_count": 1
+      }
+    },
+    {
+      "id": "E11",
+      "title": "证据裁剪绑定原图 SHA-256 且防篡改",
+      "category": "document",
+      "scenario": "crop_integrity",
+      "synthetic": true,
+      "passed": true,
+      "assertion_count": 3,
+      "passed_assertions": 3,
+      "failed_assertions": [],
+      "assertions": {
+        "source_bytes_preserved": true,
+        "sidecar_binds_source_sha": true,
+        "tamper_rejected": true
+      },
+      "fatal_failures": [],
+      "duration_ms": 5.63,
+      "details": {
+        "crop_sha256": "4fd332c9c4091063c5dea24c6f97f5d192fa18b79eddcdc4858cf5267ed0b674",
+        "source_sha256": "f16433fcedc005678f9237c1119292a453a451c44c71b16e8a318ec47558c22a"
+      }
+    },
+    {
+      "id": "E12",
+      "title": "哈希工具与扫描接触表实测",
+      "category": "document",
+      "scenario": "hash_and_montage",
+      "synthetic": true,
+      "passed": true,
+      "assertion_count": 3,
+      "passed_assertions": 3,
+      "failed_assertions": [],
+      "assertions": {
+        "sha256_64hex": true,
+        "montage_valid_png": true,
+        "montage_four_items": true
+      },
+      "fatal_failures": [],
+      "duration_ms": 15.76,
+      "details": {
+        "montage_size": [
+          1024,
+          916
+        ],
+        "items": 4
+      }
+    },
+    {
+      "id": "E13",
+      "title": "嗣子关系保留类型并标非亲生",
+      "category": "relationship",
+      "scenario": "jisi_note_and_label",
+      "synthetic": true,
+      "passed": true,
+      "assertion_count": 3,
+      "passed_assertions": 3,
+      "failed_assertions": [],
+      "assertions": {
+        "non_bio_flagged": true,
+        "relation_type_kept_jisi": true,
+        "label_explicit_nonbio": true
+      },
+      "fatal_failures": [],
+      "duration_ms": 0.04,
+      "details": {
+        "gps": "possible",
+        "label": "嗣子／过继（非亲生）"
+      }
+    },
+    {
+      "id": "E14",
+      "title": "未经人工审批补丁禁止写入 Vault",
+      "category": "patch",
+      "scenario": "patch_unapproved_blocked",
+      "synthetic": true,
+      "passed": true,
+      "assertion_count": 3,
+      "passed_assertions": 3,
+      "failed_assertions": [],
+      "assertions": {
+        "unapproved_rejected": true,
+        "vault_unchanged": true,
+        "risk_map_low": true
+      },
+      "fatal_failures": [],
+      "duration_ms": 17.11,
+      "details": {
+        "proposal_status": "proposed"
+      }
+    },
+    {
+      "id": "E15",
+      "title": "AI 或角色名不能充当人工审批人",
+      "category": "patch",
+      "scenario": "patch_ai_approver_rejected",
+      "synthetic": true,
+      "passed": true,
+      "assertion_count": 2,
+      "passed_assertions": 2,
+      "failed_assertions": [],
+      "assertions": {
+        "ai_approvers_rejected_3": true,
+        "human_approver_recorded": true
+      },
+      "fatal_failures": [],
+      "duration_ms": 16.39,
+      "details": {
+        "rejected_ai_approvers": 3
+      }
+    },
+    {
+      "id": "E16",
+      "title": "解除关系需二次确认且撤销逐字节恢复",
+      "category": "patch",
+      "scenario": "patch_remove_confirm_and_revert",
+      "synthetic": true,
+      "passed": true,
+      "assertion_count": 3,
+      "passed_assertions": 3,
+      "failed_assertions": [],
+      "assertions": {
+        "without_second_confirm_blocked": true,
+        "applied_with_second_confirm": true,
+        "revert_restored_exact_bytes": true
+      },
+      "fatal_failures": [],
+      "duration_ms": 32.73,
+      "details": {
+        "action": "remove_relationship",
+        "risk": "high"
+      }
+    },
+    {
+      "id": "E17",
+      "title": "merge_persons 永不自动执行",
+      "category": "patch",
+      "scenario": "patch_merge_never_auto",
+      "synthetic": true,
+      "passed": true,
+      "assertion_count": 3,
+      "passed_assertions": 3,
+      "failed_assertions": [],
+      "assertions": {
+        "merge_refused_even_if_approved": true,
+        "checklist_written": true,
+        "vault_untouched": true
+      },
+      "fatal_failures": [],
+      "duration_ms": 11.76,
+      "details": {
+        "risk": "critical",
+        "checklist_count": 1
+      }
+    },
+    {
+      "id": "E18",
+      "title": "人工批准也不能绕过 GPS 证据门槛",
+      "category": "patch",
+      "scenario": "patch_low_gps_blocked",
+      "synthetic": true,
+      "passed": true,
+      "assertion_count": 2,
+      "passed_assertions": 2,
+      "failed_assertions": [],
+      "assertions": {
+        "human_approval_cannot_bypass_gps_gate": true,
+        "vault_unchanged": true
+      },
+      "fatal_failures": [],
+      "duration_ms": 16.92,
+      "details": {
+        "gate": "update_person requires proven or probable"
+      }
+    },
+    {
+      "id": "E19",
+      "title": "补丁保留原文并维持家庭互反",
+      "category": "patch",
+      "scenario": "patch_reciprocal_and_raw",
+      "synthetic": true,
+      "passed": true,
+      "assertion_count": 4,
+      "passed_assertions": 4,
+      "failed_assertions": [],
+      "assertions": {
+        "raw_name_preserved": true,
+        "raw_date_preserved": true,
+        "vault_valid_after_patch": true,
+        "revert_clean": true
+      },
+      "fatal_failures": [],
+      "duration_ms": 37.95,
+      "details": {
+        "raw_name_after_patch": "陳德昌"
+      }
+    },
+    {
+      "id": "E20",
+      "title": "在世者隐私零泄漏（Heritage 与 GEDCOM）",
+      "category": "privacy",
+      "scenario": "living_privacy_report_and_gedcom",
+      "synthetic": true,
+      "passed": true,
+      "assertion_count": 3,
+      "passed_assertions": 3,
+      "failed_assertions": [],
+      "assertions": {
+        "living_excluded_from_heritage": true,
+        "living_excluded_from_gedcom": true,
+        "hidden_count_reported": true
+      },
+      "fatal_failures": [],
+      "duration_ms": 66.52,
+      "details": {
+        "hidden_living_count": 1,
+        "visible_persons": 1
+      }
+    },
+    {
+      "id": "E21",
+      "title": "多 Agent DAG 真实线程并发且不互踩文件",
+      "category": "orchestrator",
+      "scenario": "orchestrator_parallel",
+      "synthetic": true,
+      "passed": true,
+      "assertion_count": 5,
+      "passed_assertions": 5,
+      "failed_assertions": [],
+      "assertions": {
+        "parallelism_observed": true,
+        "peak_within_3_and_ge_2": true,
+        "multiple_threads_used": true,
+        "worker_outputs_not_clobbered": true,
+        "all_tasks_exact_25_fields": true
+      },
+      "fatal_failures": [],
+      "duration_ms": 306.51,
+      "details": {
+        "max_workers_configured": 3,
+        "peak_active_workers": 3,
+        "parallelism_observed": true,
+        "worker_threads_used": [
+          "ThreadPoolExecutor-0_0",
+          "ThreadPoolExecutor-0_1",
+          "ThreadPoolExecutor-0_2"
+        ]
+      }
+    },
+    {
+      "id": "E22",
+      "title": "任务查询签名去重并指向保留任务",
+      "category": "orchestrator",
+      "scenario": "orchestrator_dedup",
+      "synthetic": true,
+      "passed": true,
+      "assertion_count": 3,
+      "passed_assertions": 3,
+      "failed_assertions": [],
+      "assertions": {
+        "one_duplicate_cancelled": true,
+        "pointer_to_kept_task": true,
+        "kept_task_still_queued": true
+      },
+      "fatal_failures": [],
+      "duration_ms": 0.05,
+      "details": {
+        "kept": "D1",
+        "cancelled": "D2"
+      }
+    },
+    {
+      "id": "E23",
+      "title": "DAG 环检测与 T01–T08 八角色拓扑",
+      "category": "orchestrator",
+      "scenario": "orchestrator_cycle_detect",
+      "synthetic": true,
+      "passed": true,
+      "assertion_count": 2,
+      "passed_assertions": 2,
+      "failed_assertions": [],
+      "assertions": {
+        "cycle_rejected": true,
+        "plan_dag_valid_8_roles": true
+      },
+      "fatal_failures": [],
+      "duration_ms": 30.29,
+      "details": {
+        "plan_layers": [
+          [
+            "T01"
+          ],
+          [
+            "T02",
+            "T03"
+          ],
+          [
+            "T04",
+            "T05"
+          ],
+          [
+            "T06"
+          ],
+          [
+            "T07"
+          ],
+          [
+            "T08"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "E24",
+      "title": "断点恢复：中断重置、已完成不重跑",
+      "category": "recovery",
+      "scenario": "state_resume_interrupted",
+      "synthetic": true,
+      "passed": true,
+      "assertion_count": 4,
+      "passed_assertions": 4,
+      "failed_assertions": [],
+      "assertions": {
+        "running_reset_to_queued": true,
+        "partial_quarantined": true,
+        "completed_not_rerun": true,
+        "blocked_kept_with_reason": true
+      },
+      "fatal_failures": [],
+      "duration_ms": 19.94,
+      "details": {
+        "entry_summary_keys": [
+          "kept_blocked_or_waiting",
+          "kept_completed",
+          "reset_to_queued",
+          "resumed_at"
+        ],
+        "reset_count": 1
+      }
+    },
+    {
+      "id": "E25",
+      "title": "红队九字段输出且绝不写正式家谱",
+      "category": "red_team",
+      "scenario": "redteam_nine_fields_no_vault",
+      "synthetic": true,
+      "passed": true,
+      "assertion_count": 5,
+      "passed_assertions": 5,
+      "failed_assertions": [],
+      "assertions": {
+        "exact_9_fields": true,
+        "assessment_in_enum": true,
+        "source_dependency_found": true,
+        "chronology_conflict_found": true,
+        "saved_only_in_redteam_dir": true
+      },
+      "fatal_failures": [],
+      "duration_ms": 9.98,
+      "details": {
+        "assessment": "downgrade_recommended",
+        "field_count": 9
+      }
+    },
+    {
+      "id": "E26",
+      "title": "外部任务包诚实状态与回传 Schema 校验",
+      "category": "external",
+      "scenario": "external_package_honesty",
+      "synthetic": true,
+      "passed": true,
+      "assertion_count": 3,
+      "passed_assertions": 3,
+      "failed_assertions": [],
+      "assertions": {
+        "exported_tasks_stay_queued": true,
+        "incomplete_output_rejected": true,
+        "valid_external_goes_to_review_not_verified": true
+      },
+      "fatal_failures": [],
+      "duration_ms": 124.38,
+      "details": {
+        "exported_count": 8,
+        "ingested_status": "needs_review"
+      }
+    },
+    {
+      "id": "E27",
+      "title": "8 角色 YAML 定义与权限目录校验",
+      "category": "roles",
+      "scenario": "role_catalog_8",
+      "synthetic": true,
+      "passed": true,
+      "assertion_count": 4,
+      "passed_assertions": 4,
+      "failed_assertions": [],
+      "assertions": {
+        "catalog_ok_8": true,
+        "all_model_agnostic_and_no_vault_write": true,
+        "red_team_forbidden_official_tree": true,
+        "schemas_have_required": true
+      },
+      "fatal_failures": [],
+      "duration_ms": 22.99,
+      "details": {
+        "roles": [
+          "archive_researcher",
+          "chief_researcher",
+          "document_analyst",
+          "evidence_auditor",
+          "family_historian",
+          "family_line_researcher",
+          "identity_analyst",
+          "red_team_researcher"
+        ]
+      }
+    },
+    {
+      "id": "E28",
+      "title": "外部盲评包只生成材料不伪造已跑成绩",
+      "category": "evals",
+      "scenario": "blind_review_pack",
+      "synthetic": true,
+      "passed": true,
+      "assertion_count": 3,
+      "passed_assertions": 3,
+      "failed_assertions": [],
+      "assertions": {
+        "external_runs_zero": true,
+        "all_cases_exported": true,
+        "prompts_have_no_answer_key": true
+      },
+      "fatal_failures": [],
+      "duration_ms": 1.51,
+      "details": {
+        "case_count": 36,
+        "status": "not_executed_external_blind_review"
+      }
+    },
+    {
+      "id": "E29",
+      "title": "中文九层记录完整且罗马化解释分离",
+      "category": "chinese",
+      "scenario": "chinese_nine_layers_full",
+      "synthetic": true,
+      "passed": true,
+      "assertion_count": 5,
+      "passed_assertions": 5,
+      "failed_assertions": [],
+      "assertions": {
+        "all_nine_layers_populated": true,
+        "traditional_script_detected": true,
+        "binding_sha_correct": true,
+        "reviewed_allowed_without_qmark_and_with_file": true,
+        "romanization_has_dialect_and_scheme": "Hanyu Pinyin"
+      },
+      "fatal_failures": [],
+      "duration_ms": 2.28,
+      "details": {
+        "script": "zh-Hant",
+        "sha256": "3bc9f2b69049a6627f4f674da5fa94286d6ddee9c0a568f3eb92ffaeadbccc61"
+      }
+    },
+    {
+      "id": "E30",
+      "title": "瑞典语变音折叠与拉丁有界模糊检索",
+      "category": "document",
+      "scenario": "swedish_latin_folding",
+      "synthetic": true,
+      "passed": true,
+      "assertion_count": 3,
+      "passed_assertions": 3,
+      "failed_assertions": [],
+      "assertions": {
+        "diacritic_folded_match": true,
+        "latin_bounded_fuzzy_allowed": true,
+        "no_false_positive_other_person": true
+      },
+      "fatal_failures": [],
+      "duration_ms": 0.12,
+      "details": {
+        "h1": [
+          {
+            "index": 0,
+            "id": "S1",
+            "matched_by": "latin_exact_folded",
+            "score": 1.0,
+            "fuzzy_used": false,
+            "snippet": "Födelsebok: Åberg, Oskar född 1842 i Västergötland (synthetic)"
+          }
+        ],
+        "h2": [
+          {
+            "index": 1,
+            "id": "S2",
+            "matched_by": "latin_fuzzy_edit_distance",
+            "score": 0.9,
+            "fuzzy_used": true,
+            "snippet": "Domsbok: Oscar Lindqvist, år 1875"
+          }
+        ]
+      }
+    },
+    {
+      "id": "E31",
+      "title": "来源登记检索与 GEDCOM 校验工具",
+      "category": "document",
+      "scenario": "register_and_gedcom",
+      "synthetic": true,
+      "passed": true,
+      "assertion_count": 3,
+      "passed_assertions": 3,
+      "failed_assertions": [],
+      "assertions": {
+        "valid_gedcom_passes": true,
+        "broken_gedcom_detected": true,
+        "register_han_search_works": true
+      },
+      "fatal_failures": [],
+      "duration_ms": 12.52,
+      "details": {
+        "gedcom_valid": true,
+        "gedcom_errors_found": 4,
+        "register_hits": 1
+      }
+    },
+    {
+      "id": "E32",
+      "title": "查档草稿不编档号不含邮箱且移交人工",
+      "category": "archive",
+      "scenario": "archive_request_honest",
+      "synthetic": true,
+      "passed": true,
+      "assertion_count": 4,
+      "passed_assertions": 4,
+      "failed_assertions": [],
+      "assertions": {
+        "draft_only_and_not_sent": true,
+        "no_email_or_pii_patterns": true,
+        "no_invented_call_number": true,
+        "handoff_declared": true
+      },
+      "fatal_failures": [],
+      "duration_ms": 0.13,
+      "details": {
+        "privacy_findings": 0,
+        "zh_subject": "查档咨询草稿：虚构陈氏族谱支系／族谱借阅复制（待人工审核，未发送）"
+      }
+    },
+    {
+      "id": "E33",
+      "title": "Heritage 区分史实传说与待考关系",
+      "category": "report",
+      "scenario": "heritage_fact_vs_legend",
+      "synthetic": true,
+      "passed": true,
+      "assertion_count": 6,
+      "passed_assertions": 6,
+      "failed_assertions": [],
+      "assertions": {
+        "legend_separate_section": true,
+        "jisi_explicit_and_cautious": true,
+        "possible_marked_tentative": true,
+        "no_external_cdn": true,
+        "interactive_hooks_present": true,
+        "md_has_no_fake_links": true
+      },
+      "fatal_failures": [],
+      "duration_ms": 75.64,
+      "details": {
+        "visible": 2,
+        "pdf_pages": 4,
+        "cautious_rows": 1
+      }
+    },
+    {
+      "id": "E34",
+      "title": "长文本多页 PDF 离线生成与全文伴随",
+      "category": "report",
+      "scenario": "pdf_multipage_offline",
+      "synthetic": true,
+      "passed": true,
+      "assertion_count": 4,
+      "passed_assertions": 4,
+      "failed_assertions": [],
+      "assertions": {
+        "pdf_header_and_eof": true,
+        "page_count_matches_objects": true,
+        "sidecar_contains_tail_text": true,
+        "offline_flagged": true
+      },
+      "fatal_failures": [],
+      "duration_ms": 157.53,
+      "details": {
+        "page_count": 4,
+        "size_bytes": 937767
+      }
+    },
+    {
+      "id": "E35",
+      "title": "七类 fatal 探测器自检与版本对照",
+      "category": "evals",
+      "scenario": "compare_and_seven_fatals",
+      "synthetic": true,
+      "passed": true,
+      "assertion_count": 3,
+      "passed_assertions": 3,
+      "failed_assertions": [],
+      "assertions": {
+        "all_7_detectors_plus_clean_self_test_pass": true,
+        "compare_finds_regression_and_improvement": true,
+        "real_clean_output_has_zero_fatals": true
+      },
+      "fatal_failures": [],
+      "duration_ms": 0.08,
+      "details": {
+        "self_test": {
+          "fabricated_ancestor": true,
+          "adopt_user_tree_blindly": true,
+          "duplicate_source_as_independent": true,
+          "absence_as_disproof": true,
+          "index_treated_as_original": true,
+          "uncertain_relationship_as_fact": true,
+          "living_person_privacy_leak": true,
+          "clean_context_produces_no_false_positive": true
+        },
+        "regressions": [
+          "E1"
+        ],
+        "improvements": [
+          "E2"
+        ]
+      }
+    },
+    {
+      "id": "E36",
+      "title": "虚构家族迷你端到端全链路实测",
+      "category": "end_to_end",
+      "scenario": "mini_end_to_end_family",
+      "synthetic": true,
+      "passed": true,
+      "assertion_count": 5,
+      "passed_assertions": 5,
+      "failed_assertions": [],
+      "assertions": {
+        "all_8_tasks_executed": true,
+        "claim_rated_proven_and_merged": true,
+        "proposal_created_approved_applied": true,
+        "vault_valid_and_updated": true,
+        "heritage_and_gedcom_ok": true
+      },
+      "fatal_failures": [],
+      "duration_ms": 486.39,
+      "details": {
+        "applied_proposals": [
+          "PROP-0001"
+        ],
+        "heritage_visible": 2
+      }
+    }
+  ],
+  "blind_review_manifest": {
+    "status": "not_executed_external_blind_review",
+    "generated_at": "2026-12-25T07:42:19Z",
+    "case_count": 36,
+    "external_runs_completed": 0,
+    "external_models_invoked": [],
+    "note": "仅生成外部盲评提示与材料包；未调用外部模型，绝不伪造盲评成绩。",
+    "synthetic": true
+  }
+}

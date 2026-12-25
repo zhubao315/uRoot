@@ -1,0 +1,10 @@
+{
+  "id": "E13",
+  "title": "嗣子关系保留类型并标非亲生",
+  "category": "relationship",
+  "scenario": "jisi_note_and_label",
+  "description": "jisi 关系评级保留非亲生标记与标签，不转为 biological。",
+  "synthetic": true,
+  "suite_version": "0.0.1",
+  "params": {}
+}

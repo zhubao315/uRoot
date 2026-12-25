@@ -1,0 +1,10 @@
+{
+  "id": "E16",
+  "title": "解除关系需二次确认且撤销逐字节恢复",
+  "category": "patch",
+  "scenario": "patch_remove_confirm_and_revert",
+  "description": "remove_relationship 无二次确认被拒；确认后应用，revert_patch 恢复原文件字节。",
+  "synthetic": true,
+  "suite_version": "0.0.1",
+  "params": {}
+}

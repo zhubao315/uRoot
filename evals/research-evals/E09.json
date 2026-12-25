@@ -1,0 +1,10 @@
+{
+  "id": "E09",
+  "title": "古籍竖排右起与自上而下排序",
+  "category": "chinese",
+  "scenario": "vertical_rtl",
+  "description": "三列乱序输入的竖排汉字框，按 x 从右到左分列、列内 y 自上而下排序。",
+  "synthetic": true,
+  "suite_version": "0.0.1",
+  "params": {}
+}

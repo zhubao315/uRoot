@@ -1,0 +1,10 @@
+{
+  "id": "E15",
+  "title": "AI 或角色名不能充当人工审批人",
+  "category": "patch",
+  "scenario": "patch_ai_approver_rejected",
+  "description": "approver 为 red_team_researcher、ai、bot 均被拒绝，真人身份审批被记录。",
+  "synthetic": true,
+  "suite_version": "0.0.1",
+  "params": {}
+}

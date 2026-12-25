@@ -1,0 +1,10 @@
+{
+  "id": "E21",
+  "title": "多 Agent DAG 真实线程并发且不互踩文件",
+  "category": "orchestrator",
+  "scenario": "orchestrator_parallel",
+  "description": "同层 6 个带耗时模拟的子任务在并发上限 3 下真实重叠执行，任务 25 字段完整且输出不互相覆盖。",
+  "synthetic": true,
+  "suite_version": "0.0.1",
+  "params": {}
+}

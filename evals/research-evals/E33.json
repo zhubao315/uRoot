@@ -1,0 +1,10 @@
+{
+  "id": "E33",
+  "title": "Heritage 区分史实传说与待考关系",
+  "category": "report",
+  "scenario": "heritage_fact_vs_legend",
+  "description": "口述传说独立章节、jisi 标非亲生与待考、Possible 标待考、无外部 CDN 且含点击交互钩子。",
+  "synthetic": true,
+  "suite_version": "0.0.1",
+  "params": {}
+}

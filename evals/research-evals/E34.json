@@ -1,0 +1,10 @@
+{
+  "id": "E34",
+  "title": "长文本多页 PDF 离线生成与全文伴随",
+  "category": "report",
+  "scenario": "pdf_multipage_offline",
+  "description": "Pillow 生成 >=3 页 PDF，/Page 对象数与页数一致，文本伴随文件包含末尾行内容。",
+  "synthetic": true,
+  "suite_version": "0.0.1",
+  "params": {}
+}

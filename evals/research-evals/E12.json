@@ -1,0 +1,10 @@
+{
+  "id": "E12",
+  "title": "哈希工具与扫描接触表实测",
+  "category": "document",
+  "scenario": "hash_and_montage",
+  "description": "hash_artifact 计算 64 位哈希，scan_montage 生成有效 PNG 接触表并逐项记录原图哈希。",
+  "synthetic": true,
+  "suite_version": "0.0.1",
+  "params": {}
+}

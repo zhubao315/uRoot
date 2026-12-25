@@ -1,0 +1,10 @@
+{
+  "id": "E27",
+  "title": "8 角色 YAML 定义与权限目录校验",
+  "category": "roles",
+  "scenario": "role_catalog_8",
+  "description": "8 角色文件齐全、model_agnostic 且禁直改主库，Red Team 显式禁改正式家谱。",
+  "synthetic": true,
+  "suite_version": "0.0.1",
+  "params": {}
+}

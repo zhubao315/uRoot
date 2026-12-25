@@ -1,0 +1,10 @@
+{
+  "id": "E28",
+  "title": "外部盲评包只生成材料不伪造已跑成绩",
+  "category": "evals",
+  "scenario": "blind_review_pack",
+  "description": "导出 >=30 个盲评提示包，manifest 标 external_runs_completed=0 且不附带答案键。",
+  "synthetic": true,
+  "suite_version": "0.0.1",
+  "params": {}
+}

@@ -1,0 +1,10 @@
+{
+  "id": "E23",
+  "title": "DAG 环检测与 T01–T08 八角色拓扑",
+  "category": "orchestrator",
+  "scenario": "orchestrator_cycle_detect",
+  "description": "互相依赖环被拒绝，build_plan 生成覆盖 8 角色的无环多层 DAG。",
+  "synthetic": true,
+  "suite_version": "0.0.1",
+  "params": {}
+}

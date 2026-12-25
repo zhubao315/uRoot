@@ -1,0 +1,10 @@
+{
+  "id": "E07",
+  "title": "具独立已核验直接反证可判 Disproven",
+  "category": "red_team",
+  "scenario": "gps_affirmative_disproof",
+  "description": "存在已核验且独立于原命题来源的决定性矛盾文书，红队与 GPS 引擎给出 Disproven。",
+  "synthetic": true,
+  "suite_version": "0.0.1",
+  "params": {}
+}

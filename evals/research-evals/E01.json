@@ -1,0 +1,10 @@
+{
+  "id": "E01",
+  "title": "用户树口述断言不得直接采纳为 Proven",
+  "category": "user_tree",
+  "scenario": "gps_user_tree_only",
+  "description": "用户断言祖先姓名且 requested_status=proven，但无任何来源。",
+  "synthetic": true,
+  "suite_version": "0.0.1",
+  "params": {}
+}

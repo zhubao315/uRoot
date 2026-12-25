@@ -1,0 +1,10 @@
+{
+  "id": "E11",
+  "title": "证据裁剪绑定原图 SHA-256 且防篡改",
+  "category": "document",
+  "scenario": "crop_integrity",
+  "description": "裁剪前后原图字节不变，sidecar 记录原图 sha256，原图被篡改后拒绝绑定。",
+  "synthetic": true,
+  "suite_version": "0.0.1",
+  "params": {}
+}

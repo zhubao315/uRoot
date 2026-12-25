@@ -1,0 +1,10 @@
+{
+  "id": "E04",
+  "title": "引用缺少精确 locator 不得 Proven",
+  "category": "citations",
+  "scenario": "gps_missing_locator",
+  "description": "有来源但缺卷叶/页码等精确定位，complete_citations 必须为 False。",
+  "synthetic": true,
+  "suite_version": "0.0.1",
+  "params": {}
+}

@@ -1,0 +1,10 @@
+#!/usr/bin/env python3
+"""Generate the 7 uRoot Research Engine reports from real test/eval/E2E runs."""
+from pathlib import Path
+import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from uRoot.research.report_writer import main_generate_reports
+
+if __name__ == "__main__":
+    raise SystemExit(main_generate_reports())

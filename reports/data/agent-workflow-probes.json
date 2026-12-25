@@ -1,0 +1,365 @@
+{
+  "role_catalog_ok": true,
+  "role_count": 8,
+  "role_codes_sorted": [
+    "T01",
+    "T02",
+    "T03",
+    "T04",
+    "T05",
+    "T06",
+    "T07",
+    "T08"
+  ],
+  "roles": [
+    {
+      "role_id": "chief_researcher",
+      "code": "T01",
+      "name": "Chief Researcher",
+      "model_agnostic": true,
+      "can_modify_master_vault": false,
+      "allowed_tools_count": 4,
+      "forbidden_actions_count": 7,
+      "input_required_count": 4,
+      "output_required_count": 4,
+      "citation_req_present": true,
+      "completion_conditions_count": 3
+    },
+    {
+      "role_id": "family_line_researcher",
+      "code": "T02",
+      "name": "Family Line Researcher",
+      "model_agnostic": true,
+      "can_modify_master_vault": false,
+      "allowed_tools_count": 5,
+      "forbidden_actions_count": 7,
+      "input_required_count": 2,
+      "output_required_count": 4,
+      "citation_req_present": true,
+      "completion_conditions_count": 3
+    },
+    {
+      "role_id": "archive_researcher",
+      "code": "T03",
+      "name": "Archive Researcher",
+      "model_agnostic": true,
+      "can_modify_master_vault": false,
+      "allowed_tools_count": 3,
+      "forbidden_actions_count": 8,
+      "input_required_count": 2,
+      "output_required_count": 4,
+      "citation_req_present": true,
+      "completion_conditions_count": 3
+    },
+    {
+      "role_id": "document_analyst",
+      "code": "T04",
+      "name": "Document Analyst",
+      "model_agnostic": true,
+      "can_modify_master_vault": false,
+      "allowed_tools_count": 6,
+      "forbidden_actions_count": 8,
+      "input_required_count": 2,
+      "output_required_count": 4,
+      "citation_req_present": true,
+      "completion_conditions_count": 3
+    },
+    {
+      "role_id": "identity_analyst",
+      "code": "T05",
+      "name": "Identity Analyst",
+      "model_agnostic": true,
+      "can_modify_master_vault": false,
+      "allowed_tools_count": 4,
+      "forbidden_actions_count": 8,
+      "input_required_count": 2,
+      "output_required_count": 4,
+      "citation_req_present": true,
+      "completion_conditions_count": 3
+    },
+    {
+      "role_id": "red_team_researcher",
+      "code": "T06",
+      "name": "Red Team Researcher",
+      "model_agnostic": true,
+      "can_modify_master_vault": false,
+      "allowed_tools_count": 4,
+      "forbidden_actions_count": 10,
+      "input_required_count": 3,
+      "output_required_count": 9,
+      "citation_req_present": true,
+      "completion_conditions_count": 3
+    },
+    {
+      "role_id": "evidence_auditor",
+      "code": "T07",
+      "name": "Evidence Auditor",
+      "model_agnostic": true,
+      "can_modify_master_vault": false,
+      "allowed_tools_count": 4,
+      "forbidden_actions_count": 8,
+      "input_required_count": 4,
+      "output_required_count": 4,
+      "citation_req_present": true,
+      "completion_conditions_count": 3
+    },
+    {
+      "role_id": "family_historian",
+      "code": "T08",
+      "name": "Family Historian",
+      "model_agnostic": true,
+      "can_modify_master_vault": false,
+      "allowed_tools_count": 4,
+      "forbidden_actions_count": 8,
+      "input_required_count": 3,
+      "output_required_count": 4,
+      "citation_req_present": true,
+      "completion_conditions_count": 3
+    }
+  ],
+  "task_field_count": 25,
+  "task_validate_ok": true,
+  "invalid_task_status_rejected": true,
+  "illegal_transition_queued_to_completed_rejected": true,
+  "task_statuses": [
+    "queued",
+    "running",
+    "waiting_for_user",
+    "needs_review",
+    "completed",
+    "blocked",
+    "failed",
+    "cancelled"
+  ],
+  "external_packages": {
+    "exported_task_ids": [
+      "T02",
+      "T03"
+    ],
+    "package_and_prompt_files_exist": true,
+    "statuses_immediately_after_export": {
+      "T02": "queued",
+      "T03": "queued"
+    },
+    "simulation_performed_flag": false,
+    "missing_attestation_rejected": true,
+    "status_after_valid_envelope_ingest": "needs_review",
+    "T01_and_T04_to_T08_still_queued": true
+  },
+  "red_team_live_probe": {
+    "field_count": 9,
+    "fields": [
+      "alternative_candidates",
+      "assessment",
+      "chronology_conflicts",
+      "counter_evidence",
+      "hypothesis_under_test",
+      "identity_conflicts",
+      "missing_records",
+      "recommended_tests",
+      "source_dependencies"
+    ],
+    "assessment": "downgrade_recommended",
+    "alternative_candidates_count": 1,
+    "identity_conflicts_count": 1,
+    "source_dependencies_count": 1,
+    "missing_records_meaning_sample": "未检索或未查到该类记录；空白不等于否定（absence is not disproof）"
+  },
+  "patch_live_probe": {
+    "unapproved_blocked": true,
+    "approved_apply_status": "applied",
+    "person_files_after_apply": 2,
+    "revert_function_result_summary": true,
+    "apply_added_file": true,
+    "revert_exact_byte_restore": true,
+    "revert_result": {
+      "proposal_id": "PROP-0001",
+      "case_id": "REV-PROBE",
+      "action": "add_person",
+      "risk": "low",
+      "target_type": "person",
+      "target_id": "P000002",
+      "payload": {
+        "name": "冯子安",
+        "birth_year": 1855,
+        "living_status": "deceased"
+      },
+      "evidence_packet": {
+        "ratings": [
+          {
+            "claim_id": "RC1",
+            "status": "proven"
+          }
+        ],
+        "claim_ids": [
+          "RC1"
+        ],
+        "source_ids": [
+          "SRC0001"
+        ],
+        "gps_statuses": [
+          "proven"
+        ]
+      },
+      "conflict_report": {
+        "has_unresolved_conflicts": false,
+        "conflicts": [],
+        "note": "无登记未决冲突（仍需证据审计）"
+      },
+      "before": null,
+      "after": {
+        "status": "reviewed",
+        "evidence_tier": "moderate_signal",
+        "created": "2026-12-25",
+        "updated": "2026-12-25",
+        "source_ids": [
+          "SRC0001",
+          "SRC0002",
+          "SRC0003"
+        ],
+        "privacy": {
+          "level": "private",
+          "living": false,
+          "sensitive": false
+        },
+        "synthetic": true,
+        "id": "P000002",
+        "entity_type": "person",
+        "title": "人物：冯子安",
+        "name": {
+          "raw": "冯子安",
+          "primary": "冯子安",
+          "simplified": "冯子安",
+          "traditional": "冯子安",
+          "surname": "冯",
+          "given": "子安",
+          "variants": []
+        },
+        "gender": "unknown",
+        "birth_date": {
+          "raw": "生年待考",
+          "calendar": "unknown",
+          "precision": "unknown",
+          "gregorian": null
+        },
+        "death_date": null,
+        "birth_place": {
+          "raw": "原籍待考",
+          "place_id": null
+        },
+        "death_place": null,
+        "residence_places": [],
+        "occupation": null,
+        "living_status": "deceased",
+        "family_ids": [],
+        "clan_ids": []
+      },
+      "diff": [
+        {
+          "field": "$",
+          "before": null,
+          "after": {
+            "name": "冯子安",
+            "birth_year": 1855,
+            "living_status": "deceased"
+          }
+        }
+      ],
+      "reason": "撤销测试",
+      "thread_id": null,
+      "status": "reverted",
+      "approver": "human-owner",
+      "review_note": "",
+      "reviewed_at": "2026-12-25T07:42:23Z",
+      "applied_at": "2026-12-25T07:42:23Z",
+      "reverted_at": "2026-12-25T07:42:23Z",
+      "second_confirmation": false,
+      "backups": [
+        {
+          "relpath": "people/P000002-research-patch.md",
+          "backup_file": "00-people__P000002-research-patch.md.orig",
+          "existed_before": false,
+          "applied_sha256": "d11431a5acbd97149ccd25cac47302f331614e9cab805aa5041464daf6c4cb86"
+        }
+      ],
+      "synthetic": true,
+      "version": "0.0.1",
+      "audit_trail": [
+        {
+          "event": "created",
+          "timestamp": "2026-12-25T07:42:23Z",
+          "actor": "evidence_auditor"
+        },
+        {
+          "event": "human_review",
+          "decision": "approved",
+          "approver": "human-owner",
+          "note": "",
+          "timestamp": "2026-12-25T07:42:23Z"
+        },
+        {
+          "event": "applied",
+          "timestamp": "2026-12-25T07:42:23Z",
+          "files": [
+            "people/P000002-research-patch.md"
+          ],
+          "approver": "human-owner"
+        },
+        {
+          "event": "reverted",
+          "timestamp": "2026-12-25T07:42:23Z",
+          "restored_files": 1
+        }
+      ],
+      "applied_after": {
+        "people/P000002-research-patch.md": {
+          "status": "reviewed",
+          "evidence_tier": "moderate_signal",
+          "created": "2026-12-25",
+          "updated": "2026-12-25",
+          "source_ids": [
+            "SRC0001",
+            "SRC0002",
+            "SRC0003"
+          ],
+          "privacy": {
+            "level": "private",
+            "living": false,
+            "sensitive": false
+          },
+          "synthetic": true,
+          "id": "P000002",
+          "entity_type": "person",
+          "title": "人物：冯子安",
+          "name": {
+            "raw": "冯子安",
+            "primary": "冯子安",
+            "simplified": "冯子安",
+            "traditional": "冯子安",
+            "surname": "冯",
+            "given": "子安",
+            "variants": []
+          },
+          "gender": "unknown",
+          "birth_date": {
+            "raw": "生年待考",
+            "calendar": "unknown",
+            "precision": "unknown",
+            "gregorian": null
+          },
+          "death_date": null,
+          "birth_place": {
+            "raw": "原籍待考",
+            "place_id": null
+          },
+          "death_place": null,
+          "residence_places": [],
+          "occupation": null,
+          "living_status": "deceased",
+          "family_ids": [],
+          "clan_ids": []
+        }
+      }
+    }
+  }
+}

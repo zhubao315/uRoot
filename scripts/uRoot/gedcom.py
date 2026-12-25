@@ -404,8 +404,45 @@ def export_gedcom(
     w.add(1, "NAME", "全球寻根 uRoot")
 
     # Sources (all sources are bibliographic records; no living-person data)
+    # Privacy guard: source titles/citations can mention excluded living relatives.
+    # When living persons are excluded, redact their name tokens in source text fields
+    # while preserving source record count/xrefs (never drop structural references).
+    hidden_tokens: set[str] = set()
+    if not include_living:
+        for pid in excluded_people:
+            nm = people[pid].get("name") or {}
+            for k in ("raw", "primary", "simplified", "traditional"):
+                v = nm.get(k)
+                if isinstance(v, str) and len(v.strip()) >= 2:
+                    hidden_tokens.add(v.strip())
+            for var in nm.get("variants") or []:
+                if isinstance(var, dict) and isinstance(var.get("text"), str) and len(var["text"].strip()) >= 4:
+                    hidden_tokens.add(var["text"].strip())
+        hidden_tokens_list = sorted(hidden_tokens, key=len, reverse=True)
+    else:
+        hidden_tokens_list = []
+
+    def _scrub_src(val):
+        if not isinstance(val, str):
+            return val
+        out_v = val
+        for tok in hidden_tokens_list:
+            out_v = out_v.replace(tok, "【在世者信息已隐藏】")
+        return out_v
+
+    import copy as _copy
     for sid in sorted(source_map):
-        _write_source_record(w, source_map[sid], version)
+        ent = source_map[sid]
+        if hidden_tokens_list:
+            ent_meta = dict(ent.meta)
+            for k in ("title", "citation", "call_number"):
+                if isinstance(ent_meta.get(k), str):
+                    ent_meta[k] = _scrub_src(ent_meta[k])
+            if isinstance(ent_meta.get("url"), str) and _scrub_src(ent_meta["url"]) != ent_meta["url"]:
+                ent_meta["url"] = None
+            ent = _copy.copy(ent)
+            ent.meta = ent_meta
+        _write_source_record(w, ent, version)
 
     # Individuals
     fam_child_lookup: dict[str, list[tuple[str, dict]]] = {}

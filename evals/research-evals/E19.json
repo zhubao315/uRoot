@@ -1,0 +1,10 @@
+{
+  "id": "E19",
+  "title": "补丁保留原文并维持家庭互反",
+  "category": "patch",
+  "scenario": "patch_reciprocal_and_raw",
+  "description": "update_person 合并 name/birth_date 时保留 raw 原值，写后 validate_vault 通过，撤销后恢复原字节。",
+  "synthetic": true,
+  "suite_version": "0.0.1",
+  "params": {}
+}

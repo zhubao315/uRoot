@@ -1,0 +1,100 @@
+{
+  "hash_artifact": {
+    "sha256_len": 64,
+    "size_bytes": 9611,
+    "verify_true": true
+  },
+  "crop": {
+    "bbox": [
+      20,
+      20,
+      420,
+      160
+    ],
+    "source_sha_preserved": true,
+    "source_preserved_flag": true,
+    "wrong_hash_rejected": true
+  },
+  "montage": {
+    "item_count": 2,
+    "size_px": [
+      688,
+      466
+    ]
+  },
+  "nine_layer_top_keys": [
+    "artifact",
+    "interpretation",
+    "locator",
+    "raw_text",
+    "region",
+    "romanization",
+    "script",
+    "sha256",
+    "translation"
+  ],
+  "nine_clean_review_status": "reviewed",
+  "nine_qmark": {
+    "review_status": "draft",
+    "vault_status": "lead",
+    "low_confidence_count": 1
+  },
+  "nine_no_image_review_status": "draft",
+  "htr_chinese_exact": {
+    "hits": 1,
+    "fuzzy_used": false
+  },
+  "htr_chinese_variant": {
+    "hits": 0,
+    "matched_by": []
+  },
+  "htr_chinese_no_homophone_fuzzy": {
+    "query": "陈文灿 vs 陈文武",
+    "hits": 0
+  },
+  "htr_latin_fold_and_fuzzy": {
+    "hits": 1,
+    "matched_by": [
+      "latin_exact_folded"
+    ]
+  },
+  "vertical_order_texts": [
+    "三",
+    "二",
+    "右",
+    "中",
+    "左",
+    "一"
+  ],
+  "vertical_raw_keys": [
+    "ordered_texts",
+    "joined_text",
+    "columns",
+    "reading_order",
+    "column_count"
+  ],
+  "scan_log_update": {
+    "first_updated": false,
+    "second_updated": true,
+    "total_entries": 1
+  },
+  "register_search_trad_simplified_hits": 1,
+  "archive_draft_zh": {
+    "status": "draft_only",
+    "draft_only": true,
+    "not_sent": true,
+    "call_number_invented": false,
+    "handoff_count": 4,
+    "has_placeholder_call_number": true
+  },
+  "archive_draft_en_not_sent": true,
+  "pdf": {
+    "reported_page_count": 4,
+    "binary_page_objects": 4,
+    "sidecar_contains_tail": true
+  },
+  "gedcom_check": {
+    "valid_7_0_18": true,
+    "tool_ok": true
+  }
+}

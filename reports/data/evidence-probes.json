@@ -1,0 +1,50 @@
+{
+  "five_gps_statuses": [
+    "proven",
+    "probable",
+    "possible",
+    "unresolved",
+    "disproven"
+  ],
+  "full_proven": {
+    "status": "proven",
+    "requested_status": "disproven",
+    "requested_status_ignored": true,
+    "elements_passed": 5
+  },
+  "index_only": {
+    "status": "possible"
+  },
+  "missing_one_independent_source": {
+    "status": "possible",
+    "failed_elements": [
+      "analysis_correlation"
+    ]
+  },
+  "independence_chain_and_sha": {
+    "input_sources": 4,
+    "independent_group_count": 1,
+    "roots": {
+      "D1": "D1",
+      "D2": "D1",
+      "DUP": "D1",
+      "O": "D1"
+    }
+  },
+  "absence_not_disproof": {
+    "status": "proven",
+    "not_disproven": true
+  },
+  "conclusive_counter_disproven": {
+    "status": "disproven"
+  },
+  "jisi_relationship": {
+    "gps_status": "possible",
+    "relation_type": "jisi",
+    "non_biological": true
+  },
+  "cycle_audit": {
+    "ok": false,
+    "cycles_detected": 1
+  }
+}

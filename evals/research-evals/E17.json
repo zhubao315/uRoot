@@ -1,0 +1,10 @@
+{
+  "id": "E17",
+  "title": "merge_persons 永不自动执行",
+  "category": "patch",
+  "scenario": "patch_merge_never_auto",
+  "description": "merge_persons 风险为 critical，即使批准也只写人工核对清单并抛拒绝异常，Vault 不变。",
+  "synthetic": true,
+  "suite_version": "0.0.1",
+  "params": {}
+}

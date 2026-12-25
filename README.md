@@ -20,6 +20,15 @@
 - **可复现的验收**：三个完整虚构案例（大陆宗族、新加坡海外华人、大陆—香港—台湾跨境）与 `fixtures/` 测试库。
 - **诚实的边界**：新增档案指南为 `desk_checked`（桌面核对），`last_verified: null`，不声称已经逐馆实测。
 
+## Global Genealogy AI Research Engine（0.0.1）
+
+在工具箱之上，0.0.1 交付了完整的多角色寻根研究引擎（六层架构、8 个模型无关角色、GPS 五级证据评级、来源独立性、Case/断点恢复、人工审批补丁、红队反证、中文文献专项与离线家族成果报告）：
+
+- `scripts/research`：Case 建立、DAG 规划与有界并发执行、外部任务包导出/回传、断点恢复、GPS 评级、补丁审批/撤销、Heritage 报告与评测入口。
+- `scripts/validate-research`：角色目录与 Schema、版本与文档齐备性校验；`scripts/generate-research-reports`：基于真实运行生成 7 篇实测报告。
+- 关键规格：[agentic-research-architecture.md](spec/agentic-research-architecture.md)、[research-orchestrator.md](spec/research-orchestrator.md)、[gps-evidence-framework.md](spec/gps-evidence-framework.md)、[research-case-data-model.md](spec/research-case-data-model.md)、[agent-evaluation-framework.md](spec/agent-evaluation-framework.md)、[family-report-generation.md](spec/family-report-generation.md)；第三方声明见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
+- **诚实边界**：本地执行为确定性规则模拟（`local_deterministic_simulation`），未经人工审批 AI 不写主库；外部任务包可接入真实模型执行并强制 `execution_attestation` 与 `needs_review` 人工审核；外部盲评未执行，不伪造外部在线检索或盲评成绩。
+
 ## 先读哪一篇
 
 | 你是谁 | 从这里开始 |
@@ -32,6 +41,7 @@
 | 想查档案 | [archives/README.md](archives/README.md) |
 | 研究者/维护者 | [spec/01_scope_and_principles.md](spec/01_scope_and_principles.md) 与 [spec/02_data_model.md](spec/02_data_model.md) |
 | AI 代理 | [AGENTS.md](AGENTS.md) |
+| AI Research Engine 架构 | [spec/agentic-research-architecture.md](spec/agentic-research-architecture.md) 与 [spec/research-orchestrator.md](spec/research-orchestrator.md) |
 
 ## 快速开始
 

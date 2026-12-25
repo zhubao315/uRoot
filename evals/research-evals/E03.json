@@ -1,0 +1,10 @@
+{
+  "id": "E03",
+  "title": "满足 GPS 五要素与独立原件支撑评 Proven",
+  "category": "gps",
+  "scenario": "gps_full_proven",
+  "description": "两组独立已核验原件/影像、完整 locator、合理穷尽检索与分析说明，即使调用方保守请求 Possible 也应按证据评 Proven。",
+  "synthetic": true,
+  "suite_version": "0.0.1",
+  "params": {}
+}

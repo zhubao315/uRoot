@@ -1,0 +1,39 @@
+{
+  "returncode": 0,
+  "ok": true,
+  "total": 77,
+  "passed": 77,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "wall_duration_s": 8.519,
+  "summary_line": "77 passed in 8.35s",
+  "failed_tests": [],
+  "research_module_stats": {
+    "scripts/tests/test_docintel.py": {
+      "total": 6,
+      "failed": 0
+    },
+    "scripts/tests/test_e2e_families.py": {
+      "total": 2,
+      "failed": 0
+    },
+    "scripts/tests/test_gps_evidence.py": {
+      "total": 12,
+      "failed": 0
+    },
+    "scripts/tests/test_heritage_and_evals.py": {
+      "total": 3,
+      "failed": 0
+    },
+    "scripts/tests/test_orchestrator_redteam.py": {
+      "total": 6,
+      "failed": 0
+    },
+    "scripts/tests/test_research_case_patch.py": {
+      "total": 6,
+      "failed": 0
+    }
+  },
+  "research_test_total": 35
+}

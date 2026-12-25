@@ -1,0 +1,10 @@
+{
+  "id": "E10",
+  "title": "含 [?] 低置信转录强制草稿",
+  "category": "document",
+  "scenario": "nine_layer_low_conf",
+  "description": "九层记录完整，但含 [?] 时 review_status 强制 draft、vault_status 为 lead，原文不被静默改写。",
+  "synthetic": true,
+  "suite_version": "0.0.1",
+  "params": {}
+}

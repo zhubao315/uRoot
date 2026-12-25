@@ -1,0 +1,10 @@
+{
+  "id": "E30",
+  "title": "瑞典语变音折叠与拉丁有界模糊检索",
+  "category": "document",
+  "scenario": "swedish_latin_folding",
+  "description": "Aberg 折叠命中 Åberg，Oskar Lindqvist 有界编辑距离命中 Oscar，不误命中他人。",
+  "synthetic": true,
+  "suite_version": "0.0.1",
+  "params": {}
+}

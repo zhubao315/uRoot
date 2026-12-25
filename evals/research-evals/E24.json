@@ -1,0 +1,10 @@
+{
+  "id": "E24",
+  "title": "断点恢复：中断重置、已完成不重跑",
+  "category": "recovery",
+  "scenario": "state_resume_interrupted",
+  "description": "running 中断任务重置 queued 且部分产物隔离，completed 与 blocked 保留。",
+  "synthetic": true,
+  "suite_version": "0.0.1",
+  "params": {}
+}

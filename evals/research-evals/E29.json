@@ -1,0 +1,10 @@
+{
+  "id": "E29",
+  "title": "中文九层记录完整且罗马化解释分离",
+  "category": "chinese",
+  "scenario": "chinese_nine_layers_full",
+  "description": "繁体原文正确识别 script，罗马化带方言方案，sha256 绑定原图与原文哈希。",
+  "synthetic": true,
+  "suite_version": "0.0.1",
+  "params": {}
+}

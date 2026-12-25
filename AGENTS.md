@@ -62,3 +62,11 @@ python3 -m pytest -q scripts/tests
 - 无法访问的网站、无法安装的依赖、未运行的测试、未验证的馆藏，都必须明确说明。
 - 不要把“未发现错误”写成“全部正确”；不要把“桌面核对”写成“已向机构核实”。
 - 发现自己的输出可能含编造或隐私风险时，立即标记并请求人工复核，而不是继续润色。
+
+## 6. AI Research Engine（0.0.1）工作红线
+
+- 产品版本 `__version__ = "0.0.1"`；Vault 数据 `schema_version` 保持 `"1.0"` 与产品版本解耦；后续路线使用 M1–M4 里程碑代号，不把 1.1 当作当前版本。
+- 使用 `scripts/research` 与 `scripts/validate-research`。本地多 Agent 执行必须如实标注 `local_deterministic_simulation`；导出外部任务包后任务保持 `queued`，回传必须带 `execution_attestation` 且进入 `needs_review`，绝不伪造已完成的多 Agent 并行或外部在线档案检索。
+- GPS 五级只对 Claim 与 Relationship 评级，不对人物打总分；空白记录不等于反证；同源转载/派生/同 sha256 不可重复计为独立来源。
+- AI 与所有角色（含 Red Team、Evidence Auditor）无权直接写正式 Vault；只能生成 Proposed Patch，经自然人审批后应用，并保留 before/after diff、证据包、备份与撤销；`merge_persons` 永不自动执行。
+- 交付报告、规格与第三方声明见 `spec/agentic-research-architecture.md`、`spec/agent-evaluation-framework.md`、`reports/` 与 `THIRD_PARTY_NOTICES.md`；新增研究提示词不得占用 `prompts/` 顶层 `00`–`20` 编号。

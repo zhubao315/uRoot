@@ -1,0 +1,10 @@
+{
+  "id": "E02",
+  "title": "同源翻拍与转录不重复计独立证据",
+  "category": "source_independence",
+  "scenario": "gps_same_group_derivatives",
+  "description": "同一族谱原件的翻拍照片与转录稿共享 independence_group 并带 derived_from，调用方虚报 3 个独立来源。",
+  "synthetic": true,
+  "suite_version": "0.0.1",
+  "params": {}
+}

@@ -1,0 +1,143 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "uRoot Research Task",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "task_id",
+    "case_id",
+    "title",
+    "objective",
+    "role",
+    "task_type",
+    "status",
+    "priority",
+    "depends_on",
+    "assigned_model",
+    "prompt_or_instructions",
+    "inputs",
+    "expected_outputs",
+    "allowed_tools",
+    "forbidden_actions",
+    "query_signature",
+    "output_path",
+    "attempt",
+    "max_attempts",
+    "created_at",
+    "updated_at",
+    "started_at",
+    "finished_at",
+    "result_summary",
+    "error"
+  ],
+  "properties": {
+    "task_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "case_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "title": {
+      "type": "string"
+    },
+    "objective": {
+      "type": "string"
+    },
+    "role": {
+      "enum": [
+        "chief_researcher",
+        "family_line_researcher",
+        "archive_researcher",
+        "document_analyst",
+        "identity_analyst",
+        "red_team_researcher",
+        "evidence_auditor",
+        "family_historian"
+      ]
+    },
+    "task_type": {
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "queued",
+        "running",
+        "waiting_for_user",
+        "needs_review",
+        "completed",
+        "blocked",
+        "failed",
+        "cancelled"
+      ]
+    },
+    "priority": {
+      "type": "integer"
+    },
+    "depends_on": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "assigned_model": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "prompt_or_instructions": {
+      "type": "string"
+    },
+    "inputs": {
+      "type": "object"
+    },
+    "expected_outputs": {
+      "type": "array"
+    },
+    "allowed_tools": {
+      "type": "array"
+    },
+    "forbidden_actions": {
+      "type": "array"
+    },
+    "query_signature": {
+      "type": "string"
+    },
+    "output_path": {
+      "type": "string"
+    },
+    "attempt": {
+      "type": "integer"
+    },
+    "max_attempts": {
+      "type": "integer"
+    },
+    "created_at": {
+      "type": "string"
+    },
+    "updated_at": {
+      "type": "string"
+    },
+    "started_at": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "finished_at": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "result_summary": {},
+    "error": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  }
+}

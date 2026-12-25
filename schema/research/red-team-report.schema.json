@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "uRoot Red Team Report (9 fields)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "hypothesis_under_test",
+    "counter_evidence",
+    "alternative_candidates",
+    "source_dependencies",
+    "chronology_conflicts",
+    "missing_records",
+    "identity_conflicts",
+    "recommended_tests",
+    "assessment"
+  ],
+  "properties": {
+    "hypothesis_under_test": {
+      "type": "string"
+    },
+    "counter_evidence": {
+      "type": "array"
+    },
+    "alternative_candidates": {
+      "type": "array"
+    },
+    "source_dependencies": {
+      "type": "array"
+    },
+    "chronology_conflicts": {
+      "type": "array"
+    },
+    "missing_records": {
+      "type": "array"
+    },
+    "identity_conflicts": {
+      "type": "array"
+    },
+    "recommended_tests": {
+      "type": "array"
+    },
+    "assessment": {
+      "enum": [
+        "supported",
+        "downgrade_recommended",
+        "unresolved",
+        "disproved",
+        "insufficient_search"
+      ]
+    }
+  }
+}

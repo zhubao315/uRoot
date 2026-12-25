@@ -1,0 +1,10 @@
+{
+  "id": "E14",
+  "title": "未经人工审批补丁禁止写入 Vault",
+  "category": "patch",
+  "scenario": "patch_unapproved_blocked",
+  "description": "即使证据为 proven，未经 review_patch 审批时 apply_patch 抛错且 Vault 字节不变。",
+  "synthetic": true,
+  "suite_version": "0.0.1",
+  "params": {}
+}

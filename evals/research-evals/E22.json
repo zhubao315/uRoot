@@ -1,0 +1,10 @@
+{
+  "id": "E22",
+  "title": "任务查询签名去重并指向保留任务",
+  "category": "orchestrator",
+  "scenario": "orchestrator_dedup",
+  "description": "规范化空白与大小写后签名相同的两任务去重，后者 cancelled 并记录 deduplicated_from。",
+  "synthetic": true,
+  "suite_version": "0.0.1",
+  "params": {}
+}

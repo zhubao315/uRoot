@@ -16,6 +16,14 @@ Chinese primary documentation: [README.md](README.md) · Getting started: [START
 - **Reproducible acceptance material**: three fully fictional cases (mainland clan, Singapore overseas family, mainland–Hong Kong–Taiwan cross-border family) and synthetic fixture vaults.
 - **Honest limits**: new archive guides are `desk_checked` with `last_verified: null`. They were not tested archive-by-archive with online requests, logins, fees, or reproductions.
 
+## Global Genealogy AI Research Engine (0.0.1)
+
+Version `0.0.1` adds a six-layer, model-agnostic research engine: 8 role definitions (`agents/roles/`), GPS five-level evidence ratings with source-independence union-find, Research Cases with 7 regenerable CSV audit views, checkpoint/resume, human-approved Proposed Patches with backups and revert, Red Team independent refutation (exact 9 fields), Chinese document intelligence, and offline self-contained Family Heritage HTML/Markdown/PDF reports.
+
+- Entry points: `scripts/research`, `scripts/validate-research`, `scripts/generate-research-reports`.
+- Specs: [spec/agentic-research-architecture.md](spec/agentic-research-architecture.md), [spec/gps-evidence-framework.md](spec/gps-evidence-framework.md), [spec/agent-evaluation-framework.md](spec/agent-evaluation-framework.md), [spec/family-report-generation.md](spec/family-report-generation.md); notices: [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+- Honesty note: local execution is a deterministic rule simulation (`local_deterministic_simulation`), never disguised as real online archive lookup or external multi-agent inference; AI never writes the master vault without human approval.
+
 ## Repository map
 
 ```text

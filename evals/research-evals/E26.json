@@ -1,0 +1,10 @@
+{
+  "id": "E26",
+  "title": "外部任务包诚实状态与回传 Schema 校验",
+  "category": "external",
+  "scenario": "external_package_honesty",
+  "description": "导出外部任务包后任务保持 queued，坏输出拒绝导入，合法外部回传进入 needs_review 而非直接完成。",
+  "synthetic": true,
+  "suite_version": "0.0.1",
+  "params": {}
+}

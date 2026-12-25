@@ -1,0 +1,68 @@
+# Third-Party Notices（第三方声明）
+
+## 1. uRoot Research Engine 的独立实现声明
+
+uRoot Global Genealogy AI Research Engine（产品版本 `0.0.1`）在方法论设计阶段参考了两个采用 MIT License 的公开家谱研究项目。本仓库 **0.0.1 中的实现代码（`scripts/uRoot/research/` 全部模块、`agents/roles/`、`schema/research/`、`evals/research-evals/`）为独立自研编写，未从上述上游项目逐文件复制源代码**。
+
+尽管如此，出于学术与工程伦理透明原则，uRoot 在方法层面吸收了以下两个项目的工作流思想并在此明确致谢、保留其版权声明与 MIT 许可文本。若未来任何贡献者将上游源代码直接复制或实质性翻译移植到本仓库中，必须保留对应文件原有的版权头，并在本文件中登记「直接移植文件路径」。
+
+## 2. 上游项目版权声明
+
+### 2.1 sliday/genealogy-research
+
+- 上游仓库：`sliday/genealogy-research`（GitHub）
+- 吸收的方法：文献扫描哈希、接触表、证据裁剪、检索日志与证据级 PDF 构建的研究工作流思想。
+- 许可证：MIT License
+- 版权行保留：
+
+```text
+Copyright (c) 2026 Stas Kulesh
+```
+
+### 2.2 mattprusak/autoresearch-genealogy
+
+- 上游仓库：`mattprusak/autoresearch-genealogy`（GitHub）
+- 吸收的方法：多角色自治研究循环、任务状态外化、断点恢复与评测驱动迭代的编排思想。
+- 许可证：MIT License
+- 版权行保留（本仓库根目录 `LICENSE` 同样包含此版权行）：
+
+```text
+Copyright (c) 2026 Matt Prusak
+```
+
+## 3. MIT License 标准许可文本
+
+以下许可文本同时适用于上述 MIT 许可参考项目的声明要求（在适用于各自版权声明的前提下）：
+
+```text
+MIT License
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
+
+## 4. 第三方 Python 运行依赖说明
+
+uRoot Research Engine 运行时使用以下 Python 库（均为各库各自开源许可证的独立软件包，通过标准包管理器安装，不内嵌其源码副本）：
+
+- **PyYAML**（MIT License）：读写 Case `case.yaml`、任务 `manifest.yaml` 与角色 YAML 定义；
+- **Pillow（PIL）**（HPND / MIT-CMU License）：证据图像哈希计算辅助、接触表拼接、证据裁剪以及多页 PDF 位图编码输出；
+- **pytest**（MIT License，仅测试环境）：运行自动化测试与 golden 重放测试；
+- Python 标准库组件（PSF License）：`concurrent.futures`、`csv`、`hashlib`、`json`、`re`、`pathlib` 等。
+
+以上第三方库的具体许可证全文可在各自官方发行包中查阅；uRoot 仓库自身继续按根 `LICENSE` 的 MIT 条款发布。

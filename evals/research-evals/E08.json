@@ -1,0 +1,10 @@
+{
+  "id": "E08",
+  "title": "中文 HTR 简繁归一且禁拉丁模糊匹配",
+  "category": "chinese",
+  "scenario": "htr_chinese_trad_simp",
+  "description": "简体查询命中繁体原文，fuzzy_used=False，不相干汉字不做逐字编辑距离模糊替换。",
+  "synthetic": true,
+  "suite_version": "0.0.1",
+  "params": {}
+}

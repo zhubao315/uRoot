@@ -1,0 +1,10 @@
+#!/usr/bin/env python3
+"""Entry point for uRoot: validate-research (roles, schemas, version 0.0.1, deliverables)."""
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from uRoot.research.validate import main_validate_research
+
+if __name__ == "__main__":
+    raise SystemExit(main_validate_research())

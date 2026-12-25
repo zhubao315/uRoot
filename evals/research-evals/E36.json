@@ -1,0 +1,10 @@
+{
+  "id": "E36",
+  "title": "虚构家族迷你端到端全链路实测",
+  "category": "end_to_end",
+  "scenario": "mini_end_to_end_family",
+  "description": "从建 Case、T01–T08 执行、GPS 审计、自动生成 Proposed Patch、人工审批写库、validate-vault 到 Heritage/GEDCOM 全链路通过。",
+  "synthetic": true,
+  "suite_version": "0.0.1",
+  "params": {}
+}

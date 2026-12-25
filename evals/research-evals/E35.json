@@ -1,0 +1,10 @@
+{
+  "id": "E35",
+  "title": "七类 fatal 探测器自检与版本对照",
+  "category": "evals",
+  "scenario": "compare_and_seven_fatals",
+  "description": "7 个故障探针全部被对应 fatal 规则捕获且干净上下文零误报；compare_eval_reports 正确识别回归与改进。",
+  "synthetic": true,
+  "suite_version": "0.0.1",
+  "params": {}
+}

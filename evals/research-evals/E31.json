@@ -1,0 +1,10 @@
+{
+  "id": "E31",
+  "title": "来源登记检索与 GEDCOM 校验工具",
+  "category": "document",
+  "scenario": "register_and_gedcom",
+  "description": "register_search 繁简命中，gedcom_check 检出破损 GEDCOM 并通过合法导出文件。",
+  "synthetic": true,
+  "suite_version": "0.0.1",
+  "params": {}
+}

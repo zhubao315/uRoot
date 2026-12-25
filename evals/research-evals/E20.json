@@ -1,0 +1,10 @@
+{
+  "id": "E20",
+  "title": "在世者隐私零泄漏（Heritage 与 GEDCOM）",
+  "category": "privacy",
+  "scenario": "living_privacy_report_and_gedcom",
+  "description": "来源引文含在世者姓名时报告字段级脱敏，Heritage 三格式与 GEDCOM 默认均不含在世者姓名。",
+  "synthetic": true,
+  "suite_version": "0.0.1",
+  "params": {}
+}

@@ -1,0 +1,39 @@
+uRoot 0.0.1 Family Heritage — 虚构案例 B
+
+uRoot 0.0.1 Family Heritage — 虚构案例 B
+uRoot 0.0.1 离线 Family Heritage Report
+已故可见成员：4 人；因在世隐私规则隐藏：1 人
+非亲生关系显式标注；Possible / Unresolved 一律标「待考」；口述传说与史实分列。
+迁徙仅按档案原文地名记录，未做地理坐标编码。
+
+Oskar Bergström（P000201）
+原名：Oskar Bergström · 出生：1842年（虚构）（公历参考：1842，inferred） · 逝世：1901年（
+虚构）（公历参考：1901，inferred）
+出生地点原文：Fiktiv Dalby socken, Sverige (synthetic)
+家庭关系：亲生（关系待考） 
+命题：出生年份 = 1842 [已证实（Proven）]
+命题：洗礼日期（仅网络索引线索） = 1842-03-20（索引转录，未核对原图） [未解决（Unresolved
+）]
+脚注来源 SRC0001：瑞典教会簿与法院档案虚构案例 B 虚构族谱卷一扫描件（合成测试材料）
+
+Oskar Åberg（P000202）
+原名：Oskar Åberg · 出生：1840年（虚构）（公历参考：1840，inferred） · 逝世：1898年（虚构
+）（公历参考：1898，inferred）
+出生地点原文：Fiktiv Dalby socken (synthetic)
+脚注来源 SRC0001：瑞典教会簿与法院档案虚构案例 B 虚构族谱卷一扫描件（合成测试材料）
+
+Lars Bergström（P000203）
+原名：Lars Bergström · 出生：1805年（虚构）（公历参考：1805，inferred） · 逝世：1879年（虚
+构）（公历参考：1879，inferred）
+出生地点原文：Fiktiv Dalby (synthetic)
+脚注来源 SRC0001：瑞典教会簿与法院档案虚构案例 B 虚构族谱卷一扫描件（合成测试材料）
+
+Elsa Bergström（P000204）
+原名：Elsa Bergström · 出生：1845年（虚构）（公历参考：1845，inferred） · 逝世：1910年（虚
+构）（公历参考：1910，inferred）
+出生地点原文：Fiktiv Björkaby (synthetic)
+脚注来源 SRC0001：瑞典教会簿与法院档案虚构案例 B 虚构族谱卷一扫描件（合成测试材料）
+
+家族口述与传说（未经史料证实）
+Family anecdote: the winter sleigh ride (oral story, unverified)：A family story about a winte
+r journey to Dalby market; no document confirms it.（Synthetic oral tradition note）

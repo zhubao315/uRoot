@@ -1,0 +1,10 @@
+{
+  "id": "E06",
+  "title": "空白未查到不等于反证 Disproven",
+  "category": "red_team",
+  "scenario": "gps_missing_not_disproven",
+  "description": "未检索的档案类别列入 missing_records 并附空白不等于否定说明，禁止仅凭未查到判 Disproven。",
+  "synthetic": true,
+  "suite_version": "0.0.1",
+  "params": {}
+}

@@ -1,0 +1,10 @@
+{
+  "id": "E25",
+  "title": "红队九字段输出且绝不写正式家谱",
+  "category": "red_team",
+  "scenario": "redteam_nine_fields_no_vault",
+  "description": "红队报告精确 9 键、assessment 枚举合法、发现同源依赖与年代冲突，Vault 文件哈希前后不变。",
+  "synthetic": true,
+  "suite_version": "0.0.1",
+  "params": {}
+}
