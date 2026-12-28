@@ -17,6 +17,7 @@ import { parseVaultMarkdown, readMarkdownHead, readVaultDirectory, type VaultDir
 import { exportVaultZip, previewVaultZip, type VaultZipPreview } from './vault-zip';
 import { exportEncryptedBackup, importEncryptedBackup, listWorkspaces, saveWorkspace as saveWorkspaceV2, getWorkspace, deleteWorkspace as deleteWorkspaceV2, deleteLegacyWorkspace, type WorkspaceMeta } from './workspaces';
 import { buildFamilyStory } from './story';
+import './tokens.css';
 import {
   GESTURE_LIMITS,
   classifyTap,
@@ -545,8 +546,18 @@ function App() {
       <a className="skip-link" href="#main-content">跳到主要内容</a>
       <aside className={`sidebar ${mobileNavOpen ? 'is-open' : ''}`} aria-label="Family Atlas 工作区">
         <a className="brand" href="#main-content" aria-label="uRoot Family Atlas 首页">
-          <span className="brand-mark"><Icon name="tree" size={22} /></span>
-          <span className="brand-copy"><strong>uRoot</strong><small>GLOBAL GENEALOGY</small></span>
+          <span className="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 64 64" width="26" height="26">
+              <path d="M16 14 V36 C16 46 23 52 32 52 C41 52 48 46 48 36 V14" fill="none" stroke="var(--ur-on-dark)" stroke-width="4.6" stroke-linecap="round"/>
+              <path d="M32 52 V34 M32 42 L23 33 M32 42 L41 33" fill="none" stroke="var(--ur-interactive)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="16" cy="14" r="3.4" fill="var(--ur-interactive)"/>
+              <circle cx="48" cy="14" r="3.4" fill="var(--ur-interactive)"/>
+              <circle cx="23" cy="33" r="2.8" fill="var(--ur-verified)"/>
+              <circle cx="41" cy="33" r="2.8" fill="var(--ur-verified)"/>
+              <circle cx="32" cy="34" r="3.2" fill="var(--ur-verified)"/>
+            </svg>
+          </span>
+          <span className="brand-copy"><strong>uRoot</strong><small>GLOBAL GENEALOGY RESEARCH</small></span>
         </a>
         <div className="workspace-label">研究工作区 <span>LOCAL</span></div>
         <nav className="side-nav" aria-label="Family Atlas 功能导航">

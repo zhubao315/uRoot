@@ -2,6 +2,30 @@
 
 本仓库遵循语义化版本，日期为 UTC 日期。产品版本从 `0.0.1` 起步（早期内部预编号 1.0.0 与 1.1 草稿已统一重述归并入本初版，不再作为当前产品版本号）；Vault 数据模型版本 `SCHEMA_VERSION` 与 `_meta/uRoot-vault.yml` 的 `schema_version` 独立保持 `"1.0"`，不随产品版本号倒退。所有 `fixtures/` 与 `examples/` 内容均为纯虚构示例。
 
+## [0.0.4] — 2026-12-28
+
+### 品牌视觉升级与网站全面改版
+
+> 依据《uRoot 品牌视觉升级与网站全面改版方案》实施。定位正式统一为 **uRoot · Global Genealogy Research Platform（全球寻根研究与家族记忆平台）**。建立唯一品牌资源源，主站与 Family Atlas 共享同一设计系统；不改动 GEDCOM、Vault Schema 与研究引擎业务逻辑，不提交真实个人资料。
+
+#### P0 · 统一品牌资产与 Design Tokens
+- 新增唯一品牌源 `brand/tokens.json` 与 `brand/assets/logo/`（U 型根脉标志：横版/竖版/图形标/纯白反色/单色/favicon/app-icon + OG 社交图）。
+- 新增 `scripts/sync-brand.py`：从单一源生成 `docs/tokens.css`、`apps/family-atlas/src/tokens.css` 并同步 Logo 与重绘 PWA PNG 图标；禁止手工维护多套配色与 Logo。
+- 新增 `brand/BRAND_GUIDELINES.md` 与 `docs/brand/` 全套 8 份审计/规范/验收文档。
+
+#### P0 · 主站首页全面改版
+- 按十段信息架构重写 `docs/index.html` + `docs/styles.css`：统一 Deep Navy `#14243B` / Cool White `#F7F9FC` / Archive Blue `#3474B8` / Heritage Green `#39816F`，移除纸色与古铜色。
+- 汉堡菜单 + 三断点（≤640 / 641–1024 / ≥1025）+ 320px 保护 + Safe Area + Reduced Motion；快速开始按三类用户分流；移除纯开发测试数作为品牌卖点。
+- 补齐 SEO（Title/Description/OG/Twitter/Canonical/`sitemap.xml`/`robots.txt`）；统一版本 0.0.4。
+
+#### P0 · 插画与 Family Atlas 品牌统一
+- 重绘 `hero-roots.svg`（原创研究场景）、`architecture.svg`（六层架构）、`gps-ladder.svg`（五级颜色+图标+文字），全部纯虚构、统一 token 色值。
+- Atlas 接入统一 U 型根脉 Symbol 与 tokens 别名；最小字号 7–9px 提升至 10–11px；保留全部功能与业务红线。
+- Pages smoke test 增加品牌资产、tokens、sitemap、robots 与版本 0.0.4 校验。
+
+#### 诚实边界
+- Playwright 多视口截图回归与真机验收（iPhone/iPad/Android/PC）标注「待真机验证」，不虚报为已通过。
+
 ## [0.0.3] — 2026-12-28
 
 ### 专业研究基础设施补强与发布工程修复

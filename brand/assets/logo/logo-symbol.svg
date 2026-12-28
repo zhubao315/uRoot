@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="uRoot 品牌标志：U 型根脉与连接节点">
+  <title>uRoot · U 型根脉标志</title>
+  <!-- U 型主根脉：代表 uRoot 与从共同根源分出的世系 -->
+  <path d="M16 14 V36 C16 46 23 52 32 52 C41 52 48 46 48 36 V14" fill="none" stroke="#14243B" stroke-width="4.4" stroke-linecap="round"/>
+  <!-- 内部分叉根脉：从根源向上生长，象征寻根溯源与证据连接 -->
+  <path d="M32 52 V34 M32 42 L23 33 M32 42 L41 33" fill="none" stroke="#3474B8" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- 连接节点：人物 / 档案 / 证据（传承绿 = 已核验） -->
+  <circle cx="16" cy="14" r="3.6" fill="#3474B8"/>
+  <circle cx="48" cy="14" r="3.6" fill="#3474B8"/>
+  <circle cx="23" cy="33" r="3" fill="#39816F"/>
+  <circle cx="41" cy="33" r="3" fill="#39816F"/>
+  <circle cx="32" cy="34" r="3.4" fill="#39816F"/>
+</svg>

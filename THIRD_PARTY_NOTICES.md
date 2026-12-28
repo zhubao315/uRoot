@@ -7,6 +7,7 @@
 - 0.0.3 新增的手势状态机（`src/gestures.ts`）为**零第三方依赖的独立实现**，交互设计参考 Strom（AGPL-3.0）的移动端手势理念，但未复制其任何源代码；许可与复用边界见 `docs/roadmap/0.0.3-COMPETITIVE_MATRIX.md`。
 - PWA 图标为基于品牌规范的程序化合成 PNG（见 `docs/roadmap/`），不含任何真实个人资料。
 - 0.0.3 新增的 `scripts/uRoot/research/interop.py` 与 `evidence_ledger.py` 亦为独立实现，仅借鉴 GEDCOM 保真审计与证据台账的通用方法，未复制任何上游项目代码。
+- 0.0.4 品牌视觉资产（U 型根脉标志、`brand/tokens.json`、`docs/assets/*.svg`、`scripts/sync-brand.py` 及图标）均为本项目原创几何矢量与程序化合成 PNG，未复制任何第三方 Logo、字体文件或插画；图标风格遵循通用的 Lucide 线性设计规范（ISC License 风格约定），未引入其代码或图标文件。
 
 ## 1. uRoot Research Engine 的独立实现声明
 

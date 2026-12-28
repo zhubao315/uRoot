@@ -1,39 +1,49 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" width="640" height="300" role="img" aria-label="GPS 五级证据评级阶梯：Proven、Probable、Possible、Unresolved、Disproven">
-  <rect width="640" height="300" rx="16" fill="#FCFBF7"/>
-  <text x="26" y="34" font-family="ui-sans-serif, system-ui, sans-serif" font-size="15" font-weight="600" fill="#1B2A44">GPS 五级证据评级</text>
-  <text x="26" y="52" font-family="ui-sans-serif, system-ui, 'PingFang SC', sans-serif" font-size="11" fill="#8B7D5A">只对 Claim 与 Relationship 分别评级，不给人物打总分</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" width="760" height="300" role="img" aria-label="GPS 五级证据评级：Proven 已证、Probable 较可能、Possible 可能、Unresolved 待考、Disproven 已否，颜色之外附图标与文字">
+  <title>GPS 五级证据评级</title>
+  <rect width="760" height="300" rx="14" fill="#F7F9FC"/>
+  <text x="26" y="34" font-family="'Noto Sans SC',system-ui,sans-serif" font-size="15" font-weight="700" fill="#14243B">GPS 五级证据评级</text>
+  <text x="26" y="53" font-family="'Noto Sans SC',system-ui,sans-serif" font-size="11" fill="#667085">只对 Claim 与 Relationship 分别评级，不给人物打总分；颜色之外附图标与文字说明</text>
 
-  <g font-family="ui-sans-serif, system-ui, sans-serif">
+  <g font-family="'Noto Sans SC',system-ui,sans-serif">
     <!-- Proven -->
-    <g transform="translate(26, 76)">
-      <rect width="588" height="36" rx="6" fill="#1B2A44"/>
-      <rect x="0" y="0" width="112" height="36" rx="6" fill="#1B2A44"/>
-      <text x="16" y="23" font-family="ui-monospace, monospace" font-size="12" font-weight="700" fill="#F7F4EC">PROVEN</text>
-      <text x="128" y="23" font-size="12" fill="#F7F4EC">已证 · 五要素齐全 + 至少一条原件/影像/官方副本级已核验来源</text>
+    <g transform="translate(26,72)">
+      <rect width="708" height="38" rx="7" fill="#39816F"/>
+      <circle cx="24" cy="19" r="11" fill="#FFFFFF"/>
+      <text x="24" y="24" text-anchor="middle" font-size="13" font-weight="700" fill="#39816F">✓</text>
+      <text x="46" y="24" font-family="ui-monospace,monospace" font-size="12" font-weight="700" fill="#FFFFFF">PROVEN</text>
+      <text x="140" y="24" font-size="12" fill="#FFFFFF">已证 · 五要素齐全 + 至少一条原件/影像/官方副本级已核验来源</text>
     </g>
     <!-- Probable -->
-    <g transform="translate(26, 120)">
-      <rect width="530" height="36" rx="6" fill="#2E5AA8"/>
-      <text x="16" y="23" font-family="ui-monospace, monospace" font-size="12" font-weight="700" fill="#F7F4EC">PROBABLE</text>
-      <text x="128" y="23" font-size="12" fill="#F7F4EC">较可能 · 多独立来源一致，缺原件级核验</text>
+    <g transform="translate(26,118)">
+      <rect width="650" height="38" rx="7" fill="#3474B8"/>
+      <circle cx="24" cy="19" r="11" fill="#FFFFFF"/>
+      <text x="24" y="24" text-anchor="middle" font-size="13" font-weight="700" fill="#3474B8">i</text>
+      <text x="46" y="24" font-family="ui-monospace,monospace" font-size="12" font-weight="700" fill="#FFFFFF">PROBABLE</text>
+      <text x="140" y="24" font-size="12" fill="#FFFFFF">较可能 · 多独立来源一致，缺原件级核验</text>
     </g>
     <!-- Possible -->
-    <g transform="translate(26, 164)">
-      <rect width="455" height="36" rx="6" fill="#8B7D5A"/>
-      <text x="16" y="23" font-family="ui-monospace, monospace" font-size="12" font-weight="700" fill="#FCFBF7">POSSIBLE</text>
-      <text x="128" y="23" font-size="12" fill="#FCFBF7">可能 · 仅 index/transcript 或单一线索</text>
+    <g transform="translate(26,164)">
+      <rect width="590" height="38" rx="7" fill="#C18A3C"/>
+      <circle cx="24" cy="19" r="11" fill="#FFFFFF"/>
+      <text x="24" y="24" text-anchor="middle" font-size="13" font-weight="700" fill="#C18A3C">?</text>
+      <text x="46" y="24" font-family="ui-monospace,monospace" font-size="12" font-weight="700" fill="#FFFFFF">POSSIBLE</text>
+      <text x="140" y="24" font-size="12" fill="#FFFFFF">可能 · 线索吻合但尚缺原件直证</text>
     </g>
     <!-- Unresolved -->
-    <g transform="translate(26, 208)">
-      <rect width="360" height="36" rx="6" fill="#F7F4EC" stroke="#8B7D5A" stroke-opacity="0.6"/>
-      <text x="16" y="23" font-family="ui-monospace, monospace" font-size="12" font-weight="700" fill="#1B2A44">UNRESOLVED</text>
-      <text x="128" y="23" font-size="12" fill="#2B2B2B">待考 · 空白不等于否定</text>
+    <g transform="translate(26,210)">
+      <rect width="530" height="38" rx="7" fill="#8793A5"/>
+      <circle cx="24" cy="19" r="11" fill="#FFFFFF"/>
+      <text x="24" y="24" text-anchor="middle" font-size="13" font-weight="700" fill="#8793A5">—</text>
+      <text x="46" y="24" font-family="ui-monospace,monospace" font-size="12" font-weight="700" fill="#FFFFFF">UNRESOLVED</text>
+      <text x="140" y="24" font-size="12" fill="#FFFFFF">待考 · 证据不足，保持开放（空白不等于否定）</text>
     </g>
     <!-- Disproven -->
-    <g transform="translate(26, 252)">
-      <rect width="290" height="36" rx="6" fill="#F7F4EC" stroke="#8B7D5A" stroke-opacity="0.6" stroke-dasharray="4 3"/>
-      <text x="16" y="23" font-family="ui-monospace, monospace" font-size="12" font-weight="700" fill="#8B7D5A">DISPROVEN</text>
-      <text x="128" y="23" font-size="12" fill="#8B7D5A">已否 · 保留反证理由</text>
+    <g transform="translate(26,256)">
+      <rect width="470" height="34" rx="7" fill="#C94F55"/>
+      <circle cx="24" cy="17" r="10" fill="#FFFFFF"/>
+      <text x="24" y="22" text-anchor="middle" font-size="12" font-weight="700" fill="#C94F55">×</text>
+      <text x="46" y="22" font-family="ui-monospace,monospace" font-size="12" font-weight="700" fill="#FFFFFF">DISPROVEN</text>
+      <text x="140" y="22" font-size="12" fill="#FFFFFF">已否 · 被可靠反证否定</text>
     </g>
   </g>
 </svg>

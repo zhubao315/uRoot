@@ -1,6 +1,6 @@
-# uRoot · Global Genealogy & Family History Research
+# uRoot · Global Genealogy Research Platform
 
-> Explore Your Roots. Discover the World.
+> Every family clue, traceable. Evidence · Heritage · Connection.
 
 > A Chinese-first, internationally compatible, local-first, Obsidian-native, AI-assisted genealogy toolkit for researching Chinese family roots across mainland China, Hong Kong, Macau, Taiwan, and global Chinese communities. **No invented ancestors. No merging people by romanized name alone. No AI output treated as verified fact.**
 

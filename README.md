@@ -1,7 +1,7 @@
-# uRoot · 全球寻根
+# uRoot · 全球寻根研究与家族记忆平台
 
-> 探索家族根源，发现历史脉络，连接世界记忆。
-> Global Genealogy & Family History Research · Explore Your Roots. Discover the World.
+> 让每一条家族线索，都有迹可循。
+> uRoot · Global Genealogy Research Platform · Evidence · Heritage · Connection
 
 > 一个中文优先、国际兼容、本地优先、Obsidian 原生、AI 辅助的全球寻根研究工具箱。  
 > 覆盖中国大陆、香港、澳门、台湾与全球华人社群；**不编造祖先，不凭罗马字相同合并人物，不把 AI 输出当作已证事实。**

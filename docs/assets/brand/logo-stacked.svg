@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 140" role="img" aria-label="uRoot 全球寻根研究">
+  <title>uRoot · 竖版标志</title>
+  <g transform="translate(48,4)">
+    <path d="M16 14 V36 C16 46 23 52 32 52 C41 52 48 46 48 36 V14" fill="none" stroke="#14243B" stroke-width="4.4" stroke-linecap="round"/>
+    <path d="M32 52 V34 M32 42 L23 33 M32 42 L41 33" fill="none" stroke="#3474B8" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="16" cy="14" r="3.6" fill="#3474B8"/>
+    <circle cx="48" cy="14" r="3.6" fill="#3474B8"/>
+    <circle cx="23" cy="33" r="3" fill="#39816F"/>
+    <circle cx="41" cy="33" r="3" fill="#39816F"/>
+    <circle cx="32" cy="34" r="3.4" fill="#39816F"/>
+  </g>
+  <text x="80" y="98" text-anchor="middle" font-family="'Noto Sans SC','PingFang SC',system-ui,sans-serif" font-size="28" font-weight="700" fill="#14243B">uRoot</text>
+  <text x="80" y="118" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="8.5" fill="#667085" letter-spacing="2">GLOBAL GENEALOGY RESEARCH</text>
+</svg>

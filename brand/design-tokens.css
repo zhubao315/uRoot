@@ -1,0 +1,35 @@
+/* Generated from brand/tokens.json by scripts/sync-brand.py — DO NOT EDIT */
+:root {
+  --ur-primary: #14243B;
+  --ur-primary-soft: #243B5C;
+  --ur-interactive: #3474B8;
+  --ur-verified: #39816F;
+  --ur-cool-white: #F7F9FC;
+  --ur-white: #FFFFFF;
+  --ur-slate: #667085;
+  --ur-ink: #1D2939;
+  --ur-line: #E3E8EF;
+  --ur-amber: #C18A3C;
+  --ur-conflict: #C94F55;
+  --ur-unknown: #8793A5;
+  --ur-on-dark: #F7F9FC;
+  --ur-on-dark-muted: #A9B7C9;
+  --ur-gps-proven: #39816F;
+  --ur-gps-probable: #3474B8;
+  --ur-gps-possible: #C18A3C;
+  --ur-gps-unresolved: #8793A5;
+  --ur-gps-disproven: #C94F55;
+  --ur-font-sans: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+  --ur-font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --ur-radius-sm: 6px;
+  --ur-radius-md: 10px;
+  --ur-radius-lg: 14px;
+  --ur-radius-pill: 999px;
+  --ur-space-xs: 6px;
+  --ur-space-sm: 12px;
+  --ur-space-md: 20px;
+  --ur-space-lg: 32px;
+  --ur-space-xl: 56px;
+  --ur-motion-fast: 120ms ease;
+  --ur-motion-base: 180ms ease;
+}
