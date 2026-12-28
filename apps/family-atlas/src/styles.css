@@ -158,7 +158,11 @@ button:focus-visible, input:focus-visible, a:focus-visible, summary:focus-visibl
 .tree-legend span { display: inline-flex; align-items: center; gap: 5px; }
 .legend-node { width: 7px; height: 7px; display: inline-block; border: 1.5px solid #7290b8; border-radius: 50%; }
 .legend-line { width: 15px; height: 1px; display: inline-block; background: #cbd2dc; }
-.tree-canvas { min-height: 382px; display: grid; grid-template-columns: minmax(145px, 1fr) 35px minmax(165px, 1.15fr) 35px minmax(170px, 1fr); align-items: center; gap: 5px; padding: 22px 2px 17px; }
+.tree-zoom-controls { display: flex; align-items: center; justify-content: flex-end; gap: 6px; margin: 6px 0 -4px; }
+.tree-zoom-controls button { min-width: 34px; min-height: 30px; padding: 0 9px; border: 1px solid #e4e8ee; border-radius: 6px; color: #466084; background: #fbfcfe; font-size: 12px; cursor: pointer; }
+.tree-zoom-controls button:hover { border-color: #b9c9de; background: #f2f6fb; }
+.tree-zoom-level { min-width: 42px; text-align: center; color: #8792a0; font-size: 10px; font-variant-numeric: tabular-nums; }
+.tree-canvas { min-height: 382px; display: grid; grid-template-columns: minmax(145px, 1fr) 35px minmax(165px, 1.15fr) 35px minmax(170px, 1fr); align-items: center; gap: 5px; padding: 22px 2px 17px; touch-action: none; transition: transform .08s ease-out; }
 .tree-column { min-width: 0; display: flex; flex-direction: column; justify-content: center; gap: 12px; }
 .tree-column-label { display: flex; justify-content: space-between; align-items: center; margin-bottom: 2px; padding: 0 1px 6px; border-bottom: 1px solid #eff0f2; color: #727b86; font-size: 9px; font-weight: 650; }
 .tree-column-label span { color: #a4aab1; font-size: 8px; font-weight: 400; }

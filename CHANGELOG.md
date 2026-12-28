@@ -2,6 +2,30 @@
 
 本仓库遵循语义化版本，日期为 UTC 日期。产品版本从 `0.0.1` 起步（早期内部预编号 1.0.0 与 1.1 草稿已统一重述归并入本初版，不再作为当前产品版本号）；Vault 数据模型版本 `SCHEMA_VERSION` 与 `_meta/uRoot-vault.yml` 的 `schema_version` 独立保持 `"1.0"`，不随产品版本号倒退。所有 `fixtures/` 与 `examples/` 内容均为纯虚构示例。
 
+## [0.0.3] — 2026-12-28
+
+### 专业研究基础设施补强与发布工程修复
+
+> 依据《GitHub 开源家谱与 AI 寻根项目全景调研》编制逐功能对标矩阵（`docs/roadmap/0.0.3-COMPETITIVE_MATRIX.md`）；借鉴设计而非复制代码，维持 MIT 许可与 Markdown/YAML 正式数据体系，不削弱任何现有校验、不提交真实家庭资料。
+
+#### P0 · 发布工程
+- 修复 `release.yml` 幂等性：创建 GitHub Release 前先 `gh release view` 检测，已存在则 `gh release edit` 更新说明，消除重复标签导致的 HTTP 422 失败。
+
+#### P0 · GEDCOM 互操作保真矩阵（调研方向 1）
+- 新增 `scripts/uRoot/research/interop.py`：`roundtrip_fidelity()` 审计解析→重序列化→再解析后的记录数、自定义 `_XXX` 标签、不确定日期（ABT/EST/BEF/AFT/CAL/INT/FROM/TO）、非亲生关系（PEDI OTHER/ADO/FOSTER）与来源引文保留；`version_header_check()` 校验 7.0.18 / 5.5.1 版本头不变量；`interop_matrix()` 输出 5 种格式能力对照，Gramps XML 诚实标注 `planned`。
+- 新增 `scripts/tests/test_interop.py`（6 项）。
+
+#### P0 · 证据与档案图像台账（调研方向 4）
+- 新增 `scripts/uRoot/research/evidence_ledger.py`：`register_evidence_image()` 绑定原始图像 sha256、页码定位、归一化 bbox、转录文本、OCR/HTR 方法与人工校验状态；哈希不匹配或越界 bbox 拒绝绑定；`negative_search_record()` 显式标注 absence is not disproof；`historical_place_timeline()` 历史地名沿革；复用 `docintel` 繁简/重音归一检索。
+- 新增 `scripts/tests/test_evidence_ledger.py`（11 项）。
+
+#### P0 · 移动端手势与缩放（调研方向 3）
+- 新增 `apps/family-atlas/src/gestures.ts`：纯函数手势状态机（捏合缩放、平移、长按/双击判定、边界约束）；接入 `FamilyTree` 缩放控件与触摸手势；PWA Service Worker 缓存版本升级 `v3`。
+- 新增 `apps/family-atlas/src/gestures.test.ts`（5 项）；Atlas typecheck + 27 tests + build 全绿。多点触控真机体验待真机验证。
+
+#### 诚实边界
+- 端到端云同步、原生 App、Gramps XML 双向、真实 OCR/HTR 引擎、多 Agent 任务锁均标注「尚未实现 / 后续版本」，未虚报。
+
 ## [0.0.2] — 2026-12-28
 
 ### 多端产品化：Family Atlas 正式发布、PWA 与数据安全

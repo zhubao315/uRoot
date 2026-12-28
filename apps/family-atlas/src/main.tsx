@@ -17,6 +17,17 @@ import { parseVaultMarkdown, readMarkdownHead, readVaultDirectory, type VaultDir
 import { exportVaultZip, previewVaultZip, type VaultZipPreview } from './vault-zip';
 import { exportEncryptedBackup, importEncryptedBackup, listWorkspaces, saveWorkspace as saveWorkspaceV2, getWorkspace, deleteWorkspace as deleteWorkspaceV2, deleteLegacyWorkspace, type WorkspaceMeta } from './workspaces';
 import { buildFamilyStory } from './story';
+import {
+  GESTURE_LIMITS,
+  classifyTap,
+  panViewport,
+  pinchCenter,
+  pinchDistance,
+  pinchFactor,
+  resetViewport,
+  zoomViewport,
+  type Viewport,
+} from './gestures';
 import './styles.css';
 
 type View = 'tree' | 'timeline' | 'map' | 'sources' | 'story' | 'workspaces';
@@ -735,6 +746,49 @@ function Metric({ icon, label, value, detail }: { icon: IconName; label: string;
 }
 
 function FamilyTree({ atlas, selected, onSelect }: { atlas: AtlasData; selected: Person; onSelect: (id: string) => void }) {
+  const [viewport, setViewport] = useState<Viewport>(() => resetViewport());
+  const touchRef = useRef<{ points: { x: number; y: number }[]; startDistance: number; startMs: number; movedPx: number; lastTapMs: number | null }>({ points: [], startDistance: 0, startMs: 0, movedPx: 0, lastTapMs: null });
+
+  const onTouchStart = (event: React.TouchEvent<HTMLDivElement>) => {
+    const pts = Array.from(event.touches).map((t) => ({ x: t.clientX, y: t.clientY }));
+    touchRef.current.points = pts;
+    touchRef.current.startMs = Date.now();
+    touchRef.current.movedPx = 0;
+    touchRef.current.startDistance = pts.length >= 2 ? pinchDistance(pts[0], pts[1]) : 0;
+  };
+  const onTouchMove = (event: React.TouchEvent<HTMLDivElement>) => {
+    const pts = Array.from(event.touches).map((t) => ({ x: t.clientX, y: t.clientY }));
+    const prev = touchRef.current.points;
+    if (pts.length >= 2 && prev.length >= 2) {
+      const factor = pinchFactor(touchRef.current.startDistance, pinchDistance(pts[0], pts[1]));
+      const center = pinchCenter(pts[0], pts[1]);
+      setViewport((v) => zoomViewport(v, factor, center));
+    } else if (pts.length === 1 && prev.length === 1) {
+      const dx = pts[0].x - prev[0].x;
+      const dy = pts[0].y - prev[0].y;
+      touchRef.current.movedPx += Math.hypot(dx, dy);
+      if (touchRef.current.movedPx > GESTURE_LIMITS.tapSlopPx) {
+        setViewport((v) => panViewport(v, dx, dy));
+      }
+    }
+    touchRef.current.points = pts;
+  };
+  const onTouchEnd = (event: React.TouchEvent<HTMLDivElement>) => {
+    const remaining = event.touches.length;
+    if (remaining === 0) {
+      const kind = classifyTap({
+        movedPx: touchRef.current.movedPx,
+        durationMs: Date.now() - touchRef.current.startMs,
+        nowMs: Date.now(),
+        lastTapMs: touchRef.current.lastTapMs,
+      });
+      if (kind === 'double-tap') setViewport(resetViewport());
+      touchRef.current.lastTapMs = kind === 'tap' ? Date.now() : null;
+    }
+    touchRef.current.points = Array.from(event.touches).map((t) => ({ x: t.clientX, y: t.clientY }));
+    touchRef.current.startDistance = remaining >= 2 ? pinchDistance(touchRef.current.points[0], touchRef.current.points[1]) : 0;
+  };
+
   const selectedRef = selected.xref;
   const parentFamilies = selected.parentages.map((parentage) => ({ parentage, family: familyRef(parentage.familyId, atlas.families) }))
     .filter((entry): entry is { parentage: Person['parentages'][number]; family: Family } => Boolean(entry.family));
@@ -749,7 +803,14 @@ function FamilyTree({ atlas, selected, onSelect }: { atlas: AtlasData; selected:
   const children = unions.flatMap((family) => family.children.map((child) => ({ child, family })));
 
   return (
-    <div className="tree-canvas">
+    <>
+    <div className="tree-zoom-controls" role="group" aria-label="世系视图缩放">
+      <button type="button" onClick={() => setViewport((v) => zoomViewport(v, 1 / 1.2))} aria-label="缩小世系视图">−</button>
+      <span className="tree-zoom-level" aria-live="polite">{Math.round(viewport.scale * 100)}%</span>
+      <button type="button" onClick={() => setViewport((v) => zoomViewport(v, 1.2))} aria-label="放大世系视图">+</button>
+      <button type="button" onClick={() => setViewport(resetViewport())} aria-label="复位世系视图">复位</button>
+    </div>
+    <div className="tree-canvas" onTouchStart={onTouchStart} onTouchMove={onTouchMove} onTouchEnd={onTouchEnd} style={{ transform: `translate(${viewport.tx}px, ${viewport.ty}px) scale(${viewport.scale})`, transformOrigin: 'center center' }}>
       <div className="tree-column ancestors">
         <div className="tree-column-label">上一代 <span>{parents.length || '—'}</span></div>
         {parents.length ? parents.map(({ person, family, parentage }) => <PersonNode key={`${family.id}-${person.id}`} person={person} role={`上一代 · ${compactRelationLabel(parentage.relation)}`} sources={parentage.sourceIds.length ? parentage.sourceIds : family.sourceIds} note={parentage.note} onClick={() => onSelect(person.id)} />) : <EmptyNode title={selected.parentages.length ? '父母家庭未解析' : '未见父母记录'} detail="未知信息不会自动补全" />}
@@ -770,6 +831,7 @@ function FamilyTree({ atlas, selected, onSelect }: { atlas: AtlasData; selected:
         }) : <EmptyNode title="未见子女记录" detail="不代表没有子女" />}
       </div>
     </div>
+    </>
   );
 }
 

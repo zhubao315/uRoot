@@ -1,6 +1,6 @@
 // uRoot Family Atlas Service Worker — caches static App Shell only, never user family data.
 const CACHE_PREFIX = 'uroot-family-atlas-';
-const CACHE_VERSION = 'v2';
+const CACHE_VERSION = 'v3';
 const CACHE_NAME = `${CACHE_PREFIX}${CACHE_VERSION}`;
 const STATIC_DESTINATIONS = new Set(['document', 'script', 'style', 'image', 'font', 'manifest']);
 const SHELL_EXTRAS = [

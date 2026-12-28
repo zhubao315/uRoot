@@ -1,10 +1,12 @@
 # Third-Party Notices（第三方声明）
 
-## 0. Family Atlas 客户端依赖（0.0.2）
+## 0. Family Atlas 客户端依赖（0.0.2 / 0.0.3）
 
 - `apps/family-atlas` 运行时使用 React、React DOM、Vite、TypeScript 与 `yaml`（解析 YAML frontmatter），开发/测试使用 `@vitejs/plugin-react`、`tsx`、`fake-indexeddb`、`@types/*`；具体版本与 MIT 许可见 `apps/family-atlas/package.json` 与 `package-lock.json`。
 - 0.0.2 新增的 ZIP 读写（`src/zip.ts`）、本地加密（`src/crypto.ts`，基于浏览器原生 Web Crypto AES-GCM + PBKDF2）、多工作区存储（`src/workspaces.ts`）与家族故事（`src/story.ts`）均为**零第三方依赖的独立实现**，未引入新的外部密码学或压缩库。
+- 0.0.3 新增的手势状态机（`src/gestures.ts`）为**零第三方依赖的独立实现**，交互设计参考 Strom（AGPL-3.0）的移动端手势理念，但未复制其任何源代码；许可与复用边界见 `docs/roadmap/0.0.3-COMPETITIVE_MATRIX.md`。
 - PWA 图标为基于品牌规范的程序化合成 PNG（见 `docs/roadmap/`），不含任何真实个人资料。
+- 0.0.3 新增的 `scripts/uRoot/research/interop.py` 与 `evidence_ledger.py` 亦为独立实现，仅借鉴 GEDCOM 保真审计与证据台账的通用方法，未复制任何上游项目代码。
 
 ## 1. uRoot Research Engine 的独立实现声明
 

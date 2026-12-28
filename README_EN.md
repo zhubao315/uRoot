@@ -14,11 +14,11 @@ Chinese primary documentation: [README.md](README.md) · Getting started: [START
 - **A Markdown/YAML vault model**: 14 entity types, stable IDs, raw values kept separate from normalized values, three evidence tiers, six research statuses, explicit non-biological relationship types.
 - **21 numbered prompts, 21 review cards, and 4 copy-ready user templates** covering research start, ancestral origin, jiapu reading, name variants, historical places, calendar conversion, migration, evidence, citation, archive requests, oral history, overseas reverse tracing, surname/tanghao/zibei, OCR review, same-name disambiguation, privacy, GEDCOM export, gaps, and archival maintenance.
 - **Runnable tooling**: JSON Schema, calendar/name/place helpers, review-first OCR pipeline, GEDCOM 7.0.18 and 5.5.1 export and validation, privacy audit, and repo/vault/archive/prompt validators.
-- **Optional local visual module**: `apps/family-atlas` (Family Atlas MVP) — read-only local GEDCOM / uRoot Vault import with family tree, person profile, source, timeline, and migration views. Data is never uploaded or saved automatically; no map geocoding; IndexedDB copies are unencrypted and strictly opt-in (see `apps/family-atlas/README.md`).
+- **Optional local visual module**: `apps/family-atlas` (Family Atlas PWA, published to `/atlas/`; 0.0.3 adds touch gestures & zoom) — read-only local GEDCOM / uRoot Vault / ZIP import with family tree, person profile, source, timeline, migration and family-story views. Data is never uploaded or saved automatically; no map geocoding; IndexedDB copies are unencrypted and strictly opt-in; optional Web Crypto AES-GCM encrypted backups and multi-workspace (see `apps/family-atlas/README.md`).
 - **Reproducible acceptance material**: three fully fictional cases (mainland clan, Singapore overseas family, mainland–Hong Kong–Taiwan cross-border family) and synthetic fixture vaults.
 - **Honest limits**: new archive guides are `desk_checked` with `last_verified: null`. They were not tested archive-by-archive with online requests, logins, fees, or reproductions.
 
-## Global Genealogy AI Research Engine (0.0.1)
+## Global Genealogy AI Research Engine (0.0.1; 0.0.3 adds GEDCOM fidelity audit & evidence ledger)
 
 Version `0.0.1` adds a six-layer, model-agnostic research engine: 8 role definitions (`agents/roles/`), GPS five-level evidence ratings with source-independence union-find, Research Cases with 7 regenerable CSV audit views, checkpoint/resume, human-approved Proposed Patches with backups and revert, Red Team independent refutation (exact 9 fields), Chinese document intelligence, and offline self-contained Family Heritage HTML/Markdown/PDF reports.
 
