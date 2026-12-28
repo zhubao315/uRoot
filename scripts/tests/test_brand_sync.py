@@ -197,11 +197,16 @@ def test_sync_is_idempotent():
     tracked += [ROOT / "docs" / "assets" / "brand" / "logo-preview.png"]
     tracked += [ROOT / "apps" / "family-atlas" / "public" / name for name, _, _ in _sync.PWA_ICONS]
     tracked += [ROOT / "brand" / "assets" / "logo" / "png" / name for name, _, _ in _sync.SIZE_EXPORTS]
-    before = {p: _sha256(p) for p in tracked}
+    # Idempotency means repeated runs on the same platform produce identical bytes.
+    # (PNG output from resvg is not guaranteed byte-identical across OS/font stacks,
+    # so compare run #1 vs run #2 rather than against the committed artifact.)
     with contextlib.redirect_stdout(io.StringIO()):
         _sync.main()
-    after = {p: _sha256(p) for p in tracked}
-    assert before == after, "sync-brand.py is not idempotent"
+    first = {p: _sha256(p) for p in tracked}
+    with contextlib.redirect_stdout(io.StringIO()):
+        _sync.main()
+    second = {p: _sha256(p) for p in tracked}
+    assert first == second, "sync-brand.py is not idempotent"
 
 
 def test_landing_page_version_and_seo():
