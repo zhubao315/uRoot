@@ -31,7 +31,7 @@
 | 应用图标 | `assets/logo/app-icon.svg` | PWA / App 图标源 |
 | 社交分享图 | `assets/social/og-image.svg` | Open Graph / Twitter Card |
 
-文字规范：品牌名统一 `uRoot`（大小写不变）；英文描述 `GLOBAL GENEALOGY RESEARCH`；中文描述 `全球寻根研究`。Family Atlas 是 uRoot 旗下研究工作台，不另设独立品牌。
+文字规范：品牌名统一 `uRoot`（大小写不变）；英文描述 `GLOBAL GENEALOGY RESEARCH`；中文描述 `全球寻根研究平台`。产品统一称「uRoot 全球寻根研究平台」，工作台统一称「uRoot 研究工作台」，不另设独立产品名或品牌（`apps/family-atlas` 仅为技术目录名，`/atlas/` 为兼容路径）。
 
 ## 配色系统
 
