@@ -1,6 +1,6 @@
 # uRoot 发布检查清单 / Release Checklist
 
-固化 `0.0.1` 及后续版本的发布流程，避免版本缓存与 CI 依赖不一致。
+固化 `0.0.2` 及后续版本的发布流程，避免版本缓存与 CI 依赖不一致。
 
 ## 发布前
 
@@ -24,7 +24,7 @@
 
 1. `git push -u origin main` → 触发 `validate.yml`。
 2. `git tag vX.Y.Z && git push origin vX.Y.Z` → 触发 `release.yml`，重新生成 `quality-report.md` 并创建 GitHub Release。
-3. GitHub Pages：仓库 Settings → Pages → Source 选 `main` 分支 `/docs` 目录；验证 <https://zhubao315.github.io/uRoot/> 可访问。
+3. GitHub Pages（0.0.2 起为 GitHub Actions 模式）：仓库 Settings → Pages → Source 选 **GitHub Actions**（一次性手动配置）；`.github/workflows/pages.yml` 构建 `docs/` + `apps/family-atlas/dist` 合并为统一站点并 smoke test，验证主页 <https://zhubao315.github.io/uRoot/> 与工作台 <https://zhubao315.github.io/uRoot/atlas/> 可访问。
 
 ## 发布后
 

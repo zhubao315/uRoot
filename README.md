@@ -8,7 +8,7 @@
 
 [![validate](https://github.com/zhubao315/uRoot/actions/workflows/validate.yml/badge.svg)](https://github.com/zhubao315/uRoot/actions/workflows/validate.yml)
 
-> **项目主页 / Landing Page**：<https://zhubao315.github.io/uRoot/> · 源码与静态页均在本仓库（`docs/`）。
+> **项目主页 / Landing Page**：<https://zhubao315.github.io/uRoot/> · **研究工作台（Family Atlas PWA）**：<https://zhubao315.github.io/uRoot/atlas/> · 源码与静态页均在本仓库（`docs/` 与 `apps/family-atlas/`）。
 
 ## 这是什么
 
@@ -18,7 +18,7 @@
 - **一个 Markdown/YAML 研究库模型**：14 类实体、稳定 ID、原始值与规范化值分离、证据三级、研究状态六级、明确的非亲生关系类型。
 - **21 个编号提示词 + 21 张复核卡 + 4 个可复制用户模板**：覆盖研究启动、祖籍地、族谱释读、姓名变体、历史地名、历法换算、迁徙、证据、引用、查档、口述、海外反向寻根、姓氏堂号字辈、OCR 审核、同名辨析、隐私、GEDCOM、缺口盘点与归档。
 - **可运行的工具与校验**：JSON Schema、历法/姓名/地名辅助、族谱 OCR 流程、GEDCOM 7.0.18 与 5.5.1 导出与校验、隐私审计、仓库/库/档案/提示词校验器。
-- **可选本地可视化模块**：`apps/family-atlas`（Family Atlas MVP）——本地只读导入 GEDCOM 或 uRoot Vault，浏览家族树、人物档案、来源、时间线与迁徙记录；默认不上传、不自动保存，地图不做地理编码；IndexedDB 保存副本未加密、需主动确认（详见 `apps/family-atlas/README.md`）。
+- **可选本地可视化模块**：`apps/family-atlas`（Family Atlas，0.0.2 已作为 PWA 正式发布到 `/atlas/`）——本地只读导入 GEDCOM、Vault Markdown 或 ZIP，浏览家族树、人物档案、来源、时间线、迁徙记录与家族故事草稿；默认不上传，支持 192/512 图标安装到主屏幕、离线启动、Light/Dark 设计系统、移动端底部导航；可选 Web Crypto AES-GCM 本地加密、多研究项目与带版本的 `.uroot` 加密备份（详见 `apps/family-atlas/README.md` 与 `docs/roadmap/`）。
 - **可复现的验收**：三个完整虚构案例（大陆宗族、新加坡海外华人、大陆—香港—台湾跨境）与 `fixtures/` 测试库。
 - **诚实的边界**：新增档案指南为 `desk_checked`（桌面核对），`last_verified: null`，不声称已经逐馆实测。
 

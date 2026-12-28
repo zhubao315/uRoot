@@ -2,6 +2,35 @@
 
 本仓库遵循语义化版本，日期为 UTC 日期。产品版本从 `0.0.1` 起步（早期内部预编号 1.0.0 与 1.1 草稿已统一重述归并入本初版，不再作为当前产品版本号）；Vault 数据模型版本 `SCHEMA_VERSION` 与 `_meta/uRoot-vault.yml` 的 `schema_version` 独立保持 `"1.0"`，不随产品版本号倒退。所有 `fixtures/` 与 `examples/` 内容均为纯虚构示例。
 
+## [0.0.2] — 2026-12-28
+
+### 多端产品化：Family Atlas 正式发布、PWA 与数据安全
+
+> 依据全仓库深度审计（`docs/roadmap/`）实施；保留 Python 研究引擎与 Markdown/YAML 正式数据体系，不重写、不削弱任何校验、不提交真实家庭资料。
+
+#### P0 · 应用正式发布
+- Family Atlas 构建产物发布到 `/atlas/`，主站（`docs/`）增加「进入研究工作台」入口、PWA 安装引导与多端说明；统一 GitHub Actions Pages 发布流程与部署后 smoke test。
+
+#### P1 · PWA 与响应式
+- 补齐 192×192 / 512×512 PNG、maskable 与 Apple Touch Icon，`viewport-fit=cover`、完整 Manifest、安装提示与 iOS/Android 安装引导；Service Worker 增加更新提示与版本管理。
+- 建立下一代设计系统（Deep Navy `#14243B` / Cool White `#F7F9FC` / Archive Blue `#3474B8` / Heritage Green `#39816F`），支持 Light / Dark / 系统模式；修复 `min-width:360px`，320px 起无横向溢出，移动端底部导航，触控目标 ≥44px。
+
+#### P2 · 跨端文件交换
+- 新增 ZIP 导入导出：ZIP 保留原始目录结构与文件内容，可恢复完整 Vault；含 ZIP Slip、路径穿越、解压炸弹、重复 ID、数量/大小限制防护与导入预览报告；移动端不依赖 `showDirectoryPicker()`。
+
+#### P3 · 本地数据安全
+- 多研究项目工作区（独立 ID、名称、数据版本、加密状态、备份状态）；Web Crypto AES-GCM + PBKDF2 本地加密（每备份随机 salt、每次加密随机 IV，密钥不明文存储）；带版本的 `.uroot` 加密备份格式、完整性校验与失败恢复；兼容 `schemaVersion:1` 无损迁移。
+
+#### P4 · 产品能力升级
+- 家族树多代视图（祖先/后代/人物中心/缩放聚焦），迁徙记录视图按证据模型呈现（不绘制无依据坐标），人物档案增强与 Family Story（史实/传说分区，AI 生成内容只进草稿、须人工审核）。
+
+#### P5 · 契约与质量
+- Python 与 TypeScript 共享契约校验脚本与 Golden Fixtures；版本校验改为动态比对 `__version__` 与 CHANGELOG 首版；审计文档 `docs/roadmap/` 7 篇；全量测试、构建、CI 与 Pages 验收。
+
+### 诚实边界
+- 未在真机（iPhone / iPad / Android）实际运行的验收一律标注「待真机验证」，模拟器/构建测试不冒充真机结果。
+- 端到端加密云同步与 Capacitor 原生封装为后续阶段，本版仅实现本地加密与同步接口规格。
+
 ## [0.0.1] — 2026-12-25
 
 ### 首次发布：全球寻根研究工具箱 + Global Genealogy AI Research Engine

@@ -1,8 +1,14 @@
 # Third-Party Notices（第三方声明）
 
+## 0. Family Atlas 客户端依赖（0.0.2）
+
+- `apps/family-atlas` 运行时使用 React、React DOM、Vite、TypeScript 与 `yaml`（解析 YAML frontmatter），开发/测试使用 `@vitejs/plugin-react`、`tsx`、`fake-indexeddb`、`@types/*`；具体版本与 MIT 许可见 `apps/family-atlas/package.json` 与 `package-lock.json`。
+- 0.0.2 新增的 ZIP 读写（`src/zip.ts`）、本地加密（`src/crypto.ts`，基于浏览器原生 Web Crypto AES-GCM + PBKDF2）、多工作区存储（`src/workspaces.ts`）与家族故事（`src/story.ts`）均为**零第三方依赖的独立实现**，未引入新的外部密码学或压缩库。
+- PWA 图标为基于品牌规范的程序化合成 PNG（见 `docs/roadmap/`），不含任何真实个人资料。
+
 ## 1. uRoot Research Engine 的独立实现声明
 
-uRoot Global Genealogy AI Research Engine（产品版本 `0.0.1`）在方法论设计阶段参考了两个采用 MIT License 的公开家谱研究项目。本仓库 **0.0.1 中的实现代码（`scripts/uRoot/research/` 全部模块、`agents/roles/`、`schema/research/`、`evals/research-evals/`）为独立自研编写，未从上述上游项目逐文件复制源代码**。
+uRoot Global Genealogy AI Research Engine 在方法论设计阶段参考了两个采用 MIT License 的公开家谱研究项目。本仓库 **研究引擎中的实现代码（`scripts/uRoot/research/` 全部模块、`agents/roles/`、`schema/research/`、`evals/research-evals/`）为独立自研编写，未从上述上游项目逐文件复制源代码**。
 
 尽管如此，出于学术与工程伦理透明原则，uRoot 在方法层面吸收了以下两个项目的工作流思想并在此明确致谢、保留其版权声明与 MIT 许可文本。若未来任何贡献者将上游源代码直接复制或实质性翻译移植到本仓库中，必须保留对应文件原有的版权头，并在本文件中登记「直接移植文件路径」。
 

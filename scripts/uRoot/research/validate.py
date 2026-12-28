@@ -39,8 +39,18 @@ def validate_research(root: str | Path = ROOT, *, require_docs: bool = True) -> 
     rc = validate_role_catalog(root)
     if not rc["ok"]:
         errors.extend(rc["errors"])
-    if __version__ != "0.0.1":
-        errors.append(f"package __version__ must be 0.0.1, got {__version__!r}")
+    # Product version must be a valid semver and match the latest CHANGELOG entry.
+    # Vault SCHEMA_VERSION is intentionally decoupled and not checked here.
+    import re as _re
+    if not _re.fullmatch(r"\d+\.\d+\.\d+", __version__):
+        errors.append(f"package __version__ must be semver X.Y.Z, got {__version__!r}")
+    changelog = root / "CHANGELOG.md"
+    if changelog.is_file():
+        heads = _re.findall(r"^##\s+\[(\d+\.\d+\.\d+)\]", changelog.read_text(encoding="utf-8"), flags=_re.M)
+        if not heads or heads[0] != __version__:
+            errors.append(
+                f"CHANGELOG.md first version entry must match __version__ {__version__!r}, got {heads[:1]}"
+            )
     # Role files present for all 8 roles and no duplicate codes.
     roles = load_roles(root)
     codes = [r.get("code") for r in roles.values()]

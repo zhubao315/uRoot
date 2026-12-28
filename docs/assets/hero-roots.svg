@@ -111,6 +111,6 @@
   <!-- 角落标签 -->
   <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" fill="#8B7D5A" letter-spacing="1.4">
     <text x="30" y="38">ROOTS · GRATICULE · MIGRATION</text>
-    <text x="30" y="492">SYNTHETIC ILLUSTRATION · uRoot 0.0.1</text>
+    <text x="30" y="492">SYNTHETIC ILLUSTRATION · uRoot 0.0.2</text>
   </g>
 </svg>

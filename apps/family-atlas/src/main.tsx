@@ -12,19 +12,23 @@ import {
   type Person,
   type PersonEvent,
 } from './gedcom';
-import { deleteWorkspace, loadWorkspace, saveWorkspace } from './local-store';
+import { loadWorkspace } from './local-store';
 import { parseVaultMarkdown, readMarkdownHead, readVaultDirectory, type VaultDirectoryHandle, type VaultMarkdownInput } from './vault-import';
+import { exportVaultZip, previewVaultZip, type VaultZipPreview } from './vault-zip';
+import { exportEncryptedBackup, importEncryptedBackup, listWorkspaces, saveWorkspace as saveWorkspaceV2, getWorkspace, deleteWorkspace as deleteWorkspaceV2, deleteLegacyWorkspace, type WorkspaceMeta } from './workspaces';
+import { buildFamilyStory } from './story';
 import './styles.css';
 
-type View = 'tree' | 'timeline' | 'map' | 'sources' | 'story';
-type IconName = 'tree' | 'clock' | 'map' | 'archive' | 'book' | 'upload' | 'search' | 'chevron' | 'shield' | 'person' | 'pin' | 'external';
+type View = 'tree' | 'timeline' | 'map' | 'sources' | 'story' | 'workspaces';
+type IconName = 'tree' | 'clock' | 'map' | 'archive' | 'book' | 'upload' | 'search' | 'chevron' | 'shield' | 'person' | 'pin' | 'external' | 'download' | 'lock' | 'layers' | 'menu' | 'close' | 'sun' | 'moon';
 
 const views: { id: View; label: string; icon: IconName; ready: boolean }[] = [
   { id: 'tree', label: '家族树', icon: 'tree', ready: true },
   { id: 'timeline', label: '家族时间线', icon: 'clock', ready: true },
-  { id: 'map', label: '迁徙地图', icon: 'map', ready: true },
+  { id: 'map', label: '迁徙记录', icon: 'map', ready: true },
   { id: 'sources', label: '档案探索', icon: 'archive', ready: true },
-  { id: 'story', label: '家族故事', icon: 'book', ready: false },
+  { id: 'story', label: '家族故事', icon: 'book', ready: true },
+  { id: 'workspaces', label: '研究项目', icon: 'layers', ready: true },
 ];
 
 function Icon({ name, size = 18 }: { name: IconName; size?: number }) {
@@ -41,6 +45,13 @@ function Icon({ name, size = 18 }: { name: IconName; size?: number }) {
     person: <><circle cx="12" cy="8" r="3.5"/><path d="M5 21a7 7 0 0 1 14 0"/></>,
     pin: <><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></>,
     external: <><path d="M14 4h6v6m0-6-9 9"/><path d="M18 13v6a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h6"/></>,
+    download: <><path d="M12 4v12m-4-4 4 4 4-4"/><path d="M4 19h16"/></>,
+    lock: <><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></>,
+    layers: <><path d="m12 3 9 5-9 5-9-5 9-5z"/><path d="m3 13 9 5 9-5"/></>,
+    menu: <path d="M4 7h16M4 12h16M4 17h16"/>,
+    close: <path d="M6 6l12 12M18 6 6 18"/>,
+    sun: <><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></>,
+    moon: <path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"/>,
   };
   return <svg aria-hidden="true" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">{paths[name]}</svg>;
 }
@@ -123,8 +134,19 @@ function App() {
   const [saving, setSaving] = useState(false);
   const [deleting, setDeleting] = useState(false);
   const [pendingVaultFiles, setPendingVaultFiles] = useState<VaultMarkdownInput[]>([]);
+  const [zipPreview, setZipPreview] = useState<VaultZipPreview | null>(null);
+  const [workspaces, setWorkspaces] = useState<WorkspaceMeta[]>([]);
+  const [backupPassword, setBackupPassword] = useState('');
+  const [theme, setTheme] = useState<'light' | 'dark' | 'system'>(() => {
+    try { return (localStorage.getItem('uroot-theme') as 'light' | 'dark' | 'system') || 'system'; } catch { return 'system'; }
+  });
+  const [mobileNavOpen, setMobileNavOpen] = useState(false);
+  const [swUpdate, setSwUpdate] = useState(false);
+  const [installPrompt, setInstallPrompt] = useState<Event | null>(null);
   const fileInput = useRef<HTMLInputElement>(null);
   const vaultFileInput = useRef<HTMLInputElement>(null);
+  const zipInput = useRef<HTMLInputElement>(null);
+  const backupInput = useRef<HTMLInputElement>(null);
   const saveDialog = useRef<HTMLDialogElement>(null);
   const deleteDialog = useRef<HTMLDialogElement>(null);
   const userChangedWorkspace = useRef(false);
@@ -166,6 +188,19 @@ function App() {
   }, []);
 
   useEffect(() => {
+    const root = document.documentElement;
+    const apply = () => {
+      const dark = theme === 'dark' || (theme === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      root.dataset.theme = dark ? 'dark' : 'light';
+    };
+    apply();
+    try { localStorage.setItem('uroot-theme', theme); } catch { /* storage unavailable */ }
+    const media = window.matchMedia('(prefers-color-scheme: dark)');
+    media.addEventListener('change', apply);
+    return () => media.removeEventListener('change', apply);
+  }, [theme]);
+
+  useEffect(() => {
     if (!('serviceWorker' in navigator)) {
       setOfflineStatus('unavailable');
       return;
@@ -173,10 +208,30 @@ function App() {
     const swUrl = new URL('sw.js', document.baseURI);
     const scope = new URL('./', document.baseURI).pathname;
     navigator.serviceWorker.register(swUrl, { scope })
-      .then(() => navigator.serviceWorker.ready)
+      .then((registration) => {
+        navigator.serviceWorker.addEventListener('message', (event) => {
+          if (event.data?.type === 'SW_ACTIVATED') setSwUpdate(false);
+        });
+        registration.addEventListener('updatefound', () => {
+          const installing = registration.installing;
+          installing?.addEventListener('statechange', () => {
+            if (installing.state === 'installed' && navigator.serviceWorker.controller) setSwUpdate(true);
+          });
+        });
+        return navigator.serviceWorker.ready;
+      })
       .then(() => setOfflineStatus('ready'))
       .catch(() => setOfflineStatus('unavailable'));
+    const onPrompt = (event: Event) => { event.preventDefault(); setInstallPrompt(event); };
+    window.addEventListener('beforeinstallprompt', onPrompt);
+    return () => window.removeEventListener('beforeinstallprompt', onPrompt);
   }, []);
+
+  useEffect(() => {
+    listWorkspaces().then(setWorkspaces).catch(() => setWorkspaces([]));
+  }, []);
+
+  const refreshWorkspaces = () => { listWorkspaces().then(setWorkspaces).catch(() => setWorkspaces([])); };
 
   const selected = atlas.people.find((person) => person.id === selectedId) ?? atlas.people[0];
   const filteredPeople = useMemo(() => atlas.people
@@ -295,6 +350,122 @@ function App() {
     setNotice('虚构演示数据已载入。人物、关系与来源均为合成内容，不对应真实家庭或档案。');
   };
 
+  const handleZipImport = async (event: React.ChangeEvent<HTMLInputElement>) => {
+    const file = event.currentTarget.files?.[0];
+    event.currentTarget.value = '';
+    if (!file) return;
+    setError('');
+    try {
+      const preview = await previewVaultZip(await file.arrayBuffer(), file.name);
+      setZipPreview(preview);
+      if (preview.error) {
+        setError(preview.error);
+        return;
+      }
+      setNotice(`ZIP 预览：${preview.zip.fileCount} 个文本文件、${(preview.zip.totalBytes / 1024).toFixed(1)} KB；识别 ${preview.atlas?.people.length ?? 0} 位人物、${preview.atlas?.families.length ?? 0} 个家庭。确认后应用到当前视图。`);
+    } catch (cause) {
+      setError(cause instanceof Error ? `ZIP 导入被拒绝：${cause.message}` : '无法读取 ZIP 文件。');
+    }
+  };
+
+  const applyZipPreview = () => {
+    if (!zipPreview?.atlas) return;
+    userChangedWorkspace.current = true;
+    setAtlas(zipPreview.atlas);
+    setCurrentMatchesSaved(false);
+    setPendingVaultFiles(zipPreview.markdownInputs);
+    setSelectedId(zipPreview.atlas.people[0]?.id ?? '');
+    setView('tree');
+    setQuery('');
+    setZipPreview(null);
+    setError('');
+    setNotice(`已从 ZIP 载入 ${zipPreview.fileName}；原始路径与文件内容已保留，可完整导出恢复。`);
+  };
+
+  const handleExportVaultZip = () => {
+    try {
+      const bytes = exportVaultZip(pendingVaultFiles, atlas, atlas.fileName);
+      const url = URL.createObjectURL(new Blob([bytes as BlobPart], { type: 'application/zip' }));
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `${atlas.fileName.replace(/\.[^.]+$/, '') || 'uroot-vault'}-vault.zip`;
+      a.click();
+      URL.revokeObjectURL(url);
+      setNotice(`已导出 ZIP（${bytes.length} 字节，含 ${pendingVaultFiles.length || 1} 个文件）；保留原始目录结构与内容。`);
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : '导出 ZIP 失败。');
+    }
+  };
+
+  const handleExportEncryptedBackup = async () => {
+    if (!backupPassword) { setError('请先输入加密备份口令。'); return; }
+    try {
+      const text = await exportEncryptedBackup(atlas, backupPassword);
+      const url = URL.createObjectURL(new Blob([text], { type: 'application/json' }));
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `${atlas.fileName.replace(/\.[^.]+$/, '') || 'uroot'}.uroot`;
+      a.click();
+      URL.revokeObjectURL(url);
+      setBackupPassword('');
+      setNotice('已导出 .uroot 加密备份（AES-GCM + PBKDF2，含完整性校验）；请妥善保管口令，遗忘无法恢复。');
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : '加密备份导出失败。');
+    }
+  };
+
+  const handleImportEncryptedBackup = async (event: React.ChangeEvent<HTMLInputElement>) => {
+    const file = event.currentTarget.files?.[0];
+    event.currentTarget.value = '';
+    if (!file) return;
+    if (!backupPassword) { setError('请先输入备份解锁口令再选择 .uroot 文件。'); return; }
+    try {
+      const restored = await importEncryptedBackup(await file.text(), backupPassword, true);
+      userChangedWorkspace.current = true;
+      setAtlas(restored);
+      setCurrentMatchesSaved(false);
+      setPendingVaultFiles([]);
+      setSelectedId(restored.people[0]?.id ?? '');
+      setView('tree');
+      setBackupPassword('');
+      setNotice(`已验证并恢复加密备份 ${file.name}；作为独立研究项目保存。`);
+      refreshWorkspaces();
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : '加密备份恢复失败。');
+    }
+  };
+
+  const handleOpenWorkspace = async (meta: WorkspaceMeta) => {
+    setError('');
+    const password = meta.encrypted ? window.prompt('该研究项目已加密，请输入解锁口令：') : undefined;
+    if (meta.encrypted && !password) return;
+    try {
+      const loaded = await getWorkspace(meta.workspace_id, password ?? undefined);
+      if (!loaded) { setError('未能找到该研究项目。'); return; }
+      userChangedWorkspace.current = true;
+      setAtlas(loaded.atlas);
+      setCurrentMatchesSaved(true);
+      setStorageState('saved');
+      setPendingVaultFiles([]);
+      setSelectedId(loaded.atlas.people[0]?.id ?? '');
+      setView('tree');
+      setNotice(`已打开研究项目「${meta.name}」（${meta.encrypted ? '已解密' : '未加密'}）。`);
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : '打开研究项目失败。');
+    }
+  };
+
+  const handleDeleteWorkspace = async (meta: WorkspaceMeta) => {
+    if (!window.confirm(`确定删除研究项目「${meta.name}」的本地副本？此操作不会修改你的原始文件。`)) return;
+    try {
+      await deleteWorkspaceV2(meta.workspace_id);
+      refreshWorkspaces();
+      setNotice(`已删除研究项目「${meta.name}」的本地副本。`);
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : '删除研究项目失败。');
+    }
+  };
+
   const openSaveDialog = () => {
     setSaveConsent(false);
     if (saveDialog.current && !saveDialog.current.open) saveDialog.current.showModal();
@@ -309,11 +480,16 @@ function App() {
     setSaving(true);
     userChangedWorkspace.current = true;
     try {
-      await saveWorkspace(atlas);
+      const encryptPassword = backupPassword || undefined;
+      await saveWorkspaceV2(atlas, { name: atlas.fileName, password: encryptPassword });
       setStorageState('saved');
       setCurrentMatchesSaved(true);
       setError('');
-      setNotice(`已将 ${atlas.fileName} 保存到此浏览器。保存副本未加密；不会上传或同步。`);
+      setNotice(encryptPassword
+        ? `已将 ${atlas.fileName} 作为加密研究项目保存（AES-GCM）；请牢记口令。`
+        : `已将 ${atlas.fileName} 保存到此浏览器为新研究项目。未加密副本不会上传或同步。`);
+      setBackupPassword('');
+      refreshWorkspaces();
       saveDialog.current?.close('saved');
     } catch (cause) {
       setError(cause instanceof Error ? `本地保存失败：${cause.message}` : '本地保存失败；当前标签页中的资料仍可继续浏览。');
@@ -328,11 +504,11 @@ function App() {
     setDeleting(true);
     userChangedWorkspace.current = true;
     try {
-      await deleteWorkspace();
+      await deleteLegacyWorkspace();
       setStorageState('empty');
       setCurrentMatchesSaved(false);
       setError('');
-      setNotice('已删除浏览器中的保存副本；当前页面内存中的资料仍保留到你刷新或关闭页面。');
+      setNotice('已删除旧版保存副本；当前页面内存中的资料仍保留到你刷新或关闭页面。');
       deleteDialog.current?.close('deleted');
     } catch (cause) {
       setError(cause instanceof Error ? `删除保存副本失败：${cause.message}` : '删除保存副本失败。');
@@ -356,7 +532,7 @@ function App() {
   return (
     <div className="app-shell">
       <a className="skip-link" href="#main-content">跳到主要内容</a>
-      <aside className="sidebar" aria-label="Family Atlas 工作区">
+      <aside className={`sidebar ${mobileNavOpen ? 'is-open' : ''}`} aria-label="Family Atlas 工作区">
         <a className="brand" href="#main-content" aria-label="uRoot Family Atlas 首页">
           <span className="brand-mark"><Icon name="tree" size={22} /></span>
           <span className="brand-copy"><strong>uRoot</strong><small>GLOBAL GENEALOGY</small></span>
@@ -369,11 +545,12 @@ function App() {
               key={item.id}
               type="button"
               aria-current={view === item.id ? 'page' : undefined}
-              onClick={() => { setView(item.id); setError(''); }}
+              onClick={() => { setView(item.id); setError(''); setMobileNavOpen(false); }}
             >
               <Icon name={item.icon} />
               <span>{item.label}</span>
               {item.id === 'tree' && <span className="nav-count">{atlas.people.length}</span>}
+              {item.id === 'workspaces' && <span className="nav-count">{workspaces.length}</span>}
               {!item.ready && <span className="soon-dot" aria-label="规划中" />}
             </button>
           ))}
@@ -381,18 +558,22 @@ function App() {
         <div className="sidebar-bottom">
           <div className="vault-card">
             <div className="vault-icon"><Icon name="shield" size={16} /></div>
-            <div><strong>本地优先</strong><p>导入资料不会离开此设备。</p></div>
+            <div><strong>本地优先</strong><p>导入资料不会离开此设备；可选 AES-GCM 加密备份。</p></div>
           </div>
           <div className="sidebar-foot"><span className={`status-dot ${online ? 'is-online' : ''}`} />{online ? '当前在线' : '离线浏览'}<span className="foot-divider">·</span>{offlineStatus === 'ready' ? '缓存已就绪' : offlineStatus === 'preparing' ? '正在准备缓存' : '离线缓存不可用'}</div>
         </div>
       </aside>
+      {mobileNavOpen && <button className="nav-backdrop" type="button" aria-label="关闭导航" onClick={() => setMobileNavOpen(false)} />}
 
       <div className="main-column">
         <header className="topbar">
-          <div className="breadcrumb"><span>uRoot</span><Icon name="chevron" size={14} /><strong>Family Atlas</strong></div>
+          <div className="topbar-left">
+            <button className="icon-button mobile-menu-button" type="button" aria-label={mobileNavOpen ? '关闭导航' : '打开导航'} onClick={() => setMobileNavOpen((v) => !v)}><Icon name={mobileNavOpen ? 'close' : 'menu'} /></button>
+            <div className="breadcrumb"><span>uRoot</span><Icon name="chevron" size={14} /><strong>Family Atlas</strong></div>
+          </div>
           <div className="topbar-actions">
             <span className="local-pill"><span className={`status-dot ${online ? 'is-online' : ''}`} />{online ? '本地研究空间' : '离线研究空间'}</span>
-            <button className="avatar-button" type="button" aria-label="本地研究者设置未开放">研</button>
+            <button className="avatar-button" type="button" aria-label={theme === 'dark' ? '切换到亮色模式' : '切换到暗色模式'} onClick={() => setTheme((t) => t === 'dark' ? 'light' : 'dark')}><Icon name={theme === 'dark' ? 'sun' : 'moon'} size={16} /></button>
           </div>
         </header>
 
@@ -411,10 +592,29 @@ function App() {
               <button className="button button-secondary" type="button" aria-describedby="vault-import-help" onClick={openVaultPicker}><Icon name="book" size={16} />{pendingVaultFiles.length ? `继续添加 (${pendingVaultFiles.length})` : '导入 Vault'}</button>
               <input ref={vaultFileInput} className="visually-hidden" type="file" tabIndex={-1} multiple accept=".md,.yml,.yaml,text/markdown,text/yaml" onChange={handleVaultFileInput} aria-label="选择 Vault Markdown 与元数据文件" />
               <button className="button button-secondary" type="button" onClick={loadDemo}>载入虚构样例</button>
+              <button className="button button-secondary" type="button" onClick={() => zipInput.current?.click()}><Icon name="upload" size={16} />导入 ZIP</button>
+              <input ref={zipInput} className="visually-hidden" type="file" tabIndex={-1} accept=".zip,application/zip" onChange={handleZipImport} aria-label="选择 uRoot Vault ZIP 文件" />
+              <button className="button button-secondary" type="button" onClick={handleExportVaultZip}><Icon name="download" size={16} />导出 ZIP</button>
               {pendingVaultFiles.length > 0 && <button className="text-button clear-vault-staging" type="button" onClick={() => { setPendingVaultFiles([]); setNotice('已清除分批导入暂存文件；当前浏览资料未改变。'); }}>清空 Vault 暂存</button>}
-              <span className="import-help" id="vault-import-help">Vault 只读 frontmatter；不支持文件夹选择时，可分批选择实体 .md 文件。</span>
+              <span className="import-help" id="vault-import-help">移动端不依赖文件夹选择器：可用 ZIP 或分批选择实体 .md 文件；ZIP 保留原始目录与内容。</span>
             </div>
           </section>
+
+          {(swUpdate || installPrompt) && (
+            <div className="pwa-banner" role="status">
+              <span><Icon name="shield" size={16} />{swUpdate ? '应用有新版本可用' : '可安装到主屏幕，支持离线研究'}</span>
+              {swUpdate ? <button className="text-button" type="button" onClick={() => { setSwUpdate(false); navigator.serviceWorker.controller?.postMessage({ type: 'SKIP_WAITING' }); }}>立即更新</button>
+                : <button className="text-button" type="button" onClick={async () => { const prompt = installPrompt as Event & { prompt?: () => Promise<void> }; await prompt?.prompt?.(); setInstallPrompt(null); }}>安装应用</button>}
+              <button className="text-button" type="button" onClick={() => { setSwUpdate(false); setInstallPrompt(null); }}>稍后</button>
+            </div>
+          )}
+
+          {zipPreview && (
+            <div className="zip-preview-banner" role="status">
+              <div><strong>ZIP 导入预览</strong><span>{zipPreview.markdownInputs.length} 个文本文件 · {(zipPreview.zip.totalBytes / 1024).toFixed(1)} KB · 识别 {zipPreview.atlas?.people.length ?? 0} 位人物 / {zipPreview.atlas?.families.length ?? 0} 个家庭{zipPreview.skippedBinary ? ` · 跳过 ${zipPreview.skippedBinary} 个非文本/附件` : ''}</span></div>
+              <div className="zip-preview-actions"><button className="button button-primary" type="button" disabled={!zipPreview.atlas} onClick={applyZipPreview}>应用到当前视图</button><button className="button button-secondary" type="button" onClick={() => setZipPreview(null)}>取消</button></div>
+            </div>
+          )}
 
           <div className="privacy-banner" role="note">
             <Icon name="shield" size={17} />
@@ -453,8 +653,8 @@ function App() {
               <button className="icon-button" type="button" onClick={() => fileInput.current?.click()} aria-label="更换 GEDCOM 文件"><Icon name="upload" /></button>
               <div className="storage-actions">
                 <span className={`storage-state storage-${storageState}`}><span className="storage-state-dot" />{storageState === 'checking' ? '检查本地保存' : storageState === 'saved' ? currentMatchesSaved ? '当前副本已保存' : '存在较早保存副本' : storageState === 'unavailable' ? '本地保存不可用' : '仅当前页面'}</span>
-                <button className="storage-save-button" type="button" disabled={storageState === 'checking' || storageState === 'unavailable'} onClick={openSaveDialog}>{storageState === 'saved' ? '更新保存副本' : '保存到此浏览器'}</button>
-                {storageState === 'saved' && <button className="storage-delete-button" type="button" onClick={openDeleteDialog}>删除副本</button>}
+                <button className="storage-save-button" type="button" disabled={storageState === 'checking' || storageState === 'unavailable'} onClick={openSaveDialog}>{storageState === 'saved' ? '另存研究项目' : '保存到此浏览器'}</button>
+                {storageState === 'saved' && <button className="storage-delete-button" type="button" onClick={openDeleteDialog}>删除旧副本</button>}
               </div>
             </div>
           </div>
@@ -486,14 +686,27 @@ function App() {
           {view === 'timeline' && <TimelineView atlas={atlas} onSelectPerson={(id) => { setSelectedId(id); setView('tree'); }} />}
           {view === 'sources' && <SourcesView atlas={atlas} onSelectPerson={(id) => { setSelectedId(id); setView('tree'); }} />}
           {view === 'map' && <MapView atlas={atlas} />}
-          {view === 'story' && <PlannedView />}
+          {view === 'story' && <StoryView atlas={atlas} onSelectPerson={(id) => { setSelectedId(id); setView('tree'); }} />}
+          {view === 'workspaces' && (
+            <WorkspacesView
+              workspaces={workspaces}
+              password={backupPassword}
+              onPassword={setBackupPassword}
+              onExportEncrypted={handleExportEncryptedBackup}
+              onImportEncrypted={() => backupInput.current?.click()}
+              onOpen={handleOpenWorkspace}
+              onDelete={handleDeleteWorkspace}
+            />
+          )}
+          <input ref={backupInput} className="visually-hidden" type="file" tabIndex={-1} accept=".uroot,.json,application/json" onChange={handleImportEncryptedBackup} aria-label="选择 .uroot 加密备份文件" />
 
           <dialog ref={saveDialog} className="privacy-dialog" aria-labelledby="save-dialog-title" aria-describedby="save-dialog-description" onClose={resetSaveDialog}>
             <div className="dialog-eyebrow"><Icon name="shield" size={16} />LOCAL STORAGE · OPTIONAL</div>
             <h1 id="save-dialog-title">保存到此浏览器</h1>
-            <p id="save-dialog-description">Family Atlas 会将{atlas.importKind === 'vault' ? '解析后的 Vault 视图' : '解析后的资料和完整原始 GEDCOM 文本'}保存在此网站来源下的浏览器 IndexedDB 中，以便下次打开时恢复。{atlas.importKind === 'vault' && '原 Vault 文件保持不变；本地副本只包含 Atlas 视图数据。'}资料不会上传或同步到其他设备。{storageState === 'saved' && <strong>确认后会覆盖此浏览器中现有的保存副本。</strong>}</p>
-            <div className="dialog-warning"><strong>请注意：保存副本未加密。</strong>能使用此浏览器配置文件或设备的人，以及此网站来源上运行的脚本，都可能访问这些资料。浏览器也可能因用户设置或空间不足而清除站点数据；这不能代替加密备份。</div>
-            <label className="save-consent"><input type="checkbox" checked={saveConsent} onChange={(event) => setSaveConsent(event.currentTarget.checked)} /><span>我理解此副本保存在本设备的浏览器中，未加密，并希望继续。</span></label>
+            <p id="save-dialog-description">Family Atlas 会将{atlas.importKind === 'vault' ? '解析后的 Vault 视图' : '解析后的资料和完整原始 GEDCOM 文本'}作为独立研究项目保存在此浏览器 IndexedDB 中。{atlas.importKind === 'vault' && '原 Vault 文件保持不变；本地副本只包含 Atlas 视图数据。'}资料不会上传或同步到其他设备。可设置口令启用 AES-GCM 本地加密。</p>
+            <div className="dialog-warning"><strong>加密说明：</strong>留空则保存为未加密副本，同设备其他使用者可访问；填写口令则使用 Web Crypto AES-GCM + PBKDF2 加密（密钥不明文保存，遗忘无法恢复）。浏览器可能因站点数据清理而丢失副本，建议另导出 .uroot 加密备份。</div>
+            <label className="password-field">加密口令（可选）<input type="password" autoComplete="new-password" placeholder="留空则不加密" value={backupPassword} onChange={(event) => setBackupPassword(event.currentTarget.value)} /></label>
+            <label className="save-consent"><input type="checkbox" checked={saveConsent} onChange={(event) => setSaveConsent(event.currentTarget.checked)} /><span>我理解此副本保存在本设备的浏览器中{backupPassword ? '，并将使用我设置的口令加密' : '，未加密'}，并希望继续。</span></label>
             <div className="dialog-actions">
               <form method="dialog"><button className="button button-secondary" type="submit" value="cancel" autoFocus>暂不保存</button></form>
               <button className="button button-primary" type="button" disabled={!saveConsent || saving} onClick={saveCurrentWorkspace}>{saving ? '正在保存…' : '确认保存到此浏览器'}</button>
@@ -691,7 +904,7 @@ function MapView({ atlas }: { atlas: AtlasData }) {
 
   return (
     <section className="panel map-panel" aria-labelledby="map-title">
-      <div className="panel-heading"><div><h3 id="map-title">迁徙地图</h3><p>{migrations.length ? `已载入 ${migrations.length} 条 Vault 迁徙记录；目前以来源记录列表呈现。` : '目前没有明确的 Vault 迁徙实体；不会从两处地名之间推断路线。'}</p></div><span className="map-not-ready">未绘制地理节点</span></div>
+      <div className="panel-heading"><div><h3 id="map-title">迁徙记录</h3><p>{migrations.length ? `已载入 ${migrations.length} 条 Vault 迁徙记录；按地理证据模型呈现，不绘制无依据坐标。` : '目前没有明确的 Vault 迁徙实体；不会从两处地名之间推断路线。'}</p></div><span className="map-not-ready">未绘制地理节点</span></div>
       <div className="map-empty">
         <div className="map-grid-art" aria-hidden="true"><span className="map-cross cross-one" /><span className="map-cross cross-two" /></div>
         <div className="map-copy"><span className="eyebrow">NO GEOCODING · NO GUESSING</span><h3>地名先留在原文里</h3><p>Family Atlas 不会自动搜索或猜测坐标，也不会把地点直线伪装成历史迁徙路线。地图节点须等到地点、精度、来源和核验状态有明确依据后再绘制。</p><div className="map-place-list"><strong>已读到的地点原文</strong>{placeNames.length ? placeNames.slice(0, 8).map((place) => <span key={place}><Icon name="pin" size={14} />{place}</span>) : <span className="map-empty-place">当前文件未记录地点</span>}</div></div>
@@ -712,8 +925,47 @@ function MapView({ atlas }: { atlas: AtlasData }) {
   );
 }
 
-function PlannedView() {
-  return <section className="panel planned-panel"><span className="planned-icon"><Icon name="book" size={25} /></span><span className="eyebrow">IN DEVELOPMENT</span><h3>家族故事将在证据整理之后展开。</h3><p>此模块尚未启用。未来只会使用已审阅的人物、关系与来源，生成可编辑草稿；AI 不会直接写入正式家谱。</p><span className="planned-tag">规划中 · 尚无自动生成</span></section>;
+function StoryView({ atlas, onSelectPerson }: { atlas: AtlasData; onSelectPerson: (id: string) => void }) {
+  const story = buildFamilyStory(atlas);
+  return (
+    <section className="panel story-panel" aria-labelledby="story-title">
+      <div className="panel-heading"><div><h3 id="story-title">家族故事 · 数字记忆草稿</h3><p>仅由已导入的人物、关系与来源生成，严格区分史实与待考；不是 AI 创作，也不写入正式库。</p></div><span className="timeline-count">{story.facts.length} 史实 · {story.unverified.length} 待考</span></div>
+      <div className="story-notice"><Icon name="shield" size={16} /><span>{story.notice}</span></div>
+      <div className="story-section"><h4>史实（附来源）</h4>{story.facts.length ? <div className="story-grid">{story.facts.map((p, i) => <article className="story-card fact-card" key={`f-${i}`}><div className="story-card-top"><span className="story-kind">史实</span><button className="text-button" type="button" onClick={() => { const person = atlas.people.find((x) => p.title.includes(x.id)); if (person) onSelectPerson(person.id); }}>查看人物</button></div><h5>{p.title}</h5><p>{p.body}</p><SourceBadges ids={p.sourceIds} sources={atlas.sources} /></article>)}</div> : <p className="quiet-copy">当前资料中暂无附来源的史实段落。</p>}</div>
+      <div className="story-section"><h4>家族传说 / 待考（未附来源）</h4>{story.unverified.length ? <div className="story-grid">{story.unverified.map((p, i) => <article className="story-card unverified-card" key={`u-${i}`}><div className="story-card-top"><span className="story-kind">待考</span></div><h5>{p.title}</h5><p>{p.body}</p></article>)}</div> : <p className="quiet-copy">当前资料中未附来源的人物与迁徙线索均已明确标注；无待考项。</p>}</div>
+    </section>
+  );
+}
+
+function WorkspacesView({ workspaces, password, onPassword, onExportEncrypted, onImportEncrypted, onOpen, onDelete }: {
+  workspaces: WorkspaceMeta[];
+  password: string;
+  onPassword: (value: string) => void;
+  onExportEncrypted: () => void;
+  onImportEncrypted: () => void;
+  onOpen: (meta: WorkspaceMeta) => void;
+  onDelete: (meta: WorkspaceMeta) => void;
+}) {
+  return (
+    <section className="panel workspaces-panel" aria-labelledby="ws-title">
+      <div className="panel-heading"><div><h3 id="ws-title">研究项目与加密备份</h3><p>每个研究项目相互隔离，含独立 ID、数据版本、加密与备份状态；兼容旧版未加密副本无损迁移。</p></div><span className="timeline-count">{workspaces.length} 个本地项目</span></div>
+      <div className="backup-box">
+        <div><strong>跨设备加密备份（.uroot）</strong><p>使用 Web Crypto AES-GCM + PBKDF2 加密当前资料，随机 salt 与 IV，含完整性校验；可在 iPhone / Android / PC 之间恢复。口令仅存于内存，遗忘无法恢复。</p></div>
+        <label className="password-field">备份口令<input type="password" autoComplete="off" placeholder="输入加密 / 解锁口令" value={password} onChange={(event) => onPassword(event.currentTarget.value)} /></label>
+        <div className="backup-actions"><button className="button button-primary" type="button" onClick={onExportEncrypted}><Icon name="lock" size={16} />导出加密备份</button><button className="button button-secondary" type="button" onClick={onImportEncrypted}><Icon name="upload" size={16} />恢复加密备份</button></div>
+      </div>
+      <div className="workspace-list">
+        {workspaces.length ? workspaces.map((meta) => (
+          <article className="workspace-card" key={meta.workspace_id}>
+            <div className="workspace-card-top"><span className={`workspace-badge ${meta.encrypted ? 'is-encrypted' : ''}`}><Icon name={meta.encrypted ? 'lock' : 'layers'} size={14} />{meta.encrypted ? '已加密' : '未加密'}</span><span className="source-id">{meta.workspace_id}</span></div>
+            <h4>{meta.name}</h4>
+            <div className="workspace-meta">来源：{meta.import_source} · Schema {meta.schema_version} · 更新于 {meta.last_accessed_at.slice(0, 10)}</div>
+            <div className="workspace-actions"><button className="button button-secondary" type="button" onClick={() => onOpen(meta)}>打开项目</button><button className="text-button" type="button" onClick={() => onDelete(meta)}>删除本地副本</button></div>
+          </article>
+        )) : <div className="empty-state"><span className="empty-state-icon"><Icon name="layers" size={24} /></span><h3>还没有保存的研究项目</h3><p>在「保存到此浏览器」中建立第一个本地项目，或导入 .uroot 加密备份恢复。</p></div>}
+      </div>
+    </section>
+  );
 }
 
 function AppRoot() {

@@ -1,12 +1,12 @@
 {
   "name": "uroot-family-atlas",
-  "version": "0.1.0",
+  "version": "0.0.2",
   "private": true,
   "type": "module",
   "scripts": {
     "dev": "vite",
     "typecheck": "tsc --noEmit",
-    "test": "tsx --test src/gedcom.test.ts src/local-store.test.ts src/vault-import.test.ts",
+    "test": "tsx --test src/*.test.ts",
     "build": "npm run typecheck && npm test && vite build",
     "preview": "vite preview"
   },

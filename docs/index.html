@@ -32,6 +32,7 @@
         <span class="brand-sub">全球寻根</span>
       </a>
       <nav class="nav" aria-label="主导航">
+        <a href="atlas/" class="nav-atlas">研究工作台 ↗</a>
         <a href="#features">能力</a>
         <a href="#engine">研究引擎</a>
         <a href="#evidence">证据</a>
@@ -47,16 +48,18 @@
     <section id="top" class="hero">
       <div class="wrap hero-in">
         <div class="hero-copy">
-          <div class="eyebrow">VERSION 0.0.1 · OPEN SOURCE · MIT</div>
+          <div class="eyebrow">VERSION 0.0.2 · OPEN SOURCE · MIT</div>
           <h1>探索家族根源，<br/><em>发现历史脉络</em></h1>
           <p class="lead">
             一个中文优先、国际兼容、本地优先、Obsidian 原生、AI 辅助的全球寻根研究工具箱。
             覆盖中国大陆、香港、澳门、台湾与全球华人社群，把零散搜索变成可复核的研究流程。
           </p>
           <div class="hero-actions">
-            <a class="btn btn-primary" href="#start">开始研究</a>
+            <a class="btn btn-primary" href="atlas/">进入研究工作台 ↗</a>
+            <a class="btn btn-ghost" href="#start">开始研究</a>
             <a class="btn btn-ghost" href="https://github.com/zhubao315/uRoot" target="_blank" rel="noopener">查看源码 ↗</a>
           </div>
+          <p class="atlas-note">Family Atlas 可直接在线打开：本地优先、可安装到主屏幕、支持离线与加密备份，<a href="atlas/">立即体验 →</a></p>
           <p class="pledge">
             <span class="dot"></span> 不编造祖先 · 不凭罗马字相同合并人物 · 不把 AI 输出当作已证事实
           </p>
@@ -132,8 +135,51 @@
       </div>
     </section>
 
+    <!-- 产品入口与多端 -->
+    <section id="portal" class="section section-tint">
+      <div class="wrap">
+        <div class="sec-head">
+          <div class="eyebrow">PRODUCT PORTAL · 0.0.2</div>
+          <h2>四个入口，开始你的寻根研究</h2>
+          <p>研究工作台可直接在线运行，桌面、平板与手机一套代码；先 PWA，后原生。</p>
+        </div>
+        <div class="portal-grid">
+          <a class="portal-card portal-primary" href="atlas/">
+            <span class="portal-tag">应用 · PWA</span>
+            <h3>研究工作台 · Family Atlas ↗</h3>
+            <p>在线打开，本地处理资料；支持 GEDCOM / ZIP 导入、家族树、迁徙记录、时间线与加密备份。</p>
+            <span class="portal-cta">进入工作台 →</span>
+          </a>
+          <a class="portal-card" href="https://github.com/zhubao315/uRoot/blob/main/START_HERE.md" target="_blank" rel="noopener">
+            <span class="portal-tag">入门</span>
+            <h3>开始寻根</h3>
+            <p>从第一周清单与研究边界开始，先定边界，再添加第一位祖先。</p>
+          </a>
+          <a class="portal-card" href="https://github.com/zhubao315/uRoot/blob/main/archives/README.md" target="_blank" rel="noopener">
+            <span class="portal-tag">知识</span>
+            <h3>档案资源</h3>
+            <p>45 篇国际、中国与海外华人档案指南，覆盖大陆、港澳台与 11 个分国/区域。</p>
+          </a>
+          <a class="portal-card" href="https://github.com/zhubao315/uRoot/blob/main/spec/agentic-research-architecture.md" target="_blank" rel="noopener">
+            <span class="portal-tag">引擎</span>
+            <h3>AI 研究引擎</h3>
+            <p>六层架构、8 个模型无关角色、GPS 五级证据与人工审批补丁链。</p>
+          </a>
+        </div>
+        <div class="device-strip">
+          <div><b>PC 桌面</b><span>多栏研究工作台</span></div>
+          <div><b>iPad / 平板</b><span>横竖屏自适应</span></div>
+          <div><b>iPhone / Android</b><span>主屏幕安装 · 离线 · ZIP 导入</span></div>
+          <div><b>数据安全</b><span>本地 AES-GCM 加密 · 加密备份</span></div>
+        </div>
+        <div class="install-hint">
+          <b>安装到手机主屏幕：</b>iPhone 用 Safari 打开工作台 → 分享 → 「添加到主屏幕」；Android 用 Chrome 打开 → 菜单 → 「安装应用」。离线可用，家庭资料不上传。
+        </div>
+      </div>
+    </section>
+
     <!-- 研究引擎 -->
-    <section id="engine" class="section section-tint">
+    <section id="engine" class="section">
       <div class="wrap">
         <div class="sec-head">
           <div class="eyebrow">GLOBAL GENEALOGY AI RESEARCH ENGINE</div>
@@ -229,7 +275,7 @@ scripts/validate-vault ~/Documents/my-roots</code></pre>
       </div>
     </div>
     <div class="wrap footer-bottom">
-      <span>uRoot 0.0.1 · 本页配图为纯虚构合成矢量插画，不含任何真实个人资料</span>
+      <span>uRoot 0.0.2 · 本页配图为纯虚构合成矢量插画，不含任何真实个人资料</span>
       <span>MIT License</span>
     </div>
   </footer>

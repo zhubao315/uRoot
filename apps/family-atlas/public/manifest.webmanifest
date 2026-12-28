@@ -1,19 +1,27 @@
 {
-  "name": "uRoot Family Atlas",
+  "id": "./",
+  "name": "uRoot Family Atlas · 全球寻根研究工作台",
   "short_name": "Family Atlas",
-  "description": "在本地浏览可追溯的家族关系、人物与来源。",
+  "description": "在本地浏览可追溯的家族关系、人物与来源；本地优先，可选加密备份。",
   "lang": "zh-Hans",
+  "dir": "ltr",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#f7f4ec",
-  "theme_color": "#1b2a44",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "any",
+  "background_color": "#f7f9fc",
+  "theme_color": "#14243b",
+  "categories": ["education", "reference", "productivity"],
   "icons": [
-    {
-      "src": "./favicon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any"
-    }
-  ]
+    { "src": "./icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "./icon-maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "./icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "./favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ],
+  "shortcuts": [
+    { "name": "导入资料", "short_name": "导入", "url": "./?action=import" }
+  ],
+  "prefer_related_applications": false
 }

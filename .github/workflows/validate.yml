@@ -24,7 +24,7 @@ jobs:
         run: scripts/validate-prompts
       - name: Privacy audit (PII patterns + synthetic fixture markers)
         run: scripts/privacy-audit-repo
-      - name: Validate research engine (roles, schemas, 0.0.1 baseline)
+      - name: Validate research engine (roles, schemas, version baseline)
         run: scripts/validate-research
       - name: Run test suite
         run: python3 -m pytest -q scripts/tests

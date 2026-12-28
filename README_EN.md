@@ -6,7 +6,7 @@
 
 Chinese primary documentation: [README.md](README.md) · Getting started: [START_HERE.md](START_HERE.md) · Specs: [spec/00_product_vision.md](spec/00_product_vision.md)
 
-> **Landing page**: <https://zhubao315.github.io/uRoot/> · static site source lives in `docs/`.
+> **Landing page**: <https://zhubao315.github.io/uRoot/> · **Family Atlas PWA**: <https://zhubao315.github.io/uRoot/atlas/> · sources in `docs/` and `apps/family-atlas/`. Audit & roadmap: `docs/roadmap/`.
 
 ## What is in this kit
 

@@ -1,6 +1,15 @@
+// uRoot Family Atlas Service Worker — caches static App Shell only, never user family data.
 const CACHE_PREFIX = 'uroot-family-atlas-';
-const CACHE_NAME = `${CACHE_PREFIX}v1`;
+const CACHE_VERSION = 'v2';
+const CACHE_NAME = `${CACHE_PREFIX}${CACHE_VERSION}`;
 const STATIC_DESTINATIONS = new Set(['document', 'script', 'style', 'image', 'font', 'manifest']);
+const SHELL_EXTRAS = [
+  'manifest.webmanifest',
+  'favicon.svg',
+  'icon-192.png',
+  'icon-512.png',
+  'apple-touch-icon.png',
+];
 
 self.addEventListener('install', (event) => {
   event.waitUntil((async () => {
@@ -15,11 +24,7 @@ self.addEventListener('install', (event) => {
 
     const assets = [...html.matchAll(/(?:src|href)="([^"]+\.(?:js|css))"/g)]
       .map((match) => new URL(match[1], base).href);
-    const appAssets = [
-      ...assets,
-      new URL('manifest.webmanifest', base).href,
-      new URL('favicon.svg', base).href,
-    ];
+    const appAssets = [...assets, ...SHELL_EXTRAS.map((name) => new URL(name, base).href)];
     await cache.addAll(appAssets);
     await self.skipWaiting();
   })());
@@ -28,9 +33,26 @@ self.addEventListener('install', (event) => {
 self.addEventListener('activate', (event) => {
   event.waitUntil((async () => {
     const keys = await caches.keys();
-    await Promise.all(keys.filter((key) => key.startsWith(CACHE_PREFIX) && key !== CACHE_NAME).map((key) => caches.delete(key)));
+    await Promise.all(
+      keys.filter((key) => key.startsWith(CACHE_PREFIX) && key !== CACHE_NAME).map((key) => caches.delete(key)),
+    );
+    const clients = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
+    for (const client of clients) {
+      client.postMessage({ type: 'SW_ACTIVATED', version: CACHE_VERSION });
+    }
     await self.clients.claim();
   })());
+});
+
+self.addEventListener('message', (event) => {
+  if (event.data && event.data.type === 'SKIP_WAITING') self.skipWaiting();
+  if (event.data && event.data.type === 'CLEAR_CACHE') {
+    event.waitUntil((async () => {
+      const keys = await caches.keys();
+      await Promise.all(keys.filter((key) => key.startsWith(CACHE_PREFIX)).map((key) => caches.delete(key)));
+      event.source?.postMessage({ type: 'CACHE_CLEARED' });
+    })());
+  }
 });
 
 self.addEventListener('fetch', (event) => {
@@ -39,7 +61,9 @@ self.addEventListener('fetch', (event) => {
   const scope = self.registration.scope;
   if (request.method !== 'GET' || url.origin !== self.location.origin || !url.href.startsWith(scope)) return;
 
-  const isStaticAppResource = STATIC_DESTINATIONS.has(request.destination) || url.pathname.endsWith('/manifest.webmanifest');
+  const isStaticAppResource =
+    STATIC_DESTINATIONS.has(request.destination) ||
+    url.pathname.endsWith('/manifest.webmanifest');
   if (!isStaticAppResource) return;
 
   event.respondWith((async () => {
