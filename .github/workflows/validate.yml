@@ -13,7 +13,7 @@ jobs:
         with:
           python-version: "3.14"
       - name: Install Python dependencies
-        run: python -m pip install --upgrade pip pyyaml pytest pillow
+        run: python -m pip install --upgrade pip pyyaml pytest pillow resvg-py
       - name: Validate repository (top-level docs, templates, links, privacy)
         run: scripts/validate-repo
       - name: Validate fixture vaults

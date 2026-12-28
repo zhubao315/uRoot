@@ -2,6 +2,38 @@
 
 本仓库遵循语义化版本，日期为 UTC 日期。产品版本从 `0.0.1` 起步（早期内部预编号 1.0.0 与 1.1 草稿已统一重述归并入本初版，不再作为当前产品版本号）；Vault 数据模型版本 `SCHEMA_VERSION` 与 `_meta/uRoot-vault.yml` 的 `schema_version` 独立保持 `"1.0"`，不随产品版本号倒退。所有 `fixtures/` 与 `examples/` 内容均为纯虚构示例。
 
+## [0.0.6] — 2026-12-28
+
+### 品牌标志升级：定制花体大写 R（R Lettermark）
+
+> 依据品牌标志升级方案，将品牌标志从旧版 U 型根脉图形彻底调整为**原创定制花体大写 R**（取自 Root）。只替换品牌 Logo 系统，不重新命名 uRoot、不改变产品定位、不改动 GEDCOM / Vault 数据模型 / AI Research Engine / IndexedDB / PWA 数据存储兼容逻辑；功能性家族树图标、关系节点与研究流程插画不属于品牌 Logo，保持独立。
+
+#### 唯一品牌源：R 字形家族
+- `brand/assets/logo/logo-symbol.svg`：完整花体 R（斜主干 + 书法字碗 + 舒展长尾），原创路径绘制、不依赖字体。
+- `brand/assets/logo/logo-symbol-small.svg`：小尺寸简化 R（加粗笔画、更大字腔、去细线），与完整 R 同一字形家族，用于 favicon / App 图标与 ≤48px。
+- 新增/更新资产：`logo-symbol-white.svg`、`logo-symbol-blue.svg`、`logo-symbol-small-white.svg`、`logo-symbol-small-blue.svg`、`logo-blue.svg`、`app-icon-maskable.svg`、`logo-preview.svg`；重绘 `logo-horizontal.svg`、`logo-stacked.svg`、`logo-white.svg`、`logo-dark.svg`、`favicon.svg`、`app-icon.svg`、`og-image.svg`。
+- 多尺寸 PNG 导出：`brand/assets/logo/png/`（navy 16/24/32/48/64/128/192/512 + white/blue 32/64）；预览图 `docs/assets/brand/logo-preview.png`。
+
+#### 同步脚本改造（唯一栅格化链路）
+- `scripts/sync-brand.py` 移除 Pillow 手绘旧 U 图标逻辑，改为使用 **resvg-py 从 SVG 源统一栅格化** PWA PNG（icon-192/512、maskable-192/512、apple-touch-icon）与多尺寸导出。
+- 缺少 `resvg-py` 时明确报错并退出（exit 1），不再静默保留旧图标；同步后执行 SHA-256 副本校验与 PNG 尺寸校验；新增 `apps/family-atlas/public/og-image.svg` 同步。
+- `requirements.txt` 与 `.github/workflows/validate.yml` / `release.yml` 增加 `resvg-py>=0.6`。
+
+#### 全站引用替换
+- 主站 `docs/index.html` 顶部导航内联完整 R；工作台 `apps/family-atlas/src/main.tsx` 侧栏内联简化 R；`apps/family-atlas/public/og-image.svg` 更新为 R 版。
+- `README.md` / `README_EN.md` 顶部新增横版 R 品牌图（`brand/assets/logo/logo-horizontal.svg`）。
+- PWA 图标、Favicon、Apple Touch Icon 全部按 R 源重新生成；manifest 的 `id`/`start_url`/`scope` 保持 `"./"` 不变。
+- `brand/BRAND_GUIDELINES.md`、`docs/brand/VISUAL_ASSET_INVENTORY.md`、`docs/brand/DESIGN_SYSTEM_SPEC.md` 更新为 R Lettermark 规范；新增 `docs/brand/LOGO_R_LETTERMARK_MIGRATION.md` 迁移交付报告；0.0.4 历史审计文档保留原样。
+- 全仓库用户界面不再引用旧 U 型品牌路径（`M16 14 V36` / `M32 52 V34` 0 命中）。
+
+#### 自动化测试
+- `scripts/tests/test_brand_sync.py` 扩展：R 字形源校验、旧 U 型不再被界面/资产引用、PWA PNG 与 SVG 源逐像素一致、多尺寸 PNG 尺寸校验、16–48px 小尺寸覆盖率（非空白/非糊块）、manifest/favicon/apple-touch 一致性、同步脚本幂等、版本与 SEO。
+- Pages smoke test 增加 `logo-preview.svg` / `logo-symbol-small.svg` 校验，版本校验更新为 `0.0.6`。
+
+#### 诚实边界
+- 真机（iPhone / iPad / Android / PC）截图回归：**待真机验证**；已生成本地无头 Chrome 桌面 1440px 与移动 390px 截图（`docs/brand/screenshots/`）。
+- 品牌标志由手工路径设计并经 resvg 渲染检查；非外部图像生成模型产物，无第三方字体或图标版权依赖。
+
 ## [0.0.5] — 2026-12-28
 
 ### 单一品牌与研究工作台命名收敛（Prompt 01 + Prompt 02）

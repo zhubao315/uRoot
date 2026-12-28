@@ -548,13 +548,9 @@ function App() {
         <a className="brand" href="#main-content" aria-label="uRoot 首页">
           <span className="brand-mark" aria-hidden="true">
             <svg viewBox="0 0 64 64" width="26" height="26">
-              <path d="M16 14 V36 C16 46 23 52 32 52 C41 52 48 46 48 36 V14" fill="none" stroke="var(--ur-on-dark)" stroke-width="4.6" stroke-linecap="round"/>
-              <path d="M32 52 V34 M32 42 L23 33 M32 42 L41 33" fill="none" stroke="var(--ur-interactive)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-              <circle cx="16" cy="14" r="3.4" fill="var(--ur-interactive)"/>
-              <circle cx="48" cy="14" r="3.4" fill="var(--ur-interactive)"/>
-              <circle cx="23" cy="33" r="2.8" fill="var(--ur-verified)"/>
-              <circle cx="41" cy="33" r="2.8" fill="var(--ur-verified)"/>
-              <circle cx="32" cy="34" r="3.2" fill="var(--ur-verified)"/>
+              <path d="M17 10 L27 10 L24 54 L15 54 Z" fill="var(--ur-on-dark)"/>
+              <path d="M24 9 H38 C48 9 54 14 54 22.5 C54 31 48 36 38 36 H21 L22 29 H36 C41 29 44 26 44 22.5 C44 19 41 17 36 17 H25 Z" fill="var(--ur-on-dark)"/>
+              <path d="M33 36 L42 34 L55 54 L46 54 Z" fill="var(--ur-on-dark)"/>
             </svg>
           </span>
           <span className="brand-copy"><strong>uRoot</strong><small>GLOBAL GENEALOGY RESEARCH</small></span>

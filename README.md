@@ -1,3 +1,5 @@
+<p align="center"><img src="brand/assets/logo/logo-horizontal.svg" alt="uRoot · 全球寻根研究平台" width="280"></p>
+
 # uRoot · 全球寻根研究平台
 
 > 让每一条家族线索，都有迹可循。

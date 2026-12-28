@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="uRoot 应用图标（maskable 满版）">
+  <rect width="512" height="512" fill="#14243B"/>
+  <g transform="translate(248,256) scale(7.2) translate(-32,-32)" fill="#F7F9FC">
+    <path d="M17 10 L27 10 L24 54 L15 54 Z" fill="#F7F9FC"/>
+    <path d="M24 9 H38 C48 9 54 14 54 22.5 C54 31 48 36 38 36 H21 L22 29 H36 C41 29 44 26 44 22.5 C44 19 41 17 36 17 H25 Z" fill="#F7F9FC"/>
+    <path d="M33 36 L42 34 L55 54 L46 54 Z" fill="#F7F9FC"/>
+  </g>
+</svg>

@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" role="img" aria-label="uRoot R Lettermark 品牌资产预览图">
+  <rect width="1600" height="1000" fill="#F7F9FC"/>
+  <text x="80" y="86" font-family="'Noto Sans SC','PingFang SC','Microsoft YaHei',system-ui,sans-serif" font-size="44" font-weight="700" fill="#14243B">uRoot · R Lettermark</text>
+  <text x="80" y="124" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="16" fill="#667085" letter-spacing="1.5">BRAND ASSET SHEET · 0.0.6 · EVIDENCE · HERITAGE · CONNECTION</text>
+
+  <!-- primary symbol on cool white -->
+  <rect x="80" y="160" width="420" height="360" rx="20" fill="#FFFFFF" stroke="#E3E8EF"/>
+  <g transform="translate(170,190) scale(3.4)" fill="#14243B">
+    <path d="M17.5 18 C17.5 12.5 21.5 8 27.5 8 C30.5 8 32.5 9.5 32.5 11.5 C32.5 12.5 31.5 13.5 29.5 14 L26.5 15 C25.5 23 23.5 35 21.5 46 C20.5 50 21.5 52 24.5 53 C27.5 54 30.5 53 33.5 51 L34.5 53 C30.5 56 24.5 57 20.5 56 C17.5 55 16.5 52 17.5 48 C19.5 36 21.5 24 22.5 18 C21.5 17 19.5 18 17.5 18 Z" fill="#14243B"/>
+    <path d="M26 11 C37 4.5 52 8 56 20.5 C60 31 51 39 38 39 C31 39 25 37.5 20 35 L22 33 C27 35 32 36 38 36 C47 36 51 31 50 22.5 C48.5 14.5 39 10 27 16 Z" fill="#14243B"/>
+    <path d="M24.5 37 C32 38 40 44 46 51 C49 55 52 57.5 56 56.5 C59.5 55.3 61.5 52.2 61.5 49 L59.5 48 C59 51 57 53.5 54.5 53.5 C52 53.5 50 51 48 47.5 C43 41 35 37.5 25 34.5 Z" fill="#14243B"/>
+  </g>
+  <text x="100" y="500" font-family="'Noto Sans SC','PingFang SC',system-ui,sans-serif" font-size="15" fill="#667085">Primary symbol · logo-symbol.svg</text>
+
+  <!-- white symbol on navy -->
+  <rect x="520" y="160" width="420" height="360" rx="20" fill="#14243B"/>
+  <g transform="translate(610,190) scale(3.4)" fill="#F7F9FC">
+    <path d="M17.5 18 C17.5 12.5 21.5 8 27.5 8 C30.5 8 32.5 9.5 32.5 11.5 C32.5 12.5 31.5 13.5 29.5 14 L26.5 15 C25.5 23 23.5 35 21.5 46 C20.5 50 21.5 52 24.5 53 C27.5 54 30.5 53 33.5 51 L34.5 53 C30.5 56 24.5 57 20.5 56 C17.5 55 16.5 52 17.5 48 C19.5 36 21.5 24 22.5 18 C21.5 17 19.5 18 17.5 18 Z" fill="#F7F9FC"/>
+    <path d="M26 11 C37 4.5 52 8 56 20.5 C60 31 51 39 38 39 C31 39 25 37.5 20 35 L22 33 C27 35 32 36 38 36 C47 36 51 31 50 22.5 C48.5 14.5 39 10 27 16 Z" fill="#F7F9FC"/>
+    <path d="M24.5 37 C32 38 40 44 46 51 C49 55 52 57.5 56 56.5 C59.5 55.3 61.5 52.2 61.5 49 L59.5 48 C59 51 57 53.5 54.5 53.5 C52 53.5 50 51 48 47.5 C43 41 35 37.5 25 34.5 Z" fill="#F7F9FC"/>
+  </g>
+  <text x="540" y="500" font-family="'Noto Sans SC','PingFang SC',system-ui,sans-serif" font-size="15" fill="#A9B7C9">Reversed · logo-symbol-white.svg</text>
+
+  <!-- lockups -->
+  <rect x="960" y="160" width="560" height="360" rx="20" fill="#FFFFFF" stroke="#E3E8EF"/>
+  <text x="980" y="192" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="13" fill="#667085" letter-spacing="1.2">HORIZONTAL / STACKED</text>
+  <g transform="translate(1020,225) scale(1.25)">  <g fill="#14243B">
+    <path d="M17.5 18 C17.5 12.5 21.5 8 27.5 8 C30.5 8 32.5 9.5 32.5 11.5 C32.5 12.5 31.5 13.5 29.5 14 L26.5 15 C25.5 23 23.5 35 21.5 46 C20.5 50 21.5 52 24.5 53 C27.5 54 30.5 53 33.5 51 L34.5 53 C30.5 56 24.5 57 20.5 56 C17.5 55 16.5 52 17.5 48 C19.5 36 21.5 24 22.5 18 C21.5 17 19.5 18 17.5 18 Z" fill="#14243B"/>
+    <path d="M26 11 C37 4.5 52 8 56 20.5 C60 31 51 39 38 39 C31 39 25 37.5 20 35 L22 33 C27 35 32 36 38 36 C47 36 51 31 50 22.5 C48.5 14.5 39 10 27 16 Z" fill="#14243B"/>
+    <path d="M24.5 37 C32 38 40 44 46 51 C49 55 52 57.5 56 56.5 C59.5 55.3 61.5 52.2 61.5 49 L59.5 48 C59 51 57 53.5 54.5 53.5 C52 53.5 50 51 48 47.5 C43 41 35 37.5 25 34.5 Z" fill="#14243B"/>
+  </g><text x="76" y="36" font-family="'Noto Sans SC','PingFang SC',system-ui,sans-serif" font-size="30" font-weight="700" fill="#14243B" letter-spacing="0.5">uRoot</text><text x="77" y="51" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="9.5" fill="#667085" letter-spacing="2.2">GLOBAL GENEALOGY RESEARCH</text></g>
+  <g transform="translate(1160,320) scale(0.95)">  <g fill="#14243B">
+    <path d="M17.5 18 C17.5 12.5 21.5 8 27.5 8 C30.5 8 32.5 9.5 32.5 11.5 C32.5 12.5 31.5 13.5 29.5 14 L26.5 15 C25.5 23 23.5 35 21.5 46 C20.5 50 21.5 52 24.5 53 C27.5 54 30.5 53 33.5 51 L34.5 53 C30.5 56 24.5 57 20.5 56 C17.5 55 16.5 52 17.5 48 C19.5 36 21.5 24 22.5 18 C21.5 17 19.5 18 17.5 18 Z" fill="#14243B"/>
+    <path d="M26 11 C37 4.5 52 8 56 20.5 C60 31 51 39 38 39 C31 39 25 37.5 20 35 L22 33 C27 35 32 36 38 36 C47 36 51 31 50 22.5 C48.5 14.5 39 10 27 16 Z" fill="#14243B"/>
+    <path d="M24.5 37 C32 38 40 44 46 51 C49 55 52 57.5 56 56.5 C59.5 55.3 61.5 52.2 61.5 49 L59.5 48 C59 51 57 53.5 54.5 53.5 C52 53.5 50 51 48 47.5 C43 41 35 37.5 25 34.5 Z" fill="#14243B"/>
+  </g><text x="100" y="96" text-anchor="middle" font-family="'Noto Sans SC','PingFang SC',system-ui,sans-serif" font-size="30" font-weight="700" fill="#14243B" letter-spacing="0.5">uRoot</text><text x="100" y="114" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="8" fill="#667085" letter-spacing="1.8">GLOBAL GENEALOGY RESEARCH</text></g>
+
+  <!-- small optical + favicon/app icon + sizes -->
+  <rect x="80" y="550" width="420" height="250" rx="20" fill="#FFFFFF" stroke="#E3E8EF"/>
+  <text x="100" y="582" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="13" fill="#667085" letter-spacing="1.2">OPTICAL SIMPLIFIED R</text>
+  <g transform="translate(170,600) scale(2.7)" fill="#14243B">
+    <path d="M17 10 L27 10 L24 54 L15 54 Z" fill="#14243B"/>
+    <path d="M24 9 H38 C48 9 54 14 54 22.5 C54 31 48 36 38 36 H21 L22 29 H36 C41 29 44 26 44 22.5 C44 19 41 17 36 17 H25 Z" fill="#14243B"/>
+    <path d="M33 36 L42 34 L55 54 L46 54 Z" fill="#14243B"/>
+  </g>
+  <text x="100" y="780" font-family="'Noto Sans SC','PingFang SC',system-ui,sans-serif" font-size="15" fill="#667085">logo-symbol-small.svg · favicon / app icon source</text>
+
+  <rect x="520" y="550" width="420" height="250" rx="20" fill="#FFFFFF" stroke="#E3E8EF"/>
+  <text x="540" y="582" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="13" fill="#667085" letter-spacing="1.2">FAVICON · APP ICON · SIZES</text>
+  <g transform="translate(560,610) scale(1.5)"><rect width="64" height="64" rx="14" fill="#14243B"/><g transform="translate(30.5,32) scale(0.76) translate(-32,-32)"><path d="M17 10 L27 10 L24 54 L15 54 Z" fill="#F7F9FC"/><path d="M24 9 H38 C48 9 54 14 54 22.5 C54 31 48 36 38 36 H21 L22 29 H36 C41 29 44 26 44 22.5 C44 19 41 17 36 17 H25 Z" fill="#F7F9FC"/><path d="M33 36 L42 34 L55 54 L46 54 Z" fill="#F7F9FC"/></g></g>
+  <g transform="translate(700,606) scale(0.28)"><rect width="512" height="512" rx="112" fill="#14243B"/><g transform="translate(248,256) scale(7.2) translate(-32,-32)"><path d="M17 10 L27 10 L24 54 L15 54 Z" fill="#F7F9FC"/><path d="M24 9 H38 C48 9 54 14 54 22.5 C54 31 48 36 38 36 H21 L22 29 H36 C41 29 44 26 44 22.5 C44 19 41 17 36 17 H25 Z" fill="#F7F9FC"/><path d="M33 36 L42 34 L55 54 L46 54 Z" fill="#F7F9FC"/></g></g>
+  <g transform="translate(540,718) scale(0.2500)"><path d="M17 10 L27 10 L24 54 L15 54 Z" fill="#14243B"/><path d="M24 9 H38 C48 9 54 14 54 22.5 C54 31 48 36 38 36 H21 L22 29 H36 C41 29 44 26 44 22.5 C44 19 41 17 36 17 H25 Z" fill="#14243B"/><path d="M33 36 L42 34 L55 54 L46 54 Z" fill="#14243B"/></g>  <g transform="translate(590,718) scale(0.3750)"><path d="M17 10 L27 10 L24 54 L15 54 Z" fill="#14243B"/><path d="M24 9 H38 C48 9 54 14 54 22.5 C54 31 48 36 38 36 H21 L22 29 H36 C41 29 44 26 44 22.5 C44 19 41 17 36 17 H25 Z" fill="#14243B"/><path d="M33 36 L42 34 L55 54 L46 54 Z" fill="#14243B"/></g>  <g transform="translate(650,718) scale(0.5000)"><path d="M17 10 L27 10 L24 54 L15 54 Z" fill="#14243B"/><path d="M24 9 H38 C48 9 54 14 54 22.5 C54 31 48 36 38 36 H21 L22 29 H36 C41 29 44 26 44 22.5 C44 19 41 17 36 17 H25 Z" fill="#14243B"/><path d="M33 36 L42 34 L55 54 L46 54 Z" fill="#14243B"/></g>  <g transform="translate(710,718) scale(0.7500)"><path d="M17 10 L27 10 L24 54 L15 54 Z" fill="#14243B"/><path d="M24 9 H38 C48 9 54 14 54 22.5 C54 31 48 36 38 36 H21 L22 29 H36 C41 29 44 26 44 22.5 C44 19 41 17 36 17 H25 Z" fill="#14243B"/><path d="M33 36 L42 34 L55 54 L46 54 Z" fill="#14243B"/></g>  <g transform="translate(790,718) scale(1.0000)"><path d="M17 10 L27 10 L24 54 L15 54 Z" fill="#14243B"/><path d="M24 9 H38 C48 9 54 14 54 22.5 C54 31 48 36 38 36 H21 L22 29 H36 C41 29 44 26 44 22.5 C44 19 41 17 36 17 H25 Z" fill="#14243B"/><path d="M33 36 L42 34 L55 54 L46 54 Z" fill="#14243B"/></g>
+  <text x="540" y="794" font-family="'Noto Sans SC','PingFang SC',system-ui,sans-serif" font-size="13" fill="#667085">16 / 24 / 32 / 48 / 64 px (small glyph 16–48, full glyph 64+)</text>
+
+  <rect x="960" y="550" width="560" height="250" rx="20" fill="#14243B"/>
+  <text x="980" y="582" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="13" fill="#A9B7C9" letter-spacing="1.2">REVERSED LOCKUP</text>
+  <g transform="translate(1030,610) scale(1.15)">  <g fill="#F7F9FC">
+    <path d="M17.5 18 C17.5 12.5 21.5 8 27.5 8 C30.5 8 32.5 9.5 32.5 11.5 C32.5 12.5 31.5 13.5 29.5 14 L26.5 15 C25.5 23 23.5 35 21.5 46 C20.5 50 21.5 52 24.5 53 C27.5 54 30.5 53 33.5 51 L34.5 53 C30.5 56 24.5 57 20.5 56 C17.5 55 16.5 52 17.5 48 C19.5 36 21.5 24 22.5 18 C21.5 17 19.5 18 17.5 18 Z" fill="#F7F9FC"/>
+    <path d="M26 11 C37 4.5 52 8 56 20.5 C60 31 51 39 38 39 C31 39 25 37.5 20 35 L22 33 C27 35 32 36 38 36 C47 36 51 31 50 22.5 C48.5 14.5 39 10 27 16 Z" fill="#F7F9FC"/>
+    <path d="M24.5 37 C32 38 40 44 46 51 C49 55 52 57.5 56 56.5 C59.5 55.3 61.5 52.2 61.5 49 L59.5 48 C59 51 57 53.5 54.5 53.5 C52 53.5 50 51 48 47.5 C43 41 35 37.5 25 34.5 Z" fill="#F7F9FC"/>
+  </g><text x="76" y="36" font-family="'Noto Sans SC','PingFang SC',system-ui,sans-serif" font-size="30" font-weight="700" fill="#F7F9FC" letter-spacing="0.5">uRoot</text><text x="77" y="51" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="9.5" fill="#A9B7C9" letter-spacing="2.2">GLOBAL GENEALOGY RESEARCH</text></g>
+
+  <!-- palette -->
+  <text x="80" y="870" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="13" fill="#667085" letter-spacing="1.2">BRAND COLORS</text>
+  <g font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="13" fill="#1D2939">
+    <rect x="80" y="890" width="120" height="56" rx="10" fill="#14243B"/><text x="212" y="914" fill="#14243B">Deep Navy</text><text x="212" y="932" fill="#667085">#14243B</text>
+    <rect x="380" y="890" width="120" height="56" rx="10" fill="#3474B8"/><text x="512" y="914" fill="#14243B">Archive Blue</text><text x="512" y="932" fill="#667085">#3474B8</text>
+    <rect x="700" y="890" width="120" height="56" rx="10" fill="#39816F"/><text x="832" y="914" fill="#14243B">Heritage Green</text><text x="832" y="932" fill="#667085">#39816F</text>
+    <rect x="1020" y="890" width="120" height="56" rx="10" fill="#F7F9FC" stroke="#E3E8EF"/><text x="1152" y="914" fill="#14243B">Cool White</text><text x="1152" y="932" fill="#667085">#F7F9FC</text>
+    <rect x="1300" y="890" width="120" height="56" rx="10" fill="#FFFFFF" stroke="#E3E8EF"/><text x="1432" y="914" fill="#14243B">Pure White</text><text x="1432" y="932" fill="#667085">#FFFFFF</text>
+  </g>
+</svg>

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="uRoot 品牌标志：小尺寸简化 R">
+  <title>uRoot · R Lettermark (small optical size)</title>
+  <!-- 小尺寸优化版 R：同一字形家族，加粗笔画与更大字腔，用于 favicon / App 图标 -->
+  <g fill="#14243B">
+    <path d="M17 10 L27 10 L24 54 L15 54 Z" fill="#14243B"/>
+    <path d="M24 9 H38 C48 9 54 14 54 22.5 C54 31 48 36 38 36 H21 L22 29 H36 C41 29 44 26 44 22.5 C44 19 41 17 36 17 H25 Z" fill="#14243B"/>
+    <path d="M33 36 L42 34 L55 54 L46 54 Z" fill="#14243B"/>
+  </g>
+</svg>

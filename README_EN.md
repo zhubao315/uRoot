@@ -1,3 +1,5 @@
+<p align="center"><img src="brand/assets/logo/logo-horizontal.svg" alt="uRoot · Global Genealogy Research Platform" width="280"></p>
+
 # uRoot · Global Genealogy Research Platform
 
 > Every family clue, traceable. Evidence · Heritage · Connection.
