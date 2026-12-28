@@ -2,6 +2,32 @@
 
 本仓库遵循语义化版本，日期为 UTC 日期。产品版本从 `0.0.1` 起步（早期内部预编号 1.0.0 与 1.1 草稿已统一重述归并入本初版，不再作为当前产品版本号）；Vault 数据模型版本 `SCHEMA_VERSION` 与 `_meta/uRoot-vault.yml` 的 `schema_version` 独立保持 `"1.0"`，不随产品版本号倒退。所有 `fixtures/` 与 `examples/` 内容均为纯虚构示例。
 
+## [0.0.5] — 2026-12-28
+
+### 单一品牌与研究工作台命名收敛（Prompt 01 + Prompt 02）
+
+> 依据《uRoot 下一阶段：从"主站 + Atlas"收敛为一个完整的 AI 寻根研究平台》实施。核心决策：**只保留一个品牌 `uRoot`、一个产品「uRoot 全球寻根研究平台」、一个工作台「uRoot 研究工作台」**。保留 `/atlas/` 兼容路径，不重定向；不做不加区分的全局字符串替换；历史 CHANGELOG 与 0.0.2–0.0.4 审计文档保留真实历史。
+
+#### Prompt 01 · 全产品架构审计
+- 新增 `docs/roadmap/0.0.5/` 六份审计文档：`PRODUCT_CONVERGENCE_AUDIT.md`、`CURRENT_CAPABILITY_MATRIX.md`、`ROUTE_AND_NAMING_INVENTORY.md`、`AI_INTEGRATION_GAP_ANALYSIS.md`、`TARGET_ARCHITECTURE.md`、`MIGRATION_AND_ROLLOUT_PLAN.md`。
+- 全量盘点 `Family Atlas` / `family-atlas` / `/atlas/` 引用，区分用户可见名称、技术目录、兼容路径与历史记录。
+- 诚实标注 AI 边界：本地执行为 `local_deterministic_simulation`，外部任务包需 `execution_attestation` + `needs_review`；引擎内真实 AI 调用与 Local Research Runtime 尚未实现（0.0.6+ 规划）。
+
+#### Prompt 02 · 品牌 / 名称 / URL / PWA 收敛
+- 主站 `docs/index.html`：Title / Description / OG / Twitter 统一为「uRoot · 全球寻根研究平台」；产品入口段改为「一个平台，一个研究工作台」；全部用户可见 `Family Atlas` 改为「uRoot 研究工作台」；版本 0.0.5。
+- 工作台 `apps/family-atlas/index.html`：`<title>` 统一为 `uRoot · 全球寻根研究平台`，`apple-mobile-web-app-title` 改为 `uRoot`，meta description 统一。
+- PWA `manifest.webmanifest`：`name` → `uRoot · 全球寻根研究平台`、`short_name` → `uRoot`、`description` 统一；**`id` / `start_url` / `scope` 保持 `"./"` 不变**，保护已安装 PWA 身份。
+- `apps/family-atlas/src/main.tsx`：9+ 处用户可见文案与 aria-label（sidebar、breadcrumb、eyebrow、save-dialog、footer、迁徙说明等）统一为「uRoot 研究工作台」；技术变量与 `AtlasData` 类型名保留。
+- `docs/assets/architecture.svg`：第 05 层 `Family Atlas Bridge` → `uRoot Workbench Bridge`。
+- `README.md` / `README_EN.md` / `apps/README.md` / `apps/family-atlas/README.md`：门面称谓统一，修正 `README_EN.md` 过时的「IndexedDB copies are unencrypted」描述。
+- `brand/tokens.json`：`brand.chinese` → 「全球寻根研究平台」、`brand.version` → `0.0.5`，重跑 `scripts/sync-brand.py`。
+- `.github/workflows/family-atlas.yml` `name` → `uRoot Workbench CI`；`pages.yml` step 名统一，保留 `_site/atlas` 合并路径与 smoke test `atlas/` 断言，版本校验更新为 `0.0.5`。
+- 保留 `/atlas/` 兼容路径、IndexedDB 数据库与工作区结构、`.uroot` AES-GCM + PBKDF2 加密备份格式、Service Worker 缓存策略、GEDCOM 契约测试与 24 篇保留指南 sha256。
+
+#### 诚实边界
+- 真机（iPhone/iPad/Android/PC）与 Playwright 多视口截图回归：**待真机验证**。
+- 真实 AI 调用、Local Research Runtime、多模态档案与证据知识图谱：**尚未实现（0.0.6+ 规划）**。
+
 ## [0.0.4] — 2026-12-28
 
 ### 品牌视觉升级与网站全面改版

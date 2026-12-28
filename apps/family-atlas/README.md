@@ -1,6 +1,6 @@
-# Family Atlas · uRoot（0.0.2 PWA）
+# uRoot 研究工作台（技术目录 `apps/family-atlas`）
 
-Family Atlas 是 uRoot 的本地可视化研究模块，不改变 uRoot 正式品牌，也不替代 Markdown/YAML Vault 母版。正式发布地址：<https://zhubao315.github.io/uRoot/atlas/>。
+uRoot 研究工作台是 uRoot 全球寻根研究平台的本地优先多端研究界面（PWA），不替代 Markdown/YAML Vault 母版。正式发布地址（兼容路径）：<https://zhubao315.github.io/uRoot/atlas/>。技术目录名 `apps/family-atlas` 保留，用户可见界面统一称「uRoot 研究工作台」。
 
 ## 0.0.2 新增能力
 
@@ -16,7 +16,7 @@ Family Atlas 是 uRoot 的本地可视化研究模块，不改变 uRoot 正式�
 - Vault 导入仅读取 `people/`、`families/`、`sources/`、`places/`、`migrations/`、`events/` 与 `_meta/uRoot-vault.yml` 的 YAML frontmatter，不读附件或 Markdown 正文，不改写源文件；最多 10,000 个文件、合计 24 MB 可读 frontmatter。GEDCOM 与 Vault 数据均不上传、不自动保存。
 - 浏览家族树、人物档案、来源列表与按原文日期排列的时间线。
 - 显示互反关系缺失、未解析来源、未知生存状态与其他导入提示；不据姓名合并人物、不补造缺失事实。
-- 迁徙页展示 Vault 明确记录的路线端点与来源，但不绘制坐标节点、不做地理编码或路线推断；Family Story 暂未启用。
+- 迁徙页展示 Vault 明确记录的路线端点与来源，但不绘制坐标节点、不做地理编码或路线推断；家族故事草稿（Family Story）已启用，严格区分「史实（附来源）」与「待考 / 家族传说」，AI 不直接写入正式 Vault。
 - 首次联网打开后可缓存应用静态资源供离线打开。默认不保存导入的数据；刷新或关闭页面即清除。用户可主动确认将资料保存到此来源的 IndexedDB，供之后离线恢复：GEDCOM 保存原文与解析视图，Vault 只保存解析视图；Service Worker 不缓存导入的家庭数据。
 - 可以随时删除浏览器中的保存副本；删除后当前标签页中的数据仍保留到刷新或关闭。
 

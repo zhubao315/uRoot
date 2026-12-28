@@ -544,8 +544,8 @@ function App() {
   return (
     <div className="app-shell">
       <a className="skip-link" href="#main-content">跳到主要内容</a>
-      <aside className={`sidebar ${mobileNavOpen ? 'is-open' : ''}`} aria-label="Family Atlas 工作区">
-        <a className="brand" href="#main-content" aria-label="uRoot Family Atlas 首页">
+      <aside className={`sidebar ${mobileNavOpen ? 'is-open' : ''}`} aria-label="uRoot 研究工作台">
+        <a className="brand" href="#main-content" aria-label="uRoot 首页">
           <span className="brand-mark" aria-hidden="true">
             <svg viewBox="0 0 64 64" width="26" height="26">
               <path d="M16 14 V36 C16 46 23 52 32 52 C41 52 48 46 48 36 V14" fill="none" stroke="var(--ur-on-dark)" stroke-width="4.6" stroke-linecap="round"/>
@@ -560,7 +560,7 @@ function App() {
           <span className="brand-copy"><strong>uRoot</strong><small>GLOBAL GENEALOGY RESEARCH</small></span>
         </a>
         <div className="workspace-label">研究工作区 <span>LOCAL</span></div>
-        <nav className="side-nav" aria-label="Family Atlas 功能导航">
+        <nav className="side-nav" aria-label="uRoot 研究工作台导航">
           {views.map((item) => (
             <button
               className={`nav-item ${view === item.id ? 'is-active' : ''} ${!item.ready ? 'is-planned' : ''}`}
@@ -591,7 +591,7 @@ function App() {
         <header className="topbar">
           <div className="topbar-left">
             <button className="icon-button mobile-menu-button" type="button" aria-label={mobileNavOpen ? '关闭导航' : '打开导航'} onClick={() => setMobileNavOpen((v) => !v)}><Icon name={mobileNavOpen ? 'close' : 'menu'} /></button>
-            <div className="breadcrumb"><span>uRoot</span><Icon name="chevron" size={14} /><strong>Family Atlas</strong></div>
+            <div className="breadcrumb"><span>uRoot</span><Icon name="chevron" size={14} /><strong>研究工作台</strong></div>
           </div>
           <div className="topbar-actions">
             <span className="local-pill"><span className={`status-dot ${online ? 'is-online' : ''}`} />{online ? '本地研究空间' : '离线研究空间'}</span>
@@ -602,7 +602,7 @@ function App() {
         <main id="main-content" className="main-content">
           <section className="page-intro" aria-labelledby="page-title">
             <div>
-              <div className="eyebrow"><span className="eyebrow-rule" />FAMILY ATLAS <span className="eyebrow-divider">/</span> 全球家族探索</div>
+              <div className="eyebrow"><span className="eyebrow-rule" />UROOT WORKBENCH <span className="eyebrow-divider">/</span> 全球家族探索</div>
               <h1 id="page-title">让每一条家族线索，<em>都有迹可循。</em></h1>
               <p>以来源为起点，梳理人物、关系与迁徙。未知保留为未知，判断始终可以回到原始依据。</p>
             </div>
@@ -669,7 +669,7 @@ function App() {
           </section>
 
           <div className="workbench-heading">
-            <div><span className="section-kicker">YOUR FAMILY RESEARCH</span><h2>{views.find((item) => item.id === view)?.label ?? 'Family Atlas'}</h2></div>
+            <div><span className="section-kicker">YOUR FAMILY RESEARCH</span><h2>{views.find((item) => item.id === view)?.label ?? '研究工作台'}</h2></div>
             <div className="workbench-tools">
               <span className="file-label"><span className="file-type">{atlas.importKind === 'vault' ? 'VAULT' : 'GED'}</span>{atlas.fileName}</span>
               <button className="icon-button" type="button" onClick={() => fileInput.current?.click()} aria-label="更换 GEDCOM 文件"><Icon name="upload" /></button>
@@ -725,7 +725,7 @@ function App() {
           <dialog ref={saveDialog} className="privacy-dialog" aria-labelledby="save-dialog-title" aria-describedby="save-dialog-description" onClose={resetSaveDialog}>
             <div className="dialog-eyebrow"><Icon name="shield" size={16} />LOCAL STORAGE · OPTIONAL</div>
             <h1 id="save-dialog-title">保存到此浏览器</h1>
-            <p id="save-dialog-description">Family Atlas 会将{atlas.importKind === 'vault' ? '解析后的 Vault 视图' : '解析后的资料和完整原始 GEDCOM 文本'}作为独立研究项目保存在此浏览器 IndexedDB 中。{atlas.importKind === 'vault' && '原 Vault 文件保持不变；本地副本只包含 Atlas 视图数据。'}资料不会上传或同步到其他设备。可设置口令启用 AES-GCM 本地加密。</p>
+            <p id="save-dialog-description">uRoot 研究工作台会将{atlas.importKind === 'vault' ? '解析后的 Vault 视图' : '解析后的资料和完整原始 GEDCOM 文本'}作为独立研究项目保存在此浏览器 IndexedDB 中。{atlas.importKind === 'vault' && '原 Vault 文件保持不变；本地副本只包含工作台视图数据。'}资料不会上传或同步到其他设备。可设置口令启用 AES-GCM 本地加密。</p>
             <div className="dialog-warning"><strong>加密说明：</strong>留空则保存为未加密副本，同设备其他使用者可访问；填写口令则使用 Web Crypto AES-GCM + PBKDF2 加密（密钥不明文保存，遗忘无法恢复）。浏览器可能因站点数据清理而丢失副本，建议另导出 .uroot 加密备份。</div>
             <label className="password-field">加密口令（可选）<input type="password" autoComplete="new-password" placeholder="留空则不加密" value={backupPassword} onChange={(event) => setBackupPassword(event.currentTarget.value)} /></label>
             <label className="save-consent"><input type="checkbox" checked={saveConsent} onChange={(event) => setSaveConsent(event.currentTarget.checked)} /><span>我理解此副本保存在本设备的浏览器中{backupPassword ? '，并将使用我设置的口令加密' : '，未加密'}，并希望继续。</span></label>
@@ -745,7 +745,7 @@ function App() {
             </div>
           </dialog>
 
-          <footer className="app-footer"><span>uRoot · Global Genealogy &amp; Family History Research</span><span>Family Atlas <i>Preview</i></span></footer>
+          <footer className="app-footer"><span>uRoot · Global Genealogy &amp; Family History Research</span><span>uRoot 研究工作台 <i>Preview</i></span></footer>
         </main>
       </div>
     </div>
@@ -980,7 +980,7 @@ function MapView({ atlas }: { atlas: AtlasData }) {
       <div className="panel-heading"><div><h3 id="map-title">迁徙记录</h3><p>{migrations.length ? `已载入 ${migrations.length} 条 Vault 迁徙记录；按地理证据模型呈现，不绘制无依据坐标。` : '目前没有明确的 Vault 迁徙实体；不会从两处地名之间推断路线。'}</p></div><span className="map-not-ready">未绘制地理节点</span></div>
       <div className="map-empty">
         <div className="map-grid-art" aria-hidden="true"><span className="map-cross cross-one" /><span className="map-cross cross-two" /></div>
-        <div className="map-copy"><span className="eyebrow">NO GEOCODING · NO GUESSING</span><h3>地名先留在原文里</h3><p>Family Atlas 不会自动搜索或猜测坐标，也不会把地点直线伪装成历史迁徙路线。地图节点须等到地点、精度、来源和核验状态有明确依据后再绘制。</p><div className="map-place-list"><strong>已读到的地点原文</strong>{placeNames.length ? placeNames.slice(0, 8).map((place) => <span key={place}><Icon name="pin" size={14} />{place}</span>) : <span className="map-empty-place">当前文件未记录地点</span>}</div></div>
+        <div className="map-copy"><span className="eyebrow">NO GEOCODING · NO GUESSING</span><h3>地名先留在原文里</h3><p>uRoot 研究工作台不会自动搜索或猜测坐标，也不会把地点直线伪装成历史迁徙路线。地图节点须等到地点、精度、来源和核验状态有明确依据后再绘制。</p><div className="map-place-list"><strong>已读到的地点原文</strong>{placeNames.length ? placeNames.slice(0, 8).map((place) => <span key={place}><Icon name="pin" size={14} />{place}</span>) : <span className="map-empty-place">当前文件未记录地点</span>}</div></div>
       </div>
       {migrations.length > 0 && <div className="route-section"><div className="route-section-heading"><h4>迁徙记录</h4><span>只呈现 Vault 明确记录的路线端点</span></div><div className="route-grid">{migrations.map((migration) => (
         <article className="route-card" key={migration.id}>

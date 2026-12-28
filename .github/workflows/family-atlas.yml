@@ -1,4 +1,4 @@
-name: Family Atlas
+name: uRoot Workbench CI
 
 on:
   push:

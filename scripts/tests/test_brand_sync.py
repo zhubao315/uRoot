@@ -1,8 +1,9 @@
-"""Tests for single-source brand token sync (0.0.4)."""
+"""Tests for single-source brand token sync."""
 from __future__ import annotations
 
 import importlib.util
 import json
+import re
 from pathlib import Path as _Path
 SCRIPTS = _Path(__file__).resolve().parents[1]
 ROOT = SCRIPTS.parent
@@ -13,9 +14,16 @@ _spec.loader.exec_module(_sync)
 render_tokens_css = _sync.render_tokens_css
 
 
+def _product_version() -> str:
+    text = (SCRIPTS / "uRoot" / "__init__.py").read_text(encoding="utf-8")
+    m = re.search(r'__version__\s*=\s*"([^"]+)"', text)
+    assert m, "package __version__ not found"
+    return m.group(1)
+
+
 def test_tokens_json_is_single_source():
     tok = json.loads((ROOT / "brand" / "tokens.json").read_text(encoding="utf-8"))
-    assert tok["brand"]["version"] == "0.0.4"
+    assert tok["brand"]["version"] == _product_version()
     assert tok["color"]["primary"] == "#14243B"
     assert tok["color"]["interactive"] == "#3474B8"
     assert tok["color"]["verified"] == "#39816F"
@@ -39,7 +47,7 @@ def test_brand_assets_present_and_synced():
 
 def test_landing_page_version_and_seo():
     html = (ROOT / "docs" / "index.html").read_text(encoding="utf-8")
-    assert "0.0.4" in html
+    assert _product_version() in html
     assert 'property="og:image"' in html
     assert 'name="twitter:card"' in html
     assert 'rel="canonical"' in html

@@ -13,5 +13,5 @@ The package contains the deterministic pieces of the kit:
 Nothing in this package silently upgrades a research claim or merges people.
 """
 
-__version__ = "0.0.4"
+__version__ = "0.0.5"
 SCHEMA_VERSION = "1.0"

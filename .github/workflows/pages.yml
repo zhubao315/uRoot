@@ -24,13 +24,13 @@ jobs:
           node-version: 22
           cache: npm
           cache-dependency-path: apps/family-atlas/package-lock.json
-      - name: Install Atlas dependencies
+      - name: Install Workbench dependencies
         run: npm ci
         working-directory: apps/family-atlas
-      - name: Build Family Atlas
+      - name: Build uRoot Workbench
         run: npm run build
         working-directory: apps/family-atlas
-      - name: Merge docs + Atlas into one Pages site
+      - name: Merge docs + Workbench into one Pages site
         run: |
           mkdir -p _site
           cp -r docs/. _site/
@@ -54,7 +54,7 @@ jobs:
           test -f _site/sitemap.xml
           test -f _site/robots.txt
           grep -q 'atlas/' _site/index.html
-          grep -q '0.0.4' _site/index.html
+          grep -q '0.0.5' _site/index.html
           echo "PAGES_SMOKE_TEST_OK"
       - uses: actions/upload-pages-artifact@v3
         with:
