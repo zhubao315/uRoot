@@ -32,6 +32,8 @@ build/
 !fixtures/golden-runs/**/*.ged
 # Synthetic demo bundled with Family Atlas tests/UI
 !apps/family-atlas/src/demo.ged
+# Synthetic cross-language GEDCOM contract fixture
+!scripts/tests/contract-fixture.ged
 
 # OS / editor noise
 .DS_Store
