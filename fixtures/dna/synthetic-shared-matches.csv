@@ -1,0 +1,6 @@
+﻿# synthetic fictional 虚构示例数据 — 纯虚构共享匹配关系
+match_id,shared_match_id
+SYN-M-001,SYN-M-002
+SYN-M-001,SYN-M-003
+SYN-M-002,SYN-M-003
+SYN-M-004,SYN-M-005

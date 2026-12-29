@@ -1,9 +1,9 @@
-<p align="center"><img src="brand/assets/logo/logo-horizontal.svg" alt="uRoot · 全球寻根研究平台" width="280"></p>
+<p align="center"><img src="brand/assets/logo/logo-horizontal.svg" alt="uRoot · 全球家族谱系与基因溯源研究平台" width="280"></p>
 
-# uRoot · 全球寻根研究平台
+# uRoot · 全球家族谱系与基因溯源研究平台
 
 > 让每一条家族线索，都有迹可循。
-> uRoot · Global Genealogy Research Platform · Evidence · Heritage · Connection
+> uRoot · Global Genealogy & Genetic Research Platform · Evidence · Heritage · Connection
 
 > 一个中文优先、国际兼容、本地优先、Obsidian 原生、AI 辅助的全球寻根研究工具箱。  
 > 覆盖中国大陆、香港、澳门、台湾与全球华人社群；**不编造祖先，不凭罗马字相同合并人物，不把 AI 输出当作已证事实。**
@@ -32,6 +32,17 @@
 - `scripts/validate-research`：角色目录与 Schema、版本与文档齐备性校验；`scripts/generate-research-reports`：基于真实运行生成 7 篇实测报告。
 - 关键规格：[agentic-research-architecture.md](spec/agentic-research-architecture.md)、[research-orchestrator.md](spec/research-orchestrator.md)、[gps-evidence-framework.md](spec/gps-evidence-framework.md)、[research-case-data-model.md](spec/research-case-data-model.md)、[agent-evaluation-framework.md](spec/agent-evaluation-framework.md)、[family-report-generation.md](spec/family-report-generation.md)；第三方声明见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
 - **诚实边界**：本地执行为确定性规则模拟（`local_deterministic_simulation`），未经人工审批 AI 不写主库；外部任务包可接入真实模型执行并强制 `execution_attestation` 与 `needs_review` 人工审核；外部盲评未执行，不伪造外部在线检索或盲评成绩。
+
+## DNA 亲缘研究（0.0.7）
+
+`uRoot` 0.0.7 把「家谱 + DNA + 档案 + AI 分析」整合为四类互相关联但绝不混为一谈的证据轨道。DNA 只支持**生物学亲缘研究命题**，不能覆盖或自动改写家谱、法律、收养、继亲、嗣承关系；原始基因型文件（VCF/BAM/CRAM/FASTQ/FASTA/SAM/BED）禁止入库或发布到 Pages。
+
+- `scripts/dna-research`：仅导入用户授权导出的 CSV/TSV 摘要表（匹配 / 共享匹配 / 片段 / Y-DNA / mtDNA / uRoot 自定义模板），确定性计算 cM 粗略筛查区间、共享匹配聚类、同染色体同参考基因组版本的片段重叠与 ≥3 人三角验证候选、12 类质量标记与谱系证据范围。
+- `scripts/validate-dna`：9 个 `schema/dna/*.schema.json`、4 份必需文档、夹具导入冒烟、store 往返与 12 个纯虚构 DNA Evals 校验。
+- **工作台 DNA 九个子页**：DNA 概览、亲缘匹配、共享匹配、匹配聚类、染色体浏览器、Y-DNA、mtDNA、祖源分析、研究假设与报告；统一证据网络关联家谱与 DNA 节点，并把冲突输出为待研究命题。
+- **隐私与安全**：DNA 本地库必须设置加密口令（AES-256-GCM + PBKDF2，310,000 次迭代）；云端 AI 默认关闭，仅显式 opt-in 后发送脱敏聚合摘要；禁止医疗/疾病/保险/执法用途；删除边界如实说明。详见 [spec/dna-privacy-and-consent.md](spec/dna-privacy-and-consent.md) 与 [docs/roadmap/0.1.0-genetic-genealogy/PRIVACY_THREAT_MODEL.md](docs/roadmap/0.1.0-genetic-genealogy/PRIVACY_THREAT_MODEL.md)。
+- **诚实边界**：本地执行标注 `local_deterministic_simulation`，假说最高 `possible`/`unresolved`，不自动写库、不自动合并人物、不自动确认亲子关系；共享 cM 不能唯一确定亲属称谓或编造概率，没有 DNA 匹配不能证明家谱关系不存在。真实 AI Provider 网关、外部在线查档与大规模性能基准待验证。
+- 规格与测试：[spec/dna-research-data-model.md](spec/dna-research-data-model.md)、[spec/dna-research-engine.md](spec/dna-research-engine.md)、[reports/dna-research-test.md](reports/dna-research-test.md)。
 
 ## 先读哪一篇
 

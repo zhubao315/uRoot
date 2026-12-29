@@ -4,6 +4,9 @@ code: T05
 name: Identity Analyst
 name_zh: 身份辨析员
 focus: 同名异人、异名同人、方言罗马字与历史地名/历法归一，生成身份消歧候选而不自动合并
+genetic_capabilities:
+- dna_match_identity_disambiguation
+- linked_person_candidate_review
 input_schema:
   required:
   - case_id
@@ -31,8 +34,16 @@ allowed_tools:
 - place_resolve
 - calendar_convert
 - vault_read
+- dna_read
+- dna_analyze
 forbidden_actions:
 - modify_master_vault_without_approved_patch
+- auto_confirm_parentage_from_dna
+- treat_dna_match_as_proven_relationship
+- auto_merge_persons_from_dna
+- send_raw_dna_to_cloud_model
+- use_dna_for_medical_insurance_or_law_enforcement_purposes
+- compare_segments_across_genome_builds
 - fabricate_person_place_date_call_number_or_url
 - present_user_tree_assertion_as_verified_fact
 - send_external_messages_or_payments_without_human

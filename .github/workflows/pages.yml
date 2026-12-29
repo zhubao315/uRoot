@@ -56,7 +56,7 @@ jobs:
           test -f _site/sitemap.xml
           test -f _site/robots.txt
           grep -q 'atlas/' _site/index.html
-          grep -q '0.0.6' _site/index.html
+          grep -q '0.0.7' _site/index.html
           echo "PAGES_SMOKE_TEST_OK"
       - uses: actions/upload-pages-artifact@v3
         with:

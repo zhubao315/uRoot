@@ -1,0 +1,78 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "uRoot DNAClaim",
+  "type": "object",
+  "required": [
+    "claim_id",
+    "claim_type",
+    "subject_refs",
+    "hypothesis",
+    "status",
+    "gps_status",
+    "created_at"
+  ],
+  "properties": {
+    "claim_id": {
+      "type": "string"
+    },
+    "claim_type": {
+      "enum": [
+        "genealogical_relationship",
+        "biological_relationship",
+        "identity",
+        "conflict"
+      ]
+    },
+    "subject_refs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "hypothesis": {
+      "type": "string"
+    },
+    "supporting_evidence": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "opposing_evidence": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "status": {
+      "enum": [
+        "unresolved",
+        "possible",
+        "probable",
+        "proven",
+        "disproven"
+      ]
+    },
+    "gps_status": {
+      "enum": [
+        "proven",
+        "probable",
+        "possible",
+        "unresolved",
+        "disproven"
+      ]
+    },
+    "created_by": {
+      "type": "string"
+    },
+    "reviewed_by": {
+      "type": "string"
+    },
+    "notes": {
+      "type": "string"
+    },
+    "created_at": {
+      "type": "string"
+    }
+  }
+}

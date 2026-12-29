@@ -234,6 +234,22 @@ function parseNodes(text: string, warnings: string[]): GedcomNode[] {
   return records;
 }
 
+export function emptyAtlas(): AtlasData {
+  return {
+    people: [],
+    families: [],
+    sources: [],
+    warnings: [],
+    fileName: '尚未导入',
+    originalText: '',
+    recordCount: 0,
+    fictional: false,
+    importKind: 'gedcom',
+    places: [],
+    migrations: [],
+  };
+}
+
 export function parseGedcom(text: string, fileName = '本地 GEDCOM'): AtlasData {
   const warnings: string[] = [];
   const records = parseNodes(text, warnings);

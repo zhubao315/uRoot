@@ -1,0 +1,84 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "uRoot DNAProfile",
+  "type": "object",
+  "required": [
+    "profile_id",
+    "pseudonymous_kit_id",
+    "provider",
+    "test_type",
+    "genome_build",
+    "imported_at",
+    "raw_retained"
+  ],
+  "properties": {
+    "profile_id": {
+      "type": "string"
+    },
+    "pseudonymous_kit_id": {
+      "type": "string",
+      "pattern": "^(SYN-|KIT-|UROOT-|DEMO-|TEST-)"
+    },
+    "owner_person_ref": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "provider": {
+      "enum": [
+        "uroot",
+        "ancestrydna",
+        "23andme",
+        "myheritage",
+        "familytreedna",
+        "generic",
+        "unknown"
+      ]
+    },
+    "test_type": {
+      "enum": [
+        "autosomal",
+        "y_dna",
+        "mt_dna",
+        "x_dna",
+        "unknown"
+      ]
+    },
+    "genome_build": {
+      "enum": [
+        "GRCh37",
+        "GRCh38",
+        "T2T-CHM13",
+        "unknown"
+      ]
+    },
+    "data_version": {
+      "type": "string"
+    },
+    "tested_at": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "imported_at": {
+      "type": "string"
+    },
+    "consent_ref": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "encryption_status": {
+      "type": "string"
+    },
+    "source_sha256": {
+      "type": "string"
+    },
+    "raw_retained": {
+      "const": false
+    }
+  }
+}

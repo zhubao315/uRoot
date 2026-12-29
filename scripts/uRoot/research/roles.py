@@ -58,6 +58,12 @@ def validate_role_doc(doc: dict[str, Any]) -> list[str]:
     for key in ("allowed_task_types", "allowed_tools", "forbidden_actions", "citation_requirements", "completion_conditions"):
         if not isinstance(doc[key], list) or not doc[key]:
             errors.append(f"{rid}.{key}: non-empty list required")
+    gc = doc.get("genetic_capabilities")
+    if not isinstance(gc, list) or not gc:
+        errors.append(f"{rid}.genetic_capabilities: non-empty list required")
+    for extra in ("auto_confirm_parentage_from_dna", "auto_merge_persons_from_dna", "send_raw_dna_to_cloud_model"):
+        if extra not in doc["forbidden_actions"]:
+            errors.append(f"{rid}: forbidden_actions missing {extra}")
     bad_tools = sorted(set(doc["allowed_tools"]) - KNOWN_TOOLS) if isinstance(doc["allowed_tools"], list) else []
     if bad_tools:
         errors.append(f"{rid}: unknown tools {bad_tools}")

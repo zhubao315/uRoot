@@ -1,0 +1,78 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "uRoot DNA ImportReport",
+  "type": "object",
+  "required": [
+    "import_id",
+    "source_file",
+    "sha256",
+    "adapter",
+    "test_type",
+    "profile_id",
+    "rows_total",
+    "rows_accepted",
+    "rows_rejected",
+    "created_at"
+  ],
+  "properties": {
+    "import_id": {
+      "type": "string"
+    },
+    "source_file": {
+      "type": "string"
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "adapter": {
+      "type": "string"
+    },
+    "test_type": {
+      "enum": [
+        "autosomal",
+        "y_dna",
+        "mt_dna",
+        "x_dna",
+        "unknown"
+      ]
+    },
+    "profile_id": {
+      "type": "string"
+    },
+    "rows_total": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "rows_accepted": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "rows_rejected": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "duplicates": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "warnings": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "errors": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "raw_retained": {
+      "const": false
+    },
+    "created_at": {
+      "type": "string"
+    }
+  }
+}

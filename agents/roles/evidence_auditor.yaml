@@ -4,6 +4,9 @@ code: T07
 name: Evidence Auditor
 name_zh: 证据审计员
 focus: 按 GPS 五要素与来源独立性逐 Claim/Relationship 定级，核查引用完整性与七类致命错误
+genetic_capabilities:
+- dna_observation_gps_review
+- claim_evidence_audit
 input_schema:
   required:
   - case_id
@@ -31,8 +34,18 @@ allowed_tools:
 - source_independence
 - gedcom_check
 - hash_artifact
+- dna_read
+- dna_analyze
+- dna_consent_check
 forbidden_actions:
 - modify_master_vault_without_approved_patch
+- auto_confirm_parentage_from_dna
+- treat_dna_match_as_proven_relationship
+- auto_merge_persons_from_dna
+- send_raw_dna_to_cloud_model
+- use_dna_for_medical_insurance_or_law_enforcement_purposes
+- compare_segments_across_genome_builds
+- accept_shared_match_cluster_as_triangulation
 - fabricate_person_place_date_call_number_or_url
 - present_user_tree_assertion_as_verified_fact
 - send_external_messages_or_payments_without_human

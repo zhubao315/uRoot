@@ -1,0 +1,122 @@
+{
+  "fictional": true,
+  "synthetic_marker": "synthetic fictional 虚构示例数据",
+  "people": [
+    {
+      "id": "P000001",
+      "xref": "I1",
+      "name": "虚构甲",
+      "rawName": "虚构甲",
+      "sex": "M",
+      "living_status": "deceased",
+      "events": [{"type": "birth", "date": "1950", "place": "虚构县", "sourceIds": ["S1"]}],
+      "sourceIds": ["S1"],
+      "parentages": [{"familyId": "F2", "relation": "biological", "note": "", "sourceIds": ["S1"]}],
+      "familyIds": ["F1"],
+      "notes": ["synthetic fictional 虚构"]
+    },
+    {
+      "id": "P000002",
+      "xref": "I2",
+      "name": "虚构乙",
+      "rawName": "虚构乙",
+      "sex": "M",
+      "living_status": "deceased",
+      "events": [{"type": "birth", "date": "1975", "place": "虚构县", "sourceIds": ["S1"]}],
+      "sourceIds": ["S1"],
+      "parentages": [{"familyId": "F1", "relation": "biological", "note": "", "sourceIds": ["S1"]}],
+      "familyIds": [],
+      "notes": ["synthetic fictional 虚构"]
+    },
+    {
+      "id": "P000003",
+      "xref": "I3",
+      "name": "虚构丙",
+      "rawName": "虚构丙",
+      "sex": "F",
+      "living_status": "deceased",
+      "events": [{"type": "birth", "date": "1977", "place": "虚构县", "sourceIds": []}],
+      "sourceIds": [],
+      "parentages": [{"familyId": "F3", "relation": "biological", "note": "", "sourceIds": []}],
+      "familyIds": [],
+      "notes": ["synthetic fictional 虚构"]
+    },
+    {
+      "id": "P000004",
+      "xref": "I4",
+      "name": "虚构丁",
+      "rawName": "虚构丁",
+      "sex": "F",
+      "living_status": "deceased",
+      "events": [{"type": "birth", "date": "1979", "place": "虚构县", "sourceIds": []}],
+      "sourceIds": [],
+      "parentages": [],
+      "familyIds": [],
+      "notes": ["synthetic fictional 虚构"]
+    },
+    {
+      "id": "P000009",
+      "xref": "I9",
+      "name": "虚构祖",
+      "rawName": "虚构祖",
+      "sex": "M",
+      "living_status": "deceased",
+      "events": [{"type": "birth", "date": "1920", "place": "虚构县", "sourceIds": ["S1"]}],
+      "sourceIds": ["S1"],
+      "parentages": [],
+      "familyIds": ["F2", "F3"],
+      "notes": ["synthetic fictional 虚构"]
+    }
+  ],
+  "families": [
+    {
+      "id": "F1",
+      "xref": "F1",
+      "partners": ["P000001"],
+      "children": [{"personId": "P000002", "relation": "biological", "note": "", "sourceIds": ["S1"]}],
+      "marriageDate": "",
+      "marriagePlace": "",
+      "sourceIds": ["S1"],
+      "notes": ["synthetic fictional 虚构"]
+    },
+    {
+      "id": "F2",
+      "xref": "F2",
+      "partners": ["P000009"],
+      "children": [{"personId": "P000001", "relation": "biological", "note": "", "sourceIds": ["S1"]}],
+      "marriageDate": "",
+      "marriagePlace": "",
+      "sourceIds": ["S1"],
+      "notes": ["synthetic fictional 虚构"]
+    },
+    {
+      "id": "F3",
+      "xref": "F3",
+      "partners": ["P000009"],
+      "children": [{"personId": "P000003", "relation": "biological", "note": "", "sourceIds": []}],
+      "marriageDate": "",
+      "marriagePlace": "",
+      "sourceIds": [],
+      "notes": ["synthetic fictional 虚构"]
+    }
+  ],
+  "sources": [
+    {"id": "S1", "title": "虚构族谱", "note": "synthetic fictional 虚构示例来源"}
+  ],
+  "migrations": [
+    {
+      "id": "MIG1",
+      "title": "虚构迁徙记录",
+      "personIds": ["P000002"],
+      "migrationType": "residence",
+      "date": "1980",
+      "fromPlace": "虚构甲地",
+      "toPlace": "虚构乙地",
+      "sourceIds": ["S1"],
+      "note": "synthetic fictional 虚构"
+    }
+  ],
+  "places": [
+    {"id": "PLACE0001", "title": "虚构县", "names": ["虚构县"], "hierarchy": [], "modernMappings": [], "sourceIds": ["S1"]}
+  ]
+}

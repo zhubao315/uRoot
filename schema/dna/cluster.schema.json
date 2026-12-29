@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "uRoot DNACluster",
+  "type": "object",
+  "required": [
+    "cluster_id",
+    "profile_id",
+    "match_ids",
+    "algorithm",
+    "algorithm_version",
+    "created_at"
+  ],
+  "properties": {
+    "cluster_id": {
+      "type": "string"
+    },
+    "profile_id": {
+      "type": "string"
+    },
+    "match_ids": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "algorithm": {
+      "const": "connected_components_shared_matches"
+    },
+    "algorithm_version": {
+      "type": "string"
+    },
+    "shared_match_edges": {
+      "type": "array",
+      "items": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "minItems": 2,
+        "maxItems": 2
+      }
+    },
+    "candidate_branch_label": {
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "unreviewed",
+        "in_review",
+        "labeled",
+        "excluded"
+      ]
+    },
+    "created_at": {
+      "type": "string"
+    }
+  }
+}

@@ -1,0 +1,7 @@
+﻿# synthetic fictional 虚构示例数据 — 纯虚构 DNA 匹配摘要，不对应任何真实人物
+match_id,external_match_id,display_alias,total_shared_cm,segment_count,largest_segment_cm,provider_relationship_raw,shared_match_refs,linked_person_ref
+SYN-M-001,SYN-EXT-001,虚构匹配甲,850,4,120.0,1st-2nd cousin,SYN-M-002;SYN-M-003,P000002
+SYN-M-002,SYN-EXT-002,虚构匹配乙,620,3,95.0,2nd cousin,SYN-M-001;SYN-M-003,P000003
+SYN-M-003,SYN-EXT-003,虚构匹配丙,480,3,80.0,2nd-3rd cousin,SYN-M-001;SYN-M-002,
+SYN-M-004,SYN-EXT-004,虚构匹配丁,210,2,55.0,3rd cousin,,
+SYN-M-005,SYN-EXT-005,虚构匹配戊,95,1,45.0,distant,,

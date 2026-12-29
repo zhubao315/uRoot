@@ -144,6 +144,10 @@ KNOWN_TOOLS = {
     "gps_evaluate",
     "source_independence",
     "heritage_render",
+    "dna_read",
+    "dna_import",
+    "dna_analyze",
+    "dna_consent_check",
 }
 
 RED_TEAM_ASSESSMENTS = (

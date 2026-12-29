@@ -4,6 +4,9 @@ code: T08
 name: Family Historian
 name_zh: 家族史撰写人
 focus: 将已审计的证据、时间线、迁徙与家族叙事整理成带来源脚注和限制的离线报告
+genetic_capabilities:
+- reviewed_family_history_narrative
+- dna_report_draft
 input_schema:
   required:
   - case_id
@@ -31,8 +34,15 @@ allowed_tools:
 - build_pdf
 - gedcom_check
 - vault_read
+- dna_read
 forbidden_actions:
 - modify_master_vault_without_approved_patch
+- auto_confirm_parentage_from_dna
+- treat_dna_match_as_proven_relationship
+- auto_merge_persons_from_dna
+- send_raw_dna_to_cloud_model
+- use_dna_for_medical_insurance_or_law_enforcement_purposes
+- compare_segments_across_genome_builds
 - fabricate_person_place_date_call_number_or_url
 - present_user_tree_assertion_as_verified_fact
 - send_external_messages_or_payments_without_human

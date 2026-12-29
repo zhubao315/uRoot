@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "uRoot DNA ConsentRecord",
+  "type": "object",
+  "required": [
+    "consent_id",
+    "subject_ref",
+    "provider",
+    "scope",
+    "purpose",
+    "granted_at",
+    "status"
+  ],
+  "properties": {
+    "consent_id": {
+      "type": "string"
+    },
+    "subject_ref": {
+      "type": "string"
+    },
+    "provider": {
+      "type": "string"
+    },
+    "scope": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1
+    },
+    "purpose": {
+      "type": "string"
+    },
+    "granted_at": {
+      "type": "string"
+    },
+    "expires_at": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "status": {
+      "enum": [
+        "granted",
+        "limited",
+        "withdrawn",
+        "expired"
+      ]
+    },
+    "withdrawn_at": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "notes": {
+      "type": "string"
+    }
+  }
+}

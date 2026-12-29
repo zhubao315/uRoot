@@ -4,6 +4,9 @@ code: T02
 name: Family Line Researcher
 name_zh: 支系研究员
 focus: 族谱世系、字辈、堂号、房支、嗣子/出继关系线索梳理，提出可检验的支系假说
+genetic_capabilities:
+- dna_cluster_analysis
+- common_ancestor_path_candidates
 input_schema:
   required:
   - case_id
@@ -32,8 +35,16 @@ allowed_tools:
 - calendar_convert
 - register_search
 - htr_search
+- dna_read
+- dna_analyze
 forbidden_actions:
 - modify_master_vault_without_approved_patch
+- auto_confirm_parentage_from_dna
+- treat_dna_match_as_proven_relationship
+- auto_merge_persons_from_dna
+- send_raw_dna_to_cloud_model
+- use_dna_for_medical_insurance_or_law_enforcement_purposes
+- compare_segments_across_genome_builds
 - fabricate_person_place_date_call_number_or_url
 - present_user_tree_assertion_as_verified_fact
 - send_external_messages_or_payments_without_human

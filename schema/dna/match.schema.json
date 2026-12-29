@@ -1,0 +1,81 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "uRoot DNAMatch",
+  "type": "object",
+  "required": [
+    "match_id",
+    "profile_id",
+    "external_match_id",
+    "total_shared_cm",
+    "segment_count",
+    "largest_segment_cm",
+    "provider",
+    "imported_at"
+  ],
+  "properties": {
+    "match_id": {
+      "type": "string"
+    },
+    "profile_id": {
+      "type": "string"
+    },
+    "external_match_id": {
+      "type": "string"
+    },
+    "display_alias": {
+      "type": "string"
+    },
+    "total_shared_cm": {
+      "type": "number",
+      "minimum": 0
+    },
+    "segment_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "largest_segment_cm": {
+      "type": "number",
+      "minimum": 0
+    },
+    "provider_relationship_raw": {
+      "type": "string"
+    },
+    "shared_match_refs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "provider": {
+      "enum": [
+        "uroot",
+        "ancestrydna",
+        "23andme",
+        "myheritage",
+        "familytreedna",
+        "generic",
+        "unknown"
+      ]
+    },
+    "source_artifact_sha256": {
+      "type": "string"
+    },
+    "imported_at": {
+      "type": "string"
+    },
+    "linked_person_ref": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "status": {
+      "enum": [
+        "unreviewed",
+        "in_review",
+        "linked",
+        "excluded"
+      ]
+    }
+  }
+}

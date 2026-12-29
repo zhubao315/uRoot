@@ -1,8 +1,8 @@
 {
   "id": "./",
-  "name": "uRoot · 全球寻根研究平台",
+  "name": "uRoot · 全球家族谱系与基因溯源研究平台",
   "short_name": "uRoot",
-  "description": "uRoot 研究工作台：在本地浏览可追溯的家族关系、人物与来源；本地优先，可选加密备份。",
+  "description": "uRoot 研究工作台：在本地关联家谱、DNA、档案与 AI 分析四类证据轨道；本地优先，可选加密备份。",
   "lang": "zh-Hans",
   "dir": "ltr",
   "start_url": "./",

@@ -1,4 +1,4 @@
-"""全球寻根 · Global Genealogy & Family History Research — core library.
+"""全球寻根 · Global Genealogy & Genetic Research Platform — core library.
 
 The package contains the deterministic pieces of the kit:
 
@@ -13,5 +13,5 @@ The package contains the deterministic pieces of the kit:
 Nothing in this package silently upgrades a research claim or merges people.
 """
 
-__version__ = "0.0.6"
+__version__ = "0.0.7"
 SCHEMA_VERSION = "1.0"

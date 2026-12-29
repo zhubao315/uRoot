@@ -1,6 +1,6 @@
-<p align="center"><img src="brand/assets/logo/logo-horizontal.svg" alt="uRoot · Global Genealogy Research Platform" width="280"></p>
+<p align="center"><img src="brand/assets/logo/logo-horizontal.svg" alt="uRoot · Global Genealogy & Genetic Research Platform" width="280"></p>
 
-# uRoot · Global Genealogy Research Platform
+# uRoot · Global Genealogy & Genetic Research Platform
 
 > Every family clue, traceable. Evidence · Heritage · Connection.
 
@@ -27,6 +27,16 @@ Version `0.0.1` adds a six-layer, model-agnostic research engine: 8 role definit
 - Entry points: `scripts/research`, `scripts/validate-research`, `scripts/generate-research-reports`.
 - Specs: [spec/agentic-research-architecture.md](spec/agentic-research-architecture.md), [spec/gps-evidence-framework.md](spec/gps-evidence-framework.md), [spec/agent-evaluation-framework.md](spec/agent-evaluation-framework.md), [spec/family-report-generation.md](spec/family-report-generation.md); notices: [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 - Honesty note: local execution is a deterministic rule simulation (`local_deterministic_simulation`), never disguised as real online archive lookup or external multi-agent inference; AI never writes the master vault without human approval.
+
+## DNA Genetic Research (0.0.7)
+
+Version 0.0.7 integrates genealogy, DNA, archives and AI analysis as four linked but strictly distinct evidence tracks. DNA supports **biological kinship research propositions only**; it never overrides or auto-rewrites genealogical, legal, adoption, step or lineage-designated relationships. Raw genotype files (VCF/BAM/CRAM/FASTQ/FASTA/SAM/BED) are forbidden from the vault and public Pages.
+
+- `scripts/dna-research`: imports only user-authorized CSV/TSV summary exports; deterministic cM screening ranges, shared-match clustering, same-chromosome same-genome-build segment overlap, ≥3-person triangulation candidates, 12 quality flags and lineage evidence scope.
+- `scripts/validate-dna`: validates 9 `schema/dna/*.schema.json`, 4 required documents, fixture smoke imports, store round-trip and 12 fully fictional DNA Evals.
+- **Workbench**: nine DNA sub-views plus a unified evidence network linking genealogical and genetic nodes; conflicts are surfaced as research questions, never auto-merged.
+- **Privacy**: DNA local storage requires an encryption passphrase (AES-256-GCM + PBKDF2, 310,000 iterations); cloud AI is off by default and opt-in only sends de-identified aggregate summaries; medical/insurance/law-enforcement uses are prohibited. See [spec/dna-privacy-and-consent.md](spec/dna-privacy-and-consent.md).
+- **Honest boundary**: local runs are labelled `local_deterministic_simulation`; hypotheses top out at `possible`/`unresolved`; no automatic vault writes, person merges or parentage confirmation. Real AI provider gateway, external online archive lookup and large-scale benchmarks remain unverified.
 
 ## Repository map
 

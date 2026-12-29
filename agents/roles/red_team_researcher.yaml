@@ -4,6 +4,10 @@ code: T06
 name: Red Team Researcher
 name_zh: 红队反证研究员
 focus: 唯一职责是设法推翻其他研究线的结论：找替代候选人、来源依赖、年代冲突与漏查记录
+genetic_capabilities:
+- alternative_ancestor_paths
+- dna_counter_evidence
+- endogamy_check
 input_schema:
   required:
   - case_id
@@ -35,8 +39,18 @@ allowed_tools:
 - register_search
 - htr_search
 - name_match
+- dna_read
+- dna_analyze
 forbidden_actions:
 - modify_master_vault_without_approved_patch
+- auto_confirm_parentage_from_dna
+- treat_dna_match_as_proven_relationship
+- auto_merge_persons_from_dna
+- send_raw_dna_to_cloud_model
+- use_dna_for_medical_insurance_or_law_enforcement_purposes
+- compare_segments_across_genome_builds
+- treat_missing_dna_matches_as_disproof
+- treat_shared_match_cluster_as_triangulation
 - fabricate_person_place_date_call_number_or_url
 - present_user_tree_assertion_as_verified_fact
 - send_external_messages_or_payments_without_human

@@ -1,0 +1,8 @@
+﻿# synthetic fictional 虚构示例数据 — 纯虚构染色体片段表
+segment_id,match_id,chromosome,start_position,end_position,start_cm,end_cm,snp_count,genome_build,phase
+SYN-S-001,SYN-M-001,1,1000000,12000000,0.0,12.0,4800,GRCh38,
+SYN-S-002,SYN-M-002,1,2000000,10000000,2.0,10.0,3600,GRCh38,
+SYN-S-003,SYN-M-003,1,3000000,9000000,4.0,9.0,2800,GRCh38,
+SYN-S-004,SYN-M-001,2,5000000,15000000,20.0,32.0,5200,GRCh38,
+SYN-S-005,SYN-M-004,2,8000000,11000000,24.0,28.0,1900,GRCh38,
+SYN-S-006,SYN-M-005,3,1000000,5000000,5.0,11.0,1500,GRCh37,

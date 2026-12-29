@@ -4,6 +4,9 @@ code: T04
 name: Document Analyst
 name_zh: 文献分析员
 focus: 原图哈希、证据裁剪、扫描日志、九层转录记录、中文简繁异体与竖排右起解析
+genetic_capabilities:
+- dna_report_evidence_extraction
+- dna_claim_redaction_check
 input_schema:
   required:
   - case_id
@@ -33,8 +36,16 @@ allowed_tools:
 - scan_log
 - htr_search
 - ocr_pipeline
+- dna_read
+- dna_consent_check
 forbidden_actions:
 - modify_master_vault_without_approved_patch
+- auto_confirm_parentage_from_dna
+- treat_dna_match_as_proven_relationship
+- auto_merge_persons_from_dna
+- send_raw_dna_to_cloud_model
+- use_dna_for_medical_insurance_or_law_enforcement_purposes
+- compare_segments_across_genome_builds
 - fabricate_person_place_date_call_number_or_url
 - present_user_tree_assertion_as_verified_fact
 - send_external_messages_or_payments_without_human

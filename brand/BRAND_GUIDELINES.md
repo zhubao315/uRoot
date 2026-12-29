@@ -1,12 +1,12 @@
-# uRoot 品牌视觉规范 / Brand Guidelines（0.0.6）
+# uRoot 品牌视觉规范 / Brand Guidelines（0.0.7）
 
 > 唯一品牌资源源：本目录 `brand/tokens.json`（颜色/字体/间距/证据状态）与 `brand/assets/logo/`（R Lettermark 矢量）。
 > `docs/` 与 `apps/family-atlas/` 使用由 `scripts/sync-brand.py` 同步的生成副本，禁止手工维护多套不一致的颜色与 Logo。
 
 ## 品牌定位
 
-- **uRoot · Global Genealogy Research Platform**
-- 中文：全球寻根研究平台
+- **uRoot · Global Genealogy & Genetic Research Platform**
+- 中文：全球家族谱系与基因溯源研究平台
 - 标语：让每一条家族线索，都有迹可循。
 - 品牌核心：**Evidence · Heritage · Connection**
 - 设计关键词：专业 · 可信 · 现代 · 全球化
@@ -77,7 +77,7 @@
 - 小尺寸直接压缩完整花体 R 导致细线消失或笔画粘连。
 - 修改 `docs/assets/brand/`、`apps/family-atlas/public/` 中的同步副本而不改 `brand/` 源。
 
-文字规范：品牌名统一 `uRoot`（大小写不变）；英文描述 `GLOBAL GENEALOGY RESEARCH`；中文描述 `全球寻根研究平台`。产品统一称「uRoot 全球寻根研究平台」，工作台统一称「uRoot 研究工作台」，不另设独立产品名或品牌（`apps/family-atlas` 仅为技术目录名，`/atlas/` 为兼容路径）。
+文字规范：品牌名统一 `uRoot`（大小写不变）；英文描述 `GLOBAL GENEALOGY & GENETIC RESEARCH`；中文描述 `全球家族谱系与基因溯源研究平台`。产品统一称「uRoot 全球家族谱系与基因溯源研究平台」，工作台统一称「uRoot 研究工作台」，不另设独立产品名或品牌（`apps/family-atlas` 仅为技术目录名，`/atlas/` 为兼容路径）。
 
 ## 配色系统
 

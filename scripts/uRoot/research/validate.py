@@ -21,6 +21,9 @@ REQUIRED_SPECS = (
     "spec/agent-evaluation-framework.md",
     "spec/family-report-generation.md",
     "spec/upstream-integration-plan.md",
+    "spec/dna-research-data-model.md",
+    "spec/dna-research-engine.md",
+    "spec/dna-privacy-and-consent.md",
 )
 REQUIRED_REPORTS = (
     "reports/orchestrator-implementation.md",
@@ -30,6 +33,7 @@ REQUIRED_REPORTS = (
     "reports/research-evals.md",
     "reports/family-heritage-report-test.md",
     "reports/final-integration-audit.md",
+    "reports/dna-research-test.md",
 )
 
 

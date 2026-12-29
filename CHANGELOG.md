@@ -2,6 +2,33 @@
 
 本仓库遵循语义化版本，日期为 UTC 日期。产品版本从 `0.0.1` 起步（早期内部预编号 1.0.0 与 1.1 草稿已统一重述归并入本初版，不再作为当前产品版本号）；Vault 数据模型版本 `SCHEMA_VERSION` 与 `_meta/uRoot-vault.yml` 的 `schema_version` 独立保持 `"1.0"`，不随产品版本号倒退。所有 `fixtures/` 与 `examples/` 内容均为纯虚构示例。
 
+## [0.0.7] — 2026-12-29
+
+### 从简单家族图谱升级为「AI + 基因 + 档案」寻根研究平台（Prompt 01–09）
+
+> 依据《uRoot：从简单家族图谱，升级为 AI + 基因 + 档案的寻根研究平台》实施。品牌定位扩展为 `uRoot · Global Genealogy & Genetic Research Platform` / 中文「全球家族谱系与基因溯源研究平台」，核心 `Evidence · Heritage · Connection`；**不建立 Family Atlas 或 DNA Atlas 等新品牌**。四类证据轨道（家谱 / DNA / 档案 / AI 分析）相互关联但绝不混为一谈；DNA 只支持生物学亲缘研究命题，不覆盖或自动改写家谱、法律、收养、继亲、嗣承关系。不改 Vault Schema 1.0 语义、不改 GEDCOM 解析器、不把 DNA 字段塞进 Person/Family、不删除现有工作台功能。
+
+#### Prompt 01 · 审计与 DNA 融合架构规划
+- 新增 `docs/roadmap/0.1.0-genetic-genealogy/` 八份文档：`CURRENT_PRODUCT_AUDIT.md`、`PRODUCT_ARCHITECTURE.md`、`DNA_CAPABILITY_SPEC.md`、`DNA_DATA_MODEL.md`、`WORKBENCH_INFORMATION_ARCHITECTURE.md`、`AI_RESEARCH_INTEGRATION.md`、`PRIVACY_THREAT_MODEL.md`、`MIGRATION_ROADMAP.md`。
+
+#### Prompt 03–05 · DNA Research Data Layer 与确定性算法（Python）
+- 新增 `scripts/uRoot/dna/` 10 个模块：`constants`、`models`、`privacy`、`importers`、`analysis`、`store`、`evidence_network`、`agents`、`cli`、`__init__`；入口 `scripts/dna-research`、校验 `scripts/validate-dna`。
+- 9 个 dataclass 模型（ConsentRecord / DNAProfile / DNAMatch / DNASegment / HaplogroupObservation / DNACluster / DNATriangulation / DNAClaim / ImportReport）与 `schema/dna/` 9 个 JSON Schema；独立 `dna-research/` 扩展目录，UTF-8 确定性 YAML，不改 Vault Schema 1.0。
+- 第一阶段只导入用户授权导出的 CSV/TSV 摘要表（uroot / AncestryDNA / 23andMe / MyHeritage / FamilyTreeDNA / generic 适配器）；明确拒绝 VCF/BAM/CRAM/FASTQ/FASTA/SAM/BED 原始基因型文件；直接标识符脱敏与去重键 `(profile_id, external_match_id)`。
+- 确定性算法（算法版本 1.0）：版本化粗略 cM 筛查区间 `isogg-shared-cm-screening-2024` 永远 `unique: False`；共享匹配并查集聚类；同染色体同 `genome_build` 片段重叠（跨 build 禁止直接比较）；≥3 人真实片段坐标重叠的三角验证候选；12 类质量标记；Y-DNA 只父系、mtDNA 只母系的谱系证据范围。
+- 加密：`DNAVaultStore` 采用 AES-256-GCM + PBKDF2-SHA256（310,000 次迭代），无口令不落未加密 IndexedDB；云端 AI 摘要须显式 opt-in、仅输出脱敏聚合统计并二次校验，禁止医疗/疾病/保险/执法用途。
+
+#### Prompt 06–08 · DNA 工作区、AI 编排与统一证据网络
+- 新增 `apps/family-atlas/src/` 模块：`dna.ts`（TS 版 DNA 类型/CSV 导入/确定性算法/云端摘要边界）、`dna-store.ts`（加密本地库）、`evidence.ts`（统一证据网络与全局搜索）、`icons.tsx`、`overview.tsx`、`dna-view.tsx`（DNA 9 个二级页）、`evidence-view.tsx`、`settings-view.tsx`、`modules.css`；`main.tsx` 从 1044 行单文件拆分为 9 项统一导航（研究总览 / 研究项目 / 家族图谱 / DNA 亲缘研究 / 历史档案中心 / 证据核验中心 / 时间线与迁徙地图 / 家族研究报告 / 数据与隐私设置）、首次使用 5 种引导（不自动载入虚构样例、无数据不显示虚构统计）、全局搜索、PC 左导航+中工作区+右详情 / 平板两栏 / 手机底部导航+抽屉；正文关键控件字号 ≥11px。
+- AI 编排 `run_dna_research_cycle()` 标注 `local_deterministic_simulation`，13 步工作流、16 字段假说（最高 `possible`/`unresolved`）、Prompt Injection 检测、档案研究计划、`proposed_patches=[]`、`auto_merge_allowed=False`、`requires_human_review=True`；12 个纯虚构 DNA Evals（`DNA-E01`…`DNA-E12`）。
+- 8 个既有模型无关角色扩展 `genetic_capabilities` 与 DNA 禁止动作及 DNA 工具，**不新增用户可见品牌角色**；`validate-research` 纳入 DNA 规格与报告。
+- `build_evidence_network()` 生成家谱/档案/遗传/AI 假说/命题/冲突六轨节点与边，按生物/收养/继亲/嗣承等关系线型区分；`detect_conflicts()` 输出待研究命题；`generate_evidence_report()` / `generate_dna_report()` 严格分段（事实 / DNA 观察 / 假说 / 冲突 / 边界）。
+
+#### 规格、测试与诚实边界
+- 新增 `spec/dna-research-data-model.md`、`spec/dna-research-engine.md`、`spec/dna-privacy-and-consent.md`、`reports/dna-research-test.md`、`fixtures/dna/`（含 `synthetic fictional 虚构` 标记）、`scripts/tests/test_dna_research.py`。
+- 自动化：`validate-dna` PASS（schemas=9, evals=12/12）、`validate-research` PASS、`validate-repo` PASS、`privacy-audit-repo` PASS、Atlas `npm run build` PASS（typecheck + 42 tests + vite build）。
+- **诚实边界**：真实 AI Provider 网关、外部在线查档与盲评、大规模性能基准（10,000 人物 / 100,000 匹配）、真机与 Playwright 多视口回归均未执行，标注「待验证」；本地执行一律标 `local_deterministic_simulation`，不伪造外部成绩。
+
 ## [0.0.6] — 2026-12-28
 
 ### 品牌标志升级：定制花体大写 R（R Lettermark）

@@ -1,0 +1,78 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "uRoot DNATriangulation",
+  "type": "object",
+  "required": [
+    "triangulation_id",
+    "profile_id",
+    "participants",
+    "chromosome",
+    "genome_build",
+    "overlap_start",
+    "overlap_end",
+    "overlap_bp",
+    "pair_checks",
+    "status",
+    "created_at"
+  ],
+  "properties": {
+    "triangulation_id": {
+      "type": "string"
+    },
+    "profile_id": {
+      "type": "string"
+    },
+    "participants": {
+      "type": "array",
+      "minItems": 3,
+      "uniqueItems": true,
+      "items": {
+        "type": "string"
+      }
+    },
+    "chromosome": {
+      "type": "string"
+    },
+    "genome_build": {
+      "enum": [
+        "GRCh37",
+        "GRCh38",
+        "T2T-CHM13",
+        "unknown"
+      ]
+    },
+    "overlap_start": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "overlap_end": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "overlap_bp": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "pair_checks": {
+      "type": "array",
+      "minItems": 3,
+      "items": {
+        "type": "object"
+      }
+    },
+    "status": {
+      "enum": [
+        "candidate",
+        "needs_review",
+        "reviewed",
+        "rejected"
+      ]
+    },
+    "notes": {
+      "type": "string"
+    },
+    "created_at": {
+      "type": "string"
+    }
+  }
+}

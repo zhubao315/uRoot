@@ -1,0 +1,4 @@
+﻿# synthetic fictional 虚构示例数据 — 纯虚构单倍群观察
+observation_id,profile_id,lineage_type,haplogroup,terminal_snp,marker_data_reference,provider,resolution,observation_date,source_ref
+SYN-H-Y-001,SYN-PROFILE-001,y_dna,R1b-M269,M269,synthetic-marker-ref,generic,terminal_snp,2026-01-01,synthetic-source
+SYN-H-MT-001,SYN-PROFILE-001,mt_dna,H1a1,,synthetic-marker-ref,generic,haplogroup,2026-01-01,synthetic-source

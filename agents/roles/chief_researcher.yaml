@@ -4,6 +4,9 @@ code: T01
 name: Chief Researcher
 name_zh: 首席研究员（寻根指挥中枢）
 focus: 界定研究问题、拆解研究 DAG、平衡资源与限制外部检索、汇总未解问题并提请人工决策
+genetic_capabilities:
+- dna_research_cycle_orchestration
+- hypothesis_human_review_routing
 input_schema:
   required:
   - case_id
@@ -33,8 +36,16 @@ allowed_tools:
 - register_search
 - calendar_convert
 - place_resolve
+- dna_read
+- dna_analyze
 forbidden_actions:
 - modify_master_vault_without_approved_patch
+- auto_confirm_parentage_from_dna
+- treat_dna_match_as_proven_relationship
+- auto_merge_persons_from_dna
+- send_raw_dna_to_cloud_model
+- use_dna_for_medical_insurance_or_law_enforcement_purposes
+- compare_segments_across_genome_builds
 - fabricate_person_place_date_call_number_or_url
 - present_user_tree_assertion_as_verified_fact
 - send_external_messages_or_payments_without_human

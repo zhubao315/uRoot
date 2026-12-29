@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import demoGedcom from './demo.ged?raw';
 import {
+  emptyAtlas,
   eventYear,
   familyRelationLabel,
   parseGedcom,
@@ -17,6 +18,14 @@ import { parseVaultMarkdown, readMarkdownHead, readVaultDirectory, type VaultDir
 import { exportVaultZip, previewVaultZip, type VaultZipPreview } from './vault-zip';
 import { exportEncryptedBackup, importEncryptedBackup, listWorkspaces, saveWorkspace as saveWorkspaceV2, getWorkspace, deleteWorkspace as deleteWorkspaceV2, deleteLegacyWorkspace, type WorkspaceMeta } from './workspaces';
 import { buildFamilyStory } from './story';
+import { Icon, type IconName } from './icons';
+import { emptyDnaDataset, loadDemoDnaDataset, qualityFlags as dnaQualityFlags, type DNADataset } from './dna';
+import { getDnaStoreMeta, deleteDnaLocal, type DnaStoreMeta } from './dna-store';
+import { detectConflicts, searchAll } from './evidence';
+import { OverviewView } from './overview';
+import { DnaView, type DnaSubView } from './dna-view';
+import { EvidenceView } from './evidence-view';
+import { SettingsView } from './settings-view';
 import './tokens.css';
 import {
   GESTURE_LIMITS,
@@ -30,43 +39,23 @@ import {
   type Viewport,
 } from './gestures';
 import './styles.css';
+import './modules.css';
 
-type View = 'tree' | 'timeline' | 'map' | 'sources' | 'story' | 'workspaces';
-type IconName = 'tree' | 'clock' | 'map' | 'archive' | 'book' | 'upload' | 'search' | 'chevron' | 'shield' | 'person' | 'pin' | 'external' | 'download' | 'lock' | 'layers' | 'menu' | 'close' | 'sun' | 'moon';
+type View = 'overview' | 'workspaces' | 'tree' | 'dna' | 'sources' | 'evidence' | 'timeline' | 'story' | 'settings';
 
 const views: { id: View; label: string; icon: IconName; ready: boolean }[] = [
-  { id: 'tree', label: '家族树', icon: 'tree', ready: true },
-  { id: 'timeline', label: '家族时间线', icon: 'clock', ready: true },
-  { id: 'map', label: '迁徙记录', icon: 'map', ready: true },
-  { id: 'sources', label: '档案探索', icon: 'archive', ready: true },
-  { id: 'story', label: '家族故事', icon: 'book', ready: true },
+  { id: 'overview', label: '研究总览', icon: 'home', ready: true },
   { id: 'workspaces', label: '研究项目', icon: 'layers', ready: true },
+  { id: 'tree', label: '家族图谱', icon: 'tree', ready: true },
+  { id: 'dna', label: 'DNA 亲缘研究', icon: 'dna', ready: true },
+  { id: 'sources', label: '历史档案中心', icon: 'archive', ready: true },
+  { id: 'evidence', label: '证据核验中心', icon: 'evidence', ready: true },
+  { id: 'timeline', label: '时间线与迁徙地图', icon: 'clock', ready: true },
+  { id: 'story', label: '家族研究报告', icon: 'report', ready: true },
+  { id: 'settings', label: '数据与隐私设置', icon: 'settings', ready: true },
 ];
 
-function Icon({ name, size = 18 }: { name: IconName; size?: number }) {
-  const paths: Record<IconName, React.ReactNode> = {
-    tree: <><path d="M12 20v-7"/><path d="M7 20h10"/><path d="M12 13 7 8m5 5 5-5"/><circle cx="12" cy="5" r="2.5"/><circle cx="5.5" cy="7.5" r="2"/><circle cx="18.5" cy="7.5" r="2"/></>,
-    clock: <><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></>,
-    map: <><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3z"/><path d="M9 3v15m6-12v15"/></>,
-    archive: <><path d="M4 5h16v15H4z"/><path d="M3 3h18v4H3zm6 8h6"/></>,
-    book: <><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 0 4 22z"/><path d="M4 5.5v14A2.5 2.5 0 0 1 6.5 17H20M8 7h8"/></>,
-    upload: <><path d="M12 16V4m-4 4 4-4 4 4"/><path d="M4 14v5h16v-5"/></>,
-    search: <><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></>,
-    chevron: <path d="m9 18 6-6-6-6"/>,
-    shield: <><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11z"/><path d="m9 12 2 2 4-4"/></>,
-    person: <><circle cx="12" cy="8" r="3.5"/><path d="M5 21a7 7 0 0 1 14 0"/></>,
-    pin: <><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></>,
-    external: <><path d="M14 4h6v6m0-6-9 9"/><path d="M18 13v6a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h6"/></>,
-    download: <><path d="M12 4v12m-4-4 4 4 4-4"/><path d="M4 19h16"/></>,
-    lock: <><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></>,
-    layers: <><path d="m12 3 9 5-9 5-9-5 9-5z"/><path d="m3 13 9 5 9-5"/></>,
-    menu: <path d="M4 7h16M4 12h16M4 17h16"/>,
-    close: <path d="M6 6l12 12M18 6 6 18"/>,
-    sun: <><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></>,
-    moon: <path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"/>,
-  };
-  return <svg aria-hidden="true" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">{paths[name]}</svg>;
-}
+const BOTTOM_NAV: View[] = ['overview', 'tree', 'dna', 'evidence', 'settings'];
 
 function personRef(id: string, people: Person[]) {
   return people.find((person) => person.id === id || person.xref === id);
@@ -132,12 +121,17 @@ function storageMessage(state: 'checking' | 'empty' | 'saved' | 'unavailable', m
 }
 
 function App() {
-  const [atlas, setAtlas] = useState<AtlasData>(() => parseGedcom(demoGedcom, 'synthetic-demo.ged'));
-  const [view, setView] = useState<View>('tree');
-  const [selectedId, setSelectedId] = useState('P000003');
+  const [atlas, setAtlas] = useState<AtlasData>(() => emptyAtlas());
+  const [dna, setDna] = useState<DNADataset>(() => emptyDnaDataset());
+  const [dnaMeta, setDnaMeta] = useState<DnaStoreMeta | null>(null);
+  const [cloudOptIn, setCloudOptIn] = useState(false);
+  const [dnaSubView, setDnaSubView] = useState<DnaSubView>('overview');
+  const [view, setView] = useState<View>('overview');
+  const [selectedId, setSelectedId] = useState('');
   const [query, setQuery] = useState('');
+  const [globalQuery, setGlobalQuery] = useState('');
   const [error, setError] = useState('');
-  const [notice, setNotice] = useState('虚构演示数据已载入。你可以导入自己的 UTF-8 GEDCOM；文件只在当前标签页内存中处理。');
+  const [notice, setNotice] = useState('');
   const [online, setOnline] = useState(navigator.onLine);
   const [offlineStatus, setOfflineStatus] = useState<'preparing' | 'ready' | 'unavailable'>('preparing');
   const [storageState, setStorageState] = useState<'checking' | 'empty' | 'saved' | 'unavailable'>('checking');
@@ -193,6 +187,12 @@ function App() {
       }
     }).catch((cause: unknown) => {
       if (!active) return;
+      // A v2 multi-workspace database already exists: legacy v1 reader reports VersionError,
+      // which simply means there is no legacy copy to restore (v2 workspaces are listed separately).
+      if (cause instanceof Error && /version/i.test(cause.message) && /less than/i.test(cause.message)) {
+        setStorageState('empty');
+        return;
+      }
       setStorageState('unavailable');
       setNotice(cause instanceof Error ? `未能读取本地保存空间；仍可临时浏览。${cause.message}` : '未能读取本地保存空间；仍可临时浏览。');
     });
@@ -241,9 +241,30 @@ function App() {
 
   useEffect(() => {
     listWorkspaces().then(setWorkspaces).catch(() => setWorkspaces([]));
+    getDnaStoreMeta().then(setDnaMeta).catch(() => setDnaMeta(null));
   }, []);
 
   const refreshWorkspaces = () => { listWorkspaces().then(setWorkspaces).catch(() => setWorkspaces([])); };
+  const refreshDnaMeta = () => { getDnaStoreMeta().then(setDnaMeta).catch(() => setDnaMeta(null)); };
+  const notify = (message: string, isError = false) => { if (isError) setError(message); else { setError(''); setNotice(message); } };
+  const navigate = (target: string) => {
+    const allowed: View[] = ['overview', 'workspaces', 'tree', 'dna', 'sources', 'evidence', 'timeline', 'story', 'settings'];
+    const resolved = target === 'report' ? 'story' : target === 'map' ? 'timeline' : target;
+    const next = allowed.includes(resolved as View) ? (resolved as View) : 'overview';
+    setView(next);
+    setError('');
+    setMobileNavOpen(false);
+  };
+  const openDnaSub = (sub: string) => {
+    setDnaSubView(sub as DnaSubView);
+    navigate('dna');
+  };
+
+  const conflicts = useMemo(() => detectConflicts(atlas, dna), [atlas, dna]);
+  const qualityFlags = useMemo(() => (dna.profiles.length ? dnaQualityFlags(dna.matches, dna.segments, dna.sharedMatches, dna.haplogroups) : []), [dna]);
+  const globalResults = useMemo(() => searchAll(atlas, dna, conflicts, globalQuery), [atlas, dna, conflicts, globalQuery]);
+  const hasAnyData = atlas.people.length > 0 || atlas.families.length > 0 || atlas.sources.length > 0 || dna.profiles.length > 0 || dna.matches.length > 0;
+  const hasDnaData = dna.profiles.length > 0 || dna.matches.length > 0;
 
   const selected = atlas.people.find((person) => person.id === selectedId) ?? atlas.people[0];
   const filteredPeople = useMemo(() => atlas.people
@@ -353,13 +374,26 @@ function App() {
     userChangedWorkspace.current = true;
     const demo = parseGedcom(demoGedcom, 'synthetic-demo.ged');
     setAtlas(demo);
+    setDna(loadDemoDnaDataset('SYN-PROFILE-001', demo.people));
     setCurrentMatchesSaved(false);
     setPendingVaultFiles([]);
     setSelectedId('P000003');
-    setView('tree');
+    setView('overview');
     setQuery('');
     setError('');
-    setNotice('虚构演示数据已载入。人物、关系与来源均为合成内容，不对应真实家庭或档案。');
+    setNotice('纯虚构演示数据已载入（含家谱与 DNA 合成样例）。人物、关系、匹配与来源均为合成内容，不对应真实家庭或档案。');
+  };
+
+  const clearLocalDna = async () => {
+    if (!window.confirm('确定删除此浏览器中由 uRoot 保存的 DNA 加密副本与当前页面的 DNA 研究数据？此操作不会影响检测平台或已导出的外部文件。')) return;
+    try {
+      await deleteDnaLocal();
+      setDna(emptyDnaDataset());
+      refreshDnaMeta();
+      setNotice('已删除本浏览器的 DNA 加密副本与当前页面 DNA 数据；删除边界见数据与隐私设置。');
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : '删除 DNA 本地副本失败。');
+    }
   };
 
   const handleZipImport = async (event: React.ChangeEvent<HTMLInputElement>) => {
@@ -553,7 +587,7 @@ function App() {
               <path d="M33 36 L42 34 L55 54 L46 54 Z" fill="var(--ur-on-dark)"/>
             </svg>
           </span>
-          <span className="brand-copy"><strong>uRoot</strong><small>GLOBAL GENEALOGY RESEARCH</small></span>
+          <span className="brand-copy"><strong>uRoot</strong><small>GLOBAL GENEALOGY &amp; GENETIC RESEARCH</small></span>
         </a>
         <div className="workspace-label">研究工作区 <span>LOCAL</span></div>
         <nav className="side-nav" aria-label="uRoot 研究工作台导航">
@@ -563,12 +597,14 @@ function App() {
               key={item.id}
               type="button"
               aria-current={view === item.id ? 'page' : undefined}
-              onClick={() => { setView(item.id); setError(''); setMobileNavOpen(false); }}
+              onClick={() => navigate(item.id)}
             >
               <Icon name={item.icon} />
               <span>{item.label}</span>
-              {item.id === 'tree' && <span className="nav-count">{atlas.people.length}</span>}
-              {item.id === 'workspaces' && <span className="nav-count">{workspaces.length}</span>}
+              {item.id === 'tree' && atlas.people.length > 0 && <span className="nav-count">{atlas.people.length}</span>}
+              {item.id === 'dna' && hasDnaData && <span className="nav-count">{dna.matches.length}</span>}
+              {item.id === 'evidence' && conflicts.length > 0 && <span className="nav-count nav-count-warn">{conflicts.length}</span>}
+              {item.id === 'workspaces' && workspaces.length > 0 && <span className="nav-count">{workspaces.length}</span>}
               {!item.ready && <span className="soon-dot" aria-label="规划中" />}
             </button>
           ))}
@@ -587,7 +623,28 @@ function App() {
         <header className="topbar">
           <div className="topbar-left">
             <button className="icon-button mobile-menu-button" type="button" aria-label={mobileNavOpen ? '关闭导航' : '打开导航'} onClick={() => setMobileNavOpen((v) => !v)}><Icon name={mobileNavOpen ? 'close' : 'menu'} /></button>
-            <div className="breadcrumb"><span>uRoot</span><Icon name="chevron" size={14} /><strong>研究工作台</strong></div>
+            <div className="breadcrumb"><span>uRoot</span><Icon name="chevron" size={14} /><strong>{views.find((item) => item.id === view)?.label ?? '研究工作台'}</strong></div>
+          </div>
+          <div className="topbar-search">
+            <Icon name="search" size={15} />
+            <label className="visually-hidden" htmlFor="global-search">全局搜索人物、DNA 匹配、档案、来源、证据与地名</label>
+            <input id="global-search" type="search" placeholder="全局搜索：人物 / DNA 匹配 / 档案 / 证据 / 地名" value={globalQuery} onChange={(e) => setGlobalQuery(e.currentTarget.value)} />
+            {globalQuery.trim() && (
+              <div className="global-search-results" role="listbox" aria-label="全局搜索结果">
+                {globalResults.length ? globalResults.map((r) => (
+                  <button className="global-search-item" type="button" key={r.id} role="option" aria-selected={false} onClick={() => {
+                    if (r.view === 'tree' && r.id.startsWith('person:')) setSelectedId(r.id.slice(7));
+                    if (r.subview) setDnaSubView(r.subview as DnaSubView);
+                    navigate(r.view);
+                    setGlobalQuery('');
+                  }}>
+                    <span className="global-search-group">{r.group}</span>
+                    <strong>{r.title}</strong>
+                    <small>{r.detail}</small>
+                  </button>
+                )) : <div className="global-search-empty">没有匹配结果；可尝试姓名、ID、来源标题或冲突代码。</div>}
+              </div>
+            )}
           </div>
           <div className="topbar-actions">
             <span className="local-pill"><span className={`status-dot ${online ? 'is-online' : ''}`} />{online ? '本地研究空间' : '离线研究空间'}</span>
@@ -598,9 +655,9 @@ function App() {
         <main id="main-content" className="main-content">
           <section className="page-intro" aria-labelledby="page-title">
             <div>
-              <div className="eyebrow"><span className="eyebrow-rule" />UROOT WORKBENCH <span className="eyebrow-divider">/</span> 全球家族探索</div>
+              <div className="eyebrow"><span className="eyebrow-rule" />UROOT WORKBENCH <span className="eyebrow-divider">/</span> <span>全球家族谱系与基因溯源研究</span></div>
               <h1 id="page-title">让每一条家族线索，<em>都有迹可循。</em></h1>
-              <p>以来源为起点，梳理人物、关系与迁徙。未知保留为未知，判断始终可以回到原始依据。</p>
+              <p>以证据为起点，关联家谱、DNA、档案与 AI 分析四条轨道；未知保留为未知，判断始终可以回到原始依据。</p>
             </div>
             <div className="intro-actions">
               <button className="button button-primary" type="button" onClick={() => fileInput.current?.click()}>
@@ -609,10 +666,11 @@ function App() {
               <input ref={fileInput} className="visually-hidden" type="file" tabIndex={-1} accept=".ged,.gedcom,.txt,text/plain,application/octet-stream" onChange={handleImport} aria-label="选择 GEDCOM 文件" />
               <button className="button button-secondary" type="button" aria-describedby="vault-import-help" onClick={openVaultPicker}><Icon name="book" size={16} />{pendingVaultFiles.length ? `继续添加 (${pendingVaultFiles.length})` : '导入 Vault'}</button>
               <input ref={vaultFileInput} className="visually-hidden" type="file" tabIndex={-1} multiple accept=".md,.yml,.yaml,text/markdown,text/yaml" onChange={handleVaultFileInput} aria-label="选择 Vault Markdown 与元数据文件" />
-              <button className="button button-secondary" type="button" onClick={loadDemo}>载入虚构样例</button>
+              <button className="button button-secondary" type="button" onClick={() => { setDnaSubView('overview'); navigate('dna'); }}><Icon name="dna" size={16} />导入 DNA 匹配</button>
               <button className="button button-secondary" type="button" onClick={() => zipInput.current?.click()}><Icon name="upload" size={16} />导入 ZIP</button>
               <input ref={zipInput} className="visually-hidden" type="file" tabIndex={-1} accept=".zip,application/zip" onChange={handleZipImport} aria-label="选择 uRoot Vault ZIP 文件" />
               <button className="button button-secondary" type="button" onClick={handleExportVaultZip}><Icon name="download" size={16} />导出 ZIP</button>
+              <button className="button button-secondary" type="button" onClick={loadDemo}>载入纯虚构演示</button>
               {pendingVaultFiles.length > 0 && <button className="text-button clear-vault-staging" type="button" onClick={() => { setPendingVaultFiles([]); setNotice('已清除分批导入暂存文件；当前浏览资料未改变。'); }}>清空 Vault 暂存</button>}
               <span className="import-help" id="vault-import-help">移动端不依赖文件夹选择器：可用 ZIP 或分批选择实体 .md 文件；ZIP 保留原始目录与内容。</span>
             </div>
@@ -654,28 +712,73 @@ function App() {
             </details>
           )}
 
-          <section className="metrics" aria-label="当前资料概览">
-            <Metric icon="person" label="人物" value={atlas.people.length} detail="本地记录" />
-            <Metric icon="tree" label="家庭关系" value={atlas.families.length} detail="保留原始类型" />
-            <Metric icon="archive" label="来源记录" value={filteredSourceCount} detail="可回溯引用" />
-            <div className="metric-card import-metric">
-              <div className="metric-icon"><Icon name="shield" size={17} /></div>
-              <div><div className="metric-value small-value">{atlas.fictional ? '虚构样例' : '本地导入'}</div><div className="metric-label">资料状态</div><div className="metric-detail">不会自动写入 Vault</div></div>
-            </div>
-          </section>
+          {view !== 'overview' && hasAnyData && (
+            <section className="metrics" aria-label="当前资料概览">
+              <Metric icon="person" label="人物" value={atlas.people.length} detail="本地记录" />
+              <Metric icon="tree" label="家庭关系" value={atlas.families.length} detail="保留原始类型" />
+              <Metric icon="archive" label="来源记录" value={filteredSourceCount} detail="可回溯引用" />
+              <Metric icon="dna" label="DNA 匹配" value={dna.matches.length} detail="仅生物学亲缘" />
+            </section>
+          )}
 
-          <div className="workbench-heading">
-            <div><span className="section-kicker">YOUR FAMILY RESEARCH</span><h2>{views.find((item) => item.id === view)?.label ?? '研究工作台'}</h2></div>
-            <div className="workbench-tools">
-              <span className="file-label"><span className="file-type">{atlas.importKind === 'vault' ? 'VAULT' : 'GED'}</span>{atlas.fileName}</span>
-              <button className="icon-button" type="button" onClick={() => fileInput.current?.click()} aria-label="更换 GEDCOM 文件"><Icon name="upload" /></button>
-              <div className="storage-actions">
-                <span className={`storage-state storage-${storageState}`}><span className="storage-state-dot" />{storageState === 'checking' ? '检查本地保存' : storageState === 'saved' ? currentMatchesSaved ? '当前副本已保存' : '存在较早保存副本' : storageState === 'unavailable' ? '本地保存不可用' : '仅当前页面'}</span>
-                <button className="storage-save-button" type="button" disabled={storageState === 'checking' || storageState === 'unavailable'} onClick={openSaveDialog}>{storageState === 'saved' ? '另存研究项目' : '保存到此浏览器'}</button>
-                {storageState === 'saved' && <button className="storage-delete-button" type="button" onClick={openDeleteDialog}>删除旧副本</button>}
+          {(view === 'tree' || view === 'timeline' || view === 'sources' || view === 'story' || view === 'workspaces') && (
+            <div className="workbench-heading">
+              <div><span className="section-kicker">YOUR FAMILY RESEARCH</span><h2>{views.find((item) => item.id === view)?.label ?? '研究工作台'}</h2></div>
+              <div className="workbench-tools">
+                <span className="file-label"><span className="file-type">{atlas.importKind === 'vault' ? 'VAULT' : 'GED'}</span>{atlas.fileName}</span>
+                <button className="icon-button" type="button" onClick={() => fileInput.current?.click()} aria-label="更换 GEDCOM 文件"><Icon name="upload" /></button>
+                <div className="storage-actions">
+                  <span className={`storage-state storage-${storageState}`}><span className="storage-state-dot" />{storageState === 'checking' ? '检查本地保存' : storageState === 'saved' ? currentMatchesSaved ? '当前副本已保存' : '存在较早保存副本' : storageState === 'unavailable' ? '本地保存不可用' : '仅当前页面'}</span>
+                  <button className="storage-save-button" type="button" disabled={storageState === 'checking' || storageState === 'unavailable'} onClick={openSaveDialog}>{storageState === 'saved' ? '另存研究项目' : '保存到此浏览器'}</button>
+                  {storageState === 'saved' && <button className="storage-delete-button" type="button" onClick={openDeleteDialog}>删除旧副本</button>}
+                </div>
               </div>
             </div>
-          </div>
+          )}
+
+          {view === 'overview' && (
+            <OverviewView
+              atlas={atlas}
+              dna={dna}
+              workspaceCount={workspaces.length}
+              conflictsCount={conflicts.length}
+              qualityFlags={qualityFlags}
+              onNavigate={navigate}
+              onImportGedcom={() => fileInput.current?.click()}
+              onImportVault={openVaultPicker}
+              onOpenDnaImport={() => { setDnaSubView('overview'); navigate('dna'); }}
+              onLoadDemo={loadDemo}
+              onCreateProject={openSaveDialog}
+              onOpenDnaSub={openDnaSub}
+            />
+          )}
+
+          {view === 'dna' && (
+            <DnaView
+              atlas={atlas}
+              dna={dna}
+              onChange={setDna}
+              notify={notify}
+              subView={dnaSubView}
+              onSubView={setDnaSubView}
+              cloudOptIn={cloudOptIn}
+              onOpenSettings={() => navigate('settings')}
+            />
+          )}
+
+          {view === 'evidence' && <EvidenceView atlas={atlas} dna={dna} onNavigate={navigate} notify={notify} />}
+
+          {view === 'settings' && (
+            <SettingsView
+              dna={dna}
+              dnaMeta={dnaMeta}
+              cloudOptIn={cloudOptIn}
+              onCloudOptIn={setCloudOptIn}
+              onClearDna={clearLocalDna}
+              onOpenWorkspaces={() => navigate('workspaces')}
+              onOpenSaveDialog={openSaveDialog}
+            />
+          )}
 
           {view === 'tree' && selected && (
             <div className="tree-layout">
@@ -701,10 +804,14 @@ function App() {
             </div>
           )}
 
-          {view === 'timeline' && <TimelineView atlas={atlas} onSelectPerson={(id) => { setSelectedId(id); setView('tree'); }} />}
-          {view === 'sources' && <SourcesView atlas={atlas} onSelectPerson={(id) => { setSelectedId(id); setView('tree'); }} />}
-          {view === 'map' && <MapView atlas={atlas} />}
-          {view === 'story' && <StoryView atlas={atlas} onSelectPerson={(id) => { setSelectedId(id); setView('tree'); }} />}
+          {view === 'timeline' && (
+            <div className="timeline-and-map">
+              <TimelineView atlas={atlas} onSelectPerson={(id) => { setSelectedId(id); navigate('tree'); }} />
+              <MapView atlas={atlas} />
+            </div>
+          )}
+          {view === 'sources' && <SourcesView atlas={atlas} onSelectPerson={(id) => { setSelectedId(id); navigate('tree'); }} />}
+          {view === 'story' && <StoryView atlas={atlas} onSelectPerson={(id) => { setSelectedId(id); navigate('tree'); }} />}
           {view === 'workspaces' && (
             <WorkspacesView
               workspaces={workspaces}
@@ -741,9 +848,20 @@ function App() {
             </div>
           </dialog>
 
-          <footer className="app-footer"><span>uRoot · Global Genealogy &amp; Family History Research</span><span>uRoot 研究工作台 <i>Preview</i></span></footer>
+          <footer className="app-footer"><span>uRoot · Global Genealogy &amp; Genetic Research Platform</span><span>uRoot 研究工作台 <i>0.0.7</i></span></footer>
         </main>
       </div>
+      <nav className="bottom-nav" aria-label="移动端快捷导航">
+        {BOTTOM_NAV.map((id) => {
+          const item = views.find((v) => v.id === id)!;
+          return (
+            <button className={`bottom-nav-item ${view === id ? 'is-active' : ''}`} key={id} type="button" aria-current={view === id ? 'page' : undefined} onClick={() => navigate(id)}>
+              <Icon name={item.icon} size={19} />
+              <span>{item.label.replace('研究', '').replace('数据与隐私设置', '设置').replace('亲缘', '')}</span>
+            </button>
+          );
+        })}
+      </nav>
     </div>
   );
 }

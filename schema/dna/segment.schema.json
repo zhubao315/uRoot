@@ -1,0 +1,81 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "uRoot DNASegment",
+  "type": "object",
+  "required": [
+    "segment_id",
+    "match_id",
+    "chromosome",
+    "start_position",
+    "end_position",
+    "genome_build"
+  ],
+  "properties": {
+    "segment_id": {
+      "type": "string"
+    },
+    "match_id": {
+      "type": "string"
+    },
+    "chromosome": {
+      "type": "string",
+      "pattern": "^([1-9]|1[0-9]|2[0-2]|X|Y|MT)$"
+    },
+    "start_position": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "end_position": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "start_cm": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "end_cm": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "snp_count": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "genome_build": {
+      "enum": [
+        "GRCh37",
+        "GRCh38",
+        "T2T-CHM13",
+        "unknown"
+      ]
+    },
+    "phase": {
+      "enum": [
+        "paternal",
+        "maternal",
+        "unknown",
+        ""
+      ]
+    },
+    "source_row_ref": {
+      "type": "string"
+    },
+    "quality_status": {
+      "enum": [
+        "unchecked",
+        "valid",
+        "warning",
+        "rejected"
+      ]
+    }
+  }
+}

@@ -9,6 +9,7 @@
 - **想先读故事**：跳到三个纯虚构案例——[大陆宗族 A](examples/case-a-mainland-clan.md)、[新加坡海外华人 B](examples/case-b-overseas-singapore.md)、[大陆—香港—台湾跨境 C](examples/case-c-cross-border.md)。
 - **想直接用 AI**：先读 [prompts/README.md](prompts/README.md)，再选一个可复制模板，例如 [祖籍地调查](prompts/user-templates/ancestral-origin-investigation.md)。
 - **繁体中文**：[START_HERE.zh-TW.md](START_HERE.zh-TW.md)。
+- **DNA 亲缘研究（0.0.7）**：先读 [spec/dna-privacy-and-consent.md](spec/dna-privacy-and-consent.md) 与 [spec/dna-research-engine.md](spec/dna-research-engine.md)。DNA 只导出授权 CSV/TSV 摘要，不导入原始基因型；共享 cM 不唯一确定亲属称谓，DNA 不自动改写家谱。
 
 ## 第 1 步：先读三篇，不要先建树
 

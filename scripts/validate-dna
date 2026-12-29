@@ -1,0 +1,113 @@
+#!/usr/bin/env python3
+"""Validator for the uRoot DNA Research Data Layer (scripts/validate-dna)."""
+from __future__ import annotations
+
+import json
+import sys
+import tempfile
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+
+from uRoot.dna.agents import dna_evals  # noqa: E402
+from uRoot.dna.importers import import_haplogroups, import_matches, import_segments, import_shared_matches  # noqa: E402
+from uRoot.dna.privacy import dna_privacy_audit  # noqa: E402
+from uRoot.dna.store import DNAVaultStore  # noqa: E402
+
+REQUIRED_SCHEMAS = (
+    "profile.schema.json",
+    "match.schema.json",
+    "segment.schema.json",
+    "haplogroup.schema.json",
+    "cluster.schema.json",
+    "triangulation.schema.json",
+    "claim.schema.json",
+    "consent.schema.json",
+    "import-report.schema.json",
+)
+REQUIRED_DOCS = (
+    "spec/dna-research-data-model.md",
+    "spec/dna-research-engine.md",
+    "spec/dna-privacy-and-consent.md",
+    "reports/dna-research-test.md",
+)
+
+
+def main() -> int:
+    errors: list[str] = []
+    schema_dir = ROOT / "schema" / "dna"
+    schemas = sorted(schema_dir.glob("*.schema.json")) if schema_dir.is_dir() else []
+    if len(schemas) < len(REQUIRED_SCHEMAS):
+        errors.append(f"expected >= {len(REQUIRED_SCHEMAS)} DNA schemas under schema/dna, found {len(schemas)}")
+    for name in REQUIRED_SCHEMAS:
+        p = schema_dir / name
+        if not p.is_file():
+            errors.append(f"missing schema: schema/dna/{name}")
+            continue
+        try:
+            doc = json.loads(p.read_text(encoding="utf-8"))
+            if doc.get("type") != "object" or not doc.get("required"):
+                errors.append(f"schema/dna/{name}: must be an object schema with required fields")
+        except Exception as exc:
+            errors.append(f"schema/dna/{name}: invalid JSON {exc}")
+
+    for rel in REQUIRED_DOCS:
+        p = ROOT / rel
+        if not p.is_file():
+            errors.append(f"missing DNA deliverable doc: {rel}")
+        elif len(p.read_text(encoding="utf-8").strip()) < 600:
+            errors.append(f"DNA deliverable doc unexpectedly short (<600 chars): {rel}")
+
+    # Fixture import smoke test.
+    fix = ROOT / "fixtures" / "dna"
+    try:
+        matches, rep, _ = import_matches((fix / "synthetic-matches.csv").read_text(encoding="utf-8"), "synthetic-matches.csv", profile_id="SYN-PROFILE-001")
+        if len(matches) != 5 or rep.rows_rejected:
+            errors.append(f"fixture match import unexpected: accepted={len(matches)} rejected={rep.rows_rejected}")
+        segs, srep = import_segments((fix / "synthetic-segments.csv").read_text(encoding="utf-8"), "synthetic-segments.csv", profile_id="SYN-PROFILE-001")
+        if len(segs) != 6 or srep.rows_rejected:
+            errors.append("fixture segment import unexpected")
+        edges, _ = import_shared_matches((fix / "synthetic-shared-matches.csv").read_text(encoding="utf-8"), "synthetic-shared-matches.csv", profile_id="SYN-PROFILE-001")
+        if len(edges) != 4:
+            errors.append("fixture shared-match import unexpected")
+        obs, _ = import_haplogroups((fix / "synthetic-haplogroups.csv").read_text(encoding="utf-8"), "synthetic-haplogroups.csv", profile_id="SYN-PROFILE-001")
+        if len(obs) != 2:
+            errors.append("fixture haplogroup import unexpected")
+    except Exception as exc:
+        errors.append(f"fixture import failed: {exc}")
+
+    # Store round-trip in a temp dir.
+    try:
+        with tempfile.TemporaryDirectory() as td:
+            store = DNAVaultStore(Path(td) / "vault")
+            store.migrate()
+            store.save_records("matches", matches)
+            if not store.validate_store()["ok"]:
+                errors.append("DNA store round-trip validation failed")
+    except Exception as exc:
+        errors.append(f"DNA store smoke test failed: {exc}")
+
+    evals = dna_evals()
+    if not evals["all_passed"]:
+        errors.append(f"DNA evals failed: {[c['id'] for c in evals['cases'] if not c['passed']]}")
+
+    files = []
+    for p in ROOT.rglob("*"):
+        if p.is_file() and not any(part in {".git", "node_modules", "dist", "__pycache__", ".pytest_cache"} for part in p.parts):
+            files.append(str(p.relative_to(ROOT)).replace("\\", "/"))
+    audit = dna_privacy_audit(files)
+    if not audit["ok"]:
+        errors.append(f"raw genotype files tracked: {audit['raw_genotype_files']}")
+
+    print(
+        f"validate-dna: {'PASS' if not errors else 'FAIL'} "
+        f"(schemas={len(schemas)}, evals={evals['passed']}/{evals['total']}, scanned_files={len(files)})"
+    )
+    for e in errors:
+        print(f"  ERROR: {e}")
+    return 0 if not errors else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

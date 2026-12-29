@@ -174,7 +174,7 @@ def test_manifest_and_icons_consistent():
     manifest = json.loads(
         (ROOT / "apps" / "family-atlas" / "public" / "manifest.webmanifest").read_text(encoding="utf-8")
     )
-    assert manifest["name"] == "uRoot · 全球寻根研究平台"
+    assert manifest["name"] == "uRoot · 全球家族谱系与基因溯源研究平台"
     assert manifest["short_name"] == "uRoot"
     assert manifest["id"] == "./" and manifest["start_url"] == "./" and manifest["scope"] == "./"
     public = ROOT / "apps" / "family-atlas" / "public"
@@ -183,7 +183,7 @@ def test_manifest_and_icons_consistent():
     assert (public / "apple-touch-icon.png").is_file()
     html = (ROOT / "apps" / "family-atlas" / "index.html").read_text(encoding="utf-8")
     assert "apple-mobile-web-app-title\" content=\"uRoot\"" in html
-    assert "<title>uRoot · 全球寻根研究平台</title>" in html
+    assert "<title>uRoot · 全球家族谱系与基因溯源研究平台</title>" in html
 
 
 def test_sync_is_idempotent():
