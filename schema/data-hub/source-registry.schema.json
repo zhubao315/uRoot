@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://uRoot.local/schema/data-hub/source-registry.schema.json",
+  "title": "uRoot SourceRegistry Entry",
+  "type": "object",
+  "required": ["source_id", "source_name", "institution", "official_url", "reuse_class", "last_checked"],
+  "properties": {
+    "source_id": {"type": "string", "pattern": "^[A-Za-z0-9_-]+$"},
+    "source_name": {"type": "string", "minLength": 1},
+    "institution": {"type": "string", "minLength": 1},
+    "official_url": {"type": "string", "format": "uri"},
+    "api_url": {"type": ["string", "null"]},
+    "api_version": {"type": ["string", "null"]},
+    "region": {"type": "array", "items": {"type": "string"}},
+    "language": {"type": "array", "items": {"type": "string"}},
+    "resource_type": {"type": "array", "items": {"type": "string"}},
+    "authentication": {"type": "string"},
+    "terms_url": {"type": ["string", "null"]},
+    "license": {"type": "string"},
+    "attribution": {"type": "string"},
+    "reuse_class": {"enum": ["open_redistributable", "open_metadata_only", "api_with_agreement", "permission_required", "link_only", "prohibited"]},
+    "allowed_operations": {"type": "array", "items": {"type": "string"}},
+    "restricted_operations": {"type": "array", "items": {"type": "string"}},
+    "privacy_class": {"type": "string"},
+    "last_checked": {"type": ["string", "null"]},
+    "last_verified": {"type": ["string", "null"]},
+    "update_frequency": {"type": "string"},
+    "contact": {"type": ["string", "null"]},
+    "status": {"enum": ["Open and Redistributable", "Open Metadata Only", "API with Agreement", "Permission Required", "Link Only", "Prohibited / Not Suitable"]},
+    "note": {"type": "string"}
+  },
+  "additionalProperties": true
+}

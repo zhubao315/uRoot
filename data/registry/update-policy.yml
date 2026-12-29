@@ -1,0 +1,38 @@
+# 数据获取与更新策略（默认离线，CI 不批量抓取远程数据）
+schema: uRoot-data-update-policy/1
+version: "0.0.8"
+ci_default_fetch: false
+bulk_mirror_allowed: false
+unknown_license_policy: "index_only_no_ingest"
+raw_genotype_policy: "never_ingest_never_publish"
+living_person_policy: "never_publish_identifying_details"
+api_key_management:
+  storage: "environment_variable_only"
+  never_commit: true
+  never_write_to_vault: true
+  caller_supplied: true
+rate_limit_and_backoff:
+  default_max_requests_per_minute: 30
+  retry_attempts: 3
+  backoff: "exponential_with_jitter"
+  respect_retry_after: true
+  never_bypass_access_limits: true
+incremental:
+  conditions: ["ETag", "Last-Modified", "since_date"]
+  dedup_keys: ["doi", "pmid", "pmcid", "sha256", "source_record_id"]
+  checksum_algorithm: "sha256"
+  per_source_version_tracking: true
+resume_state:
+  location: ".private/data-hub-state/ (untracked)"
+  records: ["last_cursor", "failed_pages", "etag_cache", "retry_queue"]
+  never_commit: true
+failure_handling:
+  log_failures: true
+  keep_partial_out_of_public_directory: true
+  require_human_review_for_new_dataset: true
+verification:
+  desk_checked: "桌面核对，last_verified 保持 null"
+  verified: "逐数据集确认授权与内容后方可填写 last_verified"
+attribution:
+  nara_non_endorsement_statement_required: true
+  source_attribution_required_by_default: true

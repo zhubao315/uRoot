@@ -1,0 +1,42 @@
+{
+  "schema": "uRoot-dataset-lock/1",
+  "version": "0.0.8",
+  "generated": "2026-12-29",
+  "execution_mode": "local_deterministic_simulation",
+  "datasets": [
+    {
+      "dataset_id": "UROOT-SEED-BIBLIOGRAPHY",
+      "sha256": "603a155cd9fc4d1498dab1781eb78ef636034626d458f6a6fd762df32321415f",
+      "record_count": 6,
+      "redistribution_status": "public_allowed"
+    },
+    {
+      "dataset_id": "UROOT-SYNTHETIC-CATALOG-FIXTURES",
+      "sha256": "015b44babe3e03d8a59566b3a3b3be9720da8e40581d00a2f633096ec8789138",
+      "record_count": 6,
+      "redistribution_status": "public_allowed",
+      "synthetic": true
+    },
+    {
+      "dataset_id": "SHL-JIAPU-CATALOG",
+      "sha256": null,
+      "record_count": 0,
+      "redistribution_status": "not_allowed",
+      "status": "not_retrieved"
+    },
+    {
+      "dataset_id": "CBDB-STANDALONE-ID-LINKS",
+      "sha256": null,
+      "record_count": 0,
+      "redistribution_status": "metadata_only",
+      "status": "not_retrieved"
+    },
+    {
+      "dataset_id": "NARA-CHINESE-IMMIGRATION-INDEX",
+      "sha256": null,
+      "record_count": 0,
+      "redistribution_status": "metadata_only",
+      "status": "not_retrieved"
+    }
+  ]
+}

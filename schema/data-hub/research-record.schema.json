@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://uRoot.local/schema/data-hub/research-record.schema.json",
+  "title": "uRoot Public Research Record",
+  "type": "object",
+  "required": ["record_id", "record_type", "source_id", "dataset_id", "rights_status", "verification_status", "raw", "normalized", "provenance"],
+  "properties": {
+    "record_id": {"type": "string", "minLength": 1},
+    "record_type": {"enum": ["JiapuCatalog", "PersonAuthority", "HistoricalPlaceMapping", "MigrationEvent", "QiaopiCatalog", "LiteratureRecord", "AncientDNASampleReference"]},
+    "source_id": {"type": "string", "minLength": 1},
+    "dataset_id": {"type": "string", "minLength": 1},
+    "source_url": {"type": ["string", "null"]},
+    "citation": {"type": "string"},
+    "rights_status": {"type": "string"},
+    "verification_status": {"type": "string"},
+    "synthetic": {"type": "boolean"},
+    "raw": {"type": "object"},
+    "normalized": {"type": "object"},
+    "provenance": {"type": "object"}
+  },
+  "additionalProperties": true
+}

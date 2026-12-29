@@ -1,0 +1,589 @@
+# uRoot Open Research Data Hub · Source Registry（0.0.8）
+# 每条来源声明：来自哪里、是否允许下载/再发布/公开网站使用、是否需 API Key、何时核验。
+# 除明确标注在线抽查的条目外，均为 desk_checked，last_verified 保持 null。
+# 严禁把网站公开浏览误认为数据可自由转载。
+schema: uRoot-source-registry/1
+version: "0.0.8"
+last_checked: "2026-12-29"
+sources:
+  - source_id: SHL-OPEN-DATA
+    source_name: 上海图书馆开放数据平台
+    institution: 上海图书馆
+    official_url: https://opendata.library.sh.cn/opendata/
+    api_url: https://data.library.sh.cn/index
+    api_version: "Linked Data / REST API"
+    region: [中国大陆]
+    language: [zh-Hans, zh-Hant]
+    resource_type: [genealogy_catalog, person_authority, surname, historical_place, era, institution, taboo_chars]
+    authentication: api_key
+    terms_url: https://opendata.library.sh.cn/opendata/
+    license: not_assumed
+    attribution: required
+    reuse_class: api_with_agreement
+    allowed_operations: [metadata_search, metadata_linking, external_link, citation_only]
+    restricted_operations: [bulk_mirror, digital_object_redistribution, full_text_reuse, commercial_reuse]
+    privacy_class: public_or_unknown
+    last_checked: "2026-12-29"
+    last_verified: null
+    update_frequency: unknown
+    contact: "官方开放数据平台注册与开发者指南"
+    status: API with Agreement
+    note: "13 类数据集含 >10.5 万种家谱目录、135 万余条人名规范、约 10,000 条上海地名志、879 条纪年；须逐数据集核验许可。"
+
+  - source_id: CBDB
+    source_name: China Biographical Database Project
+    institution: 哈佛大学等 CBDB 项目
+    official_url: https://cbdb.hsites.harvard.edu/
+    api_url: https://cbdb.fas.harvard.edu/cbdbapi/person
+    api_version: "REST/JSON"
+    region: [中国大陆, 历史中国]
+    language: [zh-Hant, zh-Hans, en]
+    resource_type: [person_authority, kinship, social_relations, official_postings, bibliography]
+    authentication: none
+    terms_url: https://cbdb.hsites.harvard.edu/cbdb-data-licensing-terms
+    license: CC BY-NC-SA
+    attribution: required
+    reuse_class: open_metadata_only
+    allowed_operations: [metadata_linking, external_link, citation_only]
+    restricted_operations: [bulk_mirror, digital_object_redistribution, full_text_reuse, public_record_query_api, commercial_reuse, derivative_dataset_release]
+    privacy_class: historical_public
+    last_checked: "2026-12-29"
+    last_verified: null
+    update_frequency: low
+    contact: "CBDB 项目网站联络入口"
+    status: Open Metadata Only
+    note: "授权条款页 2026-12-29 在线抽查：2026-08-20 生效；单机版当前发布日前且数据量范围内 CC BY-NC-SA 4.0，超出禁止再分发及作为公开网站/API 数据源。约 657,909 人（2026-05 公开介绍）。仅限 ID 外部关联，不提供公开记录级查询。"
+
+  - source_id: NLC-ANCIENT-BOOKS
+    source_name: 国家图书馆中华古籍资源库
+    institution: 中国国家图书馆
+    official_url: https://read.nlc.cn/
+    region: [中国大陆]
+    language: [zh-Hant]
+    resource_type: [jiapu, local_gazetteer, epigraphy, rare_book]
+    authentication: none
+    license: not_assumed
+    attribution: required
+    reuse_class: link_only
+    allowed_operations: [external_link, citation_only]
+    restricted_operations: [bulk_mirror, digital_object_redistribution, full_text_reuse]
+    privacy_class: public_or_unknown
+    last_checked: "2026-12-29"
+    last_verified: null
+    update_frequency: unknown
+    status: Link Only
+    note: "馆藏目录 + 文献定位 + 人工摘录 + 原件引用；不脚本批量抓整库，不复制受限影像。"
+
+  - source_id: CADAL-QIAOPI
+    source_name: CADAL 侨批与百年家书
+    institution: CADAL 项目管理中心
+    official_url: https://www.cadal.edu.cn/
+    region: [中国大陆, 海外华人]
+    language: [zh-Hans, zh-Hant]
+    resource_type: [qiaopi, family_letter, ancient_book]
+    authentication: institution_login
+    license: not_assumed
+    attribution: required
+    reuse_class: permission_required
+    allowed_operations: [external_link, citation_only]
+    restricted_operations: [bulk_mirror, digital_object_redistribution, full_text_reuse]
+    privacy_class: mixed_personal
+    last_checked: "2026-12-29"
+    last_verified: null
+    update_frequency: unknown
+    status: Permission Required
+    note: "早期竞赛页约 50,065 条仅为历史线索；须先取得具体数据集授权再存全文。"
+
+  - source_id: TAIWAN-MEMORY
+    source_name: 台湾记忆 Taiwan Memory
+    institution: 相关典藏机构
+    official_url: https://tbmc.ncl.edu.tw/
+    region: [中国台湾]
+    language: [zh-Hant, ja, en]
+    resource_type: [household_document, local_gazetteer, deed, epigraphy, photograph]
+    authentication: none
+    license: not_assumed
+    attribution: required
+    reuse_class: link_only
+    allowed_operations: [external_link, citation_only]
+    restricted_operations: [bulk_mirror, digital_object_redistribution, full_text_reuse]
+    privacy_class: mixed_personal
+    last_checked: "2026-12-29"
+    last_verified: null
+    update_frequency: unknown
+    status: Link Only
+
+  - source_id: HK-PRO
+    source_name: 香港政府档案处
+    institution: 政府档案处
+    official_url: https://www.archives.gov.hk/
+    region: [中国香港]
+    language: [zh-Hant, en]
+    resource_type: [archive_catalog, migration, trade, land]
+    authentication: none
+    license: not_assumed
+    attribution: required
+    reuse_class: open_metadata_only
+    allowed_operations: [metadata_search, metadata_linking, external_link, citation_only]
+    restricted_operations: [bulk_mirror, digital_object_redistribution, full_text_reuse]
+    privacy_class: mixed_personal
+    last_checked: "2026-12-29"
+    last_verified: null
+    update_frequency: unknown
+    status: Open Metadata Only
+
+  - source_id: NARA-CATALOG
+    source_name: 美国国家档案馆 Catalog API
+    institution: National Archives and Records Administration
+    official_url: https://catalog.archives.gov/
+    api_url: https://catalog.archives.gov/api/v2/
+    region: [美国]
+    language: [en, zh-Hans]
+    resource_type: [immigration, passenger_list, exclusion_act, court_record, digital_object]
+    authentication: api_key
+    license: not_assumed
+    attribution: required
+    reuse_class: api_with_agreement
+    allowed_operations: [metadata_search, metadata_linking, external_link, citation_only]
+    restricted_operations: [bulk_mirror, digital_object_redistribution, full_text_reuse, commercial_reuse]
+    privacy_class: mixed_personal
+    last_checked: "2026-12-29"
+    last_verified: null
+    update_frequency: continuous
+    contact: "NARA API Key 申请入口"
+    status: API with Agreement
+    note: "默认每月 10,000 次查询；产品必须展示 NARA 非背书声明；不得影响目录性能或绕过访问限制。"
+
+  - source_id: LOC-CHRONICLING-AMERICA
+    source_name: Library of Congress Chronicling America
+    institution: Library of Congress
+    official_url: https://chroniclingamerica.loc.gov/
+    region: [美国]
+    language: [en, zh-Hans]
+    resource_type: [historical_newspaper, ocr_batch, page_image]
+    authentication: none
+    license: not_assumed
+    attribution: required
+    reuse_class: open_metadata_only
+    allowed_operations: [metadata_search, metadata_linking, external_link, citation_only]
+    restricted_operations: [bulk_mirror, digital_object_redistribution, full_text_reuse]
+    privacy_class: historical_public
+    last_checked: "2026-12-29"
+    last_verified: null
+    update_frequency: periodic
+    status: Open Metadata Only
+    note: "2026 年迁移新站；接入 OCR 批次索引、页 URL、日期与 SHA-256；图像与 OCR 转载权逐来源核对。"
+
+  - source_id: NLB-NAS-SG
+    source_name: 新加坡 NLB / NAS / NewspaperSG
+    institution: National Library Board / National Archives of Singapore
+    official_url: https://search.nlb.gov.sg/
+    region: [新加坡]
+    language: [en, zh-Hans]
+    resource_type: [newspaper, archive_record, oral_history, map]
+    authentication: none
+    license: not_assumed
+    attribution: required
+    reuse_class: open_metadata_only
+    allowed_operations: [metadata_search, metadata_linking, external_link, citation_only]
+    restricted_operations: [bulk_mirror, digital_object_redistribution, full_text_reuse]
+    privacy_class: mixed_personal
+    last_checked: "2026-12-29"
+    last_verified: null
+    update_frequency: unknown
+    status: Open Metadata Only
+    note: "NewspaperSG 覆盖 1831—2009；部分全文与口述历史有馆内或版权限制。"
+
+  - source_id: ARCHIVES-NZ
+    source_name: Archives New Zealand Passenger Lists
+    institution: Archives New Zealand
+    official_url: https://www.archives.govt.nz/
+    region: [新西兰]
+    language: [en]
+    resource_type: [passenger_list]
+    authentication: none
+    license: not_assumed
+    attribution: required
+    reuse_class: link_only
+    allowed_operations: [external_link, citation_only]
+    restricted_operations: [bulk_mirror, digital_object_redistribution, full_text_reuse]
+    privacy_class: mixed_personal
+    last_checked: "2026-12-29"
+    last_verified: null
+    update_frequency: static
+    status: Link Only
+    note: "1838—1973；>100 年记录可经 FamilySearch 在线查阅；1910 年前名单不完整。"
+
+  - source_id: NAA-AU
+    source_name: National Archives of Australia
+    institution: National Archives of Australia
+    official_url: https://www.naa.gov.au/
+    region: [澳大利亚]
+    language: [en]
+    resource_type: [immigration, passenger_list, government_record]
+    authentication: none
+    license: not_assumed
+    attribution: required
+    reuse_class: link_only
+    allowed_operations: [external_link, citation_only]
+    restricted_operations: [bulk_mirror, digital_object_redistribution, full_text_reuse]
+    privacy_class: mixed_personal
+    last_checked: "2026-12-29"
+    last_verified: null
+    update_frequency: unknown
+    status: Link Only
+
+  - source_id: LAC-CA
+    source_name: Library and Archives Canada
+    institution: Library and Archives Canada
+    official_url: https://www.bac-lac.gc.ca/
+    region: [加拿大]
+    language: [en, fr]
+    resource_type: [immigration, head_tax, railway_worker, passenger_list]
+    authentication: none
+    license: not_assumed
+    attribution: required
+    reuse_class: link_only
+    allowed_operations: [external_link, citation_only]
+    restricted_operations: [bulk_mirror, digital_object_redistribution, full_text_reuse]
+    privacy_class: mixed_personal
+    last_checked: "2026-12-29"
+    last_verified: null
+    update_frequency: unknown
+    status: Link Only
+
+  - source_id: OPEN-ARCHIVES
+    source_name: Open Archives / A2A
+    institution: Open Archives
+    official_url: https://www.openarchieven.nl/
+    region: [欧洲]
+    language: [nl, en]
+    resource_type: [civil_registration, structured_genealogy]
+    authentication: none
+    license: CC BY
+    attribution: required
+    reuse_class: open_metadata_only
+    allowed_operations: [metadata_search, metadata_linking, external_link, citation_only]
+    restricted_operations: [bulk_mirror, digital_object_redistribution, full_text_reuse, public_record_query_api]
+    privacy_class: mixed_personal
+    last_checked: "2026-12-29"
+    last_verified: null
+    update_frequency: periodic
+    status: Open Metadata Only
+    note: "目录列 212 个机构；支持 A2A/CSV/XML/N-Triples/OAI-PMH；部分机构禁止公开再分发，逐数据集处理。"
+
+  - source_id: CHGIS
+    source_name: China Historical GIS / CHGIS
+    institution: Harvard Center for Geographic Analysis
+    official_url: https://sites.fas.harvard.edu/~chgis/
+    region: [历史中国]
+    language: [en, zh-Hans]
+    resource_type: [historical_gazetteer, administrative_boundary]
+    authentication: none
+    license: not_assumed
+    attribution: required
+    reuse_class: open_metadata_only
+    allowed_operations: [metadata_search, metadata_linking, external_link, citation_only]
+    restricted_operations: [bulk_mirror, digital_object_redistribution, commercial_reuse, derivative_dataset_release]
+    privacy_class: public_or_unknown
+    last_checked: "2026-12-29"
+    last_verified: null
+    update_frequency: static
+    status: Open Metadata Only
+    note: "221 BCE—1911 CE；学术用途，不允许商业、转售或再分发。"
+
+  - source_id: TGAZ
+    source_name: Temporal Gazetteer / TGAZ
+    institution: Harvard Center for Geographic Analysis
+    official_url: https://sites.fas.harvard.edu/~chgis/
+    region: [历史中国]
+    language: [zh-Hans, bo, ru, en]
+    resource_type: [historical_gazetteer]
+    authentication: none
+    license: not_assumed
+    attribution: required
+    reuse_class: open_metadata_only
+    allowed_operations: [metadata_search, metadata_linking, external_link, citation_only]
+    restricted_operations: [bulk_mirror, digital_object_redistribution, commercial_reuse]
+    privacy_class: public_or_unknown
+    last_checked: "2026-12-29"
+    last_verified: null
+    update_frequency: unknown
+    status: Open Metadata Only
+
+  - source_id: GEONAMES
+    source_name: GeoNames
+    institution: GeoNames
+    official_url: https://www.geonames.org/
+    region: [全球]
+    language: [multilingual]
+    resource_type: [place_name, alias, administrative_hierarchy]
+    authentication: username
+    license: CC BY
+    attribution: required
+    reuse_class: open_redistributable
+    allowed_operations: [metadata_search, metadata_linking, external_link, citation_only, derivative_dataset_release]
+    restricted_operations: [commercial_reuse]
+    privacy_class: public_or_unknown
+    last_checked: "2026-12-29"
+    last_verified: null
+    update_frequency: daily
+    status: Open and Redistributable
+    note: "CC BY，允许商业使用但需署名；数据按原样提供，不保证准确性或时效性；本登记 restricted_operations 保守标注商业用途需核对具体条款。"
+
+  - source_id: WIKIDATA
+    source_name: Wikidata
+    institution: Wikimedia Foundation
+    official_url: https://www.wikidata.org/
+    region: [全球]
+    language: [multilingual]
+    resource_type: [person, place, event, authority_id]
+    authentication: none
+    license: CC0
+    attribution: optional
+    reuse_class: open_redistributable
+    allowed_operations: [metadata_search, metadata_linking, external_link, citation_only, derivative_dataset_release]
+    restricted_operations: []
+    privacy_class: public_or_unknown
+    last_checked: "2026-12-29"
+    last_verified: null
+    update_frequency: continuous
+    status: Open and Redistributable
+    note: "CC0；遵守合理 API 使用规范；在世者与个人敏感数据仍受隐私红线约束。"
+
+  - source_id: IGSR-1000G
+    source_name: IGSR / 1000 Genomes
+    institution: International Genome Sample Resource
+    official_url: https://www.internationalgenome.org/
+    region: [全球]
+    language: [en]
+    resource_type: [population_genetics, reference_panel]
+    authentication: none
+    license: not_assumed
+    attribution: required
+    reuse_class: open_metadata_only
+    allowed_operations: [metadata_search, metadata_linking, external_link, citation_only]
+    restricted_operations: [bulk_mirror, digital_object_redistribution, public_record_query_api, commercial_reuse]
+    privacy_class: anonymized_research
+    last_checked: "2026-12-29"
+    last_verified: null
+    update_frequency: periodic
+    status: Open Metadata Only
+    note: "逐数据集 reuse statement 并引用相关研究；样本匿名化，不是家谱亲戚查询库。"
+
+  - source_id: AADR
+    source_name: Allen Ancient DNA Resource
+    institution: Harvard Dataverse / Reich Lab
+    official_url: https://dataverse.harvard.edu/
+    region: [全球]
+    language: [en]
+    resource_type: [ancient_dna_metadata, genotype_dataset]
+    authentication: none
+    license: CC0
+    attribution: required
+    reuse_class: open_redistributable
+    allowed_operations: [metadata_search, metadata_linking, external_link, citation_only, derivative_dataset_release]
+    restricted_operations: [commercial_reuse]
+    privacy_class: anonymized_research
+    last_checked: "2026-12-29"
+    last_verified: null
+    update_frequency: periodic
+    status: Open and Redistributable
+    note: "Harvard Dataverse 页列 CC0；须引用 AADR 数据版本与每样本原始研究论文；仅元数据/引用入库，原始测序文件永不入库。"
+
+  - source_id: SHARED-CM-PROJECT
+    source_name: Shared cM Project
+    institution: The Genetic Genealogist
+    official_url: https://www.sharedcmresources.com/
+    terms_url: https://www.thegeneticgenealogist.com/
+    region: [全球]
+    language: [en]
+    resource_type: [shared_cm_reference]
+    authentication: none
+    license: not_assumed
+    attribution: required
+    reuse_class: open_metadata_only
+    allowed_operations: [metadata_linking, external_link, citation_only]
+    restricted_operations: [bulk_mirror, digital_object_redistribution, full_text_reuse]
+    privacy_class: aggregated_research
+    last_checked: "2026-12-29"
+    last_verified: null
+    update_frequency: rare
+    status: Open Metadata Only
+    note: "2026-12-29 在线抽查线索：最新项目文章 v4.0（2020-03，近 60,000 份提交）。0.0.7 中 isogg-shared-cm-screening-2024 无对应官方数据集，已改为 uroot-internal-screening-envelope-v1。"
+
+  - source_id: ISOGG-Y-DNA
+    source_name: ISOGG Y-DNA Tree
+    institution: International Society of Genetic Genealogy
+    official_url: https://isogg.org/tree/
+    region: [全球]
+    language: [en]
+    resource_type: [haplogroup_reference]
+    authentication: none
+    license: not_assumed
+    attribution: required
+    reuse_class: link_only
+    allowed_operations: [external_link, citation_only]
+    restricted_operations: [bulk_mirror, digital_object_redistribution]
+    privacy_class: public_or_unknown
+    last_checked: "2026-12-29"
+    last_verified: null
+    update_frequency: periodic
+    status: Link Only
+
+  - source_id: OPENALEX
+    source_name: OpenAlex
+    institution: OurResearch
+    official_url: https://openalex.org/
+    region: [全球]
+    language: [en]
+    resource_type: [literature_metadata, citation_graph]
+    authentication: none
+    license: CC0
+    attribution: optional
+    reuse_class: open_redistributable
+    allowed_operations: [metadata_search, metadata_linking, external_link, citation_only, derivative_dataset_release]
+    restricted_operations: []
+    privacy_class: public_or_unknown
+    last_checked: "2026-12-29"
+    last_verified: null
+    update_frequency: quarterly
+    status: Open and Redistributable
+    note: "2026-10 快照约 5.86 亿条；不下载全量快照，按主题/年份/地区筛选。"
+
+  - source_id: CROSSREF
+    source_name: Crossref REST API
+    institution: Crossref
+    official_url: https://www.crossref.org/
+    region: [全球]
+    language: [en]
+    resource_type: [doi_metadata]
+    authentication: none
+    license: not_assumed
+    attribution: required
+    reuse_class: open_metadata_only
+    allowed_operations: [metadata_search, metadata_linking, external_link, citation_only]
+    restricted_operations: [bulk_mirror, full_text_reuse]
+    privacy_class: public_or_unknown
+    last_checked: "2026-12-29"
+    last_verified: null
+    update_frequency: continuous
+    status: Open Metadata Only
+    note: ">1.85 亿条作品元数据；大部分书目元数据可自由再利用；摘要可能仍受版权保护。"
+
+  - source_id: PUBMED
+    source_name: PubMed E-utilities
+    institution: US National Library of Medicine
+    official_url: https://pubmed.ncbi.nlm.nih.gov/
+    region: [全球]
+    language: [en]
+    resource_type: [literature_metadata]
+    authentication: none
+    license: not_assumed
+    attribution: required
+    reuse_class: open_metadata_only
+    allowed_operations: [metadata_search, metadata_linking, external_link, citation_only]
+    restricted_operations: [bulk_mirror, full_text_reuse]
+    privacy_class: public_or_unknown
+    last_checked: "2026-12-29"
+    last_verified: null
+    update_frequency: daily
+    status: Open Metadata Only
+
+  - source_id: EUROPEPMC
+    source_name: Europe PMC REST API
+    institution: Europe PMC
+    official_url: https://europepmc.org/
+    region: [全球]
+    language: [en]
+    resource_type: [literature_metadata, open_access_full_text]
+    authentication: none
+    license: not_assumed
+    attribution: required
+    reuse_class: open_metadata_only
+    allowed_operations: [metadata_search, metadata_linking, external_link, citation_only]
+    restricted_operations: [bulk_mirror, full_text_reuse]
+    privacy_class: public_or_unknown
+    last_checked: "2026-12-29"
+    last_verified: null
+    update_frequency: daily
+    status: Open Metadata Only
+
+  - source_id: PMC-OAI
+    source_name: PubMed Central OAI-PMH
+    institution: NCBI / NLM
+    official_url: https://pmc.ncbi.nlm.nih.gov/
+    region: [全球]
+    language: [en]
+    resource_type: [open_access_full_text]
+    authentication: none
+    license: not_assumed
+    attribution: required
+    reuse_class: open_metadata_only
+    allowed_operations: [metadata_search, metadata_linking, external_link, citation_only]
+    restricted_operations: [bulk_mirror, full_text_reuse]
+    privacy_class: public_or_unknown
+    last_checked: "2026-12-29"
+    last_verified: null
+    update_frequency: daily
+    status: Open Metadata Only
+    note: "仅通过指定 API 与服务自动获取全文；非所有文章允许文本挖掘或全文再利用。"
+
+  - source_id: DATACITE
+    source_name: DataCite API
+    institution: DataCite
+    official_url: https://datacite.org/
+    region: [全球]
+    language: [en]
+    resource_type: [dataset_metadata, doi]
+    authentication: none
+    license: not_assumed
+    attribution: required
+    reuse_class: open_metadata_only
+    allowed_operations: [metadata_search, metadata_linking, external_link, citation_only]
+    restricted_operations: [bulk_mirror, full_text_reuse]
+    privacy_class: public_or_unknown
+    last_checked: "2026-12-29"
+    last_verified: null
+    update_frequency: continuous
+    status: Open Metadata Only
+
+  - source_id: UROOT-DERIVED-RESEARCH
+    source_name: uRoot 自整理书目事实与派生参考
+    institution: uRoot 项目
+    official_url: https://github.com/zhubao315/uRoot
+    region: [全球]
+    language: [zh-Hans, en]
+    resource_type: [bibliography_facts, derived_reference]
+    authentication: none
+    license: CC0
+    attribution: optional
+    reuse_class: open_redistributable
+    allowed_operations: [metadata_search, metadata_linking, external_link, citation_only, derivative_dataset_release]
+    restricted_operations: [commercial_reuse]
+    privacy_class: public_or_unknown
+    last_checked: "2026-12-29"
+    last_verified: "2026-12-29"
+    update_frequency: on_release
+    status: Open and Redistributable
+    note: "仅含 DOI/题名/年份等书目事实与 uRoot 自整理筛查区间；不含受限摘要、全文、馆藏影像或个人资料。"
+
+  - source_id: UROOT-SYNTHETIC
+    source_name: uRoot 内部纯虚构测试数据
+    institution: uRoot 项目
+    official_url: https://github.com/zhubao315/uRoot
+    region: [虚构]
+    language: [zh-Hans, en]
+    resource_type: [synthetic_fixture]
+    authentication: none
+    license: CC0
+    attribution: optional
+    reuse_class: open_redistributable
+    allowed_operations: [metadata_search, metadata_linking, external_link, citation_only, derivative_dataset_release]
+    restricted_operations: [commercial_reuse]
+    privacy_class: synthetic_no_pii
+    last_checked: "2026-12-29"
+    last_verified: "2026-12-29"
+    update_frequency: on_release
+    status: Open and Redistributable
+    note: "逐文件带 synthetic fictional 虚构 标记；仅用于结构与算法测试，不代表真实馆藏、人物或样本表现。"

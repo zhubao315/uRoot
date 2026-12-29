@@ -1,0 +1,63 @@
+{
+  "synthetic": true,
+  "fictional": true,
+  "marker": "synthetic fictional 虚构",
+  "note": "纯虚构结构测试样本；不代表真实馆藏、人物或样本表现。",
+  "schema": "uRoot-synthetic-qiaopi/1",
+  "version": "0.0.8",
+  "dataset_id": "UROOT-SYNTHETIC-CATALOG-FIXTURES",
+  "source_id": "UROOT-SYNTHETIC",
+  "record_count": 1,
+  "records": [
+    {
+      "record_id": "QP-SYN-0001",
+      "record_type": "QiaopiCatalog",
+      "source_id": "UROOT-SYNTHETIC",
+      "dataset_id": "UROOT-SYNTHETIC-CATALOG-FIXTURES",
+      "source_url": "https://example.invalid/synthetic-qiaopi",
+      "citation": "synthetic fictional 虚构",
+      "rights_status": "needs_rights_review",
+      "verification_status": "needs_verification",
+      "synthetic": true,
+      "raw": {
+        "sender": "虚构寄件人",
+        "recipient": "虚构收件人",
+        "sending_location": "虚构侨居地",
+        "receiving_location": "虚构家乡",
+        "date": "虚构年月",
+        "remittance_amount": "12（虚构）",
+        "currency": "虚构币种",
+        "original_transcription": ""
+      },
+      "normalized": {
+        "correspondence_type": "qiaopi",
+        "document_id": "",
+        "normalized_transcription": "",
+        "source_institution": "虚构馆藏",
+        "image_url": null,
+        "recipient_kinship_inferred": false,
+        "original_amount_and_date_preserved": true
+      },
+      "provenance": {
+        "chain": [
+          "source",
+          "dataset",
+          "record",
+          "document",
+          "page",
+          "evidence",
+          "claim"
+        ],
+        "source": "UROOT-SYNTHETIC",
+        "dataset": "UROOT-SYNTHETIC-CATALOG-FIXTURES",
+        "record": "QP-SYN-0001",
+        "document": null,
+        "page": null,
+        "evidence": null,
+        "claim": null,
+        "claim_is_candidate_only": true,
+        "auto_confirmed_relationship": false
+      }
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "schema": "uRoot-derived-aadr-sample-reference-catalog/1",
+  "version": "0.0.8",
+  "status": "planned_index_only",
+  "source_id": "AADR",
+  "reference_model": "AncientDNASampleReference",
+  "model_location": "scripts/uRoot/data_hub/catalog.py",
+  "schema_location": "schema/data-hub/research-record.schema.json",
+  "fields": [
+    "sample_id", "dataset_id", "aadr_version", "archaeological_site",
+    "archaeological_culture", "region", "latitude", "longitude",
+    "dating_raw", "date_start", "date_end", "reference_genome",
+    "haplogroup_y", "haplogroup_mt", "sample_quality",
+    "original_study_doi", "archive_url", "data_license"
+  ],
+  "sample_records": [],
+  "no_sample_records_reason": "0.0.8 仅建立字段与 Schema；尚未按 AADR 版本逐样本核验，不编造样本 ID、年代、单倍群或考古遗址。",
+  "binding_rules": {
+    "require_original_study_doi": true,
+    "require_aadr_version_citation": true,
+    "population_level_only": true,
+    "inferred_modern_surname_or_clan_ancestry": false
+  },
+  "red_lines": [
+    "古代样本群体遗传结果不能直接证明某个现代姓氏、宗族或个人的祖先身份。",
+    "不得仅凭考古文化或古代单倍群推断现代家族来源。",
+    "原始基因型数据（VCF/BAM/CRAM/FASTQ/FASTA/SAM/BED）与个人 DNA 数据绝不入库或公开。"
+  ],
+  "note": "AADR Dataverse 页标注 CC0，但每个样本仍须绑定原始论文 DOI 与 AADR 版本；公开页面按来源逐项核验后方可展示。"
+}

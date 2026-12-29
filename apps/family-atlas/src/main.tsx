@@ -848,7 +848,7 @@ function App() {
             </div>
           </dialog>
 
-          <footer className="app-footer"><span>uRoot · Global Genealogy &amp; Genetic Research Platform</span><span>uRoot 研究工作台 <i>0.0.7</i></span></footer>
+          <footer className="app-footer"><span>uRoot · Global Genealogy &amp; Genetic Research Platform</span><span>uRoot 研究工作台 <i>0.0.8</i></span></footer>
         </main>
       </div>
       <nav className="bottom-nav" aria-label="移动端快捷导航">

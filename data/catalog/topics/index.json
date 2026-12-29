@@ -1,0 +1,281 @@
+{
+  "schema": "uRoot-data-hub-topic-index/1",
+  "version": "0.0.8",
+  "status": "planned_index_only",
+  "topics": [
+    {
+      "topic_id": "CG01",
+      "title": "中国家谱目录资源专题",
+      "topic_group": "chinese-genealogy",
+      "path": "data/catalog/topics/chinese-genealogy/CG01.md",
+      "source_ids": [
+        "SHL-OPEN-DATA"
+      ],
+      "dataset_ids": [
+        "SHL-JIAPU-CATALOG"
+      ],
+      "entity_models": [
+        "JiapuCatalog"
+      ],
+      "status": "planned_index_only",
+      "red_lines": [
+        "不编造馆藏号、族谱版本、堂号、祖先关系或原始谱页。",
+        "没有原始谱页或明确来源时，不自动补全世系（lineage_auto_completed=false）。"
+      ]
+    },
+    {
+      "topic_id": "CG02",
+      "title": "中国姓氏和方言罗马字专题",
+      "topic_group": "chinese-genealogy",
+      "path": "data/catalog/topics/chinese-genealogy/CG02.md",
+      "source_ids": [
+        "SHL-OPEN-DATA",
+        "UROOT-DERIVED-RESEARCH"
+      ],
+      "dataset_ids": [],
+      "entity_models": [
+        "SurnameRomanization"
+      ],
+      "status": "planned_index_only",
+      "red_lines": [
+        "同一罗马字拼写可能对应多个汉字姓氏，不得据此认定姓氏或族源。",
+        "仅作检索线索，不作为身份认定或亲属关系证据。"
+      ]
+    },
+    {
+      "topic_id": "CG03",
+      "title": "中国历史人物资料专题",
+      "topic_group": "chinese-genealogy",
+      "path": "data/catalog/topics/chinese-genealogy/CG03.md",
+      "source_ids": [
+        "CBDB",
+        "SHL-OPEN-DATA"
+      ],
+      "dataset_ids": [
+        "CBDB-STANDALONE-ID-LINKS"
+      ],
+      "entity_models": [
+        "PersonAuthority"
+      ],
+      "status": "planned_index_only",
+      "red_lines": [
+        "外部历史人物一律 Candidate Identity，须经人工复核才能进入研究命题。",
+        "不得自动写入正式家谱；与用户自己的祖先人物记录严格分离（Vault Schema 1.0 不变）。"
+      ]
+    },
+    {
+      "topic_id": "CG04",
+      "title": "地方志和古籍检索专题",
+      "topic_group": "chinese-genealogy",
+      "path": "data/catalog/topics/chinese-genealogy/CG04.md",
+      "source_ids": [
+        "NLC-ANCIENT-BOOKS",
+        "SHL-OPEN-DATA"
+      ],
+      "dataset_ids": [],
+      "entity_models": [
+        "CatalogEntry",
+        "HistoricalPlaceMapping"
+      ],
+      "status": "planned_index_only",
+      "red_lines": [
+        "不脚本批量抓整库，不复制无授权古籍全文。",
+        "每条摘录必须可回到原件卷次页码，历史地名不覆盖原文地名。"
+      ]
+    },
+    {
+      "topic_id": "CG05",
+      "title": "宗族、堂号、字辈、祠堂资料专题",
+      "topic_group": "chinese-genealogy",
+      "path": "data/catalog/topics/chinese-genealogy/CG05.md",
+      "source_ids": [
+        "SHL-OPEN-DATA"
+      ],
+      "dataset_ids": [],
+      "entity_models": [
+        "JiapuCatalog"
+      ],
+      "status": "planned_index_only",
+      "red_lines": [
+        "AI 不得因同姓、同村、同堂号或同字辈从目录记录生成祖先关系。",
+        "不编造堂号、字辈、祠堂碑记或族谱版本。"
+      ]
+    },
+    {
+      "topic_id": "CG06",
+      "title": "碑刻和墓志资料专题",
+      "topic_group": "chinese-genealogy",
+      "path": "data/catalog/topics/chinese-genealogy/CG06.md",
+      "source_ids": [
+        "NLC-ANCIENT-BOOKS",
+        "SHL-OPEN-DATA"
+      ],
+      "dataset_ids": [],
+      "entity_models": [
+        "EvidenceFragment"
+      ],
+      "status": "planned_index_only",
+      "red_lines": [
+        "不伪造碑文释文、拓片来源或馆藏编号。",
+        "OCR/HTR 候选释文须人工复核，AI 不自动认定人物关系。"
+      ]
+    },
+    {
+      "topic_id": "MG01",
+      "title": "中国人下南洋",
+      "topic_group": "migration",
+      "path": "data/catalog/topics/migration/MG01.md",
+      "source_ids": [
+        "NLB-NAS-SG",
+        "CADAL-QIAOPI",
+        "OPEN-ARCHIVES"
+      ],
+      "dataset_ids": [],
+      "entity_models": [],
+      "status": "planned_index_only",
+      "red_lines": [
+        "迁徙地图线路必须来自真实迁徙记录或明确标记为研究假设，不得凭空绘制。",
+        "不公开在世者的完整个人移民信息、身份号码、家庭住址与敏感经历。",
+        "原始地名、原始货币金额与日期保留，不被现代归一化值覆盖。",
+        "无原文证据不得推测收件人、同行者或亲属关系。"
+      ]
+    },
+    {
+      "topic_id": "MG02",
+      "title": "美国华人移民",
+      "topic_group": "migration",
+      "path": "data/catalog/topics/migration/MG02.md",
+      "source_ids": [
+        "NARA-CATALOG",
+        "LOC-CHRONICLING-AMERICA"
+      ],
+      "dataset_ids": [
+        "NARA-CHINESE-IMMIGRATION-INDEX"
+      ],
+      "entity_models": [],
+      "status": "planned_index_only",
+      "red_lines": [
+        "迁徙地图线路必须来自真实迁徙记录或明确标记为研究假设，不得凭空绘制。",
+        "不公开在世者的完整个人移民信息、身份号码、家庭住址与敏感经历。",
+        "原始地名、原始货币金额与日期保留，不被现代归一化值覆盖。",
+        "无原文证据不得推测收件人、同行者或亲属关系。",
+        "公开页面必须展示 NARA 非背书声明；不得影响目录性能。"
+      ]
+    },
+    {
+      "topic_id": "MG03",
+      "title": "加拿大华人迁徙",
+      "topic_group": "migration",
+      "path": "data/catalog/topics/migration/MG03.md",
+      "source_ids": [
+        "LAC-CA"
+      ],
+      "dataset_ids": [],
+      "entity_models": [],
+      "status": "planned_index_only",
+      "red_lines": [
+        "迁徙地图线路必须来自真实迁徙记录或明确标记为研究假设，不得凭空绘制。",
+        "不公开在世者的完整个人移民信息、身份号码、家庭住址与敏感经历。",
+        "原始地名、原始货币金额与日期保留，不被现代归一化值覆盖。",
+        "无原文证据不得推测收件人、同行者或亲属关系。"
+      ]
+    },
+    {
+      "topic_id": "MG04",
+      "title": "澳大利亚华人金山移民",
+      "topic_group": "migration",
+      "path": "data/catalog/topics/migration/MG04.md",
+      "source_ids": [
+        "NAA-AU"
+      ],
+      "dataset_ids": [],
+      "entity_models": [],
+      "status": "planned_index_only",
+      "red_lines": [
+        "迁徙地图线路必须来自真实迁徙记录或明确标记为研究假设，不得凭空绘制。",
+        "不公开在世者的完整个人移民信息、身份号码、家庭住址与敏感经历。",
+        "原始地名、原始货币金额与日期保留，不被现代归一化值覆盖。",
+        "无原文证据不得推测收件人、同行者或亲属关系。"
+      ]
+    },
+    {
+      "topic_id": "MG05",
+      "title": "新加坡华人社会",
+      "topic_group": "migration",
+      "path": "data/catalog/topics/migration/MG05.md",
+      "source_ids": [
+        "NLB-NAS-SG"
+      ],
+      "dataset_ids": [],
+      "entity_models": [],
+      "status": "planned_index_only",
+      "red_lines": [
+        "迁徙地图线路必须来自真实迁徙记录或明确标记为研究假设，不得凭空绘制。",
+        "不公开在世者的完整个人移民信息、身份号码、家庭住址与敏感经历。",
+        "原始地名、原始货币金额与日期保留，不被现代归一化值覆盖。",
+        "无原文证据不得推测收件人、同行者或亲属关系。"
+      ]
+    },
+    {
+      "topic_id": "MG06",
+      "title": "港澳台历史迁徙",
+      "topic_group": "migration",
+      "path": "data/catalog/topics/migration/MG06.md",
+      "source_ids": [
+        "HK-PRO",
+        "TAIWAN-MEMORY"
+      ],
+      "dataset_ids": [],
+      "entity_models": [],
+      "status": "planned_index_only",
+      "red_lines": [
+        "迁徙地图线路必须来自真实迁徙记录或明确标记为研究假设，不得凭空绘制。",
+        "不公开在世者的完整个人移民信息、身份号码、家庭住址与敏感经历。",
+        "原始地名、原始货币金额与日期保留，不被现代归一化值覆盖。",
+        "无原文证据不得推测收件人、同行者或亲属关系。"
+      ]
+    },
+    {
+      "topic_id": "MG07",
+      "title": "海外华人侨批与家书",
+      "topic_group": "migration",
+      "path": "data/catalog/topics/migration/MG07.md",
+      "source_ids": [
+        "CADAL-QIAOPI"
+      ],
+      "dataset_ids": [],
+      "entity_models": [
+        "QiaopiCatalog"
+      ],
+      "status": "planned_index_only",
+      "red_lines": [
+        "迁徙地图线路必须来自真实迁徙记录或明确标记为研究假设，不得凭空绘制。",
+        "不公开在世者的完整个人移民信息、身份号码、家庭住址与敏感经历。",
+        "原始地名、原始货币金额与日期保留，不被现代归一化值覆盖。",
+        "无原文证据不得推测收件人、同行者或亲属关系。",
+        "原始货币金额和日期必须保留，不得用现代值覆盖；先建目录与字段，取得具体数据集授权后再存全文。"
+      ]
+    },
+    {
+      "topic_id": "MG08",
+      "title": "战争、难民和跨境家庭迁徙",
+      "topic_group": "migration",
+      "path": "data/catalog/topics/migration/MG08.md",
+      "source_ids": [
+        "NARA-CATALOG",
+        "OPEN-ARCHIVES",
+        "ARCHIVES-NZ"
+      ],
+      "dataset_ids": [],
+      "entity_models": [],
+      "status": "planned_index_only",
+      "red_lines": [
+        "迁徙地图线路必须来自真实迁徙记录或明确标记为研究假设，不得凭空绘制。",
+        "不公开在世者的完整个人移民信息、身份号码、家庭住址与敏感经历。",
+        "原始地名、原始货币金额与日期保留，不被现代归一化值覆盖。",
+        "无原文证据不得推测收件人、同行者或亲属关系。",
+        "涉及在世者及敏感经历时默认限制公开，遵守个人信息保护与社区伦理。"
+      ]
+    }
+  ]
+}

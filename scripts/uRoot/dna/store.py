@@ -97,7 +97,7 @@ class DNAVaultStore:
                     {
                         "schema": "uroot-dna-research",
                         "schema_version": DNA_SCHEMA_VERSION,
-                        "product_version": "0.0.7",
+                        "product_version": "0.0.8",
                         "extension_only": True,
                         "modifies_vault_schema_1_0": False,
                         "raw_genotype_allowed": False,

@@ -10,7 +10,7 @@
 
 [![validate](https://github.com/zhubao315/uRoot/actions/workflows/validate.yml/badge.svg)](https://github.com/zhubao315/uRoot/actions/workflows/validate.yml)
 
-> **项目主页 / Landing Page**：<https://zhubao315.github.io/uRoot/> · **uRoot 研究工作台（PWA）**：<https://zhubao315.github.io/uRoot/atlas/> · 源码与静态页均在本仓库（`docs/` 与 `apps/family-atlas/`，兼容路径 `/atlas/` 保留）。
+> **项目主页 / Landing Page**：<https://zhubao315.github.io/uRoot/> · **uRoot 研究工作台（PWA）**：<https://zhubao315.github.io/uRoot/atlas/> · **公开资源中心**：<https://zhubao315.github.io/uRoot/research-center.html> · 源码与静态页均在本仓库（`docs/` 与 `apps/family-atlas/`，兼容路径 `/atlas/` 保留）。
 
 ## 这是什么
 
@@ -33,9 +33,9 @@
 - 关键规格：[agentic-research-architecture.md](spec/agentic-research-architecture.md)、[research-orchestrator.md](spec/research-orchestrator.md)、[gps-evidence-framework.md](spec/gps-evidence-framework.md)、[research-case-data-model.md](spec/research-case-data-model.md)、[agent-evaluation-framework.md](spec/agent-evaluation-framework.md)、[family-report-generation.md](spec/family-report-generation.md)；第三方声明见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
 - **诚实边界**：本地执行为确定性规则模拟（`local_deterministic_simulation`），未经人工审批 AI 不写主库；外部任务包可接入真实模型执行并强制 `execution_attestation` 与 `needs_review` 人工审核；外部盲评未执行，不伪造外部在线检索或盲评成绩。
 
-## DNA 亲缘研究（0.0.7）
+## DNA 亲缘研究（0.0.7 起）
 
-`uRoot` 0.0.7 把「家谱 + DNA + 档案 + AI 分析」整合为四类互相关联但绝不混为一谈的证据轨道。DNA 只支持**生物学亲缘研究命题**，不能覆盖或自动改写家谱、法律、收养、继亲、嗣承关系；原始基因型文件（VCF/BAM/CRAM/FASTQ/FASTA/SAM/BED）禁止入库或发布到 Pages。
+`uRoot` 0.0.8 把「家谱 + DNA + 档案 + AI 分析」整合为四类互相关联但绝不混为一谈的证据轨道。DNA 只支持**生物学亲缘研究命题**，不能覆盖或自动改写家谱、法律、收养、继亲、嗣承关系；原始基因型文件（VCF/BAM/CRAM/FASTQ/FASTA/SAM/BED）禁止入库或发布到 Pages。
 
 - `scripts/dna-research`：仅导入用户授权导出的 CSV/TSV 摘要表（匹配 / 共享匹配 / 片段 / Y-DNA / mtDNA / uRoot 自定义模板），确定性计算 cM 粗略筛查区间、共享匹配聚类、同染色体同参考基因组版本的片段重叠与 ≥3 人三角验证候选、12 类质量标记与谱系证据范围。
 - `scripts/validate-dna`：9 个 `schema/dna/*.schema.json`、4 份必需文档、夹具导入冒烟、store 往返与 12 个纯虚构 DNA Evals 校验。
@@ -43,6 +43,16 @@
 - **隐私与安全**：DNA 本地库必须设置加密口令（AES-256-GCM + PBKDF2，310,000 次迭代）；云端 AI 默认关闭，仅显式 opt-in 后发送脱敏聚合摘要；禁止医疗/疾病/保险/执法用途；删除边界如实说明。详见 [spec/dna-privacy-and-consent.md](spec/dna-privacy-and-consent.md) 与 [docs/roadmap/0.1.0-genetic-genealogy/PRIVACY_THREAT_MODEL.md](docs/roadmap/0.1.0-genetic-genealogy/PRIVACY_THREAT_MODEL.md)。
 - **诚实边界**：本地执行标注 `local_deterministic_simulation`，假说最高 `possible`/`unresolved`，不自动写库、不自动合并人物、不自动确认亲子关系；共享 cM 不能唯一确定亲属称谓或编造概率，没有 DNA 匹配不能证明家谱关系不存在。真实 AI Provider 网关、外部在线查档与大规模性能基准待验证。
 - 规格与测试：[spec/dna-research-data-model.md](spec/dna-research-data-model.md)、[spec/dna-research-engine.md](spec/dna-research-engine.md)、[reports/dna-research-test.md](reports/dna-research-test.md)。
+
+## Open Research Data Hub（0.0.8）
+
+0.0.8 不继续增加功能菜单，而是重点建设四类有来源、有版权记录、可追溯的公开研究资产：家谱与历史人物、DNA 与人口遗传文献、历史迁徙与地理、原始文献与证据片段。
+
+- **来源与许可治理**：`data/registry/`（`sources.yml` 29 个来源、`licenses.yml` A–I 分级、`update-policy.yml`）、`data/catalog/datasets.yml`（Dataset Manifest）、`data/manifests/`（SHA-256 与数据集锁）；`data/public/` 下每个文件必须有 `public_allowed` 的 Manifest 支撑。仓库代码 MIT **不覆盖**第三方数据；授权未知只建索引，禁止下载、镜像、发布。
+- **14 个专题索引**：`data/catalog/topics/`（中国家谱 CG01–CG06、全球迁徙 MG01–MG08，附 `index.json`）；`literature/` 含 14 个统一文献主题 T01–T14、12 个专题集合 C01–C12、DOI 已核验书目卡与 Obsidian Markdown+YAML 导出。
+- **5 个治理 CLI**：`scripts/data-registry-validate`、`scripts/data-audit`、`scripts/data-fetch`、`scripts/data-update`、`scripts/data-report`；默认离线、CI 不批量抓取远程数据，真实 API Key 仅从环境变量读取。
+- **页码级证据与两个数据整改**：`EvidenceFragment` 16 字段（含 `artifact_sha256`、`page_id`、`folio`、`bbox`、`review_status`、`rights_status`）；DNA 匹配聚类连通分量统一标注「共享匹配关系群组」，Shared cM 参考版本由无官方出处的 `isogg-shared-cm-screening-2024` 修正为 `uroot-internal-screening-envelope-v1`（附上游 Shared cM Project v4.0 2020-03 provenance，不输出虚假概率）。
+- **规格与审计**：[spec/open-research-data-hub.md](spec/open-research-data-hub.md)、[spec/document-intelligence-pipeline.md](spec/document-intelligence-pipeline.md)、[docs/roadmap/0.0.8-data-expansion/](docs/roadmap/0.0.8-data-expansion/) 8 份文档；在线查档、真实 OCR/HTR 模型与评测集、真实 AI 网关均标注「待验证 / Planned」。
 
 ## 先读哪一篇
 

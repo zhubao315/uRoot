@@ -15,6 +15,7 @@ from .constants import (
     GENOME_BUILDS,
     RELATIONSHIP_DISCLAIMER,
     RELATIONSHIP_REFERENCE,
+    RELATIONSHIP_REFERENCE_PROVENANCE,
     RELATIONSHIP_REFERENCE_SOURCE,
     RELATIONSHIP_REFERENCE_VERSION,
 )
@@ -57,6 +58,7 @@ def relationship_ranges(total_cm: float) -> dict[str, Any]:
         "reference": {
             "version": RELATIONSHIP_REFERENCE_VERSION,
             "source": RELATIONSHIP_REFERENCE_SOURCE,
+            "provenance": RELATIONSHIP_REFERENCE_PROVENANCE,
         },
     }
 
@@ -113,6 +115,9 @@ def cluster_matches(
 
     Edges come from explicit shared-match rows and from ``shared_match_refs``
     on matches.  This is *shared-match clustering*, NOT segment triangulation.
+    A connected component is a "shared match relationship group" (共享匹配关系群组),
+    NOT an identified common-ancestor branch: indirect connections, endogamy and
+    pedigree collapse can merge distinct branches into one component.
     """
     match_ids = [m.match_id for m in matches]
     known = set(match_ids)
@@ -494,7 +499,7 @@ def analyze_profile(
     }
     return {
         "profile_id": profile_id,
-        "engine_version": "0.0.7",
+        "engine_version": "0.0.8",
         "algorithm_version": ALGORITHM_VERSION,
         "stats": match_statistics(pm),
         "clusters": [c.to_dict() for c in clusters],

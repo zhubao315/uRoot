@@ -1,0 +1,63 @@
+{
+  "synthetic": true,
+  "fictional": true,
+  "marker": "synthetic fictional 虚构",
+  "note": "纯虚构结构测试样本；不代表真实馆藏、人物或样本表现。",
+  "schema": "uRoot-synthetic-person-authority/1",
+  "version": "0.0.8",
+  "dataset_id": "UROOT-SYNTHETIC-CATALOG-FIXTURES",
+  "source_id": "UROOT-SYNTHETIC",
+  "record_count": 1,
+  "records": [
+    {
+      "record_id": "PA-SYN-0001",
+      "record_type": "PersonAuthority",
+      "source_id": "UROOT-SYNTHETIC",
+      "dataset_id": "UROOT-SYNTHETIC-CATALOG-FIXTURES",
+      "source_url": "https://example.invalid/synthetic-authority",
+      "citation": "synthetic fictional 虚构",
+      "rights_status": "needs_rights_review",
+      "verification_status": "needs_verification",
+      "synthetic": true,
+      "raw": {
+        "name_zh": "虚构历史人物甲",
+        "aliases": [
+          "虚构别名"
+        ],
+        "birth_date": "虚构年代",
+        "death_date": "虚构年代",
+        "native_place": "虚构地名",
+        "activity_places": [],
+        "offices": [],
+        "bibliography": [],
+        "authority_id": "SYN-AUTH-1",
+        "authority_provider": "虚构权威库"
+      },
+      "normalized": {
+        "candidate_identity": true,
+        "auto_written_to_formal_genealogy": false,
+        "distinct_from_user_ancestor_records": true
+      },
+      "provenance": {
+        "chain": [
+          "source",
+          "dataset",
+          "record",
+          "document",
+          "page",
+          "evidence",
+          "claim"
+        ],
+        "source": "UROOT-SYNTHETIC",
+        "dataset": "UROOT-SYNTHETIC-CATALOG-FIXTURES",
+        "record": "PA-SYN-0001",
+        "document": null,
+        "page": null,
+        "evidence": null,
+        "claim": null,
+        "claim_is_candidate_only": true,
+        "auto_confirmed_relationship": false
+      }
+    }
+  ]
+}

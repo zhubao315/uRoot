@@ -1,0 +1,38 @@
+# 历史地名三层结构派生示例（不覆盖 data/places/historical-places.yml 原始提示表）
+# 原始地名 Original Place（族谱/档案原文）→ 历史地名 Historical Place（对应时代）→ 现代地点 Modern Place
+# 每条映射须记录时间范围、行政层级、映射方式、来源与人工核验状态。
+schema: uRoot-derived-place-mapping/1
+version: "0.0.8"
+notice: "派生检索线索；requires_verification=true；历史地名不得覆盖原始地名。"
+derived_from: data/places/historical-places.yml
+mappings:
+  - place_id: DER-PLACE-TONGAN
+    original_place: 福建泉州府同安縣
+    historical_place: 泉州府 / 同安縣 / 清代
+    modern_place: 福建省廈門市同安區
+    time_range: "清代（1644—1911）"
+    admin_level: [省, 府, 县]
+    mapping_method: renamed_and_reassigned
+    source_id: UROOT-DERIVED-RESEARCH
+    source_ref: data/places/historical-places.yml#tongan
+    verification_status: needs_verification
+  - place_id: DER-PLACE-CHENGHAI
+    original_place: 廣東潮州府澄海縣
+    historical_place: 潮州府 / 澄海縣 / 清代
+    modern_place: 廣東省汕頭市澄海區
+    time_range: "明嘉靖年间置县至清末"
+    admin_level: [省, 府, 县]
+    mapping_method: renamed_and_reassigned
+    source_id: UROOT-DERIVED-RESEARCH
+    source_ref: data/places/historical-places.yml#chenghai
+    verification_status: needs_verification
+  - place_id: DER-PLACE-XINNING
+    original_place: 廣東廣州府新寧縣
+    historical_place: 廣州府 / 新寧縣 / 清代
+    modern_place: 廣東省江門市台山市
+    time_range: "1914 年改名台山县前"
+    admin_level: [省, 府, 县]
+    mapping_method: renamed
+    source_id: UROOT-DERIVED-RESEARCH
+    source_ref: data/places/historical-places.yml#xinning
+    verification_status: needs_verification

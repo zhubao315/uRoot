@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>公开资源中心 · uRoot 0.0.8</title>
+  <meta name="description" content="uRoot 公开研究数据目录、来源登记、许可分级、专题索引与文献库；授权未知只建索引，不展示虚构统计。"/>
+  <link rel="canonical" href="https://zhubao315.github.io/uRoot/research-center.html"/>
+  <link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml"/>
+  <link rel="stylesheet" href="tokens.css"/>
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body id="top">
+  <a class="skip" href="#main">跳到正文</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html" aria-label="uRoot 首页">
+        <img src="assets/brand/logo-symbol-small.svg" alt="uRoot 标志" width="34" height="34"/>
+        <span>uRoot</span>
+      </a>
+      <nav class="nav" aria-label="主导航">
+        <a href="index.html">首页</a>
+        <a href="index.html#archives">档案资源</a>
+        <a href="research-center.html" aria-current="page">公开资源中心</a>
+        <a href="atlas/">研究工作台</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="wrap">
+        <div class="eyebrow">OPEN RESEARCH DATA HUB · 0.0.8</div>
+        <h1>公开资源中心</h1>
+        <p class="lede">uRoot 0.0.8 把「研究工具 + 档案指南」升级为「研究工具 + 档案指南 + 可追踪的公开数据目录与文献索引」。本页只展示来源、许可、专题与边界，不展示任何虚构统计、未经核验的馆藏号或凭空绘制的迁徙线路。</p>
+        <p><a class="btn btn-primary" href="atlas/">进入研究工作台 ↗</a> <a class="btn btn-ghost" href="https://github.com/zhubao315/uRoot/tree/main/docs/roadmap/0.0.8-data-expansion" target="_blank" rel="noopener">阅读 0.0.8 实施文档 ↗</a></p>
+      </div>
+    </section>
+
+    <section class="section" id="assets">
+      <div class="wrap">
+        <div class="sec-head">
+          <div class="eyebrow">FOUR DATA ASSET CLASSES</div>
+          <h2>四类公开研究资产</h2>
+          <p>Source → Dataset → Record → Document → Page → Evidence → Claim 七层追溯链贯穿全部资产；raw 与 normalized 分离，外部历史人物一律 Candidate Identity。</p>
+        </div>
+        <div class="portal-grid">
+          <div class="portal-card">
+            <span class="portal-tag">01 · 家谱与历史人物</span>
+            <h3>JiapuCatalog · PersonAuthority</h3>
+            <p>家谱目录、姓氏与方言罗马字、人物权威层、古籍与地方志目录索引、宗族堂号字辈、碑刻墓志 6 个专题。不编造馆藏号、族谱版本或祖先关系。</p>
+          </div>
+          <div class="portal-card">
+            <span class="portal-tag">02 · DNA 与人口遗传</span>
+            <h3>LiteratureRecord · AncientDNASampleReference</h3>
+            <p>14 个统一文献主题、6 篇东亚古 DNA 种子文献、AADR 样本元数据目录字段与 Shared cM 参考引用图谱。原始基因型与个人 DNA 数据永不入库或公开。</p>
+          </div>
+          <div class="portal-card">
+            <span class="portal-tag">03 · 迁徙与历史地理</span>
+            <h3>MigrationEvent · QiaopiCatalog</h3>
+            <p>8 个迁徙专题、侨批与家书、历史地名三层（原始 / 历史 / 现代）。地图线路必须来自真实记录或明确标为研究假设；在世者完整移民信息不公开。</p>
+          </div>
+          <div class="portal-card">
+            <span class="portal-tag">04 · 原始文献与证据</span>
+            <h3>EvidenceFragment · 16 字段</h3>
+            <p>页码级溯源（含 folio、bbox、SHA-256、校对历史与权利状态）、中文文献专项、AI 仅生成候选结构与引用；未接入 OCR/HTR 模型标注 Planned。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="governance">
+      <div class="wrap">
+        <div class="sec-head">
+          <div class="eyebrow">LICENSE &amp; RIGHTS</div>
+          <h2>许可分级与来源状态</h2>
+          <p>仓库代码 MIT 不覆盖第三方数据；授权未知只建索引，禁止下载、镜像、发布。29 个来源已登记，除明确标注在线抽查外均待逐馆核验。</p>
+        </div>
+        <div class="portal-grid">
+          <div class="portal-card">
+            <span class="portal-tag">A–F · 可分级复用</span>
+            <h3>CC0 / CC BY / CC BY-SA / CC BY-NC-SA / CC BY-ND / Metadata Only</h3>
+            <p>按 reuse_class 推导 allowed / forbidden operations；显式允许列表只能收紧、不能放大权利。data/public/ 下每个文件必须有 public_allowed 的 Dataset Manifest 支撑。</p>
+          </div>
+          <div class="portal-card">
+            <span class="portal-tag">G–I · 授权或受限</span>
+            <h3>Permission Required / Link Only / Restricted Personal &amp; Genetic Data</h3>
+            <p>只保留官方链接、档号、页码与哈希；不复制受限全文与影像。原始 VCF/BAM/CRAM/FASTQ/FASTA/SAM/BED 与在世者资料绝不入库。</p>
+          </div>
+          <div class="portal-card">
+            <span class="portal-tag">离线默认</span>
+            <h3>零默认联网 · CI 不批量抓取</h3>
+            <p>data-fetch 默认离线计划；真实 API Key 仅从环境变量读取，不入库。本地执行标 local_deterministic_simulation，外部在线查档与盲评未执行只出材料包。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="topics">
+      <div class="wrap">
+        <div class="sec-head">
+          <div class="eyebrow">TOPIC INDEXES</div>
+          <h2>专题索引与文献库</h2>
+          <p>6 个中国家谱专题、8 个迁徙专题、14 个统一文献主题（T01–T14）、12 个专题集合（C01–C12）全部为 planned_index_only，仅登记真实来源 ID、字段与红线。</p>
+        </div>
+        <div class="portal-grid">
+          <a class="portal-card" href="https://github.com/zhubao315/uRoot/tree/main/data/catalog/topics" target="_blank" rel="noopener">
+            <span class="portal-tag">14 专题</span>
+            <h3>家谱与迁徙专题索引 ↗</h3>
+            <p>data/catalog/topics/：chinese-genealogy（CG01–CG06）与 migration（MG01–MG08），附结构化 index.json。</p>
+          </a>
+          <a class="portal-card" href="https://github.com/zhubao315/uRoot/tree/main/literature" target="_blank" rel="noopener">
+            <span class="portal-tag">文献库</span>
+            <h3>统一文献检索与知识库 ↗</h3>
+            <p>literature/：稳定 ID 书目卡、14 主题、12 集合、质量与授权审阅；Markdown + YAML，不内嵌 PDF 二进制。</p>
+          </a>
+          <a class="portal-card" href="https://github.com/zhubao315/uRoot/blob/main/data/registry/sources.yml" target="_blank" rel="noopener">
+            <span class="portal-tag">来源登记</span>
+            <h3>Source Registry 与许可矩阵 ↗</h3>
+            <p>上海图书馆、CBDB、国家古籍库、CADAL 侨批、NARA、Chronicling America、NAS/NLB、AADR、Shared cM Project、OpenAlex 等 29 个来源。</p>
+          </a>
+          <a class="portal-card" href="https://github.com/zhubao315/uRoot/blob/main/spec/open-research-data-hub.md" target="_blank" rel="noopener">
+            <span class="portal-tag">规格</span>
+            <h3>Open Research Data Hub 规格 ↗</h3>
+            <p>目录治理、Registry/Manifest、A–I 许可、七层追溯链、可插拔连接器与两项 DNA 数据整改。</p>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="limits">
+      <div class="wrap">
+        <div class="sec-head">
+          <div class="eyebrow">TRUST &amp; HONEST LIMITS</div>
+          <h2>可信的边界</h2>
+        </div>
+        <p>uRoot 不编造人物、亲属关系、日期、地名、堂号、馆藏号、档号、引语或来源；不把网站公开浏览误认为数据可自由转载；AI 不自动写库、合并或确认亲属关系。DNA 匹配聚类连通分量统一标注「共享匹配关系群组」，不等于已识别共同祖先；Shared cM 区间为非唯一粗略筛查包络，不输出虚假亲属概率。真实 AI Provider 网关、外部在线查档与盲评、大规模性能基准、真实 OCR/HTR 模型接入与评测集均标注「待验证 / Planned」。</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span>uRoot 0.0.8 · Open Research Data Hub · 本页不含任何真实个人资料或虚构统计</span>
+      <a href="index.html">返回首页 →</a>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,76 @@
+{
+  "schema": "uRoot-seed-bibliography/1",
+  "version": "0.0.8",
+  "dataset_id": "UROOT-SEED-BIBLIOGRAPHY",
+  "license": "CC0",
+  "scope": "bibliographic_facts_only_no_abstract_no_full_text",
+  "note": "仅含 DOI/题名/期刊/年份等书目事实；摘要与全文按各自版权处理；古代样本群体遗传结果不得直接写进现代个人家谱关系。",
+  "records": [
+    {
+      "literature_id": "LIT-EAST-ASIA-2021-NATURE",
+      "title": "Genomic insights into the formation of human populations in East Asia",
+      "journal": "Nature",
+      "publication_date": "2021",
+      "doi": "10.1038/s41586-021-03336-2",
+      "topic_ids": ["T01", "T02", "T03", "T04", "T14"],
+      "sample_count_note": "166 名东亚古代个体与 46 个现代群体（据公开介绍）",
+      "abstract_rights": "not_reproduced",
+      "verification_status": "desk_checked"
+    },
+    {
+      "literature_id": "LIT-NORTH-COAST-2025-NATCOMM",
+      "title": "East Asian gene flow bridged by northern coastal populations over past 6000 years",
+      "journal": "Nature Communications",
+      "publication_date": "2025",
+      "doi": "10.1038/s41467-025-56555-w",
+      "topic_ids": ["T02", "T03", "T06"],
+      "sample_count_note": "山东地区 11 处古代遗址的 85 名个体（据公开介绍）",
+      "abstract_rights": "not_reproduced",
+      "verification_status": "desk_checked"
+    },
+    {
+      "literature_id": "LIT-N-YANGTZE-2025-NATCOMM",
+      "title": "Ancient DNA reveals the population interactions and a Neolithic patrilineal community in Northern Yangtze Region",
+      "journal": "Nature Communications",
+      "publication_date": "2025",
+      "doi": null,
+      "topic_ids": ["T04", "T10"],
+      "sample_count_note": "58 名长江中游北部古代个体（据公开介绍）",
+      "abstract_rights": "not_reproduced",
+      "verification_status": "needs_doi_verification"
+    },
+    {
+      "literature_id": "LIT-TANG-SHANDONG-2025-COMMBIOL",
+      "title": "East and West admixture in eastern China of Tang Dynasty inferred from ancient human genomes",
+      "journal": "Communications Biology",
+      "publication_date": "2025",
+      "doi": null,
+      "topic_ids": ["T09", "T03"],
+      "sample_count_note": "山东傅大门墓地 17 名唐代个体（据公开介绍）",
+      "abstract_rights": "not_reproduced",
+      "verification_status": "needs_doi_verification"
+    },
+    {
+      "literature_id": "LIT-EAST-TIANSHAN-2026-SCIENCE",
+      "title": "Ancient DNA unveils distinctive ancestries in the Bronze and Iron Ages of East Tianshan",
+      "journal": "Science",
+      "publication_date": "2026",
+      "doi": "10.1126/science.adv1295",
+      "topic_ids": ["T08", "T14"],
+      "sample_count_note": "东天山 11 处考古遗址的 135 名古代个体（据公开介绍）",
+      "abstract_rights": "not_reproduced",
+      "verification_status": "desk_checked"
+    },
+    {
+      "literature_id": "LIT-REVIEW-2025-YICHUAN",
+      "title": "古DNA解析东亚南北方人群的迁徙与演化历史",
+      "journal": "遗传 47(1)",
+      "publication_date": "2025",
+      "doi": "10.16288/j.yczz.24-224",
+      "topic_ids": ["T01", "T02", "T06"],
+      "sample_count_note": "中文入门综述",
+      "abstract_rights": "not_reproduced",
+      "verification_status": "desk_checked"
+    }
+  ]
+}

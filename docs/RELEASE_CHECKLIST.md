@@ -5,7 +5,7 @@
 ## 发布前
 
 1. **版本归一**：确认 `scripts/uRoot/__init__.py` 的 `__version__`、`CHANGELOG.md` 首版条目、README badge 与仓库名一致；`SCHEMA_VERSION` 与产品版本解耦。
-2. **依赖齐备**：`requirements.txt`、`.github/workflows/validate.yml`、`.github/workflows/release.yml` 均含 `pyyaml pytest pillow`，与 `test_docintel.py` / `pdf_report` 的实际需求一致。
+2. **依赖齐备**：`requirements.txt`、`.github/workflows/validate.yml`、`.github/workflows/release.yml` 均含 `pyyaml pytest pillow cryptography`（`validate.yml` 另含 `resvg-py`），与 `test_docintel.py` / `pdf_report` / 品牌同步 / DNA 加密的实际需求一致。
 3. **全量校验**：
    ```bash
    scripts/validate-repo
@@ -14,11 +14,15 @@
    scripts/validate-prompts
    scripts/privacy-audit-repo
    scripts/validate-research
+   scripts/validate-dna
+   scripts/data-registry-validate
+   scripts/data-audit
    python3 -m pytest -q scripts/tests
    ```
-   预期 0 errors；`quality-report.md` 的 2 条 `living_status unknown` 警告属预期提示。
+   预期 0 errors；`quality-report.md` 的 2 条 `living_status unknown` 警告属预期提示。0.0.8 起 `data-registry-validate` 强制 `data/public/` 每个文件有 `public_allowed` Manifest 支撑，授权未知数据禁止进入公开目录。
+   Atlas：`cd apps/family-atlas && npm run build`（typecheck + 42 tests + vite build）。
 4. **隐私复检**：确认私有真实姓名、地点、档案号、在世者信息 0 命中；`examples/` 与 `fixtures/` 全为纯虚构并带合成标记。
-5. **落地页**：`docs/index.html`、`docs/styles.css`、`docs/assets/*.svg` 链接有效，配图为纯虚构合成矢量插画，不含真实个人资料。
+5. **落地页**：`docs/index.html`、`docs/research-center.html`、`docs/styles.css`、`docs/assets/*.svg` 链接有效，配图为纯虚构合成矢量插画，不含真实个人资料；`pages.yml` smoke test 校验主页、公开资源中心与 `/atlas/` 工作台。
 6. **命名收敛（0.0.5 起）**：用户可见文件（`docs/index.html`、`apps/family-atlas/index.html`、`apps/family-atlas/public/manifest.webmanifest`、`apps/family-atlas/src/main.tsx`、`README.md`、`README_EN.md`、`apps/README.md`、`docs/assets/architecture.svg`）不再出现独立产品名 `Family Atlas`；工作台统一称「uRoot 研究工作台」；`/atlas/` 兼容路径、`manifest.id/start_url/scope`、IndexedDB、`.uroot` 备份与 Service Worker 均未被破坏。
 
 ## 发布

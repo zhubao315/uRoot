@@ -1,0 +1,53 @@
+{
+  "schema": "uRoot-derived-shared-cm-citation-graph/1",
+  "version": "0.0.8",
+  "status": "desk_checked",
+  "nodes": [
+    {
+      "id": "SHARED-CM-PROJECT-V4",
+      "type": "upstream_publication",
+      "label": "Shared cM Project v4.0",
+      "publication_date": "2020-03",
+      "submissions": "~60000",
+      "source_id": "SHARED-CM-PROJECT",
+      "verification_status": "desk_checked"
+    },
+    {
+      "id": "UROOT-INTERNAL-SCREENING-ENVELOPE-V1",
+      "type": "derived_reference",
+      "label": "uroot-internal-screening-envelope-v1",
+      "location": "scripts/uRoot/dna/constants.py:RELATIONSHIP_REFERENCE_VERSION",
+      "unique_relationship": false,
+      "probabilities_available": false,
+      "observation_counts_per_relationship": null
+    },
+    {
+      "id": "CLUSTER-SHARED-MATCH-GROUP",
+      "type": "interpretation_label",
+      "label": "共享匹配关系群组",
+      "location": "scripts/uRoot/dna/constants.py:CLUSTER_INTERPRETATION_LABEL",
+      "not_equal_to": "已识别共同祖先"
+    }
+  ],
+  "edges": [
+    {
+      "from": "UROOT-INTERNAL-SCREENING-ENVELOPE-V1",
+      "to": "SHARED-CM-PROJECT-V4",
+      "relation": "upstream_reference_only_not_official_dataset",
+      "reason": "本地区间为粗略筛查包络，非 Shared cM Project 官方数据表；逐项对照原始表前不得使用官方版本名。"
+    },
+    {
+      "from": "CLUSTER-SHARED-MATCH-GROUP",
+      "to": "UROOT-INTERNAL-SCREENING-ENVELOPE-V1",
+      "relation": "screening_context_only",
+      "reason": "连通分量表示共享匹配关系群组，不等同单一共同祖先支系；间接连接、内婚制与家谱坍缩是已知局限。"
+    }
+  ],
+  "corrected_from": "isogg-shared-cm-screening-2024",
+  "correction_reason": "0.0.7 版本标识无官方出处，与公开 v4.0（2020-03）事实不一致。",
+  "red_lines": [
+    "不伪造各关系观察样本数、概率分布或官方 2024 出处。",
+    "共享 cM 区间不能唯一确定亲属称谓；不得输出虚假亲属概率。",
+    "DNA 只支持生物学亲缘命题，不写进现代个人家谱的祖先关系认定。"
+  ]
+}

@@ -26,5 +26,11 @@ jobs:
         run: scripts/privacy-audit-repo
       - name: Validate research engine (roles, schemas, version baseline)
         run: scripts/validate-research
+      - name: Validate DNA layer (schemas, evals, version baseline)
+        run: scripts/validate-dna
+      - name: Validate Open Research Data Hub registry and manifests
+        run: scripts/data-registry-validate
+      - name: Audit data assets (checksums, public directory guard)
+        run: scripts/data-audit
       - name: Run test suite
         run: python3 -m pytest -q scripts/tests

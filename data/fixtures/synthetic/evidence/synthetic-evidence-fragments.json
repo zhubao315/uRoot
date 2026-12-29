@@ -1,0 +1,69 @@
+{
+  "synthetic": true,
+  "fictional": true,
+  "marker": "synthetic fictional 虚构",
+  "note": "纯虚构结构测试样本；不代表真实馆藏、人物或样本表现。",
+  "schema": "uRoot-synthetic-evidence/1",
+  "version": "0.0.8",
+  "dataset_id": "UROOT-SYNTHETIC-CATALOG-FIXTURES",
+  "source_id": "UROOT-SYNTHETIC",
+  "record_count": 1,
+  "records": [
+    {
+      "record_id": "EVD-SYN-0001",
+      "record_type": "EvidenceFragment",
+      "source_id": "UROOT-SYNTHETIC",
+      "dataset_id": "UROOT-SYNTHETIC-CATALOG-FIXTURES",
+      "synthetic": true,
+      "raw": {
+        "original_text": "虚构原文（synthetic fictional 虚构）"
+      },
+      "normalized": {
+        "fragment_id": "EVD-SYN-0001",
+        "source_id": "UROOT-SYNTHETIC",
+        "document_id": "DOC-SYN-0001",
+        "artifact_sha256": "229087c704e70b9578f25bdbd11d668b358b3414f5a6bacf32e6d1f33e60bf2e",
+        "page_id": "DOC-SYN-0001-p1",
+        "folio": "虚构叶一",
+        "page_number": 1,
+        "bbox": [
+          10,
+          20,
+          100,
+          40
+        ],
+        "original_text": "虚构原文（synthetic fictional 虚构）",
+        "transcription_text": "虚构转录（synthetic fictional 虚构）",
+        "correction_history": [],
+        "ocr_model": "planned_not_connected",
+        "ocr_version": "",
+        "confidence": null,
+        "reviewer": "",
+        "review_status": "draft",
+        "rights_status": "synthetic_no_rights",
+        "ai_confirmed_relationship": false,
+        "original_text_preserved": true,
+        "provenance": {
+          "chain": [
+            "source",
+            "dataset",
+            "record",
+            "document",
+            "page",
+            "evidence",
+            "claim"
+          ],
+          "source": "UROOT-SYNTHETIC",
+          "dataset": "UROOT-SYNTHETIC-CATALOG-FIXTURES",
+          "record": "EVD-SYN-0001",
+          "document": "DOC-SYN-0001",
+          "page": "DOC-SYN-0001-p1",
+          "evidence": "EVD-SYN-0001",
+          "claim": null,
+          "claim_is_candidate_only": true,
+          "auto_confirmed_relationship": false
+        }
+      }
+    }
+  ]
+}

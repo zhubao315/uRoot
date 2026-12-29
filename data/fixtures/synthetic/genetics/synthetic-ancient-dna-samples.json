@@ -1,0 +1,67 @@
+{
+  "synthetic": true,
+  "fictional": true,
+  "marker": "synthetic fictional 虚构",
+  "note": "纯虚构结构测试样本；不代表真实馆藏、人物或样本表现。",
+  "schema": "uRoot-synthetic-ancient-dna/1",
+  "version": "0.0.8",
+  "dataset_id": "UROOT-SYNTHETIC-CATALOG-FIXTURES",
+  "source_id": "UROOT-SYNTHETIC",
+  "record_count": 1,
+  "records": [
+    {
+      "record_id": "AADR-SYN-0001",
+      "record_type": "AncientDNASampleReference",
+      "source_id": "UROOT-SYNTHETIC",
+      "dataset_id": "UROOT-SYNTHETIC-CATALOG-FIXTURES",
+      "source_url": "https://example.invalid/synthetic-aadr",
+      "citation": "Ancient DNA sample AADR-SYN-0001, original study DOI 10.0000/synthetic.invalid",
+      "rights_status": "metadata_only",
+      "verification_status": "needs_verification",
+      "synthetic": true,
+      "raw": {
+        "sample_id": "AADR-SYN-0001",
+        "archaeological_site": "虚构遗址",
+        "dating_raw": "虚构年代",
+        "region": "虚构区域",
+        "original_study_doi": "10.0000/synthetic.invalid"
+      },
+      "normalized": {
+        "aadr_version": "synthetic-0.0.8",
+        "archaeological_culture": "",
+        "latitude": null,
+        "longitude": null,
+        "date_start": null,
+        "date_end": null,
+        "reference_genome": "",
+        "haplogroup_y": "SYN-Y",
+        "haplogroup_mt": "SYN-MT",
+        "sample_quality": "",
+        "archive_url": null,
+        "data_license": "CC0",
+        "population_level_only": true,
+        "inferred_modern_surname_or_clan_ancestry": false
+      },
+      "provenance": {
+        "chain": [
+          "source",
+          "dataset",
+          "record",
+          "document",
+          "page",
+          "evidence",
+          "claim"
+        ],
+        "source": "UROOT-SYNTHETIC",
+        "dataset": "UROOT-SYNTHETIC-CATALOG-FIXTURES",
+        "record": "AADR-SYN-0001",
+        "document": null,
+        "page": null,
+        "evidence": null,
+        "claim": null,
+        "claim_is_candidate_only": true,
+        "auto_confirmed_relationship": false
+      }
+    }
+  ]
+}

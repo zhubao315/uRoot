@@ -1,0 +1,70 @@
+{
+  "synthetic": true,
+  "fictional": true,
+  "marker": "synthetic fictional 虚构",
+  "note": "纯虚构结构测试样本；不代表真实馆藏、人物或样本表现。",
+  "schema": "uRoot-synthetic-migration/1",
+  "version": "0.0.8",
+  "dataset_id": "UROOT-SYNTHETIC-CATALOG-FIXTURES",
+  "source_id": "UROOT-SYNTHETIC",
+  "record_count": 1,
+  "records": [
+    {
+      "record_id": "MIG-SYN-0001",
+      "record_type": "MigrationEvent",
+      "source_id": "UROOT-SYNTHETIC",
+      "dataset_id": "UROOT-SYNTHETIC-CATALOG-FIXTURES",
+      "source_url": "https://example.invalid/synthetic-passenger-list",
+      "citation": "synthetic fictional 虚构",
+      "rights_status": "restricted_living_protected",
+      "verification_status": "needs_verification",
+      "synthetic": true,
+      "raw": {
+        "person_label": "虚构出洋者甲",
+        "original_name": "虚构出洋者甲",
+        "origin_place_raw": "虚构原籍地",
+        "destination_place_raw": "虚构南洋港口",
+        "departure_date": "虚构年份",
+        "arrival_date": "虚构年份",
+        "date_precision": "unknown",
+        "vessel": "虚构船名",
+        "port_of_departure": "虚构出发港",
+        "port_of_arrival": "虚构抵达港"
+      },
+      "normalized": {
+        "romanized_name": "",
+        "name_language": "",
+        "historical_place_ref": "",
+        "migration_reason": "",
+        "migration_category": "unknown",
+        "family_refs": [],
+        "travel_companions": [],
+        "source_refs": [],
+        "evidence_refs": [],
+        "privacy_status": "restricted",
+        "map_line_basis": "research_hypothesis",
+        "map_line_drawn_without_source": false
+      },
+      "provenance": {
+        "chain": [
+          "source",
+          "dataset",
+          "record",
+          "document",
+          "page",
+          "evidence",
+          "claim"
+        ],
+        "source": "UROOT-SYNTHETIC",
+        "dataset": "UROOT-SYNTHETIC-CATALOG-FIXTURES",
+        "record": "MIG-SYN-0001",
+        "document": null,
+        "page": null,
+        "evidence": null,
+        "claim": null,
+        "claim_is_candidate_only": true,
+        "auto_confirmed_relationship": false
+      }
+    }
+  ]
+}

@@ -2,6 +2,44 @@
 
 本仓库遵循语义化版本，日期为 UTC 日期。产品版本从 `0.0.1` 起步（早期内部预编号 1.0.0 与 1.1 草稿已统一重述归并入本初版，不再作为当前产品版本号）；Vault 数据模型版本 `SCHEMA_VERSION` 与 `_meta/uRoot-vault.yml` 的 `schema_version` 独立保持 `"1.0"`，不随产品版本号倒退。所有 `fixtures/` 与 `examples/` 内容均为纯虚构示例。
 
+## [0.0.8] — 2026-12-29
+
+### Open Research Data Hub & Historical Knowledge Expansion（Prompt 01–07）
+
+> 依据《uRoot 深度审计与公开资料建设方案》实施。核心判断：uRoot 已具备完整产品架构与研究工具，下一阶段不继续大量增加功能菜单，而重点建设四类有规模、有来源、有版权记录、能持续更新的公开研究资料资产。不改 Vault Schema 1.0、GEDCOM 解析器、既有 DNA 确定性算法行为，不删 24 篇原有指南与 MIT `LICENSE`，不覆盖 `data/calendar/`、`data/names/`、`data/places/`。
+
+#### Prompt 01 · 全仓库内容审计与外部公开数据资源调查
+- 新增 `docs/roadmap/0.0.8-data-expansion/` 8 份文档：实际审计 0.0.7 基线（`data/` 仅 3 个提示表、45 篇档案指南、无 `literature/`、无外部 API 客户端、无第三方数据集入库），明确「工具走在资料库前面」的核心短板；列出全球公开来源状态分类、A–I 许可矩阵、中国家谱/迁徙/DNA 来源计划、缺口与质量审计、S1–S8 实施路线图。
+- 在线抽查 CBDB 授权页（2026-08-20 生效条款）与 Shared cM Project v4.0（2020-03，近 60,000 份提交）事实。
+
+#### Prompt 02 · 统一公开数据目录、授权与来源注册中心
+- 新增 `scripts/uRoot/data_hub/` 6 个模块（`constants`、`registry`、`catalog`、`literature`、`document_pipeline`、`cli`）与 5 个 CLI（`data-registry-validate`、`data-audit`、`data-fetch`、`data-update`、`data-report`），纳入 `.github/workflows/validate.yml`。
+- 新增 `data/registry/`（`sources.yml` 29 个来源、`licenses.yml` A–I 分级、`update-policy.yml`）、`data/catalog/datasets.yml`（5 个 Dataset Manifest）、`data/manifests/`（`checksums.json`、`dataset-lock.json`）、`data/public/`、`data/derived/`、`data/fixtures/synthetic/`（6 个纯虚构样本，逐文件带 `synthetic fictional 虚构` 标记）、`schema/data-hub/` 4 个 JSON Schema。
+- `classify_operations()` 由 `reuse_class` 推导允许/禁止操作，显式列表只能收紧不能放大权利；`data/public/` 下每个文件必须有 `public_allowed` 的 Manifest 支撑。仓库代码 MIT **不覆盖**第三方数据；授权未知只建索引，禁止下载、镜像、发布。
+- 默认离线、CI 不批量抓取远程数据；`data-fetch` 显式 `--allow-network` 返回诚实状态码 2（真实在线连接器未实现），API Key 仅从环境变量读取。
+
+#### Prompt 03–04 · 中国家谱与全球迁徙专题索引
+- 新增 `data/catalog/topics/` 14 个专题与 `index.json`：中国家谱 CG01–CG06（家谱目录、姓氏方言罗马字、人物权威、地方志古籍、宗族堂号字辈祠堂、碑刻墓志）与全球迁徙 MG01–MG08（下南洋、美国、加拿大、澳洲金山、新加坡、港澳台、侨批家书、战争难民跨境），全部 `planned_index_only`。
+- 模型 `JiapuCatalog`、`PersonAuthority`、`gazetteer_entry`、`MigrationEvent`、`QiaopiCatalog` 分离 `raw`/`normalized`，固定 `lineage_auto_completed: false`、`candidate_identity: true`、`original_overwritten: false`、`map_line_drawn_without_source: false`、`recipient_kinship_inferred: false`、`original_amount_and_date_preserved: true`。地图线路必须来自真实记录或标研究假设；不公开在世者完整个人移民信息。
+
+#### Prompt 05–06 · DNA 文献库、古 DNA 与统一文献知识库
+- 新增 `literature/` 33 个 Markdown：4 张 DOI 已核验书目卡（2 篇 DOI 待核验只在 `bibliography/README.md` 列为待核验线索，不编造 DOI）、14 个统一主题 T01–T14、12 个专题集合 C01–C12、质量与授权审阅；`data/public/literature-seeds.json` 6 篇东亚古 DNA 种子文献书目事实（`abstract_rights: not_reproduced`）。
+- 新增 `AncientDNASampleReference` 与 `data/derived/aadr-sample-reference-catalog.json`（字段与绑定规则，零编造样本行，`population_level_only: true`、`inferred_modern_surname_or_clan_ancestry: false`）；`data/derived/shared-cm-citation-graph.json` 记录 Shared cM 参考引用图谱。
+- 6 个文献连接器抽象（OpenAlex/Crossref/PubMed/Europe PMC/PMC OAI/DataCite）、16 个检索主题、DOI/PMID/PMCID 去重、质量分级、引用完整性检查、Obsidian Markdown+YAML 导出（DOI 归一小写稳定 ID，不内嵌 PDF 二进制）。
+
+#### Prompt 07 · 历史原始文献数字化与证据提取
+- 新增 `scripts/uRoot/data_hub/document_pipeline.py` 与 `spec/document-intelligence-pipeline.md`：确定性编排 + `EvidenceFragment` 16 字段页码级溯源（含 `artifact_sha256`、`page_id`、`folio`、`page_number`、`bbox`、`original_text`、`transcription_text`、`correction_history`、`ocr_model`、`ocr_version`、`confidence`、`reviewer`、`review_status`、`rights_status`），中文文献专项（繁简/异体/避讳/竖排/多栏/传统纪年），AI 仅生成候选结构与引用（`relationships_confirmed: 0`）。
+- 与 `scripts/uRoot/ocr.py`（仅 `mock` 与可选 `tesseract`）、`scripts/uRoot/research/docintel.py` 明确分工；PaddleOCR/PaddleHTR/TrOCR 与评测集标注 **Planned**，不填写自造分数。
+
+#### 两项 DNA 数据整改
+- `scripts/uRoot/dna/constants.py`：`RELATIONSHIP_REFERENCE_VERSION` 由无官方出处的 `isogg-shared-cm-screening-2024` 修正为 `uroot-internal-screening-envelope-v1`，附 `RELATIONSHIP_REFERENCE_PROVENANCE`（上游 Shared cM Project v4.0，2020-03，~60,000 submissions）；保留 `unique: False` 与现有区间数值，不伪造观察样本数与概率。同步规格、派生参考、界面与工作台版本。
+- DNA 匹配聚类连通分量统一标注「共享匹配关系群组」（`CLUSTER_INTERPRETATION_LABEL`），禁止标注「已识别共同祖先」；间接连接、内婚制与家谱坍缩为已知局限。
+
+#### 公开资源中心、版本归一与验收
+- 新增 `docs/research-center.html` + 首页/导航/站点地图/Pages smoke test 入口；README / README_EN / START_HERE / brand/tokens.json / 前端 package 与工作台版本统一归一至 `0.0.8`（Vault `SCHEMA_VERSION` 仍 `"1.0"`）。
+- 自动化：`pytest` 141 passed（126 既有 + 15 Data Hub）、`validate-repo`、`validate-vault`、`validate-archives`、`validate-prompts`、`privacy-audit-repo`、`validate-research`、`validate-dna`、`data-registry-validate`、`data-audit`、`data-update` 全 PASS。
+- **诚实边界**：真实 AI Provider 网关、外部在线查档与盲评、上海图书馆/NARA/CADAL API 实际注册与增量同步、真实 OCR/HTR 模型与评测集、10,000 人物/100,000 匹配性能基准、真机与 Playwright 多视口回归均未执行，标注「待验证 / Planned」；本地执行一律标 `local_deterministic_simulation`。
+
 ## [0.0.7] — 2026-12-29
 
 ### 从简单家族图谱升级为「AI + 基因 + 档案」寻根研究平台（Prompt 01–09）

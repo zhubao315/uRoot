@@ -1,0 +1,24 @@
+{
+  "schema": "uRoot-derived-shared-cm-reference/1",
+  "version": "0.0.8",
+  "reference_version": "uroot-internal-screening-envelope-v1",
+  "previous_incorrect_version": "isogg-shared-cm-screening-2024",
+  "incorrect_version_reason": "0.0.7 将自行整理的粗略筛查区间冠以官方 2024 数据集之名；公开 Shared cM Project 页面列出的最新项目文章仍为 v4.0（2020-03），无对应官方 2024 数据集出处。",
+  "upstream_project": {
+    "name": "Shared cM Project",
+    "latest_public_article": "Version 4.0",
+    "publication_date": "2020-03",
+    "submissions": "近 60,000 份用户提交（据公开介绍）",
+    "checked_at": "2026-12-29",
+    "verification_status": "desk_checked"
+  },
+  "methodology": {
+    "kind": "coarse_screening_envelope_only",
+    "unique_relationship": false,
+    "probabilities_available": false,
+    "observation_counts_per_relationship": null,
+    "requirement_before_official_label": "逐项对照 Shared cM Project v4.0 原始表格，建立数据出处、统计口径、版本记录与各关系观察样本数后，方可引用官方版本名。"
+  },
+  "disclaimer": "共享 cM 不能唯一确定亲属称谓，也不能当作概率；近亲繁殖、家谱坍缩与检测覆盖率都会让范围重叠。缺少可检测片段不能证明家谱关系不存在。",
+  "note": "本文件为派生参考说明；实际区间数值仍由 scripts/uRoot/dna/constants.py 的 RELATIONSHIP_REFERENCE 提供，行为与 0.0.7 保持一致，不破坏既有 DNA 算法与测试。"
+}

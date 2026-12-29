@@ -1,0 +1,112 @@
+# uRoot Open Research Data Hub · Dataset Manifest 清单（0.0.8）
+# 每个数据集有独立登记；不因为仓库 MIT 而自动继承 MIT 许可。
+# file_list 中的相对路径以仓库根为基准；data/public/ 下文件必须有 public_allowed 清单。
+schema: uRoot-dataset-catalog/1
+version: "0.0.8"
+datasets:
+  - dataset_id: SHL-JIAPU-CATALOG
+    source_id: SHL-OPEN-DATA
+    title: 上海图书馆家谱目录数据（接入计划样例）
+    description: "拟通过正式 API Key 接入的家谱目录元数据；尚未下载或镜像，授权待逐数据集审核。"
+    data_version: "not_retrieved"
+    release_date: null
+    retrieved_at: null
+    license: not_assumed
+    citation: "上海图书馆开放数据平台家谱目录数据（待按实际数据集版本补全引用）"
+    file_list: []
+    file_size: 0
+    sha256: ""
+    record_count: 0
+    schema_version: "1.0"
+    transformation_history: []
+    source_record_range: "planned"
+    pii_risk: medium
+    permission_status: needs_api_registration_and_rights_review
+    redistribution_status: not_allowed
+
+  - dataset_id: CBDB-STANDALONE-ID-LINKS
+    source_id: CBDB
+    title: CBDB 人物 ID 外部关联（单机版范围内）
+    description: "仅保留 CBDB 人物 ID 与引用，采用外部来源链接；不提供公开记录级查询接口。"
+    data_version: "standalone_scope_only_verify_per_release"
+    release_date: null
+    retrieved_at: null
+    license: CC BY-NC-SA
+    citation: "China Biographical Database (CBDB), applicable standalone release; 遵守 2026-08-20 生效的数据授权条款"
+    file_list: []
+    file_size: 0
+    sha256: ""
+    record_count: 0
+    schema_version: "1.0"
+    transformation_history: []
+    source_record_range: "on_or_before_standalone_release_date_and_within_its_data_volume"
+    pii_risk: low
+    permission_status: needs_written_permission
+    redistribution_status: metadata_only
+
+  - dataset_id: NARA-CHINESE-IMMIGRATION-INDEX
+    source_id: NARA-CATALOG
+    title: NARA 华人移民与排华档案专题目录（接入计划）
+    description: "拟接入 NARA Catalog API 的档案描述、人物权威、数字对象元数据与 OCR 文本；须展示 NARA 非背书声明。"
+    data_version: "not_retrieved"
+    release_date: null
+    retrieved_at: null
+    license: not_assumed
+    citation: "U.S. National Archives and Records Administration, Catalog API（待按实际档案系列补全）"
+    file_list: []
+    file_size: 0
+    sha256: ""
+    record_count: 0
+    schema_version: "1.0"
+    transformation_history: []
+    source_record_range: "1882-1943_planned"
+    pii_risk: high
+    permission_status: needs_api_registration_and_rights_review
+    redistribution_status: metadata_only
+
+  - dataset_id: UROOT-SEED-BIBLIOGRAPHY
+    source_id: UROOT-DERIVED-RESEARCH
+    title: 东亚古 DNA 种子文献书目事实
+    description: "6 篇东亚人口遗传学论文的 DOI/题名/期刊/年份等书目事实；不含摘要或全文，摘要与全文按各自版权处理。"
+    data_version: "0.0.8"
+    release_date: "2026-12-29"
+    retrieved_at: "2026-12-29"
+    license: CC0
+    citation: "uRoot 0.0.8 自整理书目事实集合；原始论文版权归各出版方所有"
+    file_list: ["data/public/literature-seeds.json"]
+    file_size: 0
+    sha256: ""
+    record_count: 6
+    schema_version: "1.0"
+    transformation_history: ["desk_checked bibliographic facts from published DOIs; no abstract or full text copied"]
+    source_record_range: "6 seed papers"
+    pii_risk: none
+    permission_status: verified_redistributable
+    redistribution_status: public_allowed
+
+  - dataset_id: UROOT-SYNTHETIC-CATALOG-FIXTURES
+    source_id: UROOT-SYNTHETIC
+    title: uRoot 纯虚构目录与文献样本
+    description: "家谱目录、人物权威、迁徙、侨批、古 DNA 样本与证据片段的纯虚构结构测试样本；不代表真实馆藏、人物或样本表现。"
+    data_version: "0.0.8"
+    release_date: "2026-12-29"
+    retrieved_at: "2026-12-29"
+    license: CC0
+    citation: "uRoot synthetic fictional fixtures (0.0.8)"
+    file_list:
+      - "data/fixtures/synthetic/README.md"
+      - "data/fixtures/synthetic/genealogy/synthetic-jiapu-catalog.json"
+      - "data/fixtures/synthetic/authority/synthetic-person-authority.json"
+      - "data/fixtures/synthetic/migration/synthetic-migration-events.json"
+      - "data/fixtures/synthetic/qiaopi/synthetic-qiaopi-catalog.json"
+      - "data/fixtures/synthetic/genetics/synthetic-ancient-dna-samples.json"
+      - "data/fixtures/synthetic/evidence/synthetic-evidence-fragments.json"
+    file_size: 0
+    sha256: ""
+    record_count: 0
+    schema_version: "1.0"
+    transformation_history: ["generated deterministically as synthetic fictional test data"]
+    source_record_range: "synthetic_only"
+    pii_risk: none
+    permission_status: verified_redistributable
+    redistribution_status: public_allowed

@@ -1,4 +1,4 @@
-/* uRoot 0.0.7 — Research Overview / DNA Research / Evidence Center / Settings modules */
+/* uRoot 0.0.8 — Research Overview / DNA Research / Evidence Center / Settings modules */
 
 .topbar-search { position: relative; display: flex; align-items: center; gap: 7px; flex: 0 1 340px; min-width: 160px; height: 34px; padding: 0 11px; border: 1px solid var(--line); border-radius: 8px; background: var(--paper); color: var(--muted); }
 .topbar-search:focus-within { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(52, 116, 184, .12); }

@@ -23,7 +23,7 @@
 
 ## 确定性算法（版本 1.0）
 
-- **cM 关系范围**：`relationship_ranges(total_cm)` 使用版本化粗略筛查区间（`isogg-shared-cm-screening-2024`），永远返回 `unique: false` 并附免责声明；同一 cM 可能对应多个关系，不能换算成唯一称谓或概率。
+- **cM 关系范围**：`relationship_ranges(total_cm)` 使用版本化粗略筛查区间（`uroot-internal-screening-envelope-v1`（0.0.8 更正；原 `isogg-shared-cm-screening-2024` 无官方出处，详见 `docs/roadmap/0.0.8-data-expansion/06_DNA_RESEARCH_SOURCE_PLAN.md`）），永远返回 `unique: false` 并附免责声明；同一 cM 可能对应多个关系，不能换算成唯一称谓或概率。
 - **匹配统计**：`match_statistics()` 输出数量、总/均值/最大/最小 cM、平均最大片段、平均片段数、已关联人物数。
 - **共享匹配聚类**：`cluster_matches()` 对共享匹配边（显式共享匹配行 + `shared_match_refs`）做连通分量（并查集），输出确定性 `DNACluster`。**共享匹配聚类不等于片段三角验证。**
 - **片段重叠**：`segment_overlap()` 仅在同染色体且同 `genome_build` 时比较；跨版本返回 `comparable: false, reason: genome_build_mismatch`，不做隐式坐标转换。
@@ -46,4 +46,4 @@
 
 ## 版本
 
-引擎版本 `0.0.7`；算法版本 `1.0`；关系参考表版本 `isogg-shared-cm-screening-2024`。所有计算保存算法版本、输入 ID 与输出报告，原始文件不被覆盖。
+引擎版本 `0.0.7`；算法版本 `1.0`；关系参考表版本 `uroot-internal-screening-envelope-v1`（0.0.8 更正；原 `isogg-shared-cm-screening-2024` 无官方出处，详见 `docs/roadmap/0.0.8-data-expansion/06_DNA_RESEARCH_SOURCE_PLAN.md`）。所有计算保存算法版本、输入 ID 与输出报告，原始文件不被覆盖。

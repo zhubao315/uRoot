@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 DNA_SCHEMA_VERSION = "1.0"
-DNA_ENGINE_VERSION = "0.0.7"
+DNA_ENGINE_VERSION = "0.0.8"
 
 TEST_TYPES = ("autosomal", "y_dna", "mt_dna", "x_dna", "unknown")
 LINEAGE_TYPES = ("y_dna", "mt_dna")
@@ -38,13 +38,28 @@ GENETIC_OBSERVATION_TYPES = (
 
 # Approximate autosomal shared-cM screening envelopes.  These are deliberately
 # coarse: ranges overlap heavily and MUST NOT be presented as a unique
-# relationship or as a probability.  Values follow the widely cited ISOGG /
-# Shared cM Project summaries (2024 snapshot) and are versioned for audit.
-RELATIONSHIP_REFERENCE_VERSION = "isogg-shared-cm-screening-2024"
+# relationship or as a probability.  In 0.0.8 the version label was corrected:
+# the previous "isogg-shared-cm-screening-2024" had no corresponding official
+# dataset (Shared cM Project's latest public article remains v4.0, 2020-03).
+# These are uRoot-internal screening envelopes, not an official 2024 dataset.
+RELATIONSHIP_REFERENCE_VERSION = "uroot-internal-screening-envelope-v1"
 RELATIONSHIP_REFERENCE_SOURCE = (
-    "ISOGG Autosomal DNA statistics / Shared cM Project approximate ranges "
-    "(screening envelope only; overlapping ranges are not probabilities)"
+    "uRoot internally compiled coarse screening envelopes (NOT an official Shared cM Project dataset); "
+    "upstream reference: Shared cM Project v4.0 (2020-03, ~60,000 submissions); "
+    "must be checked item-by-item against the original table before citing an official version."
 )
+RELATIONSHIP_REFERENCE_PROVENANCE = {
+    "upstream_project": "Shared cM Project",
+    "latest_public_article": "v4.0",
+    "publication_date": "2020-03",
+    "submissions": "~60000",
+    "checked_at": "2026-12-29",
+    "verification_status": "desk_checked",
+    "unique_relationship": False,
+    "probabilities_available": False,
+    "observation_counts_per_relationship": None,
+    "note": "区间为 uRoot 自整理粗略筛查包络，不得冠以官方 2024 数据集之名；缺少概率分布数据时禁止产生虚假亲属概率。",
+}
 RELATIONSHIP_REFERENCE = (
     {"relationship": "parent_child", "label_zh": "父母-子女", "degree": 1, "min_cm": 3330, "max_cm": 3720, "typical_cm": 3485},
     {"relationship": "full_sibling", "label_zh": "全同胞", "degree": 1, "min_cm": 2300, "max_cm": 3400, "typical_cm": 2613},
@@ -59,6 +74,12 @@ RELATIONSHIP_REFERENCE = (
     {"relationship": "third_cousin", "label_zh": "三代表亲", "degree": 7, "min_cm": 20, "max_cm": 120, "typical_cm": 65},
     {"relationship": "fourth_cousin", "label_zh": "四代表亲", "degree": 8, "min_cm": 10, "max_cm": 70, "typical_cm": 35},
     {"relationship": "distant_relative", "label_zh": "远亲/无法细分", "degree": 9, "min_cm": 0, "max_cm": 60, "typical_cm": 20},
+)
+
+CLUSTER_INTERPRETATION_LABEL = "共享匹配关系群组"
+CLUSTER_INTERPRETATION_DISCLAIMER = (
+    "共享匹配连通分量只表示「共享匹配关系群组」，不一定对应单一共同祖先支系；"
+    "间接连接、内婚制与家谱坍缩都可能把不同支系连成同一群组，不得标注为「已识别共同祖先」。"
 )
 
 RELATIONSHIP_DISCLAIMER = (

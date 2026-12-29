@@ -1,0 +1,46 @@
+{
+  "schema": "uRoot-data-checksums/1",
+  "version": "0.0.8",
+  "files": [
+    {
+      "path": "data/public/literature-seeds.json",
+      "sha256": "603a155cd9fc4d1498dab1781eb78ef636034626d458f6a6fd762df32321415f",
+      "size_bytes": 3343
+    },
+    {
+      "path": "data/fixtures/synthetic/authority/synthetic-person-authority.json",
+      "sha256": "e99996cf9c557cd64ab3aa029f93b94334c5d81eeb436c1c8538a43d34f57166",
+      "size_bytes": 1946
+    },
+    {
+      "path": "data/fixtures/synthetic/evidence/synthetic-evidence-fragments.json",
+      "sha256": "0baa13a4b27015be0de33a5f46bd7e09bfa9c9cfea705895f20151ac26cef1dc",
+      "size_bytes": 2227
+    },
+    {
+      "path": "data/fixtures/synthetic/genealogy/synthetic-jiapu-catalog.json",
+      "sha256": "48d8a58e8ab0d15a8980e8a725c245fbbb12f7fe89c2d51776d63ef926e5d43a",
+      "size_bytes": 1950
+    },
+    {
+      "path": "data/fixtures/synthetic/genetics/synthetic-ancient-dna-samples.json",
+      "sha256": "2f8c93d0e7c87d9807fe4e5f9ae62af3f84edcd389a6c3bf3d974837de983a3e",
+      "size_bytes": 2166
+    },
+    {
+      "path": "data/fixtures/synthetic/migration/synthetic-migration-events.json",
+      "sha256": "75b38c18b72c7578d9b7815a560f445f6f66fa607d5d0099530fc62cc3ef0099",
+      "size_bytes": 2297
+    },
+    {
+      "path": "data/fixtures/synthetic/qiaopi/synthetic-qiaopi-catalog.json",
+      "sha256": "78d8301027789b49b136b1c5f618a716253c11b282d0e12225f613f9966dbf89",
+      "size_bytes": 2006
+    },
+    {
+      "path": "data/fixtures/synthetic/README.md",
+      "sha256": "ac82d8e88372cb5cbb47454561390e1a900fbf04322300b57b269c6155553ff0",
+      "size_bytes": 1414
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+# 许可分级 A-I（data_hub/constants.py LICENSE_TIERS 的可读基线）
+# 核心原则：仓库代码 MIT 不覆盖第三方数据；授权未知禁止下载、镜像和发布。
+schema: uRoot-data-license-tiers/1
+version: "0.0.8"
+repo_code_license: MIT
+repo_code_license_covers_third_party_data: false
+unknown_license_policy: "index_only_no_ingest"
+tiers:
+  A: {code: "CC0", name: "CC0 / Public Domain", redistributable: true, attribution_required: false, examples: ["Wikidata 结构化数据", "OpenAlex", "AADR Harvard Dataverse 页所列 CC0"]}
+  B: {code: "CC BY", name: "CC BY", redistributable: true, attribution_required: true, examples: ["GeoNames"]}
+  C: {code: "CC BY-SA", name: "CC BY-SA", redistributable: true, attribution_required: true, examples: ["部分开放馆藏"]}
+  D: {code: "CC BY-NC-SA", name: "CC BY-NC-SA", redistributable: true, attribution_required: true, examples: ["CBDB 单机版当前发布日前且数据量范围内"]}
+  E: {code: "CC BY-ND", name: "CC BY-ND / 限制衍生", redistributable: false, attribution_required: true, examples: ["部分数字物件"]}
+  F: {code: "Metadata Only", name: "Metadata Only", redistributable: false, attribution_required: true, examples: ["NARA", "Chronicling America", "CHGIS/TGAZ", "IGSR", "Crossref/PubMed/Europe PMC"]}
+  G: {code: "Permission Required", name: "Permission Required", redistributable: false, attribution_required: true, examples: ["CADAL 侨批全文", "受限馆藏影像", "CBDB 超出单机版范围的新数据"]}
+  H: {code: "Link Only", name: "Link Only", redistributable: false, attribution_required: true, examples: ["国家古籍库", "台湾记忆", "ISOGG", "Archives NZ"]}
+  I: {code: "Restricted Personal / Genetic Data", name: "Restricted Personal / Genetic Data", redistributable: false, attribution_required: false, examples: ["原始 VCF/BAM/CRAM/FASTQ/FASTA/SAM/BED", "在世者资料", "身份号码与住址"]}

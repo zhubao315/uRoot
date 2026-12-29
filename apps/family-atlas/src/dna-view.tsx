@@ -407,7 +407,7 @@ export function DnaView({ atlas, dna, onChange, notify, subView, onSubView, clou
         <div className="dna-stack">
           {importButtons}
           <section className="panel dna-panel">
-            <div className="panel-heading"><div><h3>匹配聚类</h3><p>共享匹配连通分量（connected_components_shared_matches）；聚类 ≠ 三角验证。</p></div><span className="timeline-count">{dna.clusters.length} 个聚类</span></div>
+            <div className="panel-heading"><div><h3>共享匹配关系群组</h3><p>共享匹配连通分量（connected_components_shared_matches）只表示「共享匹配关系群组」，不等于已识别共同祖先，也不等于片段三角验证；间接连接、内婚制与家谱坍缩可能合并不同支系。</p></div><span className="timeline-count">{dna.clusters.length} 个群组</span></div>
             {dna.clusters.length ? (
               <div className="cluster-grid">
                 {dna.clusters.map((c) => {
@@ -533,7 +533,7 @@ export function DnaView({ atlas, dna, onChange, notify, subView, onSubView, clou
               <Icon name="info" size={17} />
               <div>
                 <strong>不显示虚构的祖源百分比</strong>
-                <p>uRoot 0.0.7 的 DNA 数据层只处理匹配摘要、共享匹配、片段坐标与单倍群观察。没有导入祖源成分数据时，这里不会生成任何族群比例或迁徙推断。单倍群深层历史起源不等于你家族中某位具体祖先的身份。</p>
+                <p>uRoot 0.0.8 的 DNA 数据层只处理匹配摘要、共享匹配、片段坐标与单倍群观察。没有导入祖源成分数据时，这里不会生成任何族群比例或迁徙推断。单倍群深层历史起源不等于你家族中某位具体祖先的身份。</p>
               </div>
             </div>
             <div className="haplo-grid">
