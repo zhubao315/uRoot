@@ -53,6 +53,14 @@
 - 全量 `pytest` 163 passed（146 既有 + 17 新增）；10 项校验全 PASS（`validate-repo` links_checked=807 errors=0、`privacy-audit-repo` denylist_terms=0、`validate-research`、`validate-dna`、`site-index-build --check` 等）；验收报告见 `docs/roadmap/0.1.0-public-research-data/03_PROMPT09_RELEASE_ACCEPTANCE.md`。
 - 真实 AI Provider 网关、外部在线查档与盲评、真实 OCR/HTR 模型、大规模性能基准仍标注 `NOT VERIFIED / Planned`；Prompt 10（生产级验收 13 份报告）后续独立启动。
 
+### Prompt 10 · 数据质量、安全、性能、兼容性与生产验收
+
+> 在 Prompt 09 发布后独立启动。对全量代码与 Open Research Data Hub 做生产级验收，输出 `docs/roadmap/0.1.0-public-research-data/` 下 13 份报告（04–16），验收状态严格使用 `PASS / FAIL / PARTIAL / NOT IMPLEMENTED / NOT VERIFIED / BLOCKED BY LICENSE / BLOCKED BY SOURCE ACCESS` 单一枚举，所有统计实仓复算。
+
+- 新增 `scripts/generate_prompt10_reports.py`（从真实统计与实跑命令结果生成 13 份报告，不构造虚假数字）与 13 份报告：全量代码审计、数据质量、家谱/迁徙/DNA/文献档案专项、隐私安全、性能、前端跨设备回归、GitHub Pages 与 CI/CD、文档版本管理、未完成与受限清单、生产验收总矩阵。
+- 自动化验收：163 pytest passed、前端 `npm run build` PASS（46 tests）、`validate-repo` links_checked=807 errors=0、`privacy-audit-repo` denylist_terms=0、`validate-dna` 12/12、`site-index-build --check` items=226 / real_external_records=0、CI `validate` / `Deploy Pages` 全 success、Pages 7 资源 HTTP 200、Release `v0.1.0` `Kit version: 0.1.0`。
+- 诚实边界：真实外部数据集记录 0；外部记录级接入 `BLOCKED BY LICENSE / BLOCKED BY SOURCE ACCESS`；真实 AI Provider 网关与真 OCR/HTR 标 `NOT IMPLEMENTED`；大规模性能基准、真机视觉回归、在线查档与盲评、渗透测试标 `NOT VERIFIED`。0.1.0 生产级静态能力全部 `PASS`，不升级候选结论、不伪造成绩。
+
 ## [0.0.8] — 2026-12-29
 
 ### Open Research Data Hub & Historical Knowledge Expansion（Prompt 01–07）
