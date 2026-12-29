@@ -598,14 +598,8 @@ function App() {
     <div className="app-shell">
       <a className="skip-link" href="#main-content">跳到主要内容</a>
       <aside className={`sidebar ${mobileNavOpen ? 'is-open' : ''}`} aria-label="uRoot 研究工作台">
-        <a className="brand" href="#main-content" aria-label="uRoot 首页">
-          <span className="brand-mark" aria-hidden="true">
-            <svg viewBox="0 0 64 64" width="26" height="26">
-              <path d="M17 10 L27 10 L24 54 L15 54 Z" fill="var(--ur-on-dark)"/>
-              <path d="M24 9 H38 C48 9 54 14 54 22.5 C54 31 48 36 38 36 H21 L22 29 H36 C41 29 44 26 44 22.5 C44 19 41 17 36 17 H25 Z" fill="var(--ur-on-dark)"/>
-              <path d="M33 36 L42 34 L55 54 L46 54 Z" fill="var(--ur-on-dark)"/>
-            </svg>
-          </span>
+        <a className="brand" href="../index.html" aria-label="返回 uRoot 主站首页">
+          <img className="brand-mark" src="./logo-symbol-white.svg" alt="uRoot 标志" width="30" height="30"/>
           <span className="brand-copy"><strong>uRoot</strong><small>GLOBAL GENEALOGY &amp; GENETIC RESEARCH</small></span>
         </a>
         <div className="workspace-label">研究工作区 <span>LOCAL</span></div>
@@ -629,6 +623,11 @@ function App() {
           ))}
         </nav>
         <div className="sidebar-bottom">
+          <nav className="site-links" aria-label="uRoot 站点导航">
+            <a href="../index.html">主站首页 ↗</a>
+            <a href="../research-center.html">公开资源中心 ↗</a>
+            <a href="https://github.com/zhubao315/uRoot" target="_blank" rel="noopener">GitHub ↗</a>
+          </nav>
           <div className="vault-card">
             <div className="vault-icon"><Icon name="shield" size={16} /></div>
             <div><strong>本地优先</strong><p>导入资料不会离开此设备；可选 AES-GCM 加密备份。</p></div>
@@ -888,7 +887,7 @@ function App() {
             </div>
           </dialog>
 
-          <footer className="app-footer"><span>uRoot · Global Genealogy &amp; Genetic Research Platform</span><span>uRoot 研究工作台 <i>0.1.0</i></span></footer>
+          <footer className="app-footer"><span>uRoot · GLOBAL GENEALOGY &amp; GENETIC RESEARCH</span><span>uRoot 研究工作台 <i>0.1.0</i></span></footer>
         </main>
       </div>
       {publicSeed !== null && (

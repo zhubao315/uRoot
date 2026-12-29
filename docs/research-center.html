@@ -7,6 +7,7 @@
   <meta name="description" content="uRoot 公开研究资料库：基于静态索引的浏览器本地检索、真实统计、高级筛选、分类浏览与统一资源详情；授权未知只建索引，不展示虚构统计。"/>
   <link rel="canonical" href="https://zhubao315.github.io/uRoot/research-center.html"/>
   <link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml"/>
+  <link rel="apple-touch-icon" href="atlas/apple-touch-icon.png"/>
   <link rel="stylesheet" href="tokens.css"/>
   <link rel="stylesheet" href="styles.css"/>
   <link rel="stylesheet" href="library.css"/>
@@ -16,18 +17,24 @@
   <header class="topbar">
     <div class="wrap topbar-in">
       <a class="brand" href="index.html" aria-label="uRoot 首页">
-        <img src="assets/brand/logo-symbol-small.svg" alt="uRoot 标志" width="34" height="34"/>
+        <img class="brand-mark" src="assets/brand/logo-symbol.svg" alt="uRoot 标志" width="34" height="34"/>
         <span class="brand-copy"><strong>uRoot</strong><small>GLOBAL GENEALOGY &amp; GENETIC RESEARCH</small></span>
       </a>
       <nav class="nav" id="primary-nav" aria-label="主导航">
         <a href="index.html">首页</a>
-        <a href="index.html#archives">档案资源</a>
         <a href="research-center.html" aria-current="page">公开资源中心</a>
-        <a href="atlas/">研究工作台</a>
+        <a href="index.html#workflow">研究方法</a>
+        <a href="index.html#archives">档案资源</a>
+        <a href="index.html#engine">AI 研究引擎</a>
+        <a href="index.html#evidence">证据治理</a>
+        <a href="index.html#start">快速开始</a>
       </nav>
       <div class="topbar-actions">
-        <a class="btn btn-primary btn-sm" href="atlas/">进入工作台 ↗</a>
-        <button class="nav-toggle" id="nav-toggle" type="button" aria-label="打开导航菜单" aria-expanded="false" aria-controls="primary-nav"><span></span><span></span><span></span></button>
+        <a class="btn btn-primary btn-sm" href="atlas/">进入研究工作台 ↗</a>
+        <a class="btn btn-ghost btn-sm" href="https://github.com/zhubao315/uRoot" target="_blank" rel="noopener">GitHub ↗</a>
+        <button class="nav-toggle" id="nav-toggle" type="button" aria-label="打开导航菜单" aria-expanded="false" aria-controls="primary-nav">
+          <span></span><span></span><span></span>
+        </button>
       </div>
     </div>
   </header>
@@ -171,8 +178,18 @@
 
   <footer class="footer">
     <div class="wrap footer-in">
-      <div class="footer-brand">uRoot <span>OPEN RESEARCH DATA HUB</span></div>
-      <div class="footer-links"><a href="index.html">返回首页</a><a href="atlas/">研究工作台</a><a href="https://github.com/zhubao315/uRoot" target="_blank" rel="noopener">GitHub ↗</a></div>
+      <div>
+        <div class="footer-brand"><img class="footer-mark" src="assets/brand/logo-symbol-white.svg" alt="uRoot 标志" width="28" height="28"/>uRoot <span>· GLOBAL GENEALOGY &amp; GENETIC RESEARCH</span></div>
+        <p>全球寻根研究平台 · Evidence · Heritage · Connection</p>
+      </div>
+      <div class="footer-links">
+        <a href="index.html">首页</a>
+        <a href="research-center.html">公开资源中心</a>
+        <a href="atlas/">研究工作台</a>
+        <a href="https://github.com/zhubao315/uRoot" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://github.com/zhubao315/uRoot/blob/main/CHANGELOG.md" target="_blank" rel="noopener">更新日志</a>
+        <a href="https://github.com/zhubao315/uRoot/blob/main/LICENSE" target="_blank" rel="noopener">MIT 许可</a>
+      </div>
     </div>
     <div class="wrap footer-bottom">
       <span>uRoot 0.1.0 · 本页统计由真实文件复算，不含任何真实个人资料或虚构统计</span>

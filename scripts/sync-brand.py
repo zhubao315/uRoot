@@ -47,6 +47,10 @@ SYNCED_LOGOS = (
     "logo-preview.svg",
 )
 
+# Full calligraphic R white variant copied verbatim to apps/family-atlas/public/
+# so the workbench brand lockup shares the exact same glyph as the main site.
+PUBLIC_LOGOS = ("logo-symbol-white.svg",)
+
 # PWA PNG icons: (output name, SVG source, pixel size)
 PWA_ICONS = (
     ("icon-192.png", "app-icon.svg", 192),
@@ -144,13 +148,17 @@ def sync_logos() -> None:
     shutil.copy2(LOGO_SRC / "favicon.svg", PUBLIC / "favicon.svg")
     if sha256(LOGO_SRC / "favicon.svg") != sha256(PUBLIC / "favicon.svg"):
         raise RuntimeError("copy hash mismatch for atlas/public/favicon.svg")
+    for name in PUBLIC_LOGOS:
+        shutil.copy2(LOGO_SRC / name, PUBLIC / name)
+        if sha256(LOGO_SRC / name) != sha256(PUBLIC / name):
+            raise RuntimeError(f"copy hash mismatch for atlas/public/{name}")
     shutil.copy2(SOCIAL_SRC / "og-image.svg", DOCS_BRAND / "og-image.svg")
     if sha256(SOCIAL_SRC / "og-image.svg") != sha256(DOCS_BRAND / "og-image.svg"):
         raise RuntimeError("copy hash mismatch for og-image.svg")
     shutil.copy2(SOCIAL_SRC / "og-image.svg", PUBLIC / "og-image.svg")
     if sha256(SOCIAL_SRC / "og-image.svg") != sha256(PUBLIC / "og-image.svg"):
         raise RuntimeError("copy hash mismatch for atlas/public/og-image.svg")
-    print(f"logos -> docs/assets/brand ({len(SYNCED_LOGOS)} svg) + atlas/public/favicon.svg + og-image.svg")
+    print(f"logos -> docs/assets/brand ({len(SYNCED_LOGOS)} svg) + atlas/public/favicon.svg + {', '.join(PUBLIC_LOGOS)} + og-image.svg")
 
 
 def _require_resvg():

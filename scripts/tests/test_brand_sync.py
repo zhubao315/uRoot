@@ -61,6 +61,10 @@ def test_brand_assets_present_and_synced():
     assert (ROOT / "apps" / "family-atlas" / "public" / "favicon.svg").read_text(encoding="utf-8") == (
         src / "favicon.svg"
     ).read_text(encoding="utf-8")
+    for name in _sync.PUBLIC_LOGOS:
+        assert (ROOT / "apps" / "family-atlas" / "public" / name).read_text(encoding="utf-8") == (
+            src / name
+        ).read_text(encoding="utf-8"), name
     og = ROOT / "brand" / "assets" / "social" / "og-image.svg"
     for rel in ("docs/assets/brand/og-image.svg", "apps/family-atlas/public/og-image.svg"):
         assert (ROOT / rel).read_text(encoding="utf-8") == og.read_text(encoding="utf-8"), rel
@@ -106,14 +110,50 @@ def test_logo_assets_are_r_lettermark():
 
 
 def test_ui_does_not_reference_old_u_mark():
-    html = (ROOT / "docs" / "index.html").read_text(encoding="utf-8")
-    assert FULL_R_SIG in html
-    for sig in OLD_U_SIGS:
-        assert sig not in html
+    # All three entry points share the single-source R Lettermark asset,
+    # the same brand subtitle, and no inline legacy U glyph paths.
+    subtitle = "GLOBAL GENEALOGY &amp; GENETIC RESEARCH"
+    for rel in ("docs/index.html", "docs/research-center.html"):
+        html = (ROOT / rel).read_text(encoding="utf-8")
+        assert 'src="assets/brand/logo-symbol.svg"' in html, rel
+        assert 'src="assets/brand/logo-symbol-white.svg"' in html, rel
+        assert subtitle in html, rel
+        assert 'aria-current="page"' in html, rel
+        for sig in OLD_U_SIGS + (SMALL_R_SIG,):
+            assert sig not in html, f"{rel} still contains legacy glyph: {sig}"
     app = (ROOT / "apps" / "family-atlas" / "src" / "main.tsx").read_text(encoding="utf-8")
-    assert SMALL_R_SIG in app
-    for sig in OLD_U_SIGS:
-        assert sig not in app
+    assert 'src="./logo-symbol-white.svg"' in app
+    assert subtitle in app
+    assert 'href="../index.html"' in app
+    assert 'href="../research-center.html"' in app
+    for sig in OLD_U_SIGS + (SMALL_R_SIG,):
+        assert sig not in app, f"main.tsx still contains legacy glyph: {sig}"
+
+
+def test_main_site_topbar_and_footer_parity():
+    """index.html and research-center.html share one brand lockup, nav and footer."""
+    import re
+
+    def _block(text: str, tag: str) -> str:
+        m = re.search(rf'<{tag} class="(?:topbar|footer)">.*?</{tag}>', text, re.S)
+        assert m, tag
+        return m.group(0)
+
+    index = (ROOT / "docs" / "index.html").read_text(encoding="utf-8")
+    center = (ROOT / "docs" / "research-center.html").read_text(encoding="utf-8")
+    top_index = _block(index, "header")
+    top_center = _block(center, "header")
+    # Only the aria-current="page" marker should differ between the two topbars.
+    assert top_index.replace(' aria-current="page"', "") == top_center.replace(' aria-current="page"', "")
+    assert top_index.count('aria-current="page"') == 1
+    assert top_center.count('aria-current="page"') == 1
+    assert top_index.count('<a href=') == top_center.count('<a href=')
+    foot_index = _block(index, "footer")
+    foot_center = _block(center, "footer")
+    # Brand, tagline and 6 footer links must be identical; only the honest per-page bottom note differs.
+    assert foot_index.split('<div class="wrap footer-bottom">')[0] == foot_center.split('<div class="wrap footer-bottom">')[0]
+    for label in ("首页", "公开资源中心", "研究工作台", "GitHub", "更新日志", "MIT 许可"):
+        assert f'>{label}</a>' in foot_center
 
 
 def _require_resvg():
@@ -192,6 +232,7 @@ def test_sync_is_idempotent():
     for name in _sync.SYNCED_LOGOS:
         tracked.append(ROOT / "docs" / "assets" / "brand" / name)
     tracked += [ROOT / "apps" / "family-atlas" / "public" / "favicon.svg"]
+    tracked += [ROOT / "apps" / "family-atlas" / "public" / name for name in _sync.PUBLIC_LOGOS]
     tracked += [ROOT / "apps" / "family-atlas" / "public" / "og-image.svg"]
     tracked += [ROOT / "docs" / "assets" / "brand" / "og-image.svg"]
     tracked += [ROOT / "docs" / "assets" / "brand" / "logo-preview.png"]

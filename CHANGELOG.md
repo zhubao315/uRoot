@@ -61,6 +61,15 @@
 - 自动化验收：163 pytest passed、前端 `npm run build` PASS（46 tests）、`validate-repo` links_checked=807 errors=0、`privacy-audit-repo` denylist_terms=0、`validate-dna` 12/12、`site-index-build --check` items=226 / real_external_records=0、CI `validate` / `Deploy Pages` 全 success、Pages 7 资源 HTTP 200、Release `v0.1.0` `Kit version: 0.1.0`。
 - 诚实边界：真实外部数据集记录 0；外部记录级接入 `BLOCKED BY LICENSE / BLOCKED BY SOURCE ACCESS`；真实 AI Provider 网关与真 OCR/HTR 标 `NOT IMPLEMENTED`；大规模性能基准、真机视觉回归、在线查档与盲评、渗透测试标 `NOT VERIFIED`。0.1.0 生产级静态能力全部 `PASS`，不升级候选结论、不伪造成绩。
 
+### 三入口品牌与导航统一（index / research-center / atlas）
+
+> 沿用 `0.1.0`，仅做视觉与信息架构一致性收敛，不改变产品版本、数据模型或研究结论。
+
+- 品牌标志唯一源：`docs/index.html`、`docs/research-center.html` 顶栏均引用完整花体 R `assets/brand/logo-symbol.svg`，页脚均引用反白花体 R `assets/brand/logo-symbol-white.svg`；工作台 `/atlas/` 侧栏以同一花体 R 反白版替代旧内联简化 R。新增 `scripts/sync-brand.py` 的 `PUBLIC_LOGOS` 将 `logo-symbol-white.svg` 按 SHA-256 校验同步至 `apps/family-atlas/public/`。
+- 统一品牌副标题 `GLOBAL GENEALOGY &amp; GENETIC RESEARCH`；主站两页顶栏（7 项导航 + `aria-current="page"` 高亮 + 双按钮）、页脚（白色花体 R + 6 链接）结构完全对齐；`.github/workflows/pages.yml` smoke test 覆盖新增资源与统一文案。
+- 工作台保留 9 项侧栏导航，侧栏品牌区链接指向主站首页，并新增「主站首页 / 公开资源中心 / GitHub」站点导航区；页脚副标题与主站对齐。
+- 更新 `scripts/tests/test_brand_sync.py` 以断言三入口共享单一品牌资产与统一文案；全量 163 pytest passed、Atlas `npm run build` PASS、10 项校验全 PASS、本地 Pages 合并 smoke test 与桌面/移动端三页截图核对通过。
+
 ## [0.0.8] — 2026-12-29
 
 ### Open Research Data Hub & Historical Knowledge Expansion（Prompt 01–07）

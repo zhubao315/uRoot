@@ -47,6 +47,8 @@ jobs:
           test -f _site/atlas/apple-touch-icon.png
           test -f _site/tokens.css
           test -f _site/assets/brand/logo-symbol.svg
+          test -f _site/assets/brand/logo-symbol-white.svg
+          test -f _site/atlas/logo-symbol-white.svg
           test -f _site/assets/brand/og-image.svg
           test -f _site/assets/hero-roots.svg
           test -f _site/assets/architecture.svg
@@ -62,6 +64,10 @@ jobs:
           test -f _site/robots.txt
           grep -q 'atlas/' _site/index.html
           grep -q '0.1.0' _site/index.html
+          grep -q 'GLOBAL GENEALOGY &amp; GENETIC RESEARCH' _site/index.html
+          grep -q 'GLOBAL GENEALOGY &amp; GENETIC RESEARCH' _site/research-center.html
+          grep -q 'aria-current="page"' _site/index.html
+          grep -q 'aria-current="page"' _site/research-center.html
           echo "PAGES_SMOKE_TEST_OK"
       - uses: actions/upload-pages-artifact@v3
         with:
