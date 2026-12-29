@@ -23,7 +23,7 @@ tags:
 | 二 | `cd720db` | 静态搜索索引与真实统计生成器 + 5 项测试 + CI |
 | 三 | `b6ecb4a` | 主站 Research Library（本地检索、筛选、详情、检索提示表） |
 | 四 | `5d0e1d1` | 工作台跨模块资料查询入口 + 4 项前端测试 |
-| 五 | 本提交 | 版本归一 0.1.0、CHANGELOG/README、验收报告、发布 |
+| 五 | `2cc40fb` | 版本归一 0.1.0、CHANGELOG/README、验收报告、发布 |
 
 产品版本 `__version__ = "0.1.0"`、`DATA_HUB_VERSION = "0.1.0"`、`DNA_ENGINE_VERSION = "0.1.0"`、`brand/tokens.json`、`apps/family-atlas/package.json`、主站与文档一律归一；Vault `SCHEMA_VERSION` 保持 `"1.0"`；数据资产版本保持 `0.0.8`（与产品版本解耦，checksums 不变）。
 
@@ -74,7 +74,18 @@ tags:
 
 ## 5. 发布记录
 
-（发布完成后补齐远端 main、tag/Release `v0.1.0`、CI 状态与 Pages HTTP 验收。）
+| 项 | 实值 |
+|---|---|
+| 远端 main | `8e2d7d967cf8e0d440cbfdab5bbde27b94e8449a`（由 0.0.8 基线 `6209f2f0083d` 应用 41 个文件变更，Git Data API 按字节重建 commit；本地树对应 `2cc40fb`） |
+| tag / Release | `v0.1.0` · `Kit version: 0.1.0` · `Overall status: PASS`（`https://github.com/zhubao315/uRoot/releases/tag/v0.1.0`） |
+| GitHub Actions `validate` | PASS（含新增 `Verify static research index and honest statistics`：`site-index-build --check`） |
+| GitHub Actions `uRoot Workbench CI` | PASS（typecheck + 46 tests + vite build） |
+| GitHub Actions `Deploy Pages` | PASS（build + deploy） |
+| GitHub Actions `release` | PASS（quality report + test suite + idempotent release） |
+| Pages HTTP 验收 | 全 200：`/`（含 `0.1.0`）、`research-center.html`、`atlas/`、`data/research-index.json`（235782 B）、`data/research-stats.json`（2894 B）、`library.css`、`library.js` |
+| Pages 真实统计核验 | `indexed_items=226`、`real_external_dataset_records=0`、`synthetic_fixture_records=6`（与本地生成器完全一致） |
+
+发布方式：本地与远端 git 历史分叉且代理阻断 smart-HTTP CONNECT，使用 `D:/Zhu_Bao/_work/push_via_api.py 2cc40fb ca85bfb` 通过 Git Data REST API 逐文件按字节重建 commit 并更新 main；随后创建 `refs/tags/v0.1.0` 触发 release workflow。
 
 ## 6. 诚实边界与后续
 
