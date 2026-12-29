@@ -27,7 +27,7 @@
 | 21 | 外部在线查档与盲评 | 真实成绩 | — | Not Implemented（诚实边界） |
 | 22 | 大规模性能基准 | 10,000 人物 / 100,000 匹配 | — | Not Implemented（待验证） |
 | 23 | 真机与 Playwright 多视口回归 | 1440/1024/768/390 | — | 待验证 |
-| 24 | 线上 Pages smoke test | 版本 0.0.7 + 品牌资产 | `pages.yml` | 待发布后 CI 验证 |
+| 24 | 线上 Pages smoke test | 版本 0.0.7 + 品牌资产 | `pages.yml` + curl | PASS（远端 main `622021c25f3f`，tag/Release `v0.0.7` `Kit version: 0.0.7`，CI validate / Workbench CI / release / Deploy Pages 全 success；主页、`/atlas/`、R 资产、截图、manifest、bundle 全 HTTP 200） |
 
 ## 视觉回归状态
 
