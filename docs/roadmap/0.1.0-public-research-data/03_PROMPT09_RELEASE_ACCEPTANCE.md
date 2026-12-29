@@ -62,7 +62,17 @@ tags:
 | `data-registry-validate` / `data-audit` / `site-index-build --check` | PASS（sources=29，datasets=5，checksum_files=8，items=226，real_external_records=0） |
 | `quality-report` | PASS（无校验错误） |
 
-## 5. 诚实边界与后续
+## 5. 发布记录
+
+| 项 | 实值 |
+|---|---|
+| 远端 main | `6bbbae1615784ed00718073b82bcc816d4adb6e3`（由 `1c5c57e5fcd2` 应用 10 个文件变更，Git Data API 按字节重建 commit；本地树对应 `143448b`） |
+| tag / Release | 沿用 `v0.1.0`（Prompt 09 为 0.1.0 同版增量，不另打 tag） |
+| GitHub Actions `validate` | PASS（含 163 pytest、11 项校验） |
+| GitHub Actions `Deploy Pages` | PASS（build + deploy） |
+| Pages HTTP 验收 | 全 200：`/`、`research-center.html`、`atlas/`、`data/research-index.json`、`data/research-stats.json` |
+
+## 6. 诚实边界与后续
 
 - 真实 AI Provider 网关、外部在线查档与盲评、大规模性能基准、真实 OCR/HTR 模型接入与评测集均标注 `NOT VERIFIED / Planned`；本地执行标 `local_deterministic_simulation`。
 - 公开资料与私人研究数据彻底分离；所有消歧与关联结果保持 `candidate_identity=true`、`reviewer_required=true`、`auto_confirmed=false`，不输出虚假亲属概率，不自动写库、合并或确认亲属关系。
