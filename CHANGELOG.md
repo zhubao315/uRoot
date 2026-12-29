@@ -29,6 +29,30 @@
 - 产品版本、Data Hub、DNA 引擎、品牌 tokens、前端 package、主站与文档统一归一至 `0.1.0`（Vault `SCHEMA_VERSION` 仍 `"1.0"`；数据资产版本保持 `0.0.8`）。
 - 真实 AI Provider 网关、外部在线查档与盲评、真实 OCR/HTR 模型、大规模性能基准仍标注「待验证 / Planned」。
 
+### Prompt 09 · 统一全局检索、知识关联与 AI 研究工作流
+
+> 在 Prompt 08 发布后独立启动，沿用「每组独立执行、形成提交记录、运行测试后再进入下一组」纪律。与 Prompt 08 一样遵守 GitHub Pages 纯静态架构（无后端数据库、无安全服务器 API Key）、公开资料与私人研究数据彻底分离、真实统计不构造虚假数字。
+
+#### 阶段一 · 实仓审计与实现计划
+- 新增 `docs/roadmap/0.1.0-public-research-data/02_PROMPT09_AUDIT_AND_PLAN.md`：逐项三态审计（已存在 / 仅规划 / 受限）、设计红线、核心数据结构草案与 5 阶段计划。
+
+#### 阶段二 · 统一引用、实体消歧与统一检索服务
+- 新增 `scripts/uRoot/research/entity_link.py`：`ExternalResourceRef`（安全引用公开资料条目）、`ResearchEntityLink`（`candidate_identity` / `reviewer_required` / `auto_confirmed=false` / `match_features` / `contradictory_features` / `supporting_sources` / `missing_fields` / `alternative_candidates`）、`build_disambiguation_record()` 确定性消歧档案、敏感词过滤（私有路径/原始基因型/凭据）。
+- 新增 `scripts/uRoot/research/research_search.py`：`ResearchSearchService` 统一检索静态索引、Case 记录与证据网络节点；匹配依据透明化，沿用 token 内 OR / token 间 AND 与简繁/拼音候选/历史地名/DOI 语义；`real_external_dataset_records=0`。
+- 新增 `scripts/tests/test_prompt09_entity_search.py`（10 项）。
+
+#### 阶段三 · 公开证据轨与 17 步工作流
+- 新增 `scripts/uRoot/research/unified_evidence_network.py`：`extend_with_public_track()` 将公开资料索引作为 `public` 轨候选节点与 `dashed / candidate` 关联边并入既有证据网络（220 公开节点，排除 6 虚构样本）；`build_17_step_plan()` 在 T01–T08 主干上扩展 T09–T17 九个跨模块子任务，保持 DAG 无环且不破坏既有编排器。
+- 新增 `scripts/tests/test_prompt09_workflow.py`（5 项）。
+
+#### 阶段四 · 五个跨模块示例与统一研究报告
+- 新增 `scripts/uRoot/research/cross_module_studies.py`：5 个纯虚构跨模块研究示例（家谱/迁徙/DNA/文献/档案 + 公开资料），全部 `synthetic_not_real`、`candidate_identity`、`reviewer_required`、`auto_confirmed=false`；统一研究报告生成器合并真实统计、17 步工作流、公开轨与诚实边界。
+- 新增 `scripts/tests/test_prompt09_studies.py`（2 项）。
+
+#### 测试与验收
+- 全量 `pytest` 163 passed（146 既有 + 17 新增）；10 项校验全 PASS（`validate-repo` links_checked=807 errors=0、`privacy-audit-repo` denylist_terms=0、`validate-research`、`validate-dna`、`site-index-build --check` 等）；验收报告见 `docs/roadmap/0.1.0-public-research-data/03_PROMPT09_RELEASE_ACCEPTANCE.md`。
+- 真实 AI Provider 网关、外部在线查档与盲评、真实 OCR/HTR 模型、大规模性能基准仍标注 `NOT VERIFIED / Planned`；Prompt 10（生产级验收 13 份报告）后续独立启动。
+
 ## [0.0.8] — 2026-12-29
 
 ### Open Research Data Hub & Historical Knowledge Expansion（Prompt 01–07）
