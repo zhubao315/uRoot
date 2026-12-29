@@ -35,7 +35,7 @@
 
 ## DNA 亲缘研究（0.0.7 起）
 
-`uRoot` 0.0.8 把「家谱 + DNA + 档案 + AI 分析」整合为四类互相关联但绝不混为一谈的证据轨道。DNA 只支持**生物学亲缘研究命题**，不能覆盖或自动改写家谱、法律、收养、继亲、嗣承关系；原始基因型文件（VCF/BAM/CRAM/FASTQ/FASTA/SAM/BED）禁止入库或发布到 Pages。
+`uRoot` 0.1.0 把「家谱 + DNA + 档案 + AI 分析」整合为四类互相关联但绝不混为一谈的证据轨道。DNA 只支持**生物学亲缘研究命题**，不能覆盖或自动改写家谱、法律、收养、继亲、嗣承关系；原始基因型文件（VCF/BAM/CRAM/FASTQ/FASTA/SAM/BED）禁止入库或发布到 Pages。
 
 - `scripts/dna-research`：仅导入用户授权导出的 CSV/TSV 摘要表（匹配 / 共享匹配 / 片段 / Y-DNA / mtDNA / uRoot 自定义模板），确定性计算 cM 粗略筛查区间、共享匹配聚类、同染色体同参考基因组版本的片段重叠与 ≥3 人三角验证候选、12 类质量标记与谱系证据范围。
 - `scripts/validate-dna`：9 个 `schema/dna/*.schema.json`、4 份必需文档、夹具导入冒烟、store 往返与 12 个纯虚构 DNA Evals 校验。
@@ -44,15 +44,17 @@
 - **诚实边界**：本地执行标注 `local_deterministic_simulation`，假说最高 `possible`/`unresolved`，不自动写库、不自动合并人物、不自动确认亲子关系；共享 cM 不能唯一确定亲属称谓或编造概率，没有 DNA 匹配不能证明家谱关系不存在。真实 AI Provider 网关、外部在线查档与大规模性能基准待验证。
 - 规格与测试：[spec/dna-research-data-model.md](spec/dna-research-data-model.md)、[spec/dna-research-engine.md](spec/dna-research-engine.md)、[reports/dna-research-test.md](reports/dna-research-test.md)。
 
-## Open Research Data Hub（0.0.8）
+## Open Research Data Hub（0.1.0）
 
-0.0.8 不继续增加功能菜单，而是重点建设四类有来源、有版权记录、可追溯的公开研究资产：家谱与历史人物、DNA 与人口遗传文献、历史迁徙与地理、原始文献与证据片段。
+0.1.0 不继续增加功能菜单，而是重点建设四类有来源、有版权记录、可追溯的公开研究资产：家谱与历史人物、DNA 与人口遗传文献、历史迁徙与地理、原始文献与证据片段。
 
 - **来源与许可治理**：`data/registry/`（`sources.yml` 29 个来源、`licenses.yml` A–I 分级、`update-policy.yml`）、`data/catalog/datasets.yml`（Dataset Manifest）、`data/manifests/`（SHA-256 与数据集锁）；`data/public/` 下每个文件必须有 `public_allowed` 的 Manifest 支撑。仓库代码 MIT **不覆盖**第三方数据；授权未知只建索引，禁止下载、镜像、发布。
 - **14 个专题索引**：`data/catalog/topics/`（中国家谱 CG01–CG06、全球迁徙 MG01–MG08，附 `index.json`）；`literature/` 含 14 个统一文献主题 T01–T14、12 个专题集合 C01–C12、DOI 已核验书目卡与 Obsidian Markdown+YAML 导出。
 - **5 个治理 CLI**：`scripts/data-registry-validate`、`scripts/data-audit`、`scripts/data-fetch`、`scripts/data-update`、`scripts/data-report`；默认离线、CI 不批量抓取远程数据，真实 API Key 仅从环境变量读取。
 - **页码级证据与两个数据整改**：`EvidenceFragment` 16 字段（含 `artifact_sha256`、`page_id`、`folio`、`bbox`、`review_status`、`rights_status`）；DNA 匹配聚类连通分量统一标注「共享匹配关系群组」，Shared cM 参考版本由无官方出处的 `isogg-shared-cm-screening-2024` 修正为 `uroot-internal-screening-envelope-v1`（附上游 Shared cM Project v4.0 2020-03 provenance，不输出虚假概率）。
-- **规格与审计**：[spec/open-research-data-hub.md](spec/open-research-data-hub.md)、[spec/document-intelligence-pipeline.md](spec/document-intelligence-pipeline.md)、[docs/roadmap/0.0.8-data-expansion/](docs/roadmap/0.0.8-data-expansion/) 8 份文档；在线查档、真实 OCR/HTR 模型与评测集、真实 AI 网关均标注「待验证 / Planned」。
+- **公开研究资料库（Prompt 08，0.1.0）**：[公开资源中心](https://zhubao315.github.io/uRoot/research-center.html) 提供基于静态索引的浏览器本地全局搜索、高级筛选、分类浏览与统一资源详情；匹配依据透明化（简繁匹配 / 拼音候选 / 同拼写多姓须复核 / 历史地名别名），统计由真实文件复算，已接入外部真实记录如实显示 0。工作台在全局搜索、历史档案中心、人物档案与证据核验中心提供关联公开来源入口，外部资料仅作候选、须用户确认才记入参考清单，绝不自动写入正式 Vault。
+- **静态索引生成器**：`scripts/site-index-build`（`--check` 校验）从真实资产生成 `docs/data/research-index.json` 与 `docs/data/research-stats.json`，纳入 CI；无后端数据库与服务器 API Key，需要密钥的外部 API 仅可通过安全本地服务或用户主动授权连接器。
+- **规格与审计**：[spec/open-research-data-hub.md](spec/open-research-data-hub.md)、[spec/document-intelligence-pipeline.md](spec/document-intelligence-pipeline.md)、[docs/roadmap/0.0.8-data-expansion/](docs/roadmap/0.0.8-data-expansion/) 9 份文档与 [docs/roadmap/0.1.0-public-research-data/](docs/roadmap/0.1.0-public-research-data/)；在线查档、真实 OCR/HTR 模型与评测集、真实 AI 网关均标注「待验证 / Planned」。
 
 ## 先读哪一篇
 

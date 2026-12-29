@@ -3,41 +3,78 @@
 <head>
   <meta charset="utf-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
-  <title>公开资源中心 · uRoot 0.0.8</title>
-  <meta name="description" content="uRoot 公开研究数据目录、来源登记、许可分级、专题索引与文献库；授权未知只建索引，不展示虚构统计。"/>
+  <title>公开研究资料库 · uRoot 0.1.0</title>
+  <meta name="description" content="uRoot 公开研究资料库：基于静态索引的浏览器本地检索、真实统计、高级筛选、分类浏览与统一资源详情；授权未知只建索引，不展示虚构统计。"/>
   <link rel="canonical" href="https://zhubao315.github.io/uRoot/research-center.html"/>
   <link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml"/>
   <link rel="stylesheet" href="tokens.css"/>
   <link rel="stylesheet" href="styles.css"/>
+  <link rel="stylesheet" href="library.css"/>
 </head>
 <body id="top">
   <a class="skip" href="#main">跳到正文</a>
-  <header class="site-header">
-    <div class="wrap header-inner">
+  <header class="topbar">
+    <div class="wrap topbar-in">
       <a class="brand" href="index.html" aria-label="uRoot 首页">
         <img src="assets/brand/logo-symbol-small.svg" alt="uRoot 标志" width="34" height="34"/>
-        <span>uRoot</span>
+        <span class="brand-copy"><strong>uRoot</strong><small>GLOBAL GENEALOGY &amp; GENETIC RESEARCH</small></span>
       </a>
-      <nav class="nav" aria-label="主导航">
+      <nav class="nav" id="primary-nav" aria-label="主导航">
         <a href="index.html">首页</a>
         <a href="index.html#archives">档案资源</a>
         <a href="research-center.html" aria-current="page">公开资源中心</a>
         <a href="atlas/">研究工作台</a>
       </nav>
+      <div class="topbar-actions">
+        <a class="btn btn-primary btn-sm" href="atlas/">进入工作台 ↗</a>
+        <button class="nav-toggle" id="nav-toggle" type="button" aria-label="打开导航菜单" aria-expanded="false" aria-controls="primary-nav"><span></span><span></span><span></span></button>
+      </div>
     </div>
   </header>
 
   <main id="main">
-    <section class="hero">
+    <section class="hero" id="library-top">
       <div class="wrap">
-        <div class="eyebrow">OPEN RESEARCH DATA HUB · 0.0.8</div>
-        <h1>公开资源中心</h1>
-        <p class="lede">uRoot 0.0.8 把「研究工具 + 档案指南」升级为「研究工具 + 档案指南 + 可追踪的公开数据目录与文献索引」。本页只展示来源、许可、专题与边界，不展示任何虚构统计、未经核验的馆藏号或凭空绘制的迁徙线路。</p>
-        <p><a class="btn btn-primary" href="atlas/">进入研究工作台 ↗</a> <a class="btn btn-ghost" href="https://github.com/zhubao315/uRoot/tree/main/docs/roadmap/0.0.8-data-expansion" target="_blank" rel="noopener">阅读 0.0.8 实施文档 ↗</a></p>
+        <div class="eyebrow">OPEN RESEARCH DATA HUB · RESEARCH LIBRARY · 0.1.0</div>
+        <h1>公开研究资料库</h1>
+        <p class="lede">基于静态索引在浏览器本地检索 uRoot 已登记的来源、数据集、专题、档案指南、文献索引与虚构结构样本。所有数字由仓库真实文件复算，授权未知只建索引，外部真实数据集尚未接入时如实显示 0，不提供虚构统计。</p>
+        <p><a class="btn btn-primary" href="atlas/">进入研究工作台 ↗</a> <a class="btn btn-ghost" href="https://github.com/zhubao315/uRoot/tree/main/docs/roadmap/0.1.0-public-research-data" target="_blank" rel="noopener">阅读审计与实现计划 ↗</a></p>
+        <div class="lib-stats" id="lib-stats" aria-live="polite"></div>
+        <p class="lib-stat-note" id="lib-stat-note"></p>
+        <p class="lib-stat-note" id="lib-count-sources"></p>
       </div>
     </section>
 
-    <section class="section" id="assets">
+    <section class="section" id="library">
+      <div class="wrap">
+        <div class="sec-head">
+          <div class="eyebrow">LOCAL SEARCH · NO BACKEND</div>
+          <h2>浏览与检索全部公开资料</h2>
+          <p>纯静态页面：索引与统计在构建时由真实仓库文件生成，搜索、筛选与详情在浏览器本地完成，无后端数据库、无服务器 API Key。点击任意条目查看来源、许可、核验状态与匹配依据。</p>
+        </div>
+        <div class="lib-shell">
+          <aside class="lib-side" aria-label="高级筛选">
+            <h3>高级筛选</h3>
+            <div class="lib-field"><label for="lib-filter-auth">授权 / 公开状态</label><select id="lib-filter-auth"></select></div>
+            <div class="lib-field"><label for="lib-filter-ver">核验状态</label><select id="lib-filter-ver"></select></div>
+            <div class="lib-field"><label for="lib-filter-src">来源 ID</label><select id="lib-filter-src"></select></div>
+            <div class="lib-field"><label class="lib-check"><input type="checkbox" id="lib-show-synthetic"/>显示虚构结构样本（synthetic）</label></div>
+            <button type="button" class="btn btn-ghost btn-sm lib-reset" id="lib-reset">重置筛选</button>
+          </aside>
+          <div class="lib-main">
+            <div class="lib-search">
+              <input type="search" id="lib-search" placeholder="搜索来源、家谱、姓氏、地名、专题、DOI、档案指南……" aria-label="全局检索公开资料" autocomplete="off"/>
+              <span class="lib-search-count" id="lib-result-count" aria-live="polite">—</span>
+            </div>
+            <div class="lib-chips" id="lib-chips" aria-label="分类导航"></div>
+            <div class="lib-match-note" id="lib-match-note"></div>
+            <div class="lib-results" id="lib-results" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-tint" id="assets">
       <div class="wrap">
         <div class="sec-head">
           <div class="eyebrow">FOUR DATA ASSET CLASSES</div>
@@ -96,34 +133,17 @@
       </div>
     </section>
 
-    <section class="section" id="topics">
+    <section class="section section-tint" id="vocab">
       <div class="wrap">
         <div class="sec-head">
-          <div class="eyebrow">TOPIC INDEXES</div>
-          <h2>专题索引与文献库</h2>
-          <p>6 个中国家谱专题、8 个迁徙专题、14 个统一文献主题（T01–T14）、12 个专题集合（C01–C12）全部为 planned_index_only，仅登记真实来源 ID、字段与红线。</p>
+          <div class="eyebrow">TRANSPARENT MATCHING</div>
+          <h2>搜索匹配依据</h2>
+          <p>每条结果公开命中依据与授权状态；拼音候选和历史地名别名仅作检索线索，不作为身份认定或亲属关系证据。</p>
         </div>
-        <div class="portal-grid">
-          <a class="portal-card" href="https://github.com/zhubao315/uRoot/tree/main/data/catalog/topics" target="_blank" rel="noopener">
-            <span class="portal-tag">14 专题</span>
-            <h3>家谱与迁徙专题索引 ↗</h3>
-            <p>data/catalog/topics/：chinese-genealogy（CG01–CG06）与 migration（MG01–MG08），附结构化 index.json。</p>
-          </a>
-          <a class="portal-card" href="https://github.com/zhubao315/uRoot/tree/main/literature" target="_blank" rel="noopener">
-            <span class="portal-tag">文献库</span>
-            <h3>统一文献检索与知识库 ↗</h3>
-            <p>literature/：稳定 ID 书目卡、14 主题、12 集合、质量与授权审阅；Markdown + YAML，不内嵌 PDF 二进制。</p>
-          </a>
-          <a class="portal-card" href="https://github.com/zhubao315/uRoot/blob/main/data/registry/sources.yml" target="_blank" rel="noopener">
-            <span class="portal-tag">来源登记</span>
-            <h3>Source Registry 与许可矩阵 ↗</h3>
-            <p>上海图书馆、CBDB、国家古籍库、CADAL 侨批、NARA、Chronicling America、NAS/NLB、AADR、Shared cM Project、OpenAlex 等 29 个来源。</p>
-          </a>
-          <a class="portal-card" href="https://github.com/zhubao315/uRoot/blob/main/spec/open-research-data-hub.md" target="_blank" rel="noopener">
-            <span class="portal-tag">规格</span>
-            <h3>Open Research Data Hub 规格 ↗</h3>
-            <p>目录治理、Registry/Manifest、A–I 许可、七层追溯链、可插拔连接器与两项 DNA 数据整改。</p>
-          </a>
+        <div class="lib-vocab">
+          <div><b>中文简繁匹配</b><p>基于内置常见繁简字映射归一化标题与关键词，简繁输入均可命中。</p><div class="lib-vocab-num" id="lib-vocab-zh"></div></div>
+          <div><b>拼音 / 方言罗马字候选</b><p>Chen / Chan / Tan / Wong 等候选来自常见姓氏提示表；同拼写多姓，禁止据此合并人物。</p><div class="lib-vocab-num" id="lib-vocab-rom"></div></div>
+          <div><b>历史地名别名匹配</b><p>原始 / 历史 / 现代三层别名与今地映射，均须人工核验，不自动改写族谱原文。</p><div class="lib-vocab-num" id="lib-vocab-place"></div></div>
         </div>
       </div>
     </section>
@@ -134,16 +154,50 @@
           <div class="eyebrow">TRUST &amp; HONEST LIMITS</div>
           <h2>可信的边界</h2>
         </div>
-        <p>uRoot 不编造人物、亲属关系、日期、地名、堂号、馆藏号、档号、引语或来源；不把网站公开浏览误认为数据可自由转载；AI 不自动写库、合并或确认亲属关系。DNA 匹配聚类连通分量统一标注「共享匹配关系群组」，不等于已识别共同祖先；Shared cM 区间为非唯一粗略筛查包络，不输出虚假亲属概率。真实 AI Provider 网关、外部在线查档与盲评、大规模性能基准、真实 OCR/HTR 模型接入与评测集均标注「待验证 / Planned」。</p>
+        <p>uRoot 不编造人物、亲属关系、日期、地名、堂号、馆藏号、档号、引语或来源；不把网站公开浏览误认为数据可自由转载；AI 不自动写库、合并或确认亲属关系。DNA 匹配聚类连通分量统一标注「共享匹配关系群组」，不等于已识别共同祖先；Shared cM 区间为非唯一粗略筛查包络，不输出虚假亲属概率。真实 AI Provider 网关、外部在线查档与盲评、大规模性能基准、真实 OCR/HTR 模型接入与评测集均标注「待验证 / Planned」。公开资料与私人研究数据彻底分离。</p>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="wrap footer-inner">
-      <span>uRoot 0.0.8 · Open Research Data Hub · 本页不含任何真实个人资料或虚构统计</span>
-      <a href="index.html">返回首页 →</a>
+  <div class="lib-detail-backdrop" id="lib-detail-backdrop" role="dialog" aria-modal="true" aria-labelledby="lib-detail-title">
+    <div class="lib-detail">
+      <div class="lib-detail-head">
+        <div><span class="eyebrow" id="lib-detail-id"></span><h3 id="lib-detail-title"></h3></div>
+        <button type="button" class="lib-detail-close" id="lib-detail-close" aria-label="关闭详情">×</button>
+      </div>
+      <div id="lib-detail-body"></div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="wrap footer-in">
+      <div class="footer-brand">uRoot <span>OPEN RESEARCH DATA HUB</span></div>
+      <div class="footer-links"><a href="index.html">返回首页</a><a href="atlas/">研究工作台</a><a href="https://github.com/zhubao315/uRoot" target="_blank" rel="noopener">GitHub ↗</a></div>
+    </div>
+    <div class="wrap footer-bottom">
+      <span>uRoot 0.1.0 · 本页统计由真实文件复算，不含任何真实个人资料或虚构统计</span>
+      <span>静态索引 + 浏览器本地检索 · 无后端数据库与服务器 API Key</span>
     </div>
   </footer>
+
+  <script src="library.js"></script>
+  <script>
+    (function () {
+      var btn = document.getElementById('nav-toggle');
+      var nav = document.getElementById('primary-nav');
+      if (!btn || !nav) return;
+      btn.addEventListener('click', function () {
+        var open = nav.classList.toggle('is-open');
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        btn.setAttribute('aria-label', open ? '关闭导航菜单' : '打开导航菜单');
+      });
+      nav.addEventListener('click', function (e) {
+        if (e.target.tagName === 'A') {
+          nav.classList.remove('is-open');
+          btn.setAttribute('aria-expanded', 'false');
+        }
+      });
+    })();
+  </script>
 </body>
 </html>

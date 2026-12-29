@@ -1,0 +1,69 @@
+{
+  "schema": "uroot-research-site-stats/1",
+  "version": "0.1.0",
+  "counted_at": "2026-12-29",
+  "generated_by": "scripts/site-index-build",
+  "recompute_command": "scripts/site-index-build",
+  "generated_from": [
+    "data/registry/sources.yml",
+    "data/catalog/datasets.yml",
+    "data/catalog/topics/index.json",
+    "data/public/literature-seeds.json",
+    "data/derived/normalized-places.yml",
+    "data/fixtures/synthetic/**",
+    "data/manifests/checksums.json",
+    "data/calendar/era-years.yml",
+    "data/names/dialect-romanizations.yml",
+    "data/places/historical-places.yml",
+    "literature/**",
+    "archives/**",
+    "reference/**"
+  ],
+  "counts": {
+    "sources": 29,
+    "datasets": 5,
+    "datasets_public_allowed": 2,
+    "topics": 14,
+    "literature_topics": 14,
+    "literature_collections": 12,
+    "bibliography_cards": 4,
+    "seed_literature_records": 6,
+    "archive_guides": 45,
+    "reference_docs": 13,
+    "checksum_files": 8,
+    "era_year_entries": 34,
+    "romanization_groups": 25,
+    "historical_place_entries": 23,
+    "hint_table_entries": 82,
+    "synthetic_fixture_files": 6,
+    "synthetic_fixture_records": 6,
+    "real_external_dataset_records": 0,
+    "indexed_items": 226,
+    "indexed_by_category": {
+      "source": 29,
+      "dataset": 5,
+      "topic": 14,
+      "literature": 6,
+      "literature_topic": 14,
+      "literature_collection": 12,
+      "archive_guide": 45,
+      "reference": 13,
+      "hint_table": 82,
+      "synthetic_fixture": 6
+    }
+  },
+  "definitions": {
+    "real_external_dataset_records": "已接入并授权记录级查询/再发布的外部数据集记录总数；当前为 0 表示尚未接入任何真实外部数据集。",
+    "seed_literature_records": "CC0 种子书目事实条目，仅 DOI/题名/期刊/年份，不含摘要或全文。",
+    "synthetic_fixture_records": "纯虚构结构测试样本记录，仅供字段与流程测试，不计为真实研究数据。",
+    "indexed_items": "静态搜索索引中的可浏览条目数（含来源、数据集、专题、指南、文献索引与虚构结构样本）。"
+  },
+  "honesty_notes": [
+    "本统计仅由仓库真实文件复算，不构造虚假馆藏量、人物量或迁徙记录量。",
+    "14 个家谱/迁徙专题、14 文献主题与 12 专题集合均为 planned_index_only。",
+    "外部真实数据集尚未接入；需要 API Key 或逐数据集授权的来源仅登记索引与外链。",
+    "虚构结构样本单独标记，绝不与真实记录混算；外部历史人物一律 Candidate Identity。",
+    "GitHub Pages 为纯静态站点，无后端数据库与服务器 API Key；检索在浏览器本地完成。",
+    "真实 AI Provider 网关、外部在线查档与盲评、真实 OCR/HTR 模型接入均标注待验证 / Planned。"
+  ]
+}

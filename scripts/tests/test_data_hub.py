@@ -1,4 +1,4 @@
-"""Tests for uRoot Open Research Data Hub (0.0.8, Prompt 01-07)."""
+"""Tests for uRoot Open Research Data Hub (0.0.8-0.1.0, Prompt 01-08)."""
 from __future__ import annotations
 
 import hashlib
@@ -34,7 +34,7 @@ SYN_MARKERS = ("虚构", "fictional", "synthetic", "SYNTHETIC")
 
 
 def test_registry_and_license_tiers():
-    assert DATA_HUB_VERSION == "0.0.8"
+    assert DATA_HUB_VERSION == "0.1.0"
     assert set(LICENSE_TIERS.keys()) == set("ABCDEFGHI")
     reg = REG.load_registry(ROOT)
     assert reg["ok"], reg["errors"]

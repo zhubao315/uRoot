@@ -2,6 +2,33 @@
 
 本仓库遵循语义化版本，日期为 UTC 日期。产品版本从 `0.0.1` 起步（早期内部预编号 1.0.0 与 1.1 草稿已统一重述归并入本初版，不再作为当前产品版本号）；Vault 数据模型版本 `SCHEMA_VERSION` 与 `_meta/uRoot-vault.yml` 的 `schema_version` 独立保持 `"1.0"`，不随产品版本号倒退。所有 `fixtures/` 与 `examples/` 内容均为纯虚构示例。
 
+## [0.1.0] — 2026-12-30
+
+### Prompt 08 · 公开研究资料中心与工作台产品整合
+
+> 按「每组独立执行、形成提交记录、运行测试后再进入下一组」的纪律，本版仅交付 Prompt 08（阶段一审计与实现计划 → 阶段五测试、版本归一与发布）；Prompt 09（统一检索/知识关联/AI 工作流）与 Prompt 10（生产级验收 13 份报告）后续独立启动。GitHub Pages 为纯静态站点：无后端数据库、无安全服务器 API Key；公开资料检索采用静态索引 + 浏览器本地检索；公开资料与私人研究数据彻底分离。
+
+#### 阶段一 · 实仓审计与实现计划
+- 新增 `docs/roadmap/0.1.0-public-research-data/00_PROMPT08_AUDIT_AND_PLAN.md`：基于 0.0.8 基线实仓统计，明确「已存在 / 仅规划 / 受限」三态、GitHub Pages 架构红线、真实统计口径与分阶段计划；不构造虚假统计。
+
+#### 阶段二 · 静态搜索索引与真实统计生成器
+- 新增 `scripts/uRoot/data_hub/site_index.py`、`scripts/site-index-build`（`--check` 校验模式）、`scripts/tests/test_site_index.py`（5 项），纳入 `.github/workflows/validate.yml`。
+- 仅从真实 `data/`、`literature/`、`archives/`、`reference/` 生成 `docs/data/research-index.json`（226 条：29 来源、5 数据集、14 专题、45 档案指南、6 种子书目、14 文献主题、12 专题集合、82 条检索提示表、13 参考文档、6 虚构结构样本）与 `docs/data/research-stats.json`（真实统计 + definitions + honesty_notes，`real_external_dataset_records: 0`）。
+- 虚构结构样本单独标记 `synthetic: true` / `synthetic_not_real`，默认不展示、绝不与真实记录混算；无任何私有路径、在世者或原始基因型数据。
+
+#### 阶段三 · 主站研究资料库
+- 升级 `docs/research-center.html` 为 Research Library，新增 `docs/library.css`、`docs/library.js`：真实统计条、全局搜索、高级筛选（分类/授权/核验/来源 ID/虚构样本开关）、分类导航、统一资源详情抽屉、匹配依据透明化（简繁匹配 / 拼音候选 / 同拼写多姓须复核 / 历史地名别名）。沿用单一品牌 uRoot 与 R Lettermark、tokens.css 设计系统，适配桌面多栏与移动端。
+- 匹配候选采用 OR 语义（同拼写多姓如 Chan → 陈/曾 不会误做 AND 合并），`#vocab` 明示「仅作检索线索，不作为身份认定」。`.github/workflows/pages.yml` smoke test 覆盖新增静态资源。
+
+#### 阶段四 · 工作台跨模块资料查询入口
+- 新增 `apps/family-atlas/src/public-research.ts`、`public-research-view.tsx`、`public-research.test.ts`（4 项）与 `.pr-*` 样式，保留既有 9 项导航：全局搜索追加「公开资料」候选、历史档案中心内联查询面板、人物档案与证据核验中心「关联公开来源」入口；统一详情与「确认加入研究参考」按钮。
+- 外部资料仅作候选，须用户显式确认才记入会话参考清单，**绝不自动写入正式 Vault**；`/atlas/` 通过相对路径 `../data/research-index.json` 复用主站静态索引。
+
+#### 测试、版本归一与验收
+- 全量 `pytest` 146 passed（141 + 5 新增 `test_site_index.py`）；前端 `npm run build` PASS（typecheck + 46 tests + vite build，42 既有 + 4 新增）；10 项校验全 PASS。
+- 产品版本、Data Hub、DNA 引擎、品牌 tokens、前端 package、主站与文档统一归一至 `0.1.0`（Vault `SCHEMA_VERSION` 仍 `"1.0"`；数据资产版本保持 `0.0.8`）。
+- 真实 AI Provider 网关、外部在线查档与盲评、真实 OCR/HTR 模型、大规模性能基准仍标注「待验证 / Planned」。
+
 ## [0.0.8] — 2026-12-29
 
 ### Open Research Data Hub & Historical Knowledge Expansion（Prompt 01–07）

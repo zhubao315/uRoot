@@ -26,6 +26,8 @@ import { OverviewView } from './overview';
 import { DnaView, type DnaSubView } from './dna-view';
 import { EvidenceView } from './evidence-view';
 import { SettingsView } from './settings-view';
+import { PublicResearchSection, PublicResearchModal } from './public-research-view';
+import { loadPublicIndex, queryPublicIndex, type PublicIndex, type PublicIndexItem } from './public-research';
 import './tokens.css';
 import {
   GESTURE_LIMITS,
@@ -130,6 +132,9 @@ function App() {
   const [selectedId, setSelectedId] = useState('');
   const [query, setQuery] = useState('');
   const [globalQuery, setGlobalQuery] = useState('');
+  const [publicIndex, setPublicIndex] = useState<PublicIndex | null>(null);
+  const [publicSeed, setPublicSeed] = useState<string | null>(null);
+  const [publicRefs, setPublicRefs] = useState<PublicIndexItem[]>([]);
   const [error, setError] = useState('');
   const [notice, setNotice] = useState('');
   const [online, setOnline] = useState(navigator.onLine);
@@ -263,6 +268,20 @@ function App() {
   const conflicts = useMemo(() => detectConflicts(atlas, dna), [atlas, dna]);
   const qualityFlags = useMemo(() => (dna.profiles.length ? dnaQualityFlags(dna.matches, dna.segments, dna.sharedMatches, dna.haplogroups) : []), [dna]);
   const globalResults = useMemo(() => searchAll(atlas, dna, conflicts, globalQuery), [atlas, dna, conflicts, globalQuery]);
+  const publicGlobalResults = useMemo(
+    () => (publicIndex && globalQuery.trim() ? queryPublicIndex(publicIndex, globalQuery, { limit: 4 }) : []),
+    [publicIndex, globalQuery],
+  );
+  useEffect(() => {
+    let alive = true;
+    loadPublicIndex().then(({ index }) => { if (alive) setPublicIndex(index); }).catch(() => undefined);
+    return () => { alive = false; };
+  }, []);
+  const openPublicResearch = (seed: string) => setPublicSeed(seed);
+  const confirmPublicReference = (item: PublicIndexItem) => {
+    setPublicRefs((prev) => (prev.some((x) => `${x.category}:${x.id}` === `${item.category}:${item.id}`) ? prev : [...prev, item]));
+    setNotice(`已将「${item.title}」记录为当前研究参考；不会自动写入正式 Vault 或生成亲属关系。`);
+  };
   const hasAnyData = atlas.people.length > 0 || atlas.families.length > 0 || atlas.sources.length > 0 || dna.profiles.length > 0 || dna.matches.length > 0;
   const hasDnaData = dna.profiles.length > 0 || dna.matches.length > 0;
 
@@ -642,7 +661,17 @@ function App() {
                     <strong>{r.title}</strong>
                     <small>{r.detail}</small>
                   </button>
-                )) : <div className="global-search-empty">没有匹配结果；可尝试姓名、ID、来源标题或冲突代码。</div>}
+                )) : <div className="global-search-empty">当前私人研究空间没有匹配结果；可尝试姓名、ID、来源标题或冲突代码。</div>}
+                {publicGlobalResults.map((r) => (
+                  <button className="global-search-item" type="button" key={`public:${r.item.category}:${r.item.id}`} role="option" aria-selected={false} onClick={() => {
+                    openPublicResearch(r.item.title);
+                    setGlobalQuery('');
+                  }}>
+                    <span className="global-search-group">公开资料</span>
+                    <strong>{r.item.title}</strong>
+                    <small>{[r.item.source_id, r.item.authorization_status].filter(Boolean).join(' · ')}</small>
+                  </button>
+                ))}
               </div>
             )}
           </div>
@@ -766,7 +795,7 @@ function App() {
             />
           )}
 
-          {view === 'evidence' && <EvidenceView atlas={atlas} dna={dna} onNavigate={navigate} notify={notify} />}
+          {view === 'evidence' && <EvidenceView atlas={atlas} dna={dna} onNavigate={navigate} notify={notify} onOpenPublicResearch={openPublicResearch} />}
 
           {view === 'settings' && (
             <SettingsView
@@ -799,7 +828,7 @@ function App() {
                 <div className="tree-footnote"><span className="footnote-mark">i</span>树形关系来自 GEDCOM 的 FAM / FAMC 记录，不据姓名推断或合并人物。</div>
               </section>
               <aside className="profile-panel panel" aria-labelledby="profile-heading">
-                <PersonProfile atlas={atlas} person={selected} onSelectSource={() => setView('sources')} />
+                <PersonProfile atlas={atlas} person={selected} onSelectSource={() => setView('sources')} onOpenPublicResearch={openPublicResearch} />
               </aside>
             </div>
           )}
@@ -810,7 +839,18 @@ function App() {
               <MapView atlas={atlas} />
             </div>
           )}
-          {view === 'sources' && <SourcesView atlas={atlas} onSelectPerson={(id) => { setSelectedId(id); navigate('tree'); }} />}
+          {view === 'sources' && (
+            <div className="evidence-stack">
+              {publicRefs.length > 0 && (
+                <section className="panel" aria-labelledby="pr-refs-title">
+                  <div className="panel-heading"><div><h3 id="pr-refs-title">已确认的公开研究参考</h3><p>由你主动加入的候选参考清单，仅存于当前会话，不写入正式 Vault。</p></div><span className="timeline-count">{publicRefs.length} 条</span></div>
+                  <div className="pr-stats">{publicRefs.map((r) => <span key={`${r.category}:${r.id}`}><b>{r.title}</b>（{r.source_id || r.authorization_status}）</span>)}</div>
+                </section>
+              )}
+              <PublicResearchSection onConfirmReference={confirmPublicReference} />
+              <SourcesView atlas={atlas} onSelectPerson={(id) => { setSelectedId(id); navigate('tree'); }} />
+            </div>
+          )}
           {view === 'story' && <StoryView atlas={atlas} onSelectPerson={(id) => { setSelectedId(id); navigate('tree'); }} />}
           {view === 'workspaces' && (
             <WorkspacesView
@@ -848,9 +888,12 @@ function App() {
             </div>
           </dialog>
 
-          <footer className="app-footer"><span>uRoot · Global Genealogy &amp; Genetic Research Platform</span><span>uRoot 研究工作台 <i>0.0.8</i></span></footer>
+          <footer className="app-footer"><span>uRoot · Global Genealogy &amp; Genetic Research Platform</span><span>uRoot 研究工作台 <i>0.1.0</i></span></footer>
         </main>
       </div>
+      {publicSeed !== null && (
+        <PublicResearchModal seedQuery={publicSeed} onClose={() => setPublicSeed(null)} onConfirmReference={confirmPublicReference} />
+      )}
       <nav className="bottom-nav" aria-label="移动端快捷导航">
         {BOTTOM_NAV.map((id) => {
           const item = views.find((v) => v.id === id)!;
@@ -976,7 +1019,7 @@ function EmptyNode({ title, detail }: { title: string; detail: string }) {
   return <div className="empty-node"><span className="empty-node-icon">—</span><strong>{title}</strong><small>{detail}</small></div>;
 }
 
-function PersonProfile({ atlas, person, onSelectSource }: { atlas: AtlasData; person: Person; onSelectSource: () => void }) {
+function PersonProfile({ atlas, person, onSelectSource, onOpenPublicResearch }: { atlas: AtlasData; person: Person; onSelectSource: () => void; onOpenPublicResearch?: (seed: string) => void }) {
   const birth = person.events.find((event) => event.type === 'birth');
   const death = person.events.find((event) => event.type === 'death');
   const lifeSources = [...new Set(person.sourceIds)];
@@ -1010,6 +1053,7 @@ function PersonProfile({ atlas, person, onSelectSource }: { atlas: AtlasData; pe
             const source = sourceFor(id, atlas.sources);
             return <div className="source-mini" key={id}><span className="source-mark">S</span><span><strong>{source?.title ?? id}</strong><small>{id}</small></span></div>;
           })}{lifeSources.length > 3 && <p className="quiet-copy">另有 {lifeSources.length - 3} 条来源</p>}</div> : <p className="quiet-copy">此人物在导入文件中未附来源。关系或人物信息仍待核验。</p>}
+          {onOpenPublicResearch && <button className="pr-cross-link" type="button" onClick={() => onOpenPublicResearch(person.name)}><Icon name="external" size={13} />在公开资料中查找候选来源</button>}
         </div>
       </div>
     </>

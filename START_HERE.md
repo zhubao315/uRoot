@@ -10,7 +10,7 @@
 - **想直接用 AI**：先读 [prompts/README.md](prompts/README.md)，再选一个可复制模板，例如 [祖籍地调查](prompts/user-templates/ancestral-origin-investigation.md)。
 - **繁体中文**：[START_HERE.zh-TW.md](START_HERE.zh-TW.md)。
 - **DNA 亲缘研究（0.0.7 起）**：先读 [spec/dna-privacy-and-consent.md](spec/dna-privacy-and-consent.md) 与 [spec/dna-research-engine.md](spec/dna-research-engine.md)。DNA 只导出授权 CSV/TSV 摘要，不导入原始基因型；共享 cM 不唯一确定亲属称谓，DNA 不自动改写家谱。
-- **公开研究数据目录（0.0.8）**：先看 [公开资源中心](https://zhubao315.github.io/uRoot/research-center.html) 与 [spec/open-research-data-hub.md](spec/open-research-data-hub.md)。29 个来源登记、A–I 许可分级、14 个专题索引与文献库；授权未知只建索引，不下载、镜像或发布第三方数据。
+- **公开研究数据目录（0.1.0）**：先看 [公开资源中心](https://zhubao315.github.io/uRoot/research-center.html) 与 [spec/open-research-data-hub.md](spec/open-research-data-hub.md)。29 个来源登记、A–I 许可分级、14 个专题索引与文献库；授权未知只建索引，不下载、镜像或发布第三方数据。
 
 ## 第 1 步：先读三篇，不要先建树
 

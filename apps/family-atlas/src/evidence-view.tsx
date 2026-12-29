@@ -13,11 +13,12 @@ const TRACK_LABELS: Record<EvidenceTrack, string> = {
   conflict: '冲突/待研究',
 };
 
-export function EvidenceView({ atlas, dna, onNavigate, notify }: {
+export function EvidenceView({ atlas, dna, onNavigate, notify, onOpenPublicResearch }: {
   atlas: AtlasData;
   dna: DNADataset;
   onNavigate: (view: string) => void;
   notify: (message: string, isError?: boolean) => void;
+  onOpenPublicResearch?: (seed: string) => void;
 }) {
   const network = useMemo(() => buildEvidenceNetwork(atlas, dna), [atlas, dna]);
   const [track, setTrack] = useState<EvidenceTrack | 'all'>('all');
@@ -48,6 +49,7 @@ export function EvidenceView({ atlas, dna, onNavigate, notify }: {
           <div>
             <h3 id="evidence-title">证据核验中心</h3>
             <p>统一证据网络：家谱、档案、DNA 与 AI 假说各自成轨；冲突只作为待研究命题，不自动改写家谱。</p>
+            {onOpenPublicResearch && <button className="pr-cross-link" type="button" onClick={() => onOpenPublicResearch('')}><Icon name="external" size={13} />关联公开研究来源（候选）</button>}
           </div>
           <span className="timeline-count">{network.nodes.length} 节点 · {network.edges.length} 边 · {network.conflicts.length} 冲突</span>
         </div>

@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 DNA_SCHEMA_VERSION = "1.0"
-DNA_ENGINE_VERSION = "0.0.8"
+DNA_ENGINE_VERSION = "0.1.0"
 
 TEST_TYPES = ("autosomal", "y_dna", "mt_dna", "x_dna", "unknown")
 LINEAGE_TYPES = ("y_dna", "mt_dna")

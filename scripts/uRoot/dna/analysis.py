@@ -499,7 +499,7 @@ def analyze_profile(
     }
     return {
         "profile_id": profile_id,
-        "engine_version": "0.0.8",
+        "engine_version": "0.1.0",
         "algorithm_version": ALGORITHM_VERSION,
         "stats": match_statistics(pm),
         "clusters": [c.to_dict() for c in clusters],

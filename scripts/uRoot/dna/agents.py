@@ -30,7 +30,7 @@ from .evidence_network import build_evidence_network, detect_conflicts, generate
 from .models import DNAMatch, DNASegment, HaplogroupObservation
 
 EXECUTION_MODE = "local_deterministic_simulation"
-ENGINE_VERSION = "0.0.8"
+ENGINE_VERSION = "0.1.0"
 
 _INJECTION_PATTERNS = (
     re.compile(r"ignore\s+(all\s+)?(previous|above|prior)\s+instructions", re.I),

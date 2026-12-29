@@ -1,0 +1,33 @@
+#!/usr/bin/env python3
+"""Entry point for uRoot: site-index-build [--check]."""
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "scripts"))
+from uRoot.data_hub.site_index import build_site_index, check_site_index, write_site_index
+
+
+def main() -> int:
+    check = "--check" in sys.argv[1:]
+    if check:
+        diffs = check_site_index(ROOT)
+        if diffs:
+            for line in diffs:
+                print(f"ERROR: {line}", file=sys.stderr)
+            return 1
+        index, stats = build_site_index(ROOT)
+        print(f"site-index-build --check: PASS (items={stats['counts']['indexed_items']}, sources={stats['counts']['sources']}, real_external_records={stats['counts']['real_external_dataset_records']})")
+        return 0
+    index_path, stats_path = write_site_index(ROOT)
+    import json
+    stats = json.loads(stats_path.read_text(encoding="utf-8"))
+    c = stats["counts"]
+    print(f"site-index-build: PASS (items={c['indexed_items']}, sources={c['sources']}, datasets={c['datasets']}, topics={c['topics']}, archive_guides={c['archive_guides']}, seed_literature={c['seed_literature_records']}, synthetic={c['synthetic_fixture_records']}, real_external_records={c['real_external_dataset_records']})")
+    print(f"  wrote {index_path.relative_to(ROOT)}")
+    print(f"  wrote {stats_path.relative_to(ROOT)}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

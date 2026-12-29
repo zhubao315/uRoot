@@ -1,7 +1,7 @@
-"""Constants for the uRoot Open Research Data Hub (0.0.8)."""
+"""Constants for the uRoot Open Research Data Hub (0.1.0)."""
 from __future__ import annotations
 
-DATA_HUB_VERSION = "0.0.8"
+DATA_HUB_VERSION = "0.1.0"
 DATA_HUB_SCHEMA_VERSION = "1.0"
 PROVENANCE_CHAIN = (
     "source",

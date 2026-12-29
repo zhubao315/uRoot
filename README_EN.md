@@ -30,7 +30,7 @@ Version `0.0.1` adds a six-layer, model-agnostic research engine: 8 role definit
 
 ## DNA Genetic Research (since 0.0.7)
 
-Version 0.0.8 integrates genealogy, DNA, archives and AI analysis as four linked but strictly distinct evidence tracks. DNA supports **biological kinship research propositions only**; it never overrides or auto-rewrites genealogical, legal, adoption, step or lineage-designated relationships. Raw genotype files (VCF/BAM/CRAM/FASTQ/FASTA/SAM/BED) are forbidden from the vault and public Pages.
+Version 0.1.0 integrates genealogy, DNA, archives and AI analysis as four linked but strictly distinct evidence tracks. DNA supports **biological kinship research propositions only**; it never overrides or auto-rewrites genealogical, legal, adoption, step or lineage-designated relationships. Raw genotype files (VCF/BAM/CRAM/FASTQ/FASTA/SAM/BED) are forbidden from the vault and public Pages.
 
 - `scripts/dna-research`: imports only user-authorized CSV/TSV summary exports; deterministic cM screening ranges, shared-match clustering, same-chromosome same-genome-build segment overlap, ≥3-person triangulation candidates, 12 quality flags and lineage evidence scope.
 - `scripts/validate-dna`: validates 9 `schema/dna/*.schema.json`, 4 required documents, fixture smoke imports, store round-trip and 12 fully fictional DNA Evals.
@@ -38,15 +38,17 @@ Version 0.0.8 integrates genealogy, DNA, archives and AI analysis as four linked
 - **Privacy**: DNA local storage requires an encryption passphrase (AES-256-GCM + PBKDF2, 310,000 iterations); cloud AI is off by default and opt-in only sends de-identified aggregate summaries; medical/insurance/law-enforcement uses are prohibited. See [spec/dna-privacy-and-consent.md](spec/dna-privacy-and-consent.md).
 - **Honest boundary**: local runs are labelled `local_deterministic_simulation`; hypotheses top out at `possible`/`unresolved`; no automatic vault writes, person merges or parentage confirmation. Real AI provider gateway, external online archive lookup and large-scale benchmarks remain unverified.
 
-## Open Research Data Hub (0.0.8)
+## Open Research Data Hub (0.1.0)
 
-Version 0.0.8 focuses on four classes of sourced, rights-documented, traceable public research assets rather than adding more feature menus: genealogy & historical persons, DNA & population-genetics literature, migration & historical geography, and primary documents & evidence fragments.
+Version 0.1.0 focuses on four classes of sourced, rights-documented, traceable public research assets rather than adding more feature menus: genealogy & historical persons, DNA & population-genetics literature, migration & historical geography, and primary documents & evidence fragments.
 
 - **Registry & license governance**: `data/registry/` (29 sources, A–I license tiers, offline update policy), `data/catalog/datasets.yml` (Dataset Manifests), `data/manifests/` (SHA-256 & dataset lock). Every file in `data/public/` must be backed by a `public_allowed` manifest. The repo MIT code license does **not** cover third-party data; unknown license means index-only, no download/mirror/publish.
 - **14 topic indexes**: `data/catalog/topics/` (6 Chinese genealogy CG01–CG06, 8 migration MG01–MG08, plus `index.json`); `literature/` with 14 unified topics T01–T14, 12 collections C01–C12, DOI-verified bibliography cards and Obsidian Markdown+YAML export.
 - **5 governance CLIs**: `data-registry-validate`, `data-audit`, `data-fetch`, `data-update`, `data-report` — offline by default, no bulk remote fetching in CI, API keys read from environment variables only.
 - **Page-level traceability & two data corrections**: 16-field `EvidenceFragment`; DNA match clusters are labelled "shared matching relationship group" (not "identified common ancestor"), and the Shared cM version is corrected to `uroot-internal-screening-envelope-v1` with upstream Shared cM Project v4.0 (2020-03) provenance and no fabricated probabilities.
-- **Specs & audits**: [spec/open-research-data-hub.md](spec/open-research-data-hub.md), [spec/document-intelligence-pipeline.md](spec/document-intelligence-pipeline.md), [docs/roadmap/0.0.8-data-expansion/](docs/roadmap/0.0.8-data-expansion/). Online archive lookup, real OCR/HTR models and evaluation sets, and real AI gateways remain `Planned` / unverified.
+- **Research Library (Prompt 08, 0.1.0)**: the [Research Center](https://zhubao315.github.io/uRoot/research-center.html) offers browser-local global search, advanced filters, category browsing and a unified resource detail drawer over a static index; match basis is transparent (zh-Hans/Hant folding / pinyin candidates / ambiguous multi-surname warnings / historical place aliases) and statistics are recomputed from real files (`real_external_dataset_records: 0`). The Workbench exposes public-source lookups in global search, the archive center, person profiles and the evidence center; external items are candidates only and are never auto-written into the formal Vault.
+- **Static index generator**: `scripts/site-index-build` (`--check` mode) builds `docs/data/research-index.json` and `docs/data/research-stats.json` in CI; no backend database or server API key, and keyed external APIs only via a secure local service or user-authorized connector.
+- **Specs & audits**: [spec/open-research-data-hub.md](spec/open-research-data-hub.md), [spec/document-intelligence-pipeline.md](spec/document-intelligence-pipeline.md), [docs/roadmap/0.0.8-data-expansion/](docs/roadmap/0.0.8-data-expansion/) (9 docs) and [docs/roadmap/0.1.0-public-research-data/](docs/roadmap/0.1.0-public-research-data/). Online archive lookup, real OCR/HTR models and evaluation sets, and real AI gateways remain `Planned` / unverified.
 
 ## Repository map
 

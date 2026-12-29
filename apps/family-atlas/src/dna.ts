@@ -4,7 +4,7 @@
 // write to the master vault.  Raw genotype files are rejected.
 
 export const DNA_SCHEMA_VERSION = '1.0';
-export const DNA_ENGINE_VERSION = '0.0.8';
+export const DNA_ENGINE_VERSION = '0.1.0';
 export const ALGORITHM_VERSION = '1.0';
 export const EXECUTION_MODE = 'local_deterministic_simulation';
 export const RELATIONSHIP_REFERENCE_VERSION = 'isogg-shared-cm-screening-2024';
