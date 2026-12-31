@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://uRoot.local/schema/ancestry/jiapu-edition.schema.json",
+  "title": "uRoot JiapuEdition (1.0)",
+  "description": "家谱版本条目。记录版本标签、年代、载体与数字化状态；digitization_status / rights_status 必填，未核实时不得写 rights_verified，不发布谱页影像，link_only 来源只给外链。",
+  "type": "object",
+  "required": [
+    "entity_id",
+    "edition_id",
+    "catalog_id",
+    "edition_label",
+    "publish_era",
+    "format",
+    "volume_count",
+    "digitization_status",
+    "rights_status",
+    "verification_status",
+    "image_publication_allowed",
+    "living_person_excluded",
+    "lineage_auto_completed",
+    "concept_boundaries",
+    "created_at",
+    "updated_at"
+  ],
+  "properties": {
+    "entity_id": {"type": "string", "pattern": "^JIE-[A-Z0-9]+$"},
+    "edition_id": {"type": "string", "pattern": "^JIE-[A-Z0-9]+$"},
+    "entity_type": {"const": "JiapuEdition"},
+    "catalog_id": {"type": "string", "pattern": "^JIC-[A-Z0-9]+$"},
+    "edition_label": {"type": "string", "minLength": 2},
+    "publish_era": {"type": "string", "description": "刊刻/抄写年代口径（未考者写「待考」）"},
+    "format": {"type": "string", "enum": ["woodblock", "moves_type", "lithograph", "manuscript", "typeset", "photocopy", "other", "unknown"]},
+    "volume_count": {"type": "integer", "minimum": 0},
+    "volumes": {"type": "array", "items": {"type": "string", "pattern": "^JIV-[A-Z0-9]+$"}},
+    "digitization_status": {"type": "string", "enum": ["not_digitized", "catalog_only", "partially_digitized", "digitized", "metadata_only", "link_only"]},
+    "rights_status": {"type": "string", "enum": ["public_derived_reference", "metadata_only", "permission_required", "unknown", "link_only", "rights_verified"]},
+    "image_publication_allowed": {"const": false},
+    "external_link": {"type": ["string", "null"], "description": "link_only 来源只给外链，不转载内容"},
+    "sources": {"type": "array", "items": {"type": "string"}, "minItems": 1},
+    "verification_status": {"type": "string", "enum": ["unverified", "desk_checked", "reviewed"]},
+    "living_person_excluded": {"const": true},
+    "lineage_auto_completed": {"const": false},
+    "concept_boundaries": {
+      "type": "array",
+      "items": {"type": "string"},
+      "minItems": 3
+    },
+    "created_at": {"type": "string", "format": "date"},
+    "updated_at": {"type": "string", "format": "date"}
+  },
+  "additionalProperties": true
+}

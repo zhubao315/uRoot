@@ -1,0 +1,32 @@
+# 家谱版本 · JiapuEdition（JIC-LIN，Prompt 05 / 1.0）
+# digitization_status / rights_status 必填；未核实时不写 rights_verified，不发布谱页影像。
+# 字段遵循 schema/ancestry/jiapu-edition.schema.json。
+entity_id: JIE-LIN-E01
+entity_type: JiapuEdition
+edition_id: JIE-LIN-E01
+catalog_id: JIC-LIN
+surname_id: SURN-LIN
+clan_id: CLAN-LIN
+edition_label: 版本待考
+publish_era: 待考
+format: unknown
+volume_count: 1
+volumes:
+- JIV-LIN-V01
+digitization_status: metadata_only
+rights_status: public_derived_reference
+image_publication_allowed: false
+external_link: null
+sources:
+- archives/chinese/mainland/02-jiapu.md
+- data/ancestry/surnames-index.yml
+verification_status: desk_checked
+living_person_excluded: true
+lineage_auto_completed: false
+concept_boundaries:
+- 同姓≠同宗：同一姓氏的人不必然出自同一祖先或同一宗族。
+- 同宗说法≠已证血缘：堂号、郡望与口传源流是文化标签与说法，不是血缘证明。
+- 史实确凿≠世系已证：朝代与人物史实可以确凿，但没有原始谱页时不构成世系证据。
+edition_note: 版本信息为目录级，刊刻年代与版式待考；未 rights_verified 前不发布任何谱页影像。
+created_at: '2026-12-30'
+updated_at: '2026-12-30'

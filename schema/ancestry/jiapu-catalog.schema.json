@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://uRoot.local/schema/ancestry/jiapu-catalog.schema.json",
+  "title": "uRoot JiapuCatalog (1.0)",
+  "description": "家谱目录条目（馆藏目录级）。只登记题名、藏所、目录号与版本数等目录级信息，不发布谱页影像、不采集活人族谱；目录号与索书号一律「待核」，不编造馆藏细节。",
+  "type": "object",
+  "required": [
+    "entity_id",
+    "catalog_id",
+    "title",
+    "surname_id",
+    "holding_institution",
+    "catalog_ref",
+    "edition_count",
+    "sources",
+    "rights_status",
+    "verification_status",
+    "living_person_excluded",
+    "lineage_auto_completed",
+    "concept_boundaries",
+    "created_at",
+    "updated_at"
+  ],
+  "properties": {
+    "entity_id": {"type": "string", "pattern": "^JIC-[A-Z0-9]+$"},
+    "catalog_id": {"type": "string", "pattern": "^JIC-[A-Z0-9]+$"},
+    "entity_type": {"const": "JiapuCatalog"},
+    "title": {"type": "string", "minLength": 2},
+    "surname_id": {"type": "string", "pattern": "^SURN-[A-Z0-9]+$"},
+    "clan_id": {"type": ["string", "null"], "pattern": "^CLAN-[A-Z0-9]+$"},
+    "holding_institution": {"type": "string", "description": "藏所（馆藏机构，目录级）"},
+    "catalog_ref": {"type": "string", "description": "馆藏目录号/索书号；未核实时写「待核」"},
+    "edition_count": {"type": "integer", "minimum": 1},
+    "editions": {"type": "array", "items": {"type": "string", "pattern": "^JIE-[A-Z0-9]+$"}},
+    "region": {"type": "string"},
+    "sources": {"type": "array", "items": {"type": "string"}, "minItems": 1},
+    "rights_status": {"type": "string", "enum": ["public_derived_reference", "metadata_only", "permission_required", "unknown", "link_only"]},
+    "verification_status": {"type": "string", "enum": ["unverified", "desk_checked", "reviewed"]},
+    "living_person_excluded": {"const": true},
+    "lineage_auto_completed": {"const": false},
+    "concept_boundaries": {
+      "type": "array",
+      "items": {"type": "string"},
+      "minItems": 3,
+      "description": "三条概念边界声明：同姓≠同宗；同宗说法≠已证血缘；史实确凿≠世系已证。"
+    },
+    "created_at": {"type": "string", "format": "date"},
+    "updated_at": {"type": "string", "format": "date"}
+  },
+  "additionalProperties": true
+}

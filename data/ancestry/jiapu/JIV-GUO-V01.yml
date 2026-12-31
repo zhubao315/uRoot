@@ -1,0 +1,24 @@
+# 家谱卷册 · JiapuVolume（JIE-GUO-E01，Prompt 05 / 1.0）
+# 卷册为目录级占位；digitized_url 未 rights_verified 一律 null。caveat 固定 同姓≠同宗。
+# 字段遵循 schema/ancestry/jiapu-volume.schema.json。
+entity_id: JIV-GUO-V01
+entity_type: JiapuVolume
+volume_id: JIV-GUO-V01
+edition_id: JIE-GUO-E01
+surname_id: SURN-GUO
+clan_id: CLAN-GUO
+volume_no: 1
+page_range: 待考
+digitized_url: null
+evidence_fragment_ids: []
+sources:
+- archives/chinese/mainland/02-jiapu.md
+- data/ancestry/surnames-index.yml
+rights_status: public_derived_reference
+verification_status: desk_checked
+caveat: 同姓≠同宗
+living_person_excluded: true
+lineage_auto_completed: false
+volume_note: 卷册占位：页码级证据片段留空，不编造；谱页影像仅在 rights_verified 后发布。
+created_at: '2026-12-30'
+updated_at: '2026-12-30'

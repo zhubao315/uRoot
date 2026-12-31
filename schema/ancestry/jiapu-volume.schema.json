@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://uRoot.local/schema/ancestry/jiapu-volume.schema.json",
+  "title": "uRoot JiapuVolume (1.0)",
+  "description": "家谱卷册条目（目录级）。仅登记卷号、页码范围与证据片段占位；不发布谱页影像，digitized_url 仅在 rights_verified 时允许，当前一律为 null。",
+  "type": "object",
+  "required": [
+    "entity_id",
+    "volume_id",
+    "edition_id",
+    "volume_no",
+    "page_range",
+    "digitized_url",
+    "evidence_fragment_ids",
+    "rights_status",
+    "verification_status",
+    "caveat",
+    "living_person_excluded",
+    "lineage_auto_completed",
+    "created_at",
+    "updated_at"
+  ],
+  "properties": {
+    "entity_id": {"type": "string", "pattern": "^JIV-[A-Z0-9]+$"},
+    "volume_id": {"type": "string", "pattern": "^JIV-[A-Z0-9]+$"},
+    "entity_type": {"const": "JiapuVolume"},
+    "edition_id": {"type": "string", "pattern": "^JIE-[A-Z0-9]+$"},
+    "volume_no": {"type": "integer", "minimum": 1},
+    "page_range": {"type": "string", "description": "页码范围（目录级，未核者写「待考」）"},
+    "digitized_url": {"type": ["string", "null"], "description": "谱页影像地址；未 rights_verified 一律 null"},
+    "evidence_fragment_ids": {"type": "array", "items": {"type": "string"}, "description": "留空数组，不编造页码级证据片段"},
+    "sources": {"type": "array", "items": {"type": "string"}, "minItems": 1},
+    "rights_status": {"type": "string", "enum": ["public_derived_reference", "metadata_only", "permission_required", "unknown", "link_only"]},
+    "verification_status": {"type": "string", "enum": ["unverified", "desk_checked", "reviewed"]},
+    "caveat": {"const": "同姓≠同宗"},
+    "living_person_excluded": {"const": true},
+    "lineage_auto_completed": {"const": false},
+    "created_at": {"type": "string", "format": "date"},
+    "updated_at": {"type": "string", "format": "date"}
+  },
+  "additionalProperties": true
+}

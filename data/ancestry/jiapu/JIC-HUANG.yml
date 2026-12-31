@@ -1,0 +1,30 @@
+# 家谱目录 · JiapuCatalog（Prompt 05 / 1.0）
+# 只登记馆藏目录级信息：题名/藏所/目录号/版本数。目录号与索书号未核实前为「待核」。
+# 不发布谱页影像、不采集活人族谱、不含在世者姓名。三条概念边界不可遗漏。
+# 字段遵循 schema/ancestry/jiapu-catalog.schema.json。
+entity_id: JIC-HUANG
+entity_type: JiapuCatalog
+catalog_id: JIC-HUANG
+title: 黄氏族谱（馆藏目录，待核）
+surname_id: SURN-HUANG
+clan_id: CLAN-HUANG
+holding_institution: 馆藏目录待核（见 archives/chinese/mainland/02-jiapu.md）
+catalog_ref: 待核
+edition_count: 1
+editions:
+- JIE-HUANG-E01
+region: 中国大陆
+sources:
+- archives/chinese/mainland/02-jiapu.md
+- data/ancestry/surnames-index.yml
+rights_status: public_derived_reference
+verification_status: desk_checked
+living_person_excluded: true
+lineage_auto_completed: false
+concept_boundaries:
+- 同姓≠同宗：同一姓氏的人不必然出自同一祖先或同一宗族。
+- 同宗说法≠已证血缘：堂号、郡望与口传源流是文化标签与说法，不是血缘证明。
+- 史实确凿≠世系已证：朝代与人物史实可以确凿，但没有原始谱页时不构成世系证据。
+catalog_note: 仅登记馆藏目录级信息；目录号/索书号与具体卷次核验前一律「待核」，不编造馆藏细节。
+created_at: '2026-12-30'
+updated_at: '2026-12-30'

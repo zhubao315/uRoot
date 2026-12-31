@@ -14,6 +14,7 @@
     "hint_table",
     "surname",
     "clan",
+    "jiapu",
     "synthetic_fixture"
   ],
   "match_vocab": {
@@ -7386,6 +7387,276 @@
         "清河（今河北境内）",
         "surn-zhang",
         "华北、全国、海外"
+      ]
+    },
+    {
+      "id": "JIC-CHEN",
+      "category": "jiapu",
+      "title": "陈氏族谱（馆藏目录，待核）",
+      "subtitle": "SURN-CHEN · 家谱馆藏目录级条目（目录/版本/卷册，非谱页影像）",
+      "summary": "藏所：馆藏目录待核（见 archives/chinese/mainland/02-jiapu.md）；目录号：待核；版本数：1。仅登记目录级信息，不发布谱页影像，同姓≠同宗。",
+      "source_id": "UROOT-DERIVED-RESEARCH",
+      "dataset_id": "",
+      "reuse_class": "open_redistributable",
+      "authorization_status": "public_derived_reference",
+      "verification_status": "desk_checked",
+      "candidate_identity": false,
+      "synthetic": false,
+      "local": false,
+      "url": "https://github.com/zhubao315/uRoot/blob/main/data/ancestry/jiapu/JIC-CHEN.yml",
+      "match_basis": [
+        "chinese_zh_hans_hant"
+      ],
+      "search_terms": [
+        "陈氏族谱（馆藏目录，待核）",
+        "surn-chen · 家谱馆藏目录级条目（目录/版本/卷册，非谱页影像）",
+        "surn-chen",
+        "待核",
+        "馆藏目录待核（见 archives/chinese/mainland/02-jiapu.md）",
+        "中国大陆"
+      ]
+    },
+    {
+      "id": "JIC-GUO",
+      "category": "jiapu",
+      "title": "郭氏族谱（馆藏目录，待核）",
+      "subtitle": "SURN-GUO · 家谱馆藏目录级条目（目录/版本/卷册，非谱页影像）",
+      "summary": "藏所：馆藏目录待核（见 archives/chinese/mainland/02-jiapu.md）；目录号：待核；版本数：1。仅登记目录级信息，不发布谱页影像，同姓≠同宗。",
+      "source_id": "UROOT-DERIVED-RESEARCH",
+      "dataset_id": "",
+      "reuse_class": "open_redistributable",
+      "authorization_status": "public_derived_reference",
+      "verification_status": "desk_checked",
+      "candidate_identity": false,
+      "synthetic": false,
+      "local": false,
+      "url": "https://github.com/zhubao315/uRoot/blob/main/data/ancestry/jiapu/JIC-GUO.yml",
+      "match_basis": [
+        "chinese_zh_hans_hant"
+      ],
+      "search_terms": [
+        "郭氏族谱（馆藏目录，待核）",
+        "surn-guo · 家谱馆藏目录级条目（目录/版本/卷册，非谱页影像）",
+        "surn-guo",
+        "待核",
+        "馆藏目录待核（见 archives/chinese/mainland/02-jiapu.md）",
+        "中国大陆"
+      ]
+    },
+    {
+      "id": "JIC-HUANG",
+      "category": "jiapu",
+      "title": "黄氏族谱（馆藏目录，待核）",
+      "subtitle": "SURN-HUANG · 家谱馆藏目录级条目（目录/版本/卷册，非谱页影像）",
+      "summary": "藏所：馆藏目录待核（见 archives/chinese/mainland/02-jiapu.md）；目录号：待核；版本数：1。仅登记目录级信息，不发布谱页影像，同姓≠同宗。",
+      "source_id": "UROOT-DERIVED-RESEARCH",
+      "dataset_id": "",
+      "reuse_class": "open_redistributable",
+      "authorization_status": "public_derived_reference",
+      "verification_status": "desk_checked",
+      "candidate_identity": false,
+      "synthetic": false,
+      "local": false,
+      "url": "https://github.com/zhubao315/uRoot/blob/main/data/ancestry/jiapu/JIC-HUANG.yml",
+      "match_basis": [
+        "chinese_zh_hans_hant"
+      ],
+      "search_terms": [
+        "黄氏族谱（馆藏目录，待核）",
+        "surn-huang · 家谱馆藏目录级条目（目录/版本/卷册，非谱页影像）",
+        "surn-huang",
+        "待核",
+        "馆藏目录待核（见 archives/chinese/mainland/02-jiapu.md）",
+        "中国大陆"
+      ]
+    },
+    {
+      "id": "JIC-LI",
+      "category": "jiapu",
+      "title": "李氏族谱（馆藏目录，待核）",
+      "subtitle": "SURN-LI · 家谱馆藏目录级条目（目录/版本/卷册，非谱页影像）",
+      "summary": "藏所：馆藏目录待核（见 archives/chinese/mainland/02-jiapu.md）；目录号：待核；版本数：1。仅登记目录级信息，不发布谱页影像，同姓≠同宗。",
+      "source_id": "UROOT-DERIVED-RESEARCH",
+      "dataset_id": "",
+      "reuse_class": "open_redistributable",
+      "authorization_status": "public_derived_reference",
+      "verification_status": "desk_checked",
+      "candidate_identity": false,
+      "synthetic": false,
+      "local": false,
+      "url": "https://github.com/zhubao315/uRoot/blob/main/data/ancestry/jiapu/JIC-LI.yml",
+      "match_basis": [
+        "chinese_zh_hans_hant"
+      ],
+      "search_terms": [
+        "李氏族谱（馆藏目录，待核）",
+        "surn-li · 家谱馆藏目录级条目（目录/版本/卷册，非谱页影像）",
+        "surn-li",
+        "待核",
+        "馆藏目录待核（见 archives/chinese/mainland/02-jiapu.md）",
+        "中国大陆"
+      ]
+    },
+    {
+      "id": "JIC-LIN",
+      "category": "jiapu",
+      "title": "林氏族谱（馆藏目录，待核）",
+      "subtitle": "SURN-LIN · 家谱馆藏目录级条目（目录/版本/卷册，非谱页影像）",
+      "summary": "藏所：馆藏目录待核（见 archives/chinese/mainland/02-jiapu.md）；目录号：待核；版本数：1。仅登记目录级信息，不发布谱页影像，同姓≠同宗。",
+      "source_id": "UROOT-DERIVED-RESEARCH",
+      "dataset_id": "",
+      "reuse_class": "open_redistributable",
+      "authorization_status": "public_derived_reference",
+      "verification_status": "desk_checked",
+      "candidate_identity": false,
+      "synthetic": false,
+      "local": false,
+      "url": "https://github.com/zhubao315/uRoot/blob/main/data/ancestry/jiapu/JIC-LIN.yml",
+      "match_basis": [
+        "chinese_zh_hans_hant"
+      ],
+      "search_terms": [
+        "林氏族谱（馆藏目录，待核）",
+        "surn-lin · 家谱馆藏目录级条目（目录/版本/卷册，非谱页影像）",
+        "surn-lin",
+        "待核",
+        "馆藏目录待核（见 archives/chinese/mainland/02-jiapu.md）",
+        "中国大陆"
+      ]
+    },
+    {
+      "id": "JIC-LIU",
+      "category": "jiapu",
+      "title": "刘氏族谱（馆藏目录，待核）",
+      "subtitle": "SURN-LIU · 家谱馆藏目录级条目（目录/版本/卷册，非谱页影像）",
+      "summary": "藏所：馆藏目录待核（见 archives/chinese/mainland/02-jiapu.md）；目录号：待核；版本数：1。仅登记目录级信息，不发布谱页影像，同姓≠同宗。",
+      "source_id": "UROOT-DERIVED-RESEARCH",
+      "dataset_id": "",
+      "reuse_class": "open_redistributable",
+      "authorization_status": "public_derived_reference",
+      "verification_status": "desk_checked",
+      "candidate_identity": false,
+      "synthetic": false,
+      "local": false,
+      "url": "https://github.com/zhubao315/uRoot/blob/main/data/ancestry/jiapu/JIC-LIU.yml",
+      "match_basis": [
+        "chinese_zh_hans_hant"
+      ],
+      "search_terms": [
+        "刘氏族谱（馆藏目录，待核）",
+        "surn-liu · 家谱馆藏目录级条目（目录/版本/卷册，非谱页影像）",
+        "surn-liu",
+        "待核",
+        "馆藏目录待核（见 archives/chinese/mainland/02-jiapu.md）",
+        "中国大陆"
+      ]
+    },
+    {
+      "id": "JIC-WANG",
+      "category": "jiapu",
+      "title": "王氏族谱（馆藏目录，待核）",
+      "subtitle": "SURN-WANG · 家谱馆藏目录级条目（目录/版本/卷册，非谱页影像）",
+      "summary": "藏所：馆藏目录待核（见 archives/chinese/mainland/02-jiapu.md）；目录号：待核；版本数：1。仅登记目录级信息，不发布谱页影像，同姓≠同宗。",
+      "source_id": "UROOT-DERIVED-RESEARCH",
+      "dataset_id": "",
+      "reuse_class": "open_redistributable",
+      "authorization_status": "public_derived_reference",
+      "verification_status": "desk_checked",
+      "candidate_identity": false,
+      "synthetic": false,
+      "local": false,
+      "url": "https://github.com/zhubao315/uRoot/blob/main/data/ancestry/jiapu/JIC-WANG.yml",
+      "match_basis": [
+        "chinese_zh_hans_hant"
+      ],
+      "search_terms": [
+        "王氏族谱（馆藏目录，待核）",
+        "surn-wang · 家谱馆藏目录级条目（目录/版本/卷册，非谱页影像）",
+        "surn-wang",
+        "待核",
+        "馆藏目录待核（见 archives/chinese/mainland/02-jiapu.md）",
+        "中国大陆"
+      ]
+    },
+    {
+      "id": "JIC-WU",
+      "category": "jiapu",
+      "title": "吴氏族谱（馆藏目录，待核）",
+      "subtitle": "SURN-WU · 家谱馆藏目录级条目（目录/版本/卷册，非谱页影像）",
+      "summary": "藏所：馆藏目录待核（见 archives/chinese/mainland/02-jiapu.md）；目录号：待核；版本数：1。仅登记目录级信息，不发布谱页影像，同姓≠同宗。",
+      "source_id": "UROOT-DERIVED-RESEARCH",
+      "dataset_id": "",
+      "reuse_class": "open_redistributable",
+      "authorization_status": "public_derived_reference",
+      "verification_status": "desk_checked",
+      "candidate_identity": false,
+      "synthetic": false,
+      "local": false,
+      "url": "https://github.com/zhubao315/uRoot/blob/main/data/ancestry/jiapu/JIC-WU.yml",
+      "match_basis": [
+        "chinese_zh_hans_hant"
+      ],
+      "search_terms": [
+        "吴氏族谱（馆藏目录，待核）",
+        "surn-wu · 家谱馆藏目录级条目（目录/版本/卷册，非谱页影像）",
+        "surn-wu",
+        "待核",
+        "馆藏目录待核（见 archives/chinese/mainland/02-jiapu.md）",
+        "中国大陆"
+      ]
+    },
+    {
+      "id": "JIC-YANG",
+      "category": "jiapu",
+      "title": "杨氏族谱（馆藏目录，待核）",
+      "subtitle": "SURN-YANG · 家谱馆藏目录级条目（目录/版本/卷册，非谱页影像）",
+      "summary": "藏所：馆藏目录待核（见 archives/chinese/mainland/02-jiapu.md）；目录号：待核；版本数：1。仅登记目录级信息，不发布谱页影像，同姓≠同宗。",
+      "source_id": "UROOT-DERIVED-RESEARCH",
+      "dataset_id": "",
+      "reuse_class": "open_redistributable",
+      "authorization_status": "public_derived_reference",
+      "verification_status": "desk_checked",
+      "candidate_identity": false,
+      "synthetic": false,
+      "local": false,
+      "url": "https://github.com/zhubao315/uRoot/blob/main/data/ancestry/jiapu/JIC-YANG.yml",
+      "match_basis": [
+        "chinese_zh_hans_hant"
+      ],
+      "search_terms": [
+        "杨氏族谱（馆藏目录，待核）",
+        "surn-yang · 家谱馆藏目录级条目（目录/版本/卷册，非谱页影像）",
+        "surn-yang",
+        "待核",
+        "馆藏目录待核（见 archives/chinese/mainland/02-jiapu.md）",
+        "中国大陆"
+      ]
+    },
+    {
+      "id": "JIC-ZHANG",
+      "category": "jiapu",
+      "title": "张氏族谱（馆藏目录，待核）",
+      "subtitle": "SURN-ZHANG · 家谱馆藏目录级条目（目录/版本/卷册，非谱页影像）",
+      "summary": "藏所：馆藏目录待核（见 archives/chinese/mainland/02-jiapu.md）；目录号：待核；版本数：1。仅登记目录级信息，不发布谱页影像，同姓≠同宗。",
+      "source_id": "UROOT-DERIVED-RESEARCH",
+      "dataset_id": "",
+      "reuse_class": "open_redistributable",
+      "authorization_status": "public_derived_reference",
+      "verification_status": "desk_checked",
+      "candidate_identity": false,
+      "synthetic": false,
+      "local": false,
+      "url": "https://github.com/zhubao315/uRoot/blob/main/data/ancestry/jiapu/JIC-ZHANG.yml",
+      "match_basis": [
+        "chinese_zh_hans_hant"
+      ],
+      "search_terms": [
+        "张氏族谱（馆藏目录，待核）",
+        "surn-zhang · 家谱馆藏目录级条目（目录/版本/卷册，非谱页影像）",
+        "surn-zhang",
+        "待核",
+        "馆藏目录待核（见 archives/chinese/mainland/02-jiapu.md）",
+        "中国大陆"
       ]
     },
     {

@@ -41,6 +41,7 @@ CATEGORIES = (
     "hint_table",
     "surname",
     "clan",
+    "jiapu",
     "synthetic_fixture",
 )
 
@@ -446,6 +447,36 @@ def build_site_index(root: Path) -> tuple[dict[str, Any], dict[str, Any]]:
             match_basis=["chinese_zh_hans_hant"],
         ))
 
+    # Jiapu catalog / edition / volume (Prompt 05 / 1.0): catalog-level metadata only,
+    # no page images, no living-person data, no invented catalog numbers.
+    jiapu_dir = root / "data/ancestry/jiapu"
+    jiapu_catalogs: list[dict[str, Any]] = []
+    for path in sorted(jiapu_dir.glob("JIC-*.yml")):
+        record = _load_yaml(path)
+        if not isinstance(record, dict) or not record.get("catalog_id"):
+            continue
+        jiapu_catalogs.append(record)
+        jcid = record["catalog_id"]
+        _add_entry(items, seen, _base_entry(
+            category="jiapu",
+            entry_id=jcid,
+            title=str(record.get("title", jcid)),
+            subtitle=f"{record.get('surname_id', '')} · 家谱馆藏目录级条目（目录/版本/卷册，非谱页影像）",
+            url=_blob_url(path.relative_to(root).as_posix()),
+            summary=(
+                f"藏所：{record.get('holding_institution', '')}；目录号：{record.get('catalog_ref', '')}；"
+                f"版本数：{record.get('edition_count', '')}。仅登记目录级信息，不发布谱页影像，同姓≠同宗。"
+            ),
+            source_id="UROOT-DERIVED-RESEARCH",
+            reuse_class="open_redistributable",
+            authorization_status=record.get("rights_status", "public_derived_reference"),
+            verification_status=record.get("verification_status", "desk_checked"),
+            candidate_identity=False,
+            tags=[record.get("surname_id", ""), str(record.get("catalog_ref", "")),
+                  str(record.get("holding_institution", "")), str(record.get("region", ""))],
+            match_basis=["chinese_zh_hans_hant"],
+        ))
+
     synthetic_dir = root / "data/fixtures/synthetic"
     for path in sorted(synthetic_dir.rglob("*.json")):
         data = json.loads(path.read_text(encoding="utf-8"))
@@ -496,6 +527,7 @@ def build_site_index(root: Path) -> tuple[dict[str, Any], dict[str, Any]]:
             "data/ancestry/surnames/*.yml",
             "data/ancestry/claims/*.yml",
             "data/ancestry/clans/*.yml",
+            "data/ancestry/jiapu/*.yml",
             "literature/**",
             "archives/**",
             "reference/**",
@@ -528,6 +560,13 @@ def build_site_index(root: Path) -> tuple[dict[str, Any], dict[str, Any]]:
                 for c in clan_records
                 if (root / "data/ancestry/clans" / f"{c['clan_id']}.branches.yml").exists()
             ),
+            "jiapu_catalogs": len(jiapu_catalogs),
+            "jiapu_editions": sum(
+                1 for _ in (root / "data/ancestry/jiapu").glob("JIE-*.yml")
+            ),
+            "jiapu_volumes": sum(
+                1 for _ in (root / "data/ancestry/jiapu").glob("JIV-*.yml")
+            ),
             "synthetic_fixture_files": sum(1 for i in items if i["category"] == "synthetic_fixture"),
             "synthetic_fixture_records": sum(
                 len(json.loads(p.read_text(encoding="utf-8")).get("records", []))
@@ -547,7 +586,10 @@ def build_site_index(root: Path) -> tuple[dict[str, Any], dict[str, Any]]:
             "surname_origin_claims": "姓氏源流说法条目数（SurnameOriginClaim，每条带 caveat=同姓≠同宗，不构成血缘结论）。",
             "clan_records": "宗族文化标签条目数（ClanRecord，堂号/郡望为文化标签，非血缘事实，不含在世者）。",
             "clan_branches": "宗族支派条目数（ClanBranch，ancestor_note 为待考提示，未编造迁祖名讳与世系）。",
-            "indexed_items": "静态搜索索引中的可浏览条目数（含来源、数据集、专题、指南、文献索引、姓氏百科与虚构结构样本）。",
+            "jiapu_catalogs": "家谱馆藏目录级条目数（JiapuCatalog，仅目录级信息，不发布谱页影像）。",
+            "jiapu_editions": "家谱版本条目数（JiapuEdition，digitization_status/rights_status 必填）。",
+            "jiapu_volumes": "家谱卷册占位条目数（JiapuVolume，不编造页码级证据片段）。",
+            "indexed_items": "静态搜索索引中的可浏览条目数（含来源、数据集、专题、指南、文献索引、姓氏百科、宗族与支派、家谱目录与虚构结构样本）。",
         },
         "honesty_notes": [
             "本统计仅由仓库真实文件复算，不构造虚假馆藏量、人物量或迁徙记录量。",
@@ -556,6 +598,7 @@ def build_site_index(root: Path) -> tuple[dict[str, Any], dict[str, Any]]:
             "虚构结构样本单独标记，绝不与真实记录混算；外部历史人物一律 Candidate Identity。",
             "姓氏百科仅收录姓氏层面的源流说法与检索线索，同姓≠同宗，不指向具体家族世系（candidate_identity=false）；不构造族谱世系或人物。",
             "宗族文化标签（堂号/郡望）是文化标签而非血缘事实，living_person_excluded=true；不采集活人族谱，不含在世者姓名。",
+            "家谱目录只登记馆藏目录级信息，不发布谱页影像；catalog_ref 等未核项一律「待核」，image_publication_allowed=false。",
             "GitHub Pages 为纯静态站点，无后端数据库与服务器 API Key；检索在浏览器本地完成。",
             "真实 AI Provider 网关、外部在线查档与盲评、真实 OCR/HTR 模型接入均标注待验证 / Planned。",
         ],

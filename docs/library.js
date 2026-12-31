@@ -16,6 +16,7 @@
     hint_table: '检索提示表',
     surname: '姓氏百科',
     clan: '宗族与支派',
+    jiapu: '家谱目录',
     synthetic_fixture: '虚构结构样本'
   };
   var STAT_LABELS = [

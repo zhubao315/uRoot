@@ -50,6 +50,29 @@
 - 新增 `scripts/tests/test_prompt04_clans.py`（5 项）；`test_site_index.py` 增 `clan` 计数断言；同步更新 `test_prompt09_studies.py`（indexed_items 256 / public_nodes 250）、`test_prompt09_workflow.py`（250 / 256）、`test_prompt09_entity_search.py`（Chan 4）、`public-research.test.ts`（256 / Chan 4）。
 - 验收：`site-index-build --check` PASS（items=256）、9 项校验全 PASS、相关 pytest 52 passed（27 + 17 + 8）、前端 tsc/46 tests/vite build PASS；新增 `docs/roadmap/1.0-ancestry-platform/10_PROMPT04_RELEASE_ACCEPTANCE.md` 验收报告。
 - 文化标签为案头核对的通行文化标签，非外部在线逐条核证（待 Prompt 02）；支派迁祖一律待考。未 push 远端。
+### Prompt 05 · 家谱目录版本数字化中心（uRoot 1.0）
+
+> 1.0 阶段 B 第 3 组，按「每组独立执行、独立提交、独立测试」纪律交付。只登记馆藏目录级信息（题名/藏所/版本/卷册），不发布谱页影像除非 `rights_verified`；不采集活人族谱，不含在世者姓名；目录号与索书号未核实前一律「待核」，不编造馆藏细节。
+
+#### 数据模型（新增公开实体）
+- 新增 `schema/ancestry/jiapu-catalog.schema.json`（`JiapuCatalog`）、`jiapu-edition.schema.json`（`JiapuEdition`）与 `jiapu-volume.schema.json`（`JiapuVolume`），均 1.0 / draft 2020-12；强制 `rights_status` / `verification_status` / `living_person_excluded=true` / `lineage_auto_completed=false`。
+- `JiapuEdition.image_publication_allowed` 常量 `false`；`JiapuVolume.caveat` 常量「同姓≠同宗」、`digitized_url` 仅 `rights_verified` 时允许（当前 `null`）。既有 18 + Prompt 03/04 schema 不改结构。
+
+#### 首批 10 个家谱馆藏目录级数据
+- 新增 `scripts/build_jiapu.py` 与 `data/ancestry/jiapu/JIC-*.yml`（10 目录）+ `JIE-*.yml`（10 版本）+ `JIV-*.yml`（10 卷册占位）+ `data/ancestry/jiapu-index.yml`。
+- 每条目录锚定 Prompt 03 `surname_id` 与 Prompt 04 `clan_id`；`catalog_ref: 待核`、`publish_era: 待考`、`page_range: 待考`、`digitization_status: metadata_only`、`evidence_fragment_ids: []`；检索路径引用 `archives/chinese/mainland/02-jiapu.md`。
+
+#### 索引、页面与前端
+- `site_index.py` 新增 `jiapu` category：`counts.jiapu_catalogs=10`、`jiapu_editions=10`、`jiapu_volumes=10`、`indexed_items=266`；`generated_from` / `definitions` / `honesty_notes` 同步更新。
+- 新增 `docs/jiapu.html`（三条概念边界 + 10 目录 + 10 版本占位 + 数据与权利说明）；`docs/index.html#clans` 加「查看家谱目录与版本 →」链接（保持 CRLF）；`docs/sitemap.xml` 增 `/jiapu.html`。
+- `docs/library.js` 与 `apps/family-atlas/src/public-research.ts` 的 `CATEGORY_LABELS` 新增 `jiapu: 家谱目录`。
+
+#### 测试与验收
+- 新增 `scripts/tests/test_prompt05_jiapu.py`（6 项）；`test_site_index.py` 增 `jiapu` 计数断言；同步更新 `test_prompt09_studies.py`（266/260）、`test_prompt09_workflow.py`（260/266）、`test_prompt09_entity_search.py`（Chan 4→5）、`apps/family-atlas/src/public-research.test.ts`（266 / Chan 5 / JIC-CHEN / jiapu label）。
+- 验收：`site-index-build --check` PASS（items=266）、9 项校验全 PASS、相关 pytest 27 passed、前端 tsc/46 tests/vite build PASS。
+- 新增 `docs/roadmap/1.0-ancestry-platform/11_PROMPT05_RELEASE_ACCEPTANCE.md` 验收报告。目录号与版本尚未逐条核验；不发布谱页影像、不伪造页码级证据。未 push 远端。
+
+
 ### Prompt 08 · 公开研究资料中心与工作台产品整合
 
 > 按「每组独立执行、形成提交记录、运行测试后再进入下一组」的纪律，本版仅交付 Prompt 08（阶段一审计与实现计划 → 阶段五测试、版本归一与发布）；Prompt 09（统一检索/知识关联/AI 工作流）与 Prompt 10（生产级验收 13 份报告）后续独立启动。GitHub Pages 为纯静态站点：无后端数据库、无安全服务器 API Key；公开资料检索采用静态索引 + 浏览器本地检索；公开资料与私人研究数据彻底分离。

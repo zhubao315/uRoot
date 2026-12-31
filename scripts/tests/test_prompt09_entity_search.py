@@ -107,7 +107,7 @@ def link_types_valid() -> bool:
     return len(LINK_TYPES) >= 5 and PROMPT09_SCHEMA == "uroot-research-entity-link/1"
 
 
-@pytest.mark.parametrize("query,expected", [("同安縣", 1), ("Chan", 4), ("順治", 1), ("CBDB", 3)])
+@pytest.mark.parametrize("query,expected", [("同安縣", 1), ("Chan", 5), ("順治", 1), ("CBDB", 3)])
 def test_unified_search_matches_public_index(query, expected):
     r = search_unified(query)
     assert r["total_matched"] == expected
