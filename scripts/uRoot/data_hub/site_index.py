@@ -45,6 +45,8 @@ CATEGORIES = (
     "ytree",
     "migration_event",
     "historical_place",
+    "service_offering",
+    "consultation_stage",
     "synthetic_fixture",
 )
 
@@ -568,6 +570,62 @@ def build_site_index(root: Path) -> tuple[dict[str, Any], dict[str, Any]]:
             match_basis=["chinese_zh_hans_hant", "historical_place_alias"],
         ))
 
+    # Ancestry services (Prompt 09 / 1.0): service offerings and consultation stages are
+    # read-only reference; no promise to find ancestors, no sensitive fields, submissions
+    # default private and require explicit opt-in before any publication.
+    services_dir = root / "data/ancestry/services"
+    service_offerings: list[dict[str, Any]] = []
+    for path in sorted(services_dir.glob("SRV-*.yml")):
+        svc = _load_yaml(path)
+        if not isinstance(svc, dict) or not svc.get("service_id"):
+            continue
+        service_offerings.append(svc)
+        sid = svc["service_id"]
+        _add_entry(items, seen, _base_entry(
+            category="service_offering",
+            entry_id=sid,
+            title=str(svc.get("title", sid)),
+            subtitle=f"{sid} · 祖源服务参考（不保证找到祖先；提交材料默认私有）",
+            url=_blob_url(path.relative_to(root).as_posix()),
+            summary=(
+                f"服务范围：{svc.get('service_scope', '')} 交付：{svc.get('deliverable', '')} "
+                "不收集身份证件号/住址等敏感信息；公开前须显式授权；caveat「服务协助≠已证祖源」。"
+            ),
+            source_id="UROOT-DERIVED-RESEARCH",
+            reuse_class="open_redistributable",
+            authorization_status=svc.get("rights_status", "public_derived_reference"),
+            verification_status=svc.get("verification_status", "desk_checked"),
+            candidate_identity=False,
+            tags=[str(svc.get("title", "")), sid, "祖源服务", "服务协助≠已证祖源"],
+            match_basis=["chinese_zh_hans_hant"],
+        ))
+
+    consultation_stages: list[dict[str, Any]] = []
+    for path in sorted(services_dir.glob("CST-*.yml")):
+        stg = _load_yaml(path)
+        if not isinstance(stg, dict) or not stg.get("stage_id"):
+            continue
+        consultation_stages.append(stg)
+        stid = stg["stage_id"]
+        _add_entry(items, seen, _base_entry(
+            category="consultation_stage",
+            entry_id=stid,
+            title=f"第 {stg.get('stage_order', '')} 阶段 · {stg.get('title', stid)}",
+            subtitle=f"{stid} · 咨询流程参考（默认私有；不收集敏感信息）",
+            url=_blob_url(path.relative_to(root).as_posix()),
+            summary=(
+                f"目标：{stg.get('objective', '')} "
+                f"隐私：{stg.get('privacy_rule', '')} 页码级证据引用既有 EvidenceFragment，不合并 schema。"
+            ),
+            source_id="UROOT-DERIVED-RESEARCH",
+            reuse_class="open_redistributable",
+            authorization_status=stg.get("rights_status", "public_derived_reference"),
+            verification_status=stg.get("verification_status", "desk_checked"),
+            candidate_identity=False,
+            tags=[str(stg.get("title", "")), stid, "咨询流程"],
+            match_basis=["chinese_zh_hans_hant"],
+        ))
+
     synthetic_dir = root / "data/fixtures/synthetic"
     for path in sorted(synthetic_dir.rglob("*.json")):
         data = json.loads(path.read_text(encoding="utf-8"))
@@ -622,6 +680,7 @@ def build_site_index(root: Path) -> tuple[dict[str, Any], dict[str, Any]]:
             "data/ancestry/ytree/*.yml",
             "data/ancestry/migration/*.yml",
             "data/ancestry/places/*.yml",
+            "data/ancestry/services/*.yml",
             "literature/**",
             "archives/**",
             "reference/**",
@@ -670,6 +729,8 @@ def build_site_index(root: Path) -> tuple[dict[str, Any], dict[str, Any]]:
             ),
             "migration_events": len(migration_events),
             "historical_places": len(historical_places),
+            "service_offerings": len(service_offerings),
+            "consultation_stages": len(consultation_stages),
             "synthetic_fixture_files": sum(1 for i in items if i["category"] == "synthetic_fixture"),
             "synthetic_fixture_records": sum(
                 len(json.loads(p.read_text(encoding="utf-8")).get("records", []))
@@ -698,7 +759,9 @@ def build_site_index(root: Path) -> tuple[dict[str, Any], dict[str, Any]]:
             "ytree_branches": "Y-DNA 树参考分支数（YTreeBranch，定义标记以 ISOGG 外链为准，不镜像）。",
             "migration_events": "迁徙脉络方向性参考数（MigrationEvent，caveat「迁徙方向≠已证到达地」，不指向个人，不编造日期/船名/港口/路线/同行人/原因）。",
             "historical_places": "历史地名公开参考实体数（HistoricalPlace，一对一派生自 data/places/historical-places.yml，caveat「历史地名≠唯一现代区划」，coordinates 恒为 null）。",
-            "indexed_items": "静态搜索索引中的可浏览条目数（含来源、数据集、专题、指南、文献索引、姓氏百科、宗族与支派、家谱目录、Y-DNA 树、迁徙脉络、历史地名与虚构结构样本）。",
+            "service_offerings": "祖源服务公开参考条目数（ServiceOffering，不保证找到祖先、不收集敏感信息、提交材料默认私有且公开须显式授权，caveat「服务协助≠已证祖源」）。",
+            "consultation_stages": "祖源咨询流程公开参考阶段数（ConsultationStage，页码级证据引用既有 EvidenceFragment，不合并 schema）。",
+            "indexed_items": "静态搜索索引中的可浏览条目数（含来源、数据集、专题、指南、文献索引、姓氏百科、宗族与支派、家谱目录、Y-DNA 树、迁徙脉络、历史地名、祖源服务、咨询流程与虚构结构样本）。",
         },
         "honesty_notes": [
             "本统计仅由仓库真实文件复算，不构造虚假馆藏量、人物量或迁徙记录量。",
@@ -710,6 +773,7 @@ def build_site_index(root: Path) -> tuple[dict[str, Any], dict[str, Any]]:
             "家谱目录只登记馆藏目录级信息，不发布谱页影像；catalog_ref 等未核项一律「待核」，image_publication_allowed=false。",
             "Y-DNA 树仅展示群体遗传学主干分类，caveat「群体遗传≠个人家系」；不展示任何个人 DNA 结果或家系结论，定义标记以 ISOGG 外链为准。",
             "迁徙脉络只登记方向性线索，caveat「迁徙方向≠已证到达地」；不指向个人，不编造日期/船名/港口/路线/同行人/原因；历史地名一对一派生自既有检索提示表，coordinates 恒为 null，不编造坐标或沿革。",
+            "祖源服务仅登记服务范围与咨询流程参考，不保证找到祖先、不编造价格/案例/成功率；不收集身份证件号、住址等敏感信息，用户提交材料默认私有、公开前须显式授权；页码级证据引用既有 EvidenceFragment，不合并 schema，永不自动写入正式 Obsidian Vault。",
             "GitHub Pages 为纯静态站点，无后端数据库与服务器 API Key；检索在浏览器本地完成。",
             "真实 AI Provider 网关、外部在线查档与盲评、真实 OCR/HTR 模型接入均标注待验证 / Planned。",
         ],

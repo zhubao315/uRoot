@@ -22,6 +22,7 @@
     "data/ancestry/ytree/*.yml",
     "data/ancestry/migration/*.yml",
     "data/ancestry/places/*.yml",
+    "data/ancestry/services/*.yml",
     "literature/**",
     "archives/**",
     "reference/**"
@@ -55,10 +56,12 @@
     "ytree_branches": 16,
     "migration_events": 10,
     "historical_places": 23,
+    "service_offerings": 3,
+    "consultation_stages": 5,
     "synthetic_fixture_files": 6,
     "synthetic_fixture_records": 6,
     "real_external_dataset_records": 0,
-    "indexed_items": 315,
+    "indexed_items": 323,
     "indexed_by_category": {
       "source": 29,
       "dataset": 5,
@@ -75,6 +78,8 @@
       "ytree": 16,
       "migration_event": 10,
       "historical_place": 23,
+      "service_offering": 3,
+      "consultation_stage": 5,
       "synthetic_fixture": 6
     }
   },
@@ -95,7 +100,9 @@
     "ytree_branches": "Y-DNA 树参考分支数（YTreeBranch，定义标记以 ISOGG 外链为准，不镜像）。",
     "migration_events": "迁徙脉络方向性参考数（MigrationEvent，caveat「迁徙方向≠已证到达地」，不指向个人，不编造日期/船名/港口/路线/同行人/原因）。",
     "historical_places": "历史地名公开参考实体数（HistoricalPlace，一对一派生自 data/places/historical-places.yml，caveat「历史地名≠唯一现代区划」，coordinates 恒为 null）。",
-    "indexed_items": "静态搜索索引中的可浏览条目数（含来源、数据集、专题、指南、文献索引、姓氏百科、宗族与支派、家谱目录、Y-DNA 树、迁徙脉络、历史地名与虚构结构样本）。"
+    "service_offerings": "祖源服务公开参考条目数（ServiceOffering，不保证找到祖先、不收集敏感信息、提交材料默认私有且公开须显式授权，caveat「服务协助≠已证祖源」）。",
+    "consultation_stages": "祖源咨询流程公开参考阶段数（ConsultationStage，页码级证据引用既有 EvidenceFragment，不合并 schema）。",
+    "indexed_items": "静态搜索索引中的可浏览条目数（含来源、数据集、专题、指南、文献索引、姓氏百科、宗族与支派、家谱目录、Y-DNA 树、迁徙脉络、历史地名、祖源服务、咨询流程与虚构结构样本）。"
   },
   "honesty_notes": [
     "本统计仅由仓库真实文件复算，不构造虚假馆藏量、人物量或迁徙记录量。",
@@ -107,6 +114,7 @@
     "家谱目录只登记馆藏目录级信息，不发布谱页影像；catalog_ref 等未核项一律「待核」，image_publication_allowed=false。",
     "Y-DNA 树仅展示群体遗传学主干分类，caveat「群体遗传≠个人家系」；不展示任何个人 DNA 结果或家系结论，定义标记以 ISOGG 外链为准。",
     "迁徙脉络只登记方向性线索，caveat「迁徙方向≠已证到达地」；不指向个人，不编造日期/船名/港口/路线/同行人/原因；历史地名一对一派生自既有检索提示表，coordinates 恒为 null，不编造坐标或沿革。",
+    "祖源服务仅登记服务范围与咨询流程参考，不保证找到祖先、不编造价格/案例/成功率；不收集身份证件号、住址等敏感信息，用户提交材料默认私有、公开前须显式授权；页码级证据引用既有 EvidenceFragment，不合并 schema，永不自动写入正式 Obsidian Vault。",
     "GitHub Pages 为纯静态站点，无后端数据库与服务器 API Key；检索在浏览器本地完成。",
     "真实 AI Provider 网关、外部在线查档与盲评、真实 OCR/HTR 模型接入均标注待验证 / Planned。"
   ]

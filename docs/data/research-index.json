@@ -18,6 +18,8 @@
     "ytree",
     "migration_event",
     "historical_place",
+    "service_offering",
+    "consultation_stage",
     "synthetic_fixture"
   ],
   "match_vocab": {
@@ -9016,6 +9018,214 @@
         "直隶",
         "直隶省",
         "直隸"
+      ]
+    },
+    {
+      "id": "SRV-CLUE_SORTING",
+      "category": "service_offering",
+      "title": "家族线索梳理",
+      "subtitle": "SRV-CLUE_SORTING · 祖源服务参考（不保证找到祖先；提交材料默认私有）",
+      "summary": "服务范围：把口述、旧照片与旧地址整理成可检索的线索清单，并标出隐私边界；不承诺找到祖先或补齐世系。 交付：线索清单与隐私分级说明；材料默认私有，未经显式授权不公开、不写入公开索引。 不收集身份证件号/住址等敏感信息；公开前须显式授权；caveat「服务协助≠已证祖源」。",
+      "source_id": "UROOT-DERIVED-RESEARCH",
+      "dataset_id": "",
+      "reuse_class": "open_redistributable",
+      "authorization_status": "public_derived_reference",
+      "verification_status": "desk_checked",
+      "candidate_identity": false,
+      "synthetic": false,
+      "local": false,
+      "url": "https://github.com/zhubao315/uRoot/blob/main/data/ancestry/services/SRV-CLUE_SORTING.yml",
+      "match_basis": [
+        "chinese_zh_hans_hant"
+      ],
+      "search_terms": [
+        "家族线索梳理",
+        "srv-clue_sorting · 祖源服务参考（不保证找到祖先；提交材料默认私有）",
+        "srv-clue_sorting",
+        "祖源服务",
+        "服务协助≠已证祖源"
+      ]
+    },
+    {
+      "id": "SRV-DNA_LITERATURE",
+      "category": "service_offering",
+      "title": "DNA 与文献协同解读",
+      "subtitle": "SRV-DNA_LITERATURE · 祖源服务参考（不保证找到祖先；提交材料默认私有）",
+      "summary": "服务范围：在隐私与伦理边界内，把 DNA 摘要与文献证据分开记录、相互参照；群体遗传≠个人家系，不展示个人 DNA 结果。 交付：分离记录的证据对照与核证提示；页码级证据以既有 EvidenceFragment 记录，不自动认定亲属关系。 不收集身份证件号/住址等敏感信息；公开前须显式授权；caveat「服务协助≠已证祖源」。",
+      "source_id": "UROOT-DERIVED-RESEARCH",
+      "dataset_id": "",
+      "reuse_class": "open_redistributable",
+      "authorization_status": "public_derived_reference",
+      "verification_status": "desk_checked",
+      "candidate_identity": false,
+      "synthetic": false,
+      "local": false,
+      "url": "https://github.com/zhubao315/uRoot/blob/main/data/ancestry/services/SRV-DNA_LITERATURE.yml",
+      "match_basis": [
+        "chinese_zh_hans_hant"
+      ],
+      "search_terms": [
+        "dna 与文献协同解读",
+        "srv-dna_literature · 祖源服务参考（不保证找到祖先；提交材料默认私有）",
+        "srv-dna_literature",
+        "祖源服务",
+        "服务协助≠已证祖源"
+      ]
+    },
+    {
+      "id": "SRV-SURNAME_JIAPU",
+      "category": "service_offering",
+      "title": "姓氏与家谱查找",
+      "subtitle": "SRV-SURNAME_JIAPU · 祖源服务参考（不保证找到祖先；提交材料默认私有）",
+      "summary": "服务范围：依据姓氏、堂号与地域线索定位可能的家谱馆藏目录与档案查档路径；堂号/郡望仅为文化标签，同姓≠同宗。 交付：馆藏目录级查档路径与来源登记清单；不发布谱页影像，不推断个人世系。 不收集身份证件号/住址等敏感信息；公开前须显式授权；caveat「服务协助≠已证祖源」。",
+      "source_id": "UROOT-DERIVED-RESEARCH",
+      "dataset_id": "",
+      "reuse_class": "open_redistributable",
+      "authorization_status": "public_derived_reference",
+      "verification_status": "desk_checked",
+      "candidate_identity": false,
+      "synthetic": false,
+      "local": false,
+      "url": "https://github.com/zhubao315/uRoot/blob/main/data/ancestry/services/SRV-SURNAME_JIAPU.yml",
+      "match_basis": [
+        "chinese_zh_hans_hant"
+      ],
+      "search_terms": [
+        "姓氏与家谱查找",
+        "srv-surname_jiapu · 祖源服务参考（不保证找到祖先；提交材料默认私有）",
+        "srv-surname_jiapu",
+        "祖源服务",
+        "服务协助≠已证祖源"
+      ]
+    },
+    {
+      "id": "CST-01",
+      "category": "consultation_stage",
+      "title": "第 1 阶段 · 需求与边界确认",
+      "subtitle": "CST-01 · 咨询流程参考（默认私有；不收集敏感信息）",
+      "summary": "目标：确认研究目标并明确服务承诺边界：不保证找到祖先，不收集身份证件号、住址等敏感信息。 隐私：沟通记录默认私有；任何公开示例须经用户显式授权且去除敏感信息。 页码级证据引用既有 EvidenceFragment，不合并 schema。",
+      "source_id": "UROOT-DERIVED-RESEARCH",
+      "dataset_id": "",
+      "reuse_class": "open_redistributable",
+      "authorization_status": "public_derived_reference",
+      "verification_status": "desk_checked",
+      "candidate_identity": false,
+      "synthetic": false,
+      "local": false,
+      "url": "https://github.com/zhubao315/uRoot/blob/main/data/ancestry/services/CST-01.yml",
+      "match_basis": [
+        "chinese_zh_hans_hant"
+      ],
+      "search_terms": [
+        "第 1 阶段 · 需求与边界确认",
+        "cst-01 · 咨询流程参考（默认私有；不收集敏感信息）",
+        "需求与边界确认",
+        "cst-01",
+        "咨询流程"
+      ]
+    },
+    {
+      "id": "CST-02",
+      "category": "consultation_stage",
+      "title": "第 2 阶段 · 线索清点与隐私分级",
+      "subtitle": "CST-02 · 咨询流程参考（默认私有；不收集敏感信息）",
+      "summary": "目标：将用户提交的口述、旧照片与旧地址整理为可检索线索，并标注隐私等级。 隐私：用户提交材料默认私有，公开前须显式授权；不凭姓氏或堂号自动合并人物。 页码级证据引用既有 EvidenceFragment，不合并 schema。",
+      "source_id": "UROOT-DERIVED-RESEARCH",
+      "dataset_id": "",
+      "reuse_class": "open_redistributable",
+      "authorization_status": "public_derived_reference",
+      "verification_status": "desk_checked",
+      "candidate_identity": false,
+      "synthetic": false,
+      "local": false,
+      "url": "https://github.com/zhubao315/uRoot/blob/main/data/ancestry/services/CST-02.yml",
+      "match_basis": [
+        "chinese_zh_hans_hant"
+      ],
+      "search_terms": [
+        "第 2 阶段 · 线索清点与隐私分级",
+        "cst-02 · 咨询流程参考（默认私有；不收集敏感信息）",
+        "线索清点与隐私分级",
+        "cst-02",
+        "咨询流程"
+      ]
+    },
+    {
+      "id": "CST-03",
+      "category": "consultation_stage",
+      "title": "第 3 阶段 · 目录与馆藏路径核查",
+      "subtitle": "CST-03 · 咨询流程参考（默认私有；不收集敏感信息）",
+      "summary": "目标：依据既有姓氏百科、宗族文化标签、家谱目录与历史地名检索提示，给出馆藏目录级查档路径。 隐私：公开目录级信息与私有用户材料严格分离，私有材料不因参与查档而转为公开。 页码级证据引用既有 EvidenceFragment，不合并 schema。",
+      "source_id": "UROOT-DERIVED-RESEARCH",
+      "dataset_id": "",
+      "reuse_class": "open_redistributable",
+      "authorization_status": "public_derived_reference",
+      "verification_status": "desk_checked",
+      "candidate_identity": false,
+      "synthetic": false,
+      "local": false,
+      "url": "https://github.com/zhubao315/uRoot/blob/main/data/ancestry/services/CST-03.yml",
+      "match_basis": [
+        "chinese_zh_hans_hant"
+      ],
+      "search_terms": [
+        "第 3 阶段 · 目录与馆藏路径核查",
+        "cst-03 · 咨询流程参考（默认私有；不收集敏感信息）",
+        "目录与馆藏路径核查",
+        "cst-03",
+        "咨询流程"
+      ]
+    },
+    {
+      "id": "CST-04",
+      "category": "consultation_stage",
+      "title": "第 4 阶段 · 页码级证据化与复核",
+      "subtitle": "CST-04 · 咨询流程参考（默认私有；不收集敏感信息）",
+      "summary": "目标：将可核查的原文与转写按既有 EvidenceFragment 结构记录，保留原文与校勘痕迹。 隐私：证据片段默认私有，公开前须显式授权；不把 AI 输出当作已证事实。 页码级证据引用既有 EvidenceFragment，不合并 schema。",
+      "source_id": "UROOT-DERIVED-RESEARCH",
+      "dataset_id": "",
+      "reuse_class": "open_redistributable",
+      "authorization_status": "public_derived_reference",
+      "verification_status": "desk_checked",
+      "candidate_identity": false,
+      "synthetic": false,
+      "local": false,
+      "url": "https://github.com/zhubao315/uRoot/blob/main/data/ancestry/services/CST-04.yml",
+      "match_basis": [
+        "chinese_zh_hans_hant"
+      ],
+      "search_terms": [
+        "第 4 阶段 · 页码级证据化与复核",
+        "cst-04 · 咨询流程参考（默认私有；不收集敏感信息）",
+        "页码级证据化与复核",
+        "cst-04",
+        "咨询流程"
+      ]
+    },
+    {
+      "id": "CST-05",
+      "category": "consultation_stage",
+      "title": "第 5 阶段 · 研究报告与授权交付",
+      "subtitle": "CST-05 · 咨询流程参考（默认私有；不收集敏感信息）",
+      "summary": "目标：汇总线索、查档路径与证据化记录，形成可核查的研究报告，并明确三条概念边界。 隐私：报告与用户材料默认私有；公开或再分发须用户显式授权并遵守来源许可。 页码级证据引用既有 EvidenceFragment，不合并 schema。",
+      "source_id": "UROOT-DERIVED-RESEARCH",
+      "dataset_id": "",
+      "reuse_class": "open_redistributable",
+      "authorization_status": "public_derived_reference",
+      "verification_status": "desk_checked",
+      "candidate_identity": false,
+      "synthetic": false,
+      "local": false,
+      "url": "https://github.com/zhubao315/uRoot/blob/main/data/ancestry/services/CST-05.yml",
+      "match_basis": [
+        "chinese_zh_hans_hant"
+      ],
+      "search_terms": [
+        "第 5 阶段 · 研究报告与授权交付",
+        "cst-05 · 咨询流程参考（默认私有；不收集敏感信息）",
+        "研究报告与授权交付",
+        "cst-05",
+        "咨询流程"
       ]
     },
     {

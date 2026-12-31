@@ -1,0 +1,29 @@
+# 祖源咨询流程公开参考阶段 · ConsultationStage（CST-03，Prompt 09 / 1.0）
+# 服务承诺不越界（不保证找到祖先）；不收集身份证件号、住址等敏感信息；
+# 用户提交材料默认私有，公开前须显式授权；caveat 固定「服务协助≠已证祖源」。
+# 字段遵循 schema/ancestry/consultation-stage.schema.json。
+entity_id: CST-03
+stage_id: CST-03
+entity_type: ConsultationStage
+stage_order: 3
+title: 目录与馆藏路径核查
+objective: 依据既有姓氏百科、宗族文化标签、家谱目录与历史地名检索提示，给出馆藏目录级查档路径。
+input_note: 仅使用已登记线索与公开目录级索引；不采集敏感个人信息。
+output_note: 馆藏目录与查档路径建议；目录号/年代口径未核项标注「待核」，不发布谱页影像。
+evidence_fragment_note: 只引用已授权且可追溯 source_id 的页码级证据；授权未知仅登记外链，禁下载或镜像。
+privacy_rule: 公开目录级信息与私有用户材料严格分离，私有材料不因参与查档而转为公开。
+promise_boundary: 不保证找到祖先
+no_sensitive_collection: true
+submission_privacy: default_private_explicit_opt_in_for_public
+caveat: 服务协助≠已证祖源
+rights_status: public_derived_reference
+verification_status: desk_checked
+candidate_identity: false
+lineage_auto_completed: false
+living_person_excluded: true
+concept_boundaries:
+- 同姓≠同宗：同一姓氏的人不必然出自同一祖先或同一宗族。
+- 同宗说法≠已证血缘：服务协助梳理的线索与口述均不是血缘证明。
+- 史实确凿≠世系已证：服务项目与咨询报告均不构成任何个人世系或家系结论。
+created_at: '2026-12-30'
+updated_at: '2026-12-30'

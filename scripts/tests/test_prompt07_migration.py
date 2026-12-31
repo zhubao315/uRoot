@@ -115,7 +115,7 @@ def test_prompt07_categories_are_indexed_in_site_index():
     assert cats["historical_place"] == 23
     assert stats["counts"]["migration_events"] == 10
     assert stats["counts"]["historical_places"] == 23
-    assert stats["counts"]["indexed_items"] == 315
+    assert stats["counts"]["indexed_items"] == 323
     assert stats["counts"]["real_external_dataset_records"] == 0
     for cat in ("migration_event", "historical_place"):
         for item in [i for i in index["items"] if i["category"] == cat]:

@@ -119,7 +119,7 @@ def test_jiapu_category_is_indexed_in_site_index():
     assert stats["counts"]["jiapu_catalogs"] == 10
     assert stats["counts"]["jiapu_editions"] == 10
     assert stats["counts"]["jiapu_volumes"] == 10
-    assert stats["counts"]["indexed_items"] == 315
+    assert stats["counts"]["indexed_items"] == 323
     assert stats["counts"]["indexed_by_category"]["surname"] == 20
     assert stats["counts"]["indexed_by_category"]["clan"] == 10
     jiapu_items = [i for i in index["items"] if i["category"] == "jiapu"]

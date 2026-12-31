@@ -86,5 +86,5 @@ def test_site_index_stats_expose_operational_status_counts():
     assert c["sources_desk_checked"] == 29
     assert c["sources_ingested"] == 0
     assert c["real_external_dataset_records"] == 0
-    assert c["indexed_items"] == 315
+    assert c["indexed_items"] == 323
     assert stats["definitions"]["sources_desk_checked"]

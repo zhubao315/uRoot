@@ -1,0 +1,29 @@
+# 祖源咨询流程公开参考阶段 · ConsultationStage（CST-01，Prompt 09 / 1.0）
+# 服务承诺不越界（不保证找到祖先）；不收集身份证件号、住址等敏感信息；
+# 用户提交材料默认私有，公开前须显式授权；caveat 固定「服务协助≠已证祖源」。
+# 字段遵循 schema/ancestry/consultation-stage.schema.json。
+entity_id: CST-01
+stage_id: CST-01
+entity_type: ConsultationStage
+stage_order: 1
+title: 需求与边界确认
+objective: 确认研究目标并明确服务承诺边界：不保证找到祖先，不收集身份证件号、住址等敏感信息。
+input_note: 仅登记研究问题与材料类型；不采集身份证件号、住址、联系方式等敏感字段。
+output_note: 服务边界与隐私约定说明；不承诺结果。
+evidence_fragment_note: 本阶段不产生页码级证据片段；仅记录服务范围与授权约定。
+privacy_rule: 沟通记录默认私有；任何公开示例须经用户显式授权且去除敏感信息。
+promise_boundary: 不保证找到祖先
+no_sensitive_collection: true
+submission_privacy: default_private_explicit_opt_in_for_public
+caveat: 服务协助≠已证祖源
+rights_status: public_derived_reference
+verification_status: desk_checked
+candidate_identity: false
+lineage_auto_completed: false
+living_person_excluded: true
+concept_boundaries:
+- 同姓≠同宗：同一姓氏的人不必然出自同一祖先或同一宗族。
+- 同宗说法≠已证血缘：服务协助梳理的线索与口述均不是血缘证明。
+- 史实确凿≠世系已证：服务项目与咨询报告均不构成任何个人世系或家系结论。
+created_at: '2026-12-30'
+updated_at: '2026-12-30'

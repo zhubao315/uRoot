@@ -1,0 +1,33 @@
+# 祖源服务公开参考条目 · ServiceOffering（SRV-DNA_LITERATURE，Prompt 09 / 1.0）
+# 对齐 docs/index.html#services 起步卡；不保证找到祖先，不收集身份证件号、住址等敏感信息；
+# 用户提交材料默认私有，公开前须显式授权；不编造价格、案例或成功率。
+# 字段遵循 schema/ancestry/service-offering.schema.json。
+entity_id: SRV-DNA_LITERATURE
+service_id: SRV-DNA_LITERATURE
+entity_type: ServiceOffering
+title: DNA 与文献协同解读
+service_scope: 在隐私与伦理边界内，把 DNA 摘要与文献证据分开记录、相互参照；群体遗传≠个人家系，不展示个人 DNA 结果。
+deliverable: 分离记录的证据对照与核证提示；页码级证据以既有 EvidenceFragment 记录，不自动认定亲属关系。
+consultation_stage_ids:
+- CST-01
+- CST-02
+- CST-03
+- CST-04
+- CST-05
+evidence_fragment_contract_ref: data/ancestry/services/evidence-fragment-service-contract.yml
+promise_boundary: 不保证找到祖先
+no_sensitive_collection: true
+submission_privacy: default_private_explicit_opt_in_for_public
+pricing_note: 待定，须在服务条款与授权流程中明确；不在此编造价格
+caveat: 服务协助≠已证祖源
+rights_status: public_derived_reference
+verification_status: desk_checked
+candidate_identity: false
+lineage_auto_completed: false
+living_person_excluded: true
+concept_boundaries:
+- 同姓≠同宗：同一姓氏的人不必然出自同一祖先或同一宗族。
+- 同宗说法≠已证血缘：服务协助梳理的线索与口述均不是血缘证明。
+- 史实确凿≠世系已证：服务项目与咨询报告均不构成任何个人世系或家系结论。
+created_at: '2026-12-30'
+updated_at: '2026-12-30'

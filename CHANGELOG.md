@@ -149,6 +149,26 @@
 - 新增 `docs/roadmap/1.0-ancestry-platform/15_PROMPT08_RELEASE_ACCEPTANCE.md` 验收报告。未 push 远端。
 
 
+### Prompt 09 · 祖源服务中心（uRoot 1.0）
+
+> 1.0 阶段 C 第 2 组，按「每组独立执行、独立提交、独立测试」纪律交付。服务承诺不越界（不保证找到祖先），不收集身份证件号、住址等敏感信息，用户提交材料默认私有、公开前须显式授权；依据 `06_PRIVACY_AND_RIGHTS_PLAN.md §2.6`。
+
+#### 数据模型（新增公开实体）
+- 新增 `schema/ancestry/service-offering.schema.json`（`ServiceOffering`）与 `consultation-stage.schema.json`（`ConsultationStage`），均 1.0 / draft 2020-12；强制 `promise_boundary`「不保证找到祖先」、`no_sensitive_collection=true`、`submission_privacy=default_private_explicit_opt_in_for_public`、`caveat`「服务协助≠已证祖源」及三条概念边界；禁止编造价格、案例与成功率；既有 18 个 schema 未修改。
+
+#### 数据、契约与索引
+- 新增 `scripts/build_services.py`（单一数据源）与 `data/ancestry/services/SRV-*.yml`（3 服务项目，对齐首页三张起步卡）、`CST-*.yml`（5 咨询阶段）、`evidence-fragment-service-contract.yml`（1 份服务化契约，一对一派生自既有 `schema/data-hub/evidence-fragment.schema.json` 的 required 与 `ai_confirmed_relationship=false` / `original_text_preserved=true`，通过 `fragment_id` 引用而不合并）及 `data/ancestry/services-index.yml`。
+- `scripts/uRoot/data_hub/site_index.py` 新增 `service_offering`(3) / `consultation_stage`(5) 两个 category；`indexed_items=323`（315 + 8）、`service_offerings=3`、`consultation_stages=5`、`real_external_dataset_records` 保持 0；`generated_from` / `definitions` / `honesty_notes` 同步更新。
+
+#### 页面与前端同步
+- 新增 `docs/services.html` 祖源服务中心页（3/5/0/0 统计、服务与三条概念边界、3 服务卡、5 阶段卡、契约与权利说明，顶栏 7 项一致）；`docs/index.html#services` 增「打开祖源服务中心 →」链接（保持 CRLF）；`docs/sitemap.xml` 增 `/services.html`；`docs/library.js` 与 `apps/family-atlas/src/public-research.ts` 的 `CATEGORY_LABELS` 增两项。
+
+#### 测试与验收
+- 新增 `scripts/tests/test_prompt09_services.py`（7 项）；全仓库旧计数断言同步 315→323 / 309→317；前端 `public-research.test.ts` 计数 323 并补两项分类标签断言。
+- 验收：11 项校验全 PASS、相关 pytest 56 passed（7 + 25 + 24）、前端 `tsc --noEmit` / 51 tests / `vite build` PASS；`indexed_items=323`，`real_external_dataset_records=0`。
+- 新增 `docs/roadmap/1.0-ancestry-platform/16_PROMPT09_RELEASE_ACCEPTANCE.md` 验收报告。无在线表单与后端收集，未接入真实客户/服务数据；未 push 远端。
+
+
 ### Prompt 08 · 公开研究资料中心与工作台产品整合
 
 > 按「每组独立执行、形成提交记录、运行测试后再进入下一组」的纪律，本版仅交付 Prompt 08（阶段一审计与实现计划 → 阶段五测试、版本归一与发布）；Prompt 09（统一检索/知识关联/AI 工作流）与 Prompt 10（生产级验收 13 份报告）后续独立启动。GitHub Pages 为纯静态站点：无后端数据库、无安全服务器 API Key；公开资料检索采用静态索引 + 浏览器本地检索；公开资料与私人研究数据彻底分离。

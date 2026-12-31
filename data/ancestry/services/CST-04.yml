@@ -1,0 +1,31 @@
+# 祖源咨询流程公开参考阶段 · ConsultationStage（CST-04，Prompt 09 / 1.0）
+# 服务承诺不越界（不保证找到祖先）；不收集身份证件号、住址等敏感信息；
+# 用户提交材料默认私有，公开前须显式授权；caveat 固定「服务协助≠已证祖源」。
+# 字段遵循 schema/ancestry/consultation-stage.schema.json。
+entity_id: CST-04
+stage_id: CST-04
+entity_type: ConsultationStage
+stage_order: 4
+title: 页码级证据化与复核
+objective: 将可核查的原文与转写按既有 EvidenceFragment 结构记录，保留原文与校勘痕迹。
+input_note: 仅处理用户显式授权或已公开许可的材料；不录入身份证件号、住址等敏感信息。
+output_note: 带 artifact_sha256、page_id、rights_status、review_status 的证据片段清单；ai_confirmed_relationship
+  恒为 false。
+evidence_fragment_note: 引用 schema/data-hub/evidence-fragment.schema.json，不合并 schema；original_text_preserved
+  恒为 true。
+privacy_rule: 证据片段默认私有，公开前须显式授权；不把 AI 输出当作已证事实。
+promise_boundary: 不保证找到祖先
+no_sensitive_collection: true
+submission_privacy: default_private_explicit_opt_in_for_public
+caveat: 服务协助≠已证祖源
+rights_status: public_derived_reference
+verification_status: desk_checked
+candidate_identity: false
+lineage_auto_completed: false
+living_person_excluded: true
+concept_boundaries:
+- 同姓≠同宗：同一姓氏的人不必然出自同一祖先或同一宗族。
+- 同宗说法≠已证血缘：服务协助梳理的线索与口述均不是血缘证明。
+- 史实确凿≠世系已证：服务项目与咨询报告均不构成任何个人世系或家系结论。
+created_at: '2026-12-30'
+updated_at: '2026-12-30'

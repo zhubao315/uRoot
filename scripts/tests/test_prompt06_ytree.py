@@ -102,7 +102,7 @@ def test_ytree_category_is_indexed_in_site_index():
     assert cats["ytree"] == 16
     assert stats["counts"]["ytree_nodes"] == 16
     assert stats["counts"]["ytree_branches"] == 16
-    assert stats["counts"]["indexed_items"] == 315
+    assert stats["counts"]["indexed_items"] == 323
     assert stats["counts"]["real_external_dataset_records"] == 0
     ytree_items = [i for i in index["items"] if i["category"] == "ytree"]
     assert len(ytree_items) == 16

@@ -20,6 +20,8 @@
     ytree: 'Y-DNA 树',
     migration_event: '迁徙脉络',
     historical_place: '历史地名',
+    service_offering: '祖源服务',
+    consultation_stage: '咨询流程',
     synthetic_fixture: '虚构结构样本'
   };
   var STAT_LABELS = [

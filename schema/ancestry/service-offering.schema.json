@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://uRoot.local/schema/ancestry/service-offering.schema.json",
+  "title": "uRoot ServiceOffering (1.0)",
+  "description": "祖源服务公开参考条目：仅说明服务范围、交付物与咨询流程，不承诺一定找到祖先，不收集身份证件号、住址等敏感信息，用户提交材料默认私有、公开前须显式授权。caveat 固定「服务协助≠已证祖源」；不编造价格、案例、成功率和真实客户记录。",
+  "type": "object",
+  "required": [
+    "entity_id",
+    "service_id",
+    "title",
+    "service_scope",
+    "deliverable",
+    "consultation_stage_ids",
+    "promise_boundary",
+    "no_sensitive_collection",
+    "submission_privacy",
+    "caveat",
+    "rights_status",
+    "verification_status",
+    "candidate_identity",
+    "lineage_auto_completed",
+    "living_person_excluded",
+    "concept_boundaries",
+    "created_at",
+    "updated_at"
+  ],
+  "properties": {
+    "entity_id": {"type": "string", "pattern": "^SRV-[A-Z0-9]+$"},
+    "service_id": {"type": "string", "pattern": "^SRV-[A-Z0-9]+$"},
+    "entity_type": {"const": "ServiceOffering"},
+    "title": {"type": "string", "minLength": 1},
+    "service_scope": {"type": "string", "minLength": 1, "description": "服务范围说明；只描述可提供的协助类型，不承诺结果"},
+    "deliverable": {"type": "string", "minLength": 1, "description": "可交付的线索清单/查档路径/证据化研究报告；禁止承诺找到祖先或补齐世系"},
+    "consultation_stage_ids": {
+      "type": "array",
+      "items": {"type": "string", "pattern": "^CST-[A-Z0-9]+$"},
+      "minItems": 1,
+      "description": "所串联的既有咨询阶段 ID（ConsultationStage）"
+    },
+    "evidence_fragment_contract_ref": {"type": "string", "description": "指向 EvidenceFragment 服务化契约，引用既有 data-hub schema 而不合并"},
+    "promise_boundary": {"const": "不保证找到祖先", "description": "服务承诺不越界（roadmap 06_PRIVACY_AND_RIGHTS_PLAN §2.6）"},
+    "no_sensitive_collection": {"const": true, "description": "不收集身份证件号、住址等敏感信息"},
+    "submission_privacy": {"const": "default_private_explicit_opt_in_for_public", "description": "用户提交材料默认私有，公开前须显式授权"},
+    "pricing_note": {"const": "待定，须在服务条款与授权流程中明确；不在此编造价格", "description": "禁止编造报价或商业承诺"},
+    "caveat": {"const": "服务协助≠已证祖源"},
+    "rights_status": {"type": "string", "enum": ["metadata_only", "public_derived_reference", "link_only"]},
+    "verification_status": {"type": "string", "enum": ["unverified", "desk_checked", "reviewed"]},
+    "candidate_identity": {"const": false},
+    "lineage_auto_completed": {"const": false},
+    "living_person_excluded": {"const": true},
+    "concept_boundaries": {
+      "type": "array",
+      "items": {"type": "string"},
+      "minItems": 3,
+      "description": "三条概念边界声明：同姓≠同宗；同宗说法≠已证血缘；史实确凿≠世系已证。"
+    },
+    "created_at": {"type": "string", "format": "date"},
+    "updated_at": {"type": "string", "format": "date"}
+  },
+  "additionalProperties": true
+}

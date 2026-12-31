@@ -1,0 +1,29 @@
+# 祖源咨询流程公开参考阶段 · ConsultationStage（CST-05，Prompt 09 / 1.0）
+# 服务承诺不越界（不保证找到祖先）；不收集身份证件号、住址等敏感信息；
+# 用户提交材料默认私有，公开前须显式授权；caveat 固定「服务协助≠已证祖源」。
+# 字段遵循 schema/ancestry/consultation-stage.schema.json。
+entity_id: CST-05
+stage_id: CST-05
+entity_type: ConsultationStage
+stage_order: 5
+title: 研究报告与授权交付
+objective: 汇总线索、查档路径与证据化记录，形成可核查的研究报告，并明确三条概念边界。
+input_note: 汇总前序阶段默认私有的材料，仅在用户显式授权范围内引用。
+output_note: 研究报告与核证提示；不承诺找到祖先、不补齐世系、不自动写入正式 Obsidian Vault。
+evidence_fragment_note: 报告引用既有 EvidenceFragment 的 fragment_id 与页码级出处，不复制受限全文。
+privacy_rule: 报告与用户材料默认私有；公开或再分发须用户显式授权并遵守来源许可。
+promise_boundary: 不保证找到祖先
+no_sensitive_collection: true
+submission_privacy: default_private_explicit_opt_in_for_public
+caveat: 服务协助≠已证祖源
+rights_status: public_derived_reference
+verification_status: desk_checked
+candidate_identity: false
+lineage_auto_completed: false
+living_person_excluded: true
+concept_boundaries:
+- 同姓≠同宗：同一姓氏的人不必然出自同一祖先或同一宗族。
+- 同宗说法≠已证血缘：服务协助梳理的线索与口述均不是血缘证明。
+- 史实确凿≠世系已证：服务项目与咨询报告均不构成任何个人世系或家系结论。
+created_at: '2026-12-30'
+updated_at: '2026-12-30'
