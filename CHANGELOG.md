@@ -70,6 +70,20 @@
 - 工作台保留 9 项侧栏导航，侧栏品牌区链接指向主站首页，并新增「主站首页 / 公开资源中心 / GitHub」站点导航区；页脚副标题与主站对齐。
 - 更新 `scripts/tests/test_brand_sync.py` 以断言三入口共享单一品牌资产与统一文案；全量 163 pytest passed、Atlas `npm run build` PASS、10 项校验全 PASS、本地 Pages 合并 smoke test 与桌面/移动端三页截图核对通过。
 
+### uRoot 1.0 起步 · 审计基线与内容门户信息架构（Prompt 00–01）
+
+> 按「每组独立执行、独立提交、独立测试」纪律启动 1.0 线；本组只新增审计文档与重构静态门户信息架构，未接入任何真实外部数据（`real_external_dataset_records` 仍为 0）。
+
+#### Prompt 00 · 全仓库内容资产与产品架构再审计
+- 新增 `docs/roadmap/1.0-ancestry-platform/00–08` 九份文档：当前状态审计、内容资产清单、产品缺口分析、数据模型扩展规划、信息架构、公开数据来源路线图、隐私与版权计划、实施阶段、验收矩阵。
+- 全部结论以仓库文件为据（29 来源分层、226 条索引、`real_external_dataset_records=0`、6 个纯虚构样本），未修改任何既有代码或数据。
+
+#### Prompt 01 · 内容门户与首页信息架构重构
+- `docs/index.html` 顶栏重构为 `首页 / 祖源探索 / 姓氏 / 家族与家谱 / DNA 与 Y 树 / 祖源服务 / 公开资源中心` 七大导航；首屏改为「寻根，从认识自己的家族开始。」。
+- 新增 `#explore`（入口卡片）、`#surnames`、`#clans`、`#y-dna`、`#migration`、`#services`、`#resources` 六个内容区块；保留原有研究方法、档案指南、GPS 证据、AI 研究引擎、快速开始等已实现能力说明。
+- `docs/research-center.html` 顶栏同步 1.0 导航与页脚定位文案，保持 `test_main_site_topbar_and_footer_parity` 品牌一致性。
+- `docs/sitemap.xml` 增加内容锚点路由；`scripts/tests/test_brand_sync.py` 新增 1.0 信息架构断言（12 passed）。
+
 ## [0.0.8] — 2026-12-29
 
 ### Open Research Data Hub & Historical Knowledge Expansion（Prompt 01–07）
