@@ -27,6 +27,7 @@ import { DnaView, type DnaSubView } from './dna-view';
 import { EvidenceView } from './evidence-view';
 import { SettingsView } from './settings-view';
 import { PublicResearchSection, PublicResearchModal } from './public-research-view';
+import { AncestryCatalogView } from './ancestry-catalog-view';
 import { loadPublicIndex, queryPublicIndex, type PublicIndex, type PublicIndexItem } from './public-research';
 import './tokens.css';
 import {
@@ -43,12 +44,13 @@ import {
 import './styles.css';
 import './modules.css';
 
-type View = 'overview' | 'workspaces' | 'tree' | 'dna' | 'sources' | 'evidence' | 'timeline' | 'story' | 'settings';
+type View = 'overview' | 'workspaces' | 'tree' | 'ancestry' | 'dna' | 'sources' | 'evidence' | 'timeline' | 'story' | 'settings';
 
 const views: { id: View; label: string; icon: IconName; ready: boolean }[] = [
   { id: 'overview', label: '研究总览', icon: 'home', ready: true },
   { id: 'workspaces', label: '研究项目', icon: 'layers', ready: true },
   { id: 'tree', label: '家族图谱', icon: 'tree', ready: true },
+  { id: 'ancestry', label: '姓氏与宗族', icon: 'book', ready: true },
   { id: 'dna', label: 'DNA 亲缘研究', icon: 'dna', ready: true },
   { id: 'sources', label: '历史档案中心', icon: 'archive', ready: true },
   { id: 'evidence', label: '证据核验中心', icon: 'evidence', ready: true },
@@ -749,7 +751,7 @@ function App() {
             </section>
           )}
 
-          {(view === 'tree' || view === 'timeline' || view === 'sources' || view === 'story' || view === 'workspaces') && (
+          {(view === 'tree' || view === 'ancestry' || view === 'timeline' || view === 'sources' || view === 'story' || view === 'workspaces') && (
             <div className="workbench-heading">
               <div><span className="section-kicker">YOUR FAMILY RESEARCH</span><h2>{views.find((item) => item.id === view)?.label ?? '研究工作台'}</h2></div>
               <div className="workbench-tools">
@@ -793,6 +795,8 @@ function App() {
               onOpenSettings={() => navigate('settings')}
             />
           )}
+
+          {view === 'ancestry' && <AncestryCatalogView index={publicIndex} onConfirmReference={confirmPublicReference} />}
 
           {view === 'evidence' && <EvidenceView atlas={atlas} dna={dna} onNavigate={navigate} notify={notify} onOpenPublicResearch={openPublicResearch} />}
 

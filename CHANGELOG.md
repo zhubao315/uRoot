@@ -134,6 +134,21 @@
 - 新增 `docs/roadmap/1.0-ancestry-platform/14_PROMPT07_RELEASE_ACCEPTANCE.md` 验收报告。具体港口/船单/侨批与地名沿革尚未核验；未接入真实外部迁徙数据集；未 push 远端。
 
 
+### Prompt 08 · 家族树与 Obsidian 融合（uRoot 1.0）
+
+> 1.0 阶段 C 第 1 组，按「每组独立执行、独立提交、独立测试」纪律交付。在工作台以只读方式把 1.0 姓氏 / 宗族 / 家谱三类公开实体按 `SURN-*` 检索锚点串联，严守保真与不自动写 Vault 边界；不凭姓氏/堂号自动合并人物或推断血缘。
+
+#### 工作台只读融合
+- 新增 `apps/family-atlas/src/ancestry-catalog.ts`：从 `PublicIndex` 提取 `surname`(20) / `clan`(10) / `jiapu`(10) 只读聚合为 `AncestryCluster`（姓氏 → 宗族文化标签 → 家谱目录），提供 `buildAncestryCatalog` / `queryAncestryCatalog` / `findAncestryCluster` / `surnameAnchorOf`；四条保真边界常量明示永不自动写入正式 Obsidian Vault、不改写原文地名、不合并人物。
+- 新增 `apps/family-atlas/src/ancestry-catalog-view.tsx` 与 `modules.css` 样式：`ancestry` 视图支持域筛选、关键词检索、同姓只读关联面板、条目详情与「确认加入研究参考」（仅入会话清单，复用 `confirmPublicReference`）。
+- `apps/family-atlas/src/main.tsx` 新增导航「姓氏与宗族」（`book` 图标）并接入该视图；不动品牌守卫（顶栏/页脚/logo/subtitle），不改任何 1.0 公开实体 Schema 或数据文件。
+
+#### 测试与验收
+- 新增 `apps/family-atlas/src/ancestry-catalog.test.ts`（5 项：三类数量、`SURN-CHEN` → `CLAN-CHEN` → `JIC-CHEN` 只读串联与许/徐分离、锚点提取、域/关键词检索、保真边界）。
+- 验收：前端 `tsc --noEmit` / 51 tests（46 既有 + 5 新增）/ `vite build` PASS；`pytest` 品牌守卫与索引 24 passed；11 项校验全 PASS；`indexed_items` 保持 315，`real_external_dataset_records` 保持 0。
+- 新增 `docs/roadmap/1.0-ancestry-platform/15_PROMPT08_RELEASE_ACCEPTANCE.md` 验收报告。未 push 远端。
+
+
 ### Prompt 08 · 公开研究资料中心与工作台产品整合
 
 > 按「每组独立执行、形成提交记录、运行测试后再进入下一组」的纪律，本版仅交付 Prompt 08（阶段一审计与实现计划 → 阶段五测试、版本归一与发布）；Prompt 09（统一检索/知识关联/AI 工作流）与 Prompt 10（生产级验收 13 份报告）后续独立启动。GitHub Pages 为纯静态站点：无后端数据库、无安全服务器 API Key；公开资料检索采用静态索引 + 浏览器本地检索；公开资料与私人研究数据彻底分离。
