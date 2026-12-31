@@ -38,5 +38,7 @@ jobs:
         run: scripts/data-center-readiness --check
       - name: Verify static research index and honest statistics
         run: scripts/site-index-build --check
+      - name: Verify SEO structured data, sitemap and search discovery (Prompt 11)
+        run: scripts/seo-build --check
       - name: Run test suite
         run: python3 -m pytest -q scripts/tests

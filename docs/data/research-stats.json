@@ -1,7 +1,7 @@
 {
   "schema": "uroot-research-site-stats/1",
   "version": "0.1.0",
-  "counted_at": "2026-12-30",
+  "counted_at": "2026-12-31",
   "generated_by": "scripts/site-index-build",
   "recompute_command": "scripts/site-index-build",
   "generated_from": [

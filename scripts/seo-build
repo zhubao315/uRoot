@@ -1,0 +1,48 @@
+#!/usr/bin/env python3
+"""Entry point for uRoot: seo-build [--check] (Prompt 11 / 1.0)."""
+import argparse
+import json
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from uRoot.data_hub.seo import build, build_search_discovery, build_structured_data, build_sitemap, verify
+
+
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(prog="seo-build")
+    ap.add_argument("--root", default=str(Path(__file__).resolve().parents[1]))
+    ap.add_argument("--check", action="store_true", help="verify generated SEO artifacts are up to date")
+    args = ap.parse_args(argv)
+    root = Path(args.root)
+    if args.check:
+        errors = verify(root)
+        if errors:
+            for e in errors:
+                print(f"ERROR: {e}", file=sys.stderr)
+            return 1
+        structured = build_structured_data()
+        discovery = build_search_discovery()
+        counted_at = json.loads(
+            (root / "docs/data/research-stats.json").read_text(encoding="utf-8")
+        )["counted_at"]
+        sitemap = build_sitemap(counted_at)
+        print(
+            f"seo-build --check: PASS (pages={len(structured['pages'])}, "
+            f"sitemap_urls={sitemap.count('<loc>')}, "
+            f"suggestions={len(discovery['suggested_queries'])}, "
+            f"indexed_items={discovery['indexed_items']}, "
+            f"real_external_records={discovery['real_external_dataset_records']})"
+        )
+        return 0
+    summary = build(root)
+    print(
+        f"seo-build: PASS (pages={summary['pages']}, sitemap_urls={summary['sitemap_urls']}, "
+        f"suggestions={summary['suggestions']}, content_domains={summary['content_domains']}, "
+        f"written={len(summary['written'])}, real_external_records={summary['real_external_dataset_records']})"
+    )
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

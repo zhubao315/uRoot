@@ -1,0 +1,113 @@
+{
+  "schema": "uRoot/search-discovery/1.0",
+  "generated_from": "docs/data/research-index.json",
+  "search_url": "https://zhubao315.github.io/uRoot/research-center.html",
+  "indexed_items": 323,
+  "real_external_dataset_records": 0,
+  "suggested_queries": [
+    {
+      "query": "蔡（Cai）",
+      "category": "surname",
+      "item_id": "SURN-CAI"
+    },
+    {
+      "query": "陈（Chen）",
+      "category": "surname",
+      "item_id": "SURN-CHEN"
+    },
+    {
+      "query": "郭（Guo）",
+      "category": "surname",
+      "item_id": "SURN-GUO"
+    },
+    {
+      "query": "何（He）",
+      "category": "surname",
+      "item_id": "SURN-HE"
+    },
+    {
+      "query": "胡（Hu）",
+      "category": "surname",
+      "item_id": "SURN-HU"
+    },
+    {
+      "query": "黄（Huang）",
+      "category": "surname",
+      "item_id": "SURN-HUANG"
+    },
+    {
+      "query": "李（Li）",
+      "category": "surname",
+      "item_id": "SURN-LI"
+    },
+    {
+      "query": "梁（Liang）",
+      "category": "surname",
+      "item_id": "SURN-LIANG"
+    },
+    {
+      "query": "林（Lin）",
+      "category": "surname",
+      "item_id": "SURN-LIN"
+    },
+    {
+      "query": "刘（Liu）",
+      "category": "surname",
+      "item_id": "SURN-LIU"
+    },
+    {
+      "query": "王（Wang）",
+      "category": "surname",
+      "item_id": "SURN-WANG"
+    },
+    {
+      "query": "吴（Wu）",
+      "category": "surname",
+      "item_id": "SURN-WU"
+    }
+  ],
+  "content_domains": [
+    {
+      "label": "姓氏百科",
+      "url": "surnames.html",
+      "category": "surname",
+      "count": 20
+    },
+    {
+      "label": "宗族与支派",
+      "url": "clans.html",
+      "category": "clan",
+      "count": 10
+    },
+    {
+      "label": "家谱目录",
+      "url": "jiapu.html",
+      "category": "jiapu",
+      "count": 10
+    },
+    {
+      "label": "Y-DNA 树",
+      "url": "ytree.html",
+      "category": "ytree",
+      "count": 16
+    },
+    {
+      "label": "迁徙与历史地名",
+      "url": "migration.html",
+      "category": "migration_event",
+      "count": 10
+    },
+    {
+      "label": "祖源服务",
+      "url": "services.html",
+      "category": "service_offering",
+      "count": 3
+    }
+  ],
+  "honesty_notes": [
+    "结构化数据仅描述真实存在的公开页面、站内搜索入口与单一品牌组织；不含聚合评分、评论、报价、个人 DNA、真人世系或未核实联系方式。",
+    "sitemap 覆盖全部真实静态页、/atlas/ 与首页真实锚点；lastmod 取 research-stats.json 的数据快照日期 counted_at，并非逐页面精确编辑时间。",
+    "站内搜索为浏览器本地检索，SearchAction 指向 research-center.html?q=；检索建议全部一对一派生自真实静态索引条目，不编造词条。",
+    "real_external_dataset_records 如实为 0；同姓≠同宗、同宗说法≠已证血缘、史实确凿≠世系已证三条概念边界适用于全部结构化描述。"
+  ]
+}

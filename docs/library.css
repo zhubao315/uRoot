@@ -93,6 +93,22 @@
 .rc-steps { margin: 0; padding-left: 22px; display: grid; gap: 10px; }
 .rc-steps li { background: var(--ur-white); border: 1px solid var(--ur-line); border-radius: var(--ur-radius-sm); padding: 11px 14px; font-size: 13px; color: var(--ur-ink); }
 #rc-sources .lib-item { cursor: default; }
+
+/* Prompt 11: discovery entry points (?q= deep link + real-index suggestions) */
+.lib-discovery { display: flex; flex-direction: column; gap: 10px; margin: 14px 0 16px; }
+.lib-discovery-row { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.lib-discovery-label { font-size: 12px; font-weight: 700; color: var(--ur-muted); min-width: 84px; }
+.lib-discovery-links, .lib-discovery-queries { display: flex; flex-wrap: wrap; gap: 6px; }
+.lib-discovery-link, .lib-suggest {
+  display: inline-flex; align-items: center; gap: 5px;
+  border: 1px solid var(--ur-line); border-radius: var(--ur-radius-sm);
+  background: var(--ur-white); color: var(--ur-ink);
+  padding: 5px 10px; font-size: 12px; text-decoration: none; cursor: pointer;
+  transition: border-color .15s ease, color .15s ease;
+}
+.lib-discovery-link:hover, .lib-suggest:hover { border-color: var(--ur-interactive); color: var(--ur-interactive); }
+.lib-discovery-link b { font-family: var(--ur-font-mono); color: var(--ur-interactive); font-weight: 600; }
+.lib-suggest { background: var(--ur-tint, #f5f8fc); }
 #rc-sources .lib-item:hover { border-color: var(--ur-line); transform: none; }
 
 @media (max-width: 1024px) {

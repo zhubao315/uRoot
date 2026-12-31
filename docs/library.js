@@ -1,5 +1,6 @@
-/* uRoot Research Library — browser-local search over static JSON indexes (0.1.0).
- * No backend, no server API key, no network beyond fetching two static files.
+/* uRoot Research Library — browser-local search over static JSON indexes (1.0).
+ * No backend, no server API key, no network beyond fetching static JSON files.
+ * Prompt 11: supports ?q= deep links (SearchAction) and real-index discovery suggestions.
  */
 (function () {
   'use strict';
@@ -248,6 +249,26 @@
 
   function closeDetail() { $('lib-detail-backdrop').classList.remove('is-open'); }
 
+  // Prompt 11: real-index-derived discovery entry points and ?q= deep link support.
+  function renderDiscovery(d) {
+    if (!d || !$('lib-discovery')) return;
+    $('lib-domain-links').innerHTML = (d.content_domains || []).map(function (dom) {
+      return '<a class="lib-discovery-link" href="' + esc(dom.url) + '">' +
+        esc(dom.label) + ' <b>' + esc(dom.count) + '</b></a>';
+    }).join('');
+    $('lib-suggested-queries').innerHTML = (d.suggested_queries || []).map(function (s) {
+      return '<button type="button" class="lib-suggest" data-q="' + esc(s.query) + '">' +
+        esc(s.query) + '</button>';
+    }).join('');
+    Array.prototype.forEach.call($('lib-suggested-queries').querySelectorAll('.lib-suggest'), function (btn) {
+      btn.addEventListener('click', function () {
+        state.query = btn.getAttribute('data-q');
+        $('lib-search').value = state.query;
+        renderResults();
+      });
+    });
+  }
+
   // Prompt 10: source operations & ingestion readiness panel (data-driven, honest 0).
   var rcState = { gate: '', priority: '' };
   var RC_STAT_LABELS = [
@@ -317,15 +338,20 @@
     Promise.all([
       fetch('data/research-index.json').then(function (r) { if (!r.ok) throw new Error('index'); return r.json(); }),
       fetch('data/research-stats.json').then(function (r) { if (!r.ok) throw new Error('stats'); return r.json(); }),
-      fetch('data/data-center-readiness.json').then(function (r) { if (!r.ok) throw new Error('readiness'); return r.json(); })
+      fetch('data/data-center-readiness.json').then(function (r) { if (!r.ok) throw new Error('readiness'); return r.json(); }),
+      fetch('data/search-discovery.json').then(function (r) { if (!r.ok) throw new Error('discovery'); return r.json(); })
     ]).then(function (res) {
       state.index = res[0];
       state.stats = res[1];
       renderStats(state.stats);
       renderChips();
       populateFilters();
+      // ?q= deep link from schema.org SearchAction (Prompt 11)
+      var q = new URLSearchParams(window.location.search).get('q');
+      if (q) { state.query = q; $('lib-search').value = q; }
       renderResults();
       renderReadiness(res[2]);
+      renderDiscovery(res[3]);
       $('lib-search').addEventListener('input', function (e) { state.query = e.target.value; renderResults(); });
       ['lib-filter-auth', 'lib-filter-ver', 'lib-filter-src', 'lib-show-synthetic'].forEach(function (id) {
         $(id).addEventListener('change', renderResults);

@@ -149,6 +149,24 @@
 - 新增 `docs/roadmap/1.0-ancestry-platform/15_PROMPT08_RELEASE_ACCEPTANCE.md` 验收报告。未 push 远端。
 
 
+### Prompt 11 · SEO 与内容发现（uRoot 1.0）
+
+> 1.0 阶段 D 发现与增长组，按「每组独立执行、独立提交、独立测试」纪律交付。结构化数据、sitemap 与站内搜索全部由真实页面与真实静态索引确定性派生；无虚构评分、报价、个人 DNA 或真实外部数据记录，`real_external_dataset_records` 保持诚实为 0。依据 `07_IMPLEMENTATION_PHASES.md` 阶段 D。
+
+#### 结构化数据与确定性生成器
+- 新增 `scripts/uRoot/data_hub/seo.py` 与 `scripts/seo-build`（含 `--check`）：从真实 `docs/*.html` 的 `<title>`/`meta description`/`canonical`/`<h1>`、`research-stats.json`、`research-index.json` 确定性复算 schema.org `@graph` JSON-LD、sitemap、robots 与站内搜索发现数据；`FORBIDDEN_KEYS` 拒绝聚合评分、评论、报价、虚构联系方式与 `numberOfItems`，附三条概念边界与诚实说明。
+- 新增 `docs/data/seo-structured-data.json`（站点级 + 9 页面各自 `@graph`）；8 个 `docs/*.html` 以 `<!-- uRoot:seo-jsonld:begin/end -->` 幂等注入 JSON-LD，保持 `index.html` CRLF 与其余 LF 行尾。
+
+#### sitemap、robots 与站内搜索发现
+- `docs/sitemap.xml` 确定性覆盖 9 页面 URL + 7 首页真实锚点（16 条），含 `<lastmod>`（取真实快照日期 `counted_at`，并在 `honesty_notes` 声明口径）；`docs/robots.txt` 指向 sitemap。
+- `SearchAction` 指向 `research-center.html?q={search_term_string}`；`docs/library.js` 支持 `?q=` 深链；新增 `docs/data/search-discovery.json`（12 条真实索引派生检索建议 + 6 内容域入口计数），`docs/research-center.html` / `docs/library.js` / `docs/library.css` 增「快速发现」区；顶栏/页脚未改，品牌守卫不回归。
+
+#### CI 与验收
+- `.github/workflows/validate.yml` 新增 `scripts/seo-build --check`（CI 校验链扩至 13 项）；新增 `scripts/tests/test_prompt11_seo.py`（7 项）。
+- 验收：13 项校验全 PASS、相关 pytest 37 passed（7 + 30）、前端 `tsc --noEmit` / 51 tests / `vite build` PASS、`node --check docs/library.js` PASS；`indexed_items=323`、`real_external_dataset_records=0`。
+- 新增 `docs/roadmap/1.0-ancestry-platform/18_PROMPT11_RELEASE_ACCEPTANCE.md` 验收报告。未伪造线上 SEO 指标；未 push 远端。
+
+
 ### Prompt 10 · 公开研究资料中心升级（uRoot 1.0）
 
 > 1.0 阶段 C 第 3 组，按「每组独立执行、独立提交、独立测试」纪律交付。不编造真实接入：把「真实数据接入 + 运营状态」落实为逐来源接入就绪度门禁、6 步合规接入清单与资料中心运营状态可视化，`real_external_dataset_records` 保持诚实为 0。依据 `05_PUBLIC_DATA_SOURCE_ROADMAP.md §4/§5`。
