@@ -1,0 +1,115 @@
+{
+  "schema": "uRoot/quality-gate/1.0",
+  "generated_by": "scripts/quality-gate",
+  "status": "PASS",
+  "errors": [],
+  "sections": {
+    "schemas": {
+      "count": 13,
+      "files": [
+        "clan-branch.schema.json",
+        "clan-record.schema.json",
+        "consultation-stage.schema.json",
+        "historical-place.schema.json",
+        "jiapu-catalog.schema.json",
+        "jiapu-edition.schema.json",
+        "jiapu-volume.schema.json",
+        "migration-event.schema.json",
+        "service-offering.schema.json",
+        "surname-origin-claim.schema.json",
+        "surname-profile.schema.json",
+        "y-tree-branch.schema.json",
+        "y-tree-node.schema.json"
+      ],
+      "errors": [],
+      "status": "PASS"
+    },
+    "entities": {
+      "entity_count": 117,
+      "type_counts": {
+        "ClanRecord": 10,
+        "JiapuCatalog": 10,
+        "JiapuEdition": 10,
+        "JiapuVolume": 10,
+        "MigrationEvent": 10,
+        "HistoricalPlace": 23,
+        "ConsultationStage": 5,
+        "ServiceOffering": 3,
+        "SurnameProfile": 20,
+        "YTreeNode": 16
+      },
+      "boundary_checks": 91,
+      "guard_checks": 117,
+      "reference_checks": 117,
+      "forbidden_public_keys": [
+        "id_number",
+        "national_id",
+        "home_address",
+        "phone_number",
+        "mobile",
+        "raw_genotype",
+        "personal_dna_result",
+        "dna_result",
+        "aggregateRating",
+        "review"
+      ],
+      "errors": [],
+      "status": "PASS"
+    },
+    "honesty_and_ci": {
+      "indexed_items": 323,
+      "real_external_dataset_records": 0,
+      "ci_validators": 14,
+      "ci_steps": [
+        "validate-repo",
+        "validate-vault",
+        "validate-archives",
+        "validate-prompts",
+        "privacy-audit-repo",
+        "validate-research",
+        "validate-dna",
+        "data-registry-validate",
+        "data-audit",
+        "source-operations-report",
+        "data-center-readiness",
+        "site-index-build --check",
+        "seo-build --check",
+        "quality-gate --check"
+      ],
+      "errors": [],
+      "status": "PASS"
+    }
+  },
+  "boundary_prefixes": [
+    "同姓≠同宗",
+    "同宗说法≠已证血缘",
+    "史实确凿≠世系已证"
+  ],
+  "ci_steps": [
+    "validate-repo",
+    "validate-vault",
+    "validate-archives",
+    "validate-prompts",
+    "privacy-audit-repo",
+    "validate-research",
+    "validate-dna",
+    "data-registry-validate",
+    "data-audit",
+    "source-operations-report",
+    "data-center-readiness",
+    "site-index-build --check",
+    "seo-build --check",
+    "quality-gate --check"
+  ],
+  "not_verified": [
+    "真实外部在线数据集接入与 rights_verified（需授权后逐数据集核验）",
+    "真实搜索引擎收录与 Rich Results 展示（须上线后验证）",
+    "大规模性能压测与真机回归（未执行，不伪造成绩）",
+    "外部在线查档、专家盲评与真实客户服务记录（未执行）"
+  ],
+  "honesty_notes": [
+    "本门禁由真实仓库文件确定性复算；通过仅表示离线数据质量、安全守卫与 CI 口径达标，不代表真实在线接入或生产线上指标。",
+    "13 个 ancestry schema 均为 draft 2020-12 / 1.0；117 个公开实体逐项校验三条概念边界、唯一 entity_id、引用完整性与逐类型安全守卫。",
+    "real_external_dataset_records 如实为 0，indexed_items=323；not_verified 项如实标注，不伪造通过。"
+  ]
+}

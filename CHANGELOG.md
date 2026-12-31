@@ -149,6 +149,23 @@
 - 新增 `docs/roadmap/1.0-ancestry-platform/15_PROMPT08_RELEASE_ACCEPTANCE.md` 验收报告。未 push 远端。
 
 
+### Prompt 12 · 数据质量、安全与生产验收（uRoot 1.0）
+
+> 1.0 阶段 E 收尾组，按「每组独立执行、独立提交、独立测试」纪律交付。不编造真实接入或线上指标：`real_external_dataset_records` 保持诚实为 0，质量门禁仅覆盖离线资产与 CI 口径。
+
+#### 质量与安全门禁
+- 新增 `scripts/uRoot/data_hub/quality_gate.py` 与 `scripts/quality-gate`（含 `--check`）：从真实 1.0 资产确定性复算 `docs/data/quality-gate.json`（`uRoot/quality-gate/1.0`）；校验 13 个 ancestry schema（draft 2020-12 / title 标记 1.0）、117 个公开实体（10 类）必填字段、三条概念边界（91 实体）、唯一 `entity_id`、逐类型安全守卫（无个人 DNA、无谱页影像、无船名/港口/坐标、不收敏感信息、不排除活人、禁评分/评论/PII 键）、引用完整性（`surname_id`/`clan_id`/`catalog_id`/`edition_id`）、诚实统计（`indexed_items=323`、`real_external_dataset_records=0`）与 14 项 CI 完整性；`not_verified` 4 项如实标注。
+- `.github/workflows/validate.yml` 新增 `scripts/quality-gate --check`（CI 校验链扩至 14 项）。
+
+#### 验收矩阵收口
+- 更新 `docs/roadmap/1.0-ancestry-platform/08_ACCEPTANCE_MATRIX.md`：全量验收矩阵 Prompt 01–12 由「待实现」更新为 2026-12-31 实跑状态与依据（15 行中 14 行 PASS、1 行诚实 `NOT IMPLEMENTED` 的真实记录接入）；既有基线更新为 1.0 最终（14 项 CI、`items=323`、前端 51 tests）；§4 诚实边界同步。
+
+#### 测试与验收
+- 新增 `scripts/tests/test_prompt12_quality_gate.py`（8 项）；既有 18 个 schema 未修改。
+- 验收：14 项校验全 PASS、相关 pytest 38 passed（8 + 30）、前端 `tsc --noEmit` / 51 tests / `vite build` PASS；`indexed_items=323`、`real_external_dataset_records=0`。
+- 新增 `docs/roadmap/1.0-ancestry-platform/19_PROMPT12_RELEASE_ACCEPTANCE.md`（1.0 生产验收总报告）。全量 pytest 在本机 Windows 沙箱受 safe-delete/超时干扰未跑完，须 CI 或本地终端复跑；未 push 远端。
+
+
 ### Prompt 11 · SEO 与内容发现（uRoot 1.0）
 
 > 1.0 阶段 D 发现与增长组，按「每组独立执行、独立提交、独立测试」纪律交付。结构化数据、sitemap 与站内搜索全部由真实页面与真实静态索引确定性派生；无虚构评分、报价、个人 DNA 或真实外部数据记录，`real_external_dataset_records` 保持诚实为 0。依据 `07_IMPLEMENTATION_PHASES.md` 阶段 D。

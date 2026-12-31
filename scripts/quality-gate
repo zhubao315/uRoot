@@ -1,0 +1,54 @@
+#!/usr/bin/env python3
+"""Entry point for uRoot: quality-gate [--check] (Prompt 12 / 1.0)."""
+import argparse
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from uRoot.data_hub.quality_gate import build_quality_gate, check_quality_gate, write_quality_gate
+
+
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(prog="quality-gate")
+    ap.add_argument("--root", default=str(Path(__file__).resolve().parents[1]))
+    ap.add_argument("--check", action="store_true", help="verify generated report is up to date")
+    args = ap.parse_args(argv)
+    root = Path(args.root)
+    if args.check:
+        diffs = check_quality_gate(root)
+        if diffs:
+            for d in diffs:
+                print(f"ERROR: {d}", file=sys.stderr)
+            return 1
+        rep = build_quality_gate()
+        s = rep["sections"]
+        print(
+            f"quality-gate --check: PASS (schemas={s['schemas']['count']}, "
+            f"entities={s['entities']['entity_count']}, "
+            f"boundaries={s['entities']['boundary_checks']}, "
+            f"guards={s['entities']['guard_checks']}, "
+            f"ci={s['honesty_and_ci']['ci_validators']}, "
+            f"items={s['honesty_and_ci']['indexed_items']}, "
+            f"real_external_records={s['honesty_and_ci']['real_external_dataset_records']})"
+        )
+        return 0
+    path, rep = write_quality_gate(root)
+    s = rep["sections"]
+    if rep["status"] != "PASS":
+        for e in rep["errors"]:
+            print(f"ERROR: {e}", file=sys.stderr)
+        return 1
+    print(
+        f"quality-gate: PASS (schemas={s['schemas']['count']}, "
+        f"entities={s['entities']['entity_count']}, "
+        f"boundaries={s['entities']['boundary_checks']}, "
+        f"guards={s['entities']['guard_checks']}, "
+        f"items={s['honesty_and_ci']['indexed_items']}, "
+        f"real_external_records={s['honesty_and_ci']['real_external_dataset_records']})"
+    )
+    print(f"  wrote {path.relative_to(root)}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
