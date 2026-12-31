@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://uRoot.local/schema/ancestry/surname-origin-claim.schema.json",
+  "title": "uRoot SurnameOriginClaim (1.0)",
+  "description": "姓氏源流说法公开实体：一条起源 / 迁徙 / 谱学流派说法。evidence_level 最高 strong_signal，caveat 必填且固定为「同姓≠同宗」；不指向具体家族世系，不构成血缘结论。",
+  "type": "object",
+  "required": [
+    "entity_id",
+    "claim_id",
+    "surname_id",
+    "claim_type",
+    "statement",
+    "era",
+    "place",
+    "source_refs",
+    "evidence_level",
+    "caveat",
+    "rights_status",
+    "verification_status",
+    "lineage_auto_completed",
+    "created_at",
+    "updated_at"
+  ],
+  "properties": {
+    "entity_id": {"type": "string", "pattern": "^CLAIM-"},
+    "claim_id": {"type": "string", "pattern": "^CLAIM-"},
+    "entity_type": {"const": "SurnameOriginClaim"},
+    "surname_id": {"type": "string", "pattern": "^SURN-[A-Z]+$"},
+    "claim_type": {"enum": ["origin", "migration", "genealogy_school"]},
+    "statement": {"type": "string", "minLength": 10},
+    "era": {"type": "string"},
+    "place": {"type": "string"},
+    "source_refs": {"type": "array", "items": {"type": "string"}, "minItems": 1},
+    "evidence_level": {"enum": ["strong_signal", "moderate_signal", "speculative"]},
+    "caveat": {"const": "同姓≠同宗"},
+    "rights_status": {"type": "string", "enum": ["public_derived_reference", "metadata_only", "permission_required", "unknown"]},
+    "verification_status": {"type": "string", "enum": ["unverified", "desk_checked", "reviewed"]},
+    "lineage_auto_completed": {"const": false},
+    "created_at": {"type": "string", "format": "date"},
+    "updated_at": {"type": "string", "format": "date"}
+  },
+  "additionalProperties": true
+}

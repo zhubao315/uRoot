@@ -1,0 +1,63 @@
+# 姓氏源流说法 · SurnameOriginClaim（陈 / SURN-CHEN，Prompt 03 / 1.0）
+# 每条说法均为「说法」，非血缘结论；caveat 固定为「同姓≠同宗」。
+# 字段遵循 schema/ancestry/surname-origin-claim.schema.json。
+schema: uRoot-surname-claims/1.0
+surname_id: SURN-CHEN
+character: 陈
+generated_by: scripts/build_surnames.py
+caveat_notice: 同姓≠同宗；以下为源流说法，不指向具体家族世系，不构成血缘结论。
+claims:
+- entity_id: CLAIM-CHEN-01
+  claim_id: CLAIM-CHEN-01
+  entity_type: SurnameOriginClaim
+  surname_id: SURN-CHEN
+  claim_type: origin
+  statement: 传统姓氏书记载「陈」出自妫姓，以国名为氏：据传周初封舜后裔于陈（大致在今河南淮阳一带），后以「陈」为氏。此为姓氏书与地方志传统记载的源流说法。
+  era: 先秦（西周）
+  place: 河南淮阳一带
+  source_refs: &id001
+  - data/names/dialect-romanizations.yml
+  - reference/chinese-naming-and-romanization.md
+  - data/catalog/topics/chinese-genealogy/CG02.md
+  evidence_level: moderate_signal
+  caveat: 同姓≠同宗
+  rights_status: public_derived_reference
+  verification_status: desk_checked
+  lineage_auto_completed: false
+  created_at: '2026-12-30'
+  updated_at: '2026-12-30'
+  scientific_boundary_note: 本条目为源流说法，不指向具体家族世系，不构成血缘结论。
+- entity_id: CLAIM-CHEN-02
+  claim_id: CLAIM-CHEN-02
+  entity_type: SurnameOriginClaim
+  surname_id: SURN-CHEN
+  claim_type: migration
+  statement: 「陈」姓在历史上多次向南迁徙，闽南、粤东与东南亚华人社群中有大量陈氏分布；具体支派源流需以族谱与地方志原文核对。
+  era: 汉唐至近现代
+  place: 闽南、粤东、东南亚
+  source_refs: *id001
+  evidence_level: moderate_signal
+  caveat: 同姓≠同宗
+  rights_status: public_derived_reference
+  verification_status: desk_checked
+  lineage_auto_completed: false
+  created_at: '2026-12-30'
+  updated_at: '2026-12-30'
+  scientific_boundary_note: 本条目为源流说法，不指向具体家族世系，不构成血缘结论。
+- entity_id: CLAIM-CHEN-03
+  claim_id: CLAIM-CHEN-03
+  entity_type: SurnameOriginClaim
+  surname_id: SURN-CHEN
+  claim_type: genealogy_school
+  statement: 闽粤台谱牒传统中常见「颍川陈氏」等郡望标识；郡望是文化标签与谱牒叙事线索，不构成血缘证明。
+  era: 汉唐以降
+  place: 颍川（今河南境内）
+  source_refs: *id001
+  evidence_level: speculative
+  caveat: 同姓≠同宗
+  rights_status: public_derived_reference
+  verification_status: desk_checked
+  lineage_auto_completed: false
+  created_at: '2026-12-30'
+  updated_at: '2026-12-30'
+  scientific_boundary_note: 本条目为源流说法，不指向具体家族世系，不构成血缘结论。

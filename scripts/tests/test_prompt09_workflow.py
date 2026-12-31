@@ -36,7 +36,7 @@ def test_public_track_adds_safe_nodes_and_candidate_links():
     assert pub["candidate_identity"] is True
     assert pub["reviewer_required"] is True
     assert pub["auto_confirmed"] is False
-    assert pub["public_nodes_added"] == 220  # 226 - 6 synthetic
+    assert pub["public_nodes_added"] == 240  # 246 - 6 synthetic
     assert pub["candidate_links_added"] == 1
     assert all(n["track"] == "public" for n in net["nodes"].values() if n["id"].startswith("public:"))
     edge = net["edges"][0]
@@ -51,7 +51,7 @@ def test_public_track_rejects_invalid_link():
 
 def test_public_track_can_include_synthetic_when_requested():
     net = extend_with_public_track({"nodes": {}, "edges": []}, include_synthetic=True)
-    assert net["public_track"]["public_nodes_added"] == 226
+    assert net["public_track"]["public_nodes_added"] == 246
     syn = [n for n in net["nodes"].values() if n["meta"].get("synthetic")]
     assert len(syn) == 6
     assert all(n["meta"]["verification_status"] == "synthetic_not_real" for n in syn)

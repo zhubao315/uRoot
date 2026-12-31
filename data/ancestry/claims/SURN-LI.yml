@@ -1,0 +1,63 @@
+# 姓氏源流说法 · SurnameOriginClaim（李 / SURN-LI，Prompt 03 / 1.0）
+# 每条说法均为「说法」，非血缘结论；caveat 固定为「同姓≠同宗」。
+# 字段遵循 schema/ancestry/surname-origin-claim.schema.json。
+schema: uRoot-surname-claims/1.0
+surname_id: SURN-LI
+character: 李
+generated_by: scripts/build_surnames.py
+caveat_notice: 同姓≠同宗；以下为源流说法，不指向具体家族世系，不构成血缘结论。
+claims:
+- entity_id: CLAIM-LI-01
+  claim_id: CLAIM-LI-01
+  entity_type: SurnameOriginClaim
+  surname_id: SURN-LI
+  claim_type: origin
+  statement: 传统姓氏书记载「李」氏出自嬴姓：据传皋陶之后为理官，以官为氏作「理」，后改作「李」；亦有以树名、以国名为氏等异说并存。属传统源流学说。
+  era: 先秦
+  place: 中原
+  source_refs: &id001
+  - data/names/dialect-romanizations.yml
+  - reference/chinese-naming-and-romanization.md
+  - data/catalog/topics/chinese-genealogy/CG02.md
+  evidence_level: moderate_signal
+  caveat: 同姓≠同宗
+  rights_status: public_derived_reference
+  verification_status: desk_checked
+  lineage_auto_completed: false
+  created_at: '2026-12-30'
+  updated_at: '2026-12-30'
+  scientific_boundary_note: 本条目为源流说法，不指向具体家族世系，不构成血缘结论。
+- entity_id: CLAIM-LI-02
+  claim_id: CLAIM-LI-02
+  entity_type: SurnameOriginClaim
+  surname_id: SURN-LI
+  claim_type: migration
+  statement: 「李」姓自唐代以后分布极广，并与多次南迁及海外移民相关；具体支派源流需以族谱原文核对。
+  era: 汉唐至近现代
+  place: 全国及海外
+  source_refs: *id001
+  evidence_level: moderate_signal
+  caveat: 同姓≠同宗
+  rights_status: public_derived_reference
+  verification_status: desk_checked
+  lineage_auto_completed: false
+  created_at: '2026-12-30'
+  updated_at: '2026-12-30'
+  scientific_boundary_note: 本条目为源流说法，不指向具体家族世系，不构成血缘结论。
+- entity_id: CLAIM-LI-03
+  claim_id: CLAIM-LI-03
+  entity_type: SurnameOriginClaim
+  surname_id: SURN-LI
+  claim_type: genealogy_school
+  statement: 谱牒中常见「陇西李氏」等郡望标识，属文化标签与谱牒叙事线索，不构成血缘证明。
+  era: 汉唐以降
+  place: 陇西（今甘肃境内）
+  source_refs: *id001
+  evidence_level: speculative
+  caveat: 同姓≠同宗
+  rights_status: public_derived_reference
+  verification_status: desk_checked
+  lineage_auto_completed: false
+  created_at: '2026-12-30'
+  updated_at: '2026-12-30'
+  scientific_boundary_note: 本条目为源流说法，不指向具体家族世系，不构成血缘结论。

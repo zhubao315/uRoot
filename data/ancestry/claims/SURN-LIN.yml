@@ -1,0 +1,63 @@
+# 姓氏源流说法 · SurnameOriginClaim（林 / SURN-LIN，Prompt 03 / 1.0）
+# 每条说法均为「说法」，非血缘结论；caveat 固定为「同姓≠同宗」。
+# 字段遵循 schema/ancestry/surname-origin-claim.schema.json。
+schema: uRoot-surname-claims/1.0
+surname_id: SURN-LIN
+character: 林
+generated_by: scripts/build_surnames.py
+caveat_notice: 同姓≠同宗；以下为源流说法，不指向具体家族世系，不构成血缘结论。
+claims:
+- entity_id: CLAIM-LIN-01
+  claim_id: CLAIM-LIN-01
+  entity_type: SurnameOriginClaim
+  surname_id: SURN-LIN
+  claim_type: origin
+  statement: 传统姓氏书记载「林」氏有多支来源：一说出自子姓，据传商末忠臣比干之后，以「林」为氏；另有以邑、以字等说法并存。此属传统源流学说，具体以哪种为祖先需另考。
+  era: 商周之际
+  place: 中原（今河南一带）
+  source_refs: &id001
+  - data/names/dialect-romanizations.yml
+  - reference/chinese-naming-and-romanization.md
+  - data/catalog/topics/chinese-genealogy/CG02.md
+  evidence_level: moderate_signal
+  caveat: 同姓≠同宗
+  rights_status: public_derived_reference
+  verification_status: desk_checked
+  lineage_auto_completed: false
+  created_at: '2026-12-30'
+  updated_at: '2026-12-30'
+  scientific_boundary_note: 本条目为源流说法，不指向具体家族世系，不构成血缘结论。
+- entity_id: CLAIM-LIN-02
+  claim_id: CLAIM-LIN-02
+  entity_type: SurnameOriginClaim
+  surname_id: SURN-LIN
+  claim_type: migration
+  statement: 「林」姓在福建、台湾与东南亚分布广泛，多与历代南迁及渡海移民相关；各支派源流不能仅凭姓氏推定。
+  era: 唐宋至近现代
+  place: 福建、台湾、东南亚
+  source_refs: *id001
+  evidence_level: moderate_signal
+  caveat: 同姓≠同宗
+  rights_status: public_derived_reference
+  verification_status: desk_checked
+  lineage_auto_completed: false
+  created_at: '2026-12-30'
+  updated_at: '2026-12-30'
+  scientific_boundary_note: 本条目为源流说法，不指向具体家族世系，不构成血缘结论。
+- entity_id: CLAIM-LIN-03
+  claim_id: CLAIM-LIN-03
+  entity_type: SurnameOriginClaim
+  surname_id: SURN-LIN
+  claim_type: genealogy_school
+  statement: 福建、广东谱牒中常见「西河林氏」等郡望标识，属谱牒文化叙事线索，不构成血缘证明。
+  era: 汉唐以降
+  place: 西河（今山西境内）
+  source_refs: *id001
+  evidence_level: speculative
+  caveat: 同姓≠同宗
+  rights_status: public_derived_reference
+  verification_status: desk_checked
+  lineage_auto_completed: false
+  created_at: '2026-12-30'
+  updated_at: '2026-12-30'
+  scientific_boundary_note: 本条目为源流说法，不指向具体家族世系，不构成血缘结论。

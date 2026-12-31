@@ -39,6 +39,7 @@ CATEGORIES = (
     "archive_guide",
     "reference",
     "hint_table",
+    "surname",
     "synthetic_fixture",
 )
 
@@ -379,6 +380,39 @@ def build_site_index(root: Path) -> tuple[dict[str, Any], dict[str, Any]]:
             match_basis=["chinese_zh_hans_hant"],
         ))
 
+    # Surname encyclopedia (Prompt 03 / 1.0): surname-level origin claims only,
+    # never a clan/person link. 同姓≠同宗.
+    surname_dir = root / "data/ancestry/surnames"
+    surname_profiles: list[dict[str, Any]] = []
+    for path in sorted(surname_dir.glob("*.yml")):
+        profile = _load_yaml(path)
+        if not isinstance(profile, dict) or not profile.get("surname_id"):
+            continue
+        surname_profiles.append(profile)
+        sid = profile["surname_id"]
+        roman = "、".join(
+            str(r.get("text", "")) for r in (profile.get("romanizations") or []) if r.get("text")
+        )
+        _add_entry(items, seen, _base_entry(
+            category="surname",
+            entry_id=sid,
+            title=f"{profile.get('character', '')}（{profile.get('pinyin', '')}）",
+            subtitle=f"{sid} · 姓氏源流说法（不指向任何具体个人或家族）",
+            url=_blob_url(path.relative_to(root).as_posix()),
+            summary=(
+                f"{profile.get('population_note', '')} 方言罗马字候选：{roman}。"
+                "源流说法仅作检索线索，同姓≠同宗，不构成血缘结论。"
+            ),
+            source_id="UROOT-DERIVED-RESEARCH",
+            reuse_class="open_redistributable",
+            authorization_status=profile.get("rights_status", "public_derived_reference"),
+            verification_status=profile.get("verification_status", "desk_checked"),
+            candidate_identity=False,
+            tags=[profile.get("character", ""), profile.get("traditional", ""),
+                  profile.get("pinyin", ""), *[r.get("text", "") for r in (profile.get("romanizations") or [])]],
+            match_basis=["chinese_zh_hans_hant", "pinyin_candidate"],
+        ))
+
     synthetic_dir = root / "data/fixtures/synthetic"
     for path in sorted(synthetic_dir.rglob("*.json")):
         data = json.loads(path.read_text(encoding="utf-8"))
@@ -426,6 +460,8 @@ def build_site_index(root: Path) -> tuple[dict[str, Any], dict[str, Any]]:
             "data/calendar/era-years.yml",
             "data/names/dialect-romanizations.yml",
             "data/places/historical-places.yml",
+            "data/ancestry/surnames/*.yml",
+            "data/ancestry/claims/*.yml",
             "literature/**",
             "archives/**",
             "reference/**",
@@ -446,6 +482,12 @@ def build_site_index(root: Path) -> tuple[dict[str, Any], dict[str, Any]]:
             "romanization_groups": len(vocab["romanization_groups"]),
             "historical_place_entries": len(vocab["historical_place_aliases"]),
             "hint_table_entries": sum(1 for i in items if i["category"] == "hint_table"),
+            "surname_profiles": len(surname_profiles),
+            "surname_origin_claims": sum(
+                len(_load_yaml(root / "data/ancestry/claims" / f"{p['surname_id']}.yml").get("claims", []))
+                for p in surname_profiles
+                if (root / "data/ancestry/claims" / f"{p['surname_id']}.yml").exists()
+            ),
             "synthetic_fixture_files": sum(1 for i in items if i["category"] == "synthetic_fixture"),
             "synthetic_fixture_records": sum(
                 len(json.loads(p.read_text(encoding="utf-8")).get("records", []))
@@ -461,13 +503,16 @@ def build_site_index(root: Path) -> tuple[dict[str, Any], dict[str, Any]]:
             "real_external_dataset_records": "已接入并授权记录级查询/再发布的外部数据集记录总数；当前为 0 表示尚未接入任何真实外部数据集。",
             "seed_literature_records": "CC0 种子书目事实条目，仅 DOI/题名/期刊/年份，不含摘要或全文。",
             "synthetic_fixture_records": "纯虚构结构测试样本记录，仅供字段与流程测试，不计为真实研究数据。",
-            "indexed_items": "静态搜索索引中的可浏览条目数（含来源、数据集、专题、指南、文献索引与虚构结构样本）。",
+            "surname_profiles": "中国姓氏百科首批姓氏条目数（SurnameProfile，仅声称源流说法，同姓≠同宗）。",
+            "surname_origin_claims": "姓氏源流说法条目数（SurnameOriginClaim，每条带 caveat=同姓≠同宗，不构成血缘结论）。",
+            "indexed_items": "静态搜索索引中的可浏览条目数（含来源、数据集、专题、指南、文献索引、姓氏百科与虚构结构样本）。",
         },
         "honesty_notes": [
             "本统计仅由仓库真实文件复算，不构造虚假馆藏量、人物量或迁徙记录量。",
             "14 个家谱/迁徙专题、14 文献主题与 12 专题集合均为 planned_index_only。",
             "外部真实数据集尚未接入；需要 API Key 或逐数据集授权的来源仅登记索引与外链。",
             "虚构结构样本单独标记，绝不与真实记录混算；外部历史人物一律 Candidate Identity。",
+            "姓氏百科仅收录姓氏层面的源流说法与检索线索，同姓≠同宗，不指向具体家族世系（candidate_identity=false）；不构造族谱世系或人物。",
             "GitHub Pages 为纯静态站点，无后端数据库与服务器 API Key；检索在浏览器本地完成。",
             "真实 AI Provider 网关、外部在线查档与盲评、真实 OCR/HTR 模型接入均标注待验证 / Planned。",
         ],

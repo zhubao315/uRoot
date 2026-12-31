@@ -1,0 +1,63 @@
+# 姓氏源流说法 · SurnameOriginClaim（赵 / SURN-ZHAO，Prompt 03 / 1.0）
+# 每条说法均为「说法」，非血缘结论；caveat 固定为「同姓≠同宗」。
+# 字段遵循 schema/ancestry/surname-origin-claim.schema.json。
+schema: uRoot-surname-claims/1.0
+surname_id: SURN-ZHAO
+character: 赵
+generated_by: scripts/build_surnames.py
+caveat_notice: 同姓≠同宗；以下为源流说法，不指向具体家族世系，不构成血缘结论。
+claims:
+- entity_id: CLAIM-ZHAO-01
+  claim_id: CLAIM-ZHAO-01
+  entity_type: SurnameOriginClaim
+  surname_id: SURN-ZHAO
+  claim_type: origin
+  statement: 传统姓氏书记载「赵」氏出自嬴姓：据传造父受封于赵城（今山西洪洞一带），后以「赵」为氏。属传统源流学说。
+  era: 先秦（西周）
+  place: 山西洪洞一带
+  source_refs: &id001
+  - data/names/dialect-romanizations.yml
+  - reference/chinese-naming-and-romanization.md
+  - data/catalog/topics/chinese-genealogy/CG02.md
+  evidence_level: moderate_signal
+  caveat: 同姓≠同宗
+  rights_status: public_derived_reference
+  verification_status: desk_checked
+  lineage_auto_completed: false
+  created_at: '2026-12-30'
+  updated_at: '2026-12-30'
+  scientific_boundary_note: 本条目为源流说法，不指向具体家族世系，不构成血缘结论。
+- entity_id: CLAIM-ZHAO-02
+  claim_id: CLAIM-ZHAO-02
+  entity_type: SurnameOriginClaim
+  surname_id: SURN-ZHAO
+  claim_type: migration
+  statement: 「赵」姓在北方与全国分布很广，并与历代移民相关；具体支派源流需以族谱原文核对。
+  era: 汉唐至近现代
+  place: 全国及海外
+  source_refs: *id001
+  evidence_level: moderate_signal
+  caveat: 同姓≠同宗
+  rights_status: public_derived_reference
+  verification_status: desk_checked
+  lineage_auto_completed: false
+  created_at: '2026-12-30'
+  updated_at: '2026-12-30'
+  scientific_boundary_note: 本条目为源流说法，不指向具体家族世系，不构成血缘结论。
+- entity_id: CLAIM-ZHAO-03
+  claim_id: CLAIM-ZHAO-03
+  entity_type: SurnameOriginClaim
+  surname_id: SURN-ZHAO
+  claim_type: genealogy_school
+  statement: 谱牒中常见「天水赵氏」等郡望标识，属谱牒文化叙事线索，不构成血缘证明。
+  era: 汉唐以降
+  place: 天水（今甘肃境内）
+  source_refs: *id001
+  evidence_level: speculative
+  caveat: 同姓≠同宗
+  rights_status: public_derived_reference
+  verification_status: desk_checked
+  lineage_auto_completed: false
+  created_at: '2026-12-30'
+  updated_at: '2026-12-30'
+  scientific_boundary_note: 本条目为源流说法，不指向具体家族世系，不构成血缘结论。

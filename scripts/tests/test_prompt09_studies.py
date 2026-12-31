@@ -33,8 +33,8 @@ def test_unified_report_honest_stats_and_boundaries():
     report = generate_unified_report()
     md = report["markdown"]
     assert report["real_external_dataset_records"] == 0
-    assert report["real_stats"]["indexed_items"] == 226
-    assert report["public_track"]["public_nodes_added"] == 220
+    assert report["real_stats"]["indexed_items"] == 246  # 0.1.0 baseline 226 + Prompt 03 20 surname profiles
+    assert report["public_track"]["public_nodes_added"] == 240  # 246 - 6 synthetic
     assert "synthetic_not_real" in md
     assert "共享匹配关系群组" in md
     assert "NOT VERIFIED" in md

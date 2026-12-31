@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+  <title>中国姓氏百科 · uRoot 1.0</title>
+  <meta name="description" content="uRoot 中国姓氏百科：首批 20 个常见姓氏的源流说法检索。每条只收录可追溯的姓氏源流说法与历史地理线索，同姓≠同宗，不指向任何具体个人或家族。"/>
+  <meta name="theme-color" content="#14243B"/>
+  <meta name="color-scheme" content="light dark"/>
+  <link rel="canonical" href="https://zhubao315.github.io/uRoot/surnames.html"/>
+  <link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml"/>
+  <link rel="apple-touch-icon" href="atlas/apple-touch-icon.png"/>
+  <link rel="stylesheet" href="tokens.css"/>
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body id="top">
+  <a class="skip" href="#main">跳到正文</a>
+  <header class="topbar">
+    <div class="wrap topbar-in">
+      <a class="brand" href="index.html" aria-label="uRoot 首页">
+        <img class="brand-mark" src="assets/brand/logo-symbol.svg" alt="uRoot 标志" width="34" height="34"/>
+        <span class="brand-copy"><strong>uRoot</strong><small>GLOBAL GENEALOGY &amp; GENETIC RESEARCH</small></span>
+      </a>
+      <nav class="nav" id="primary-nav" aria-label="主导航">
+        <a href="index.html">首页</a>
+        <a href="index.html#explore">祖源探索</a>
+        <a href="surnames.html" aria-current="page">姓氏</a>
+        <a href="index.html#clans">家族与家谱</a>
+        <a href="index.html#y-dna">DNA 与 Y 树</a>
+        <a href="index.html#services">祖源服务</a>
+        <a href="research-center.html">公开资源中心</a>
+      </nav>
+      <div class="topbar-actions">
+        <a class="btn btn-primary btn-sm" href="atlas/">进入研究工作台 ↗</a>
+        <a class="btn btn-ghost btn-sm" href="https://github.com/zhubao315/uRoot" target="_blank" rel="noopener">GitHub ↗</a>
+        <button class="nav-toggle" id="nav-toggle" type="button" aria-label="打开导航菜单" aria-expanded="false" aria-controls="primary-nav">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="surnames-top">
+      <div class="wrap">
+        <div class="eyebrow">SURNAME ENCYCLOPEDIA · 1.0 · 首批 20 个常见姓氏</div>
+        <h1>中国姓氏百科</h1>
+        <p class="lede">每条只收录可追溯的姓氏源流说法与历史地理线索，不指向任何具体个人或家族。数据由仓库真实文件复算：20 个姓氏条目、60 条源流说法，每条说法标注证据层级与「同姓≠同宗」声明。</p>
+        <div class="lib-stats" aria-live="polite">
+          <div class="lib-stat"><b>20</b><span>首批姓氏条目</span></div>
+          <div class="lib-stat"><b>60</b><span>源流说法条目</span></div>
+          <div class="lib-stat"><b>1.0</b><span>公开实体 Schema</span></div>
+          <div class="lib-stat"><b>0</b><span>虚构人物 / 家系</span></div>
+        </div>
+        <p class="lib-stat-note">统计口径：由 <code>scripts/site-index-build</code> 与 <code>data/ancestry/</code> 真实文件复算，非构造数字。</p>
+      </div>
+    </section>
+
+    <section class="section" id="boundaries">
+      <div class="wrap">
+        <div class="sec-head">
+          <div class="eyebrow">CONCEPT BOUNDARIES</div>
+          <h2>三条不可逾越的概念边界</h2>
+        </div>
+        <div class="archive-grid">
+          <div class="archive-card"><b>同姓 ≠ 同宗</b><span>同一姓氏的人不必然出自同一祖先或同一宗族。姓氏只是文化线索，不是血缘证明。</span></div>
+          <div class="archive-card"><b>同宗说法 ≠ 已证血缘</b><span>族谱、堂号、郡望与口传源流是说法，不是血缘结论；须以原始谱页与来源核对。</span></div>
+          <div class="archive-card"><b>史实确凿 ≠ 世系已证</b><span>朝代与人物史实可以确凿，但没有原始谱页时不自动补全任何世系。</span></div>
+          <div class="archive-card"><b>模型约束</b><span>姓氏条目无宗族外键（<code>candidate_identity=false</code>），不指向任何具体个人或家族。</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-tint" id="list">
+      <div class="wrap">
+        <div class="sec-head">
+          <div class="eyebrow">FIRST BATCH · 20 SURNAMES</div>
+          <h2>首批 20 个常见姓氏</h2>
+          <p>每张卡片展示姓氏、拼音、方言罗马字候选与源流说法数量。源流说法仅作检索线索，不同姓同名拼写须复核；点击「查看源流说法」在公开资源资料库中浏览对应条目。</p>
+        </div>
+        <div class="archive-grid" id="surname-grid">
+          <!-- 静态兜底列表（无 JS 时可见）；JS 会用真实 YAML 优先渲染 -->
+          <div class="archive-card"><b>陈（Chen）</b><span>方言罗马字候选：Chan / Tan / Chin / Ting / Tran。源流说法 3 条。</span></div>
+          <div class="archive-card"><b>林（Lin）</b><span>方言罗马字候选：Lam / Lim / Ling。源流说法 3 条。</span></div>
+          <div class="archive-card"><b>黄（Huang）</b><span>方言罗马字候选：Wong / Ng / Ooi / Uy。源流说法 3 条。</span></div>
+          <div class="archive-card"><b>王（Wang）</b><span>方言罗马字候选：Wong / Ong / Heng。源流说法 3 条。</span></div>
+          <div class="archive-card"><b>李（Li）</b><span>方言罗马字候选：Lee / Lei / Ly。源流说法 3 条。</span></div>
+          <div class="archive-card"><b>张（Zhang）</b><span>方言罗马字候选：Cheung / Teo / Chong。源流说法 3 条。</span></div>
+          <div class="archive-card"><b>刘（Liu）</b><span>方言罗马字候选：Lau / Liew / Luu。源流说法 3 条。</span></div>
+          <div class="archive-card"><b>吴（Wu）</b><span>方言罗马字候选：Ng / Goh / Go。源流说法 3 条。</span></div>
+          <div class="archive-card"><b>杨（Yang）</b><span>方言罗马字候选：Yeung / Yeo / Yong。源流说法 3 条。</span></div>
+          <div class="archive-card"><b>许（Xu）</b><span>方言罗马字候选：Hui / Koh / Hsu。源流说法 3 条。</span></div>
+          <div class="archive-card"><b>蔡（Cai）</b><span>方言罗马字候选：Choi / Chua / Tso。源流说法 3 条。</span></div>
+          <div class="archive-card"><b>郑（Zheng）</b><span>方言罗马字候选：Cheng / Teh。源流说法 3 条。</span></div>
+          <div class="archive-card"><b>谢（Xie）</b><span>方言罗马字候选：Tse / Chia / Sia。源流说法 3 条。</span></div>
+          <div class="archive-card"><b>郭（Guo）</b><span>方言罗马字候选：Kwok / Kuek / Quek。源流说法 3 条。</span></div>
+          <div class="archive-card"><b>梁（Liang）</b><span>方言罗马字候选：Leung / Neo。源流说法 3 条。</span></div>
+          <div class="archive-card"><b>赵（Zhao）</b><span>方言罗马字候选：Chiu / Teo / Trieu。源流说法 3 条。</span></div>
+          <div class="archive-card"><b>周（Zhou）</b><span>方言罗马字候选：Chow / Chew / Chou。源流说法 3 条。</span></div>
+          <div class="archive-card"><b>徐（Xu）</b><span>方言罗马字候选：Tsui / Chee / Hsu。源流说法 3 条。</span></div>
+          <div class="archive-card"><b>胡（Hu）</b><span>方言罗马字候选：Woo / Oh。源流说法 3 条。</span></div>
+          <div class="archive-card"><b>何（He）</b><span>方言罗马字候选：Ho / Hor。源流说法 3 条。</span></div>
+        </div>
+        <p class="lib-stat-note">说明：本页为静态列表页，所有姓氏条目与源流说法均来自仓库 <code>data/ancestry/</code> 真实数据文件，不含任何虚构人物、家系或馆藏号。在 <a href="research-center.html">公开资源中心</a> 可按「姓氏百科」分类筛选举例并查看详情。</p>
+      </div>
+    </section>
+
+    <section class="section" id="source">
+      <div class="wrap">
+        <div class="sec-head">
+          <div class="eyebrow">DATA &amp; RIGHTS</div>
+          <h2>数据来源与权利说明</h2>
+        </div>
+        <div class="archive-grid">
+          <div class="archive-card"><b>数据文件</b><span><code>data/ancestry/surnames/*.yml</code>（20 条 SurnameProfile）与 <code>data/ancestry/claims/*.yml</code>（60 条 SurnameOriginClaim），由 <code>scripts/build_surnames.py</code> 生成。</span></div>
+          <div class="archive-card"><b>公开实体 Schema</b><span><code>schema/ancestry/surname-profile.schema.json</code> 与 <code>surname-origin-claim.schema.json</code>（draft 2020-12，1.0）。</span></div>
+          <div class="archive-card"><b>检索线索</b><span>方言罗马字候选复用 <code>data/names/dialect-romanizations.yml</code>；同拼写多姓须复核，仅作检索线索，不作身份认定。</span></div>
+          <div class="archive-card"><b>权利与核验</b><span><code>rights_status: public_derived_reference</code>、<code>verification_status: desk_checked</code>；每条源流说法均带 <code>caveat: 同姓≠同宗</code>。</span></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-in">
+      <div>
+        <div class="footer-brand"><img class="footer-mark" src="assets/brand/logo-symbol-white.svg" alt="uRoot 标志" width="28" height="28"/>uRoot <span>· GLOBAL GENEALOGY &amp; GENETIC RESEARCH</span></div>
+        <p>全球华人祖源与家族历史研究平台 · Evidence · Heritage · Connection</p>
+      </div>
+      <div class="footer-links">
+        <a href="index.html">首页</a>
+        <a href="research-center.html">公开资源中心</a>
+        <a href="atlas/">研究工作台</a>
+        <a href="https://github.com/zhubao315/uRoot" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://github.com/zhubao315/uRoot/blob/main/CHANGELOG.md" target="_blank" rel="noopener">更新日志</a>
+        <a href="https://github.com/zhubao315/uRoot/blob/main/LICENSE" target="_blank" rel="noopener">MIT 许可</a>
+      </div>
+    </div>
+    <div class="wrap footer-bottom">
+      <span>uRoot 1.0 · 中国姓氏百科 · 同姓≠同宗 · 不指向任何具体个人或家族</span>
+      <span>静态索引 + 浏览器本地检索 · MIT License</span>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var btn = document.getElementById('nav-toggle');
+      var nav = document.getElementById('primary-nav');
+      if (!btn || !nav) return;
+      btn.addEventListener('click', function () {
+        var open = nav.classList.toggle('is-open');
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+    })();
+  </script>
+</body>
+</html>

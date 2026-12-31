@@ -4,6 +4,30 @@
 
 ## [0.1.0] — 2026-12-30
 
+### Prompt 03 · 中国姓氏百科（uRoot 1.0）
+
+> 1.0 阶段 B 第 1 组，按「每组独立执行、独立提交、独立测试」纪律交付。仅收录姓氏层面的源流说法与检索线索：同姓≠同宗；同宗说法≠已证血缘；史实确凿≠世系已证。公开实体永不自动写入私人 Vault。
+
+#### 数据模型（新增公开实体）
+- 新增 `schema/ancestry/surname-profile.schema.json`（`SurnameProfile`）与 `surname-origin-claim.schema.json`（`SurnameOriginClaim`），draft 2020-12，schema 版本 `1.0`。强制 `entity_id` / `rights_status` / `verification_status` / `candidate_identity=false` / `lineage_auto_completed=false`；`SurnameProfile` **无 `clan_id` 外键**；`SurnameOriginClaim.caveat` 常量 `同姓≠同宗`，`evidence_level` 最高 `moderate_signal`。
+- 既有 18 个 schema 未修改；新增实体不并入 `research-record`，不写入 `dna` store。
+
+#### 首批 20 个常见姓氏数据
+- 新增 `scripts/build_surnames.py`（单一数据源复算）与 `data/ancestry/surnames/SURN-*.yml`（20 条 `SurnameProfile`）、`data/ancestry/claims/SURN-*.yml`（20 包共 60 条 `SurnameOriginClaim`，每姓氏 origin / migration / genealogy_school 各 1 条）、`data/ancestry/surnames-index.yml`。
+- 首批 20 姓：陈 林 黄 王 李 张 刘 吴 杨 许 蔡 郑 谢 郭 梁 赵 周 徐 胡 何；`许=SURN-XU3` 与 `徐=SURN-XU2` 区分同拼写。方言罗马字复用 `data/names/dialect-romanizations.yml`，仅作检索线索。
+- 每条说法均带 `caveat: 同姓≠同宗`、`verification_status: desk_checked`、`lineage_auto_completed=false`；不编造世系、堂号出处、馆藏号或人物。
+
+#### 索引、页面与前端
+- `scripts/uRoot/data_hub/site_index.py` 新增 `surname` category：`counts.surname_profiles=20`、`counts.surname_origin_claims=60`、`indexed_items=246`（原 226 + 20）；`generated_from` / `definitions` / `honesty_notes` 同步更新；`real_external_dataset_records` 保持 0。
+- 新增 `docs/surnames.html` 中国姓氏百科页（三条概念边界、20 姓氏列表、数据与权利说明）；`docs/index.html#surnames` 升级为已上线并链接新页（保持 CRLF）；`docs/sitemap.xml` 增 `/surnames.html`。
+- `docs/library.js` 与 `apps/family-atlas/src/public-research.ts` 的 `CATEGORY_LABELS` 新增 `surname: 姓氏百科`；`Chan` 搜索命中现在含 `SURN-CHEN`（2→3）。
+
+#### 测试与验收
+- 新增 `scripts/tests/test_prompt03_surnames.py`（6 项）；`test_site_index.py` 增姓氏计数断言；同步更新 `test_prompt09_studies.py`（indexed_items 246 / public_nodes 240）、`test_prompt09_workflow.py`（240 / 246）、`test_prompt09_entity_search.py`（Chan 3）、`public-research.test.ts`（246 / Chan 3）。
+- 验收：`site-index-build --check` PASS（items=246）、9 项校验全 PASS、相关 pytest 72 passed、前端 `npm run build` PASS（46 tests + vite build）。
+- 新增 `docs/roadmap/1.0-ancestry-platform/09_PROMPT03_RELEASE_ACCEPTANCE.md` 验收报告。源流说法为案头核对的传统源流学说，非一手谱页核证；外部在线核验待 Prompt 02。
+- 未 push 远端。
+
 ### Prompt 08 · 公开研究资料中心与工作台产品整合
 
 > 按「每组独立执行、形成提交记录、运行测试后再进入下一组」的纪律，本版仅交付 Prompt 08（阶段一审计与实现计划 → 阶段五测试、版本归一与发布）；Prompt 09（统一检索/知识关联/AI 工作流）与 Prompt 10（生产级验收 13 份报告）后续独立启动。GitHub Pages 为纯静态站点：无后端数据库、无安全服务器 API Key；公开资料检索采用静态索引 + 浏览器本地检索；公开资料与私人研究数据彻底分离。

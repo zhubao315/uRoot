@@ -1,0 +1,63 @@
+# 姓氏源流说法 · SurnameOriginClaim（周 / SURN-ZHOU，Prompt 03 / 1.0）
+# 每条说法均为「说法」，非血缘结论；caveat 固定为「同姓≠同宗」。
+# 字段遵循 schema/ancestry/surname-origin-claim.schema.json。
+schema: uRoot-surname-claims/1.0
+surname_id: SURN-ZHOU
+character: 周
+generated_by: scripts/build_surnames.py
+caveat_notice: 同姓≠同宗；以下为源流说法，不指向具体家族世系，不构成血缘结论。
+claims:
+- entity_id: CLAIM-ZHOU-01
+  claim_id: CLAIM-ZHOU-01
+  entity_type: SurnameOriginClaim
+  surname_id: SURN-ZHOU
+  claim_type: origin
+  statement: 传统姓氏书记载「周」氏主要说法为出自姬姓：据传周平王之后以国名为氏作「周」；另有出自周赧王之后等说法。属传统源流学说。
+  era: 先秦（东周）
+  place: 河南洛阳一带
+  source_refs: &id001
+  - data/names/dialect-romanizations.yml
+  - reference/chinese-naming-and-romanization.md
+  - data/catalog/topics/chinese-genealogy/CG02.md
+  evidence_level: moderate_signal
+  caveat: 同姓≠同宗
+  rights_status: public_derived_reference
+  verification_status: desk_checked
+  lineage_auto_completed: false
+  created_at: '2026-12-30'
+  updated_at: '2026-12-30'
+  scientific_boundary_note: 本条目为源流说法，不指向具体家族世系，不构成血缘结论。
+- entity_id: CLAIM-ZHOU-02
+  claim_id: CLAIM-ZHOU-02
+  entity_type: SurnameOriginClaim
+  surname_id: SURN-ZHOU
+  claim_type: migration
+  statement: 「周」姓在全国与东南亚均有分布，与历代南迁及移民相关；具体支派需以族谱原文核对。
+  era: 汉唐至近现代
+  place: 全国及东南亚
+  source_refs: *id001
+  evidence_level: moderate_signal
+  caveat: 同姓≠同宗
+  rights_status: public_derived_reference
+  verification_status: desk_checked
+  lineage_auto_completed: false
+  created_at: '2026-12-30'
+  updated_at: '2026-12-30'
+  scientific_boundary_note: 本条目为源流说法，不指向具体家族世系，不构成血缘结论。
+- entity_id: CLAIM-ZHOU-03
+  claim_id: CLAIM-ZHOU-03
+  entity_type: SurnameOriginClaim
+  surname_id: SURN-ZHOU
+  claim_type: genealogy_school
+  statement: 谱牒中常见「汝南周氏」等郡望标识，属谱牒叙事线索，不构成血缘证明。
+  era: 汉唐以降
+  place: 汝南（今河南境内）
+  source_refs: *id001
+  evidence_level: speculative
+  caveat: 同姓≠同宗
+  rights_status: public_derived_reference
+  verification_status: desk_checked
+  lineage_auto_completed: false
+  created_at: '2026-12-30'
+  updated_at: '2026-12-30'
+  scientific_boundary_note: 本条目为源流说法，不指向具体家族世系，不构成血缘结论。

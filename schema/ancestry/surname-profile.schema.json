@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://uRoot.local/schema/ancestry/surname-profile.schema.json",
+  "title": "uRoot SurnameProfile (1.0)",
+  "description": "姓氏百科公开实体：仅收录姓氏层面的源流说法与历史地理线索，不指向任何具体个人或家族世系。同姓≠同宗，profile 不反向承诺任何宗族（无 clan_id 外键）。",
+  "type": "object",
+  "required": [
+    "entity_id",
+    "surname_id",
+    "character",
+    "pinyin",
+    "romanizations",
+    "regions",
+    "origin_claims",
+    "population_note",
+    "sources",
+    "rights_status",
+    "verification_status",
+    "candidate_identity",
+    "lineage_auto_completed",
+    "concept_boundaries",
+    "created_at",
+    "updated_at"
+  ],
+  "properties": {
+    "entity_id": {"type": "string", "pattern": "^SURN-"},
+    "surname_id": {"type": "string", "pattern": "^SURN-[A-Z]+$"},
+    "entity_type": {"const": "SurnameProfile"},
+    "character": {"type": "string", "minLength": 1, "maxLength": 4},
+    "traditional": {"type": "string"},
+    "pinyin": {"type": "string", "minLength": 1},
+    "romanizations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["text", "variety"],
+        "properties": {
+          "text": {"type": "string"},
+          "variety": {"type": "string"},
+          "scheme": {"type": "string"},
+          "caution": {"type": "string"}
+        },
+        "additionalProperties": true
+      }
+    },
+    "regions": {"type": "array", "items": {"type": "string"}},
+    "origin_claims": {"type": "array", "items": {"type": "string", "pattern": "^CLAIM-"}},
+    "population_note": {"type": "string"},
+    "sources": {"type": "array", "items": {"type": "string"}, "minItems": 1},
+    "rights_status": {"type": "string", "enum": ["public_derived_reference", "metadata_only", "permission_required", "unknown"]},
+    "verification_status": {"type": "string", "enum": ["unverified", "desk_checked", "reviewed"]},
+    "candidate_identity": {"const": false},
+    "lineage_auto_completed": {"const": false},
+    "concept_boundaries": {
+      "type": "array",
+      "items": {"type": "string"},
+      "minItems": 3,
+      "description": "三条概念边界声明：同姓≠同宗；同宗说法≠已证血缘；史实确凿≠世系已证。"
+    },
+    "created_at": {"type": "string", "format": "date"},
+    "updated_at": {"type": "string", "format": "date"}
+  },
+  "additionalProperties": true
+}

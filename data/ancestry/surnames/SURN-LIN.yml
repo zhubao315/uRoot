@@ -1,0 +1,47 @@
+# 姓氏百科 · SurnameProfile（Prompt 03 / 1.0）
+# 仅收录姓氏层面的源流说法与历史地理线索，不指向任何具体个人或家族世系。
+# 三条概念边界：同姓≠同宗；同宗说法≠已证血缘；史实确凿≠世系已证。
+# 数据由 scripts/build_surnames.py 生成，字段遵循 schema/ancestry/surname-profile.schema.json。
+entity_id: SURN-LIN
+entity_type: SurnameProfile
+surname_id: SURN-LIN
+character: 林
+traditional: 林
+pinyin: Lin
+romanizations:
+- text: Lam
+  variety: 粤语
+  scheme: 香港/粤语习惯拼法
+- text: Lim
+  variety: 闽南语/潮州话
+  scheme: 东南亚常见拼法
+- text: Ling
+  variety: 福州话等
+  scheme: 部分地区拼法
+  caution: 亦可能对应 凌 等姓
+regions:
+- 东南沿海
+- 福建
+- 台湾
+- 东南亚
+origin_claims:
+- CLAIM-LIN-01
+- CLAIM-LIN-02
+- CLAIM-LIN-03
+population_note: 常见姓氏。所属人口与分布为概略印象，不代表任何具体宗族规模。
+sources:
+- UROOT-DERIVED-RESEARCH
+- SHL-OPEN-DATA
+- data/names/dialect-romanizations.yml
+- reference/chinese-naming-and-romanization.md
+- data/catalog/topics/chinese-genealogy/CG02.md
+rights_status: public_derived_reference
+verification_status: desk_checked
+candidate_identity: false
+lineage_auto_completed: false
+concept_boundaries:
+- 同姓≠同宗：同一姓氏的人不必然出自同一祖先或同一宗族。
+- 同宗说法≠已证血缘：族谱、堂号、郡望与口传源流是说法，不是血缘证明。
+- 史实确凿≠世系已证：朝代与人物史实可以确凿，但没有原始谱页时不构成世系证据。
+created_at: '2026-12-30'
+updated_at: '2026-12-30'

@@ -1,7 +1,7 @@
 {
   "schema": "uroot-research-site-stats/1",
   "version": "0.1.0",
-  "counted_at": "2026-12-29",
+  "counted_at": "2026-12-30",
   "generated_by": "scripts/site-index-build",
   "recompute_command": "scripts/site-index-build",
   "generated_from": [
@@ -15,6 +15,8 @@
     "data/calendar/era-years.yml",
     "data/names/dialect-romanizations.yml",
     "data/places/historical-places.yml",
+    "data/ancestry/surnames/*.yml",
+    "data/ancestry/claims/*.yml",
     "literature/**",
     "archives/**",
     "reference/**"
@@ -35,10 +37,12 @@
     "romanization_groups": 25,
     "historical_place_entries": 23,
     "hint_table_entries": 82,
+    "surname_profiles": 20,
+    "surname_origin_claims": 60,
     "synthetic_fixture_files": 6,
     "synthetic_fixture_records": 6,
     "real_external_dataset_records": 0,
-    "indexed_items": 226,
+    "indexed_items": 246,
     "indexed_by_category": {
       "source": 29,
       "dataset": 5,
@@ -49,6 +53,7 @@
       "archive_guide": 45,
       "reference": 13,
       "hint_table": 82,
+      "surname": 20,
       "synthetic_fixture": 6
     }
   },
@@ -56,13 +61,16 @@
     "real_external_dataset_records": "已接入并授权记录级查询/再发布的外部数据集记录总数；当前为 0 表示尚未接入任何真实外部数据集。",
     "seed_literature_records": "CC0 种子书目事实条目，仅 DOI/题名/期刊/年份，不含摘要或全文。",
     "synthetic_fixture_records": "纯虚构结构测试样本记录，仅供字段与流程测试，不计为真实研究数据。",
-    "indexed_items": "静态搜索索引中的可浏览条目数（含来源、数据集、专题、指南、文献索引与虚构结构样本）。"
+    "surname_profiles": "中国姓氏百科首批姓氏条目数（SurnameProfile，仅声称源流说法，同姓≠同宗）。",
+    "surname_origin_claims": "姓氏源流说法条目数（SurnameOriginClaim，每条带 caveat=同姓≠同宗，不构成血缘结论）。",
+    "indexed_items": "静态搜索索引中的可浏览条目数（含来源、数据集、专题、指南、文献索引、姓氏百科与虚构结构样本）。"
   },
   "honesty_notes": [
     "本统计仅由仓库真实文件复算，不构造虚假馆藏量、人物量或迁徙记录量。",
     "14 个家谱/迁徙专题、14 文献主题与 12 专题集合均为 planned_index_only。",
     "外部真实数据集尚未接入；需要 API Key 或逐数据集授权的来源仅登记索引与外链。",
     "虚构结构样本单独标记，绝不与真实记录混算；外部历史人物一律 Candidate Identity。",
+    "姓氏百科仅收录姓氏层面的源流说法与检索线索，同姓≠同宗，不指向具体家族世系（candidate_identity=false）；不构造族谱世系或人物。",
     "GitHub Pages 为纯静态站点，无后端数据库与服务器 API Key；检索在浏览器本地完成。",
     "真实 AI Provider 网关、外部在线查档与盲评、真实 OCR/HTR 模型接入均标注待验证 / Planned。"
   ]
