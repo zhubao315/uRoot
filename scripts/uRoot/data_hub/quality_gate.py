@@ -273,12 +273,8 @@ def _check_honesty_and_ci() -> dict[str, Any]:
         errors.append("real_external_dataset_records != 0")
     wf = (ROOT / ".github/workflows/validate.yml").read_text(encoding="utf-8")
     for step in CI_STEPS:
-        if step.startswith("validate-") or step in ("privacy-audit-repo", "data-registry-validate", "data-audit"):
-            if f"scripts/{step}" not in wf:
-                errors.append(f"CI missing scripts/{step}")
-        else:
-            if f"scripts/{step}" not in wf:
-                errors.append(f"CI missing scripts/{step}")
+        if f"scripts/{step}" not in wf:
+            errors.append(f"CI missing scripts/{step}")
     return {
         "indexed_items": counts["indexed_items"],
         "real_external_dataset_records": counts["real_external_dataset_records"],

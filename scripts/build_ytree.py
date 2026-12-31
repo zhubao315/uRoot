@@ -139,7 +139,7 @@ def main() -> None:
 
     index = {
         "schema": "uRoot-ytree-index/1.0",
-        "version": "0.1.0",
+        "version": "1.0.0",
         "generated_by": "scripts/build_ytree.py",
         "notice": "16 个 Y-DNA 单倍群主干参考节点（群体遗传学层面）；不展示任何个人 DNA 结果或家系结论，定义标记以 ISOGG 外链为准。",
         "total_nodes": len(NODES),

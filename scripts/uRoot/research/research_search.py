@@ -1,6 +1,6 @@
-"""Unified cross-source research search service (0.1.0 / Prompt 09).
+"""Unified cross-source research search service (1.0.0 / Prompt 09).
 
-Combines the 0.1.0 static public site index, local case records and the unified
+Combines the 1.0.0 static public site index, local case records and the unified
 evidence network into one deterministic, offline-first search surface. Browser
 clients continue to use the static JSON directly; this service provides the Python
 side for case tooling, automated study plans and report generation.

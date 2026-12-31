@@ -533,7 +533,7 @@ export function DnaView({ atlas, dna, onChange, notify, subView, onSubView, clou
               <Icon name="info" size={17} />
               <div>
                 <strong>不显示虚构的祖源百分比</strong>
-                <p>uRoot 0.1.0 的 DNA 数据层只处理匹配摘要、共享匹配、片段坐标与单倍群观察。没有导入祖源成分数据时，这里不会生成任何族群比例或迁徙推断。单倍群深层历史起源不等于你家族中某位具体祖先的身份。</p>
+                <p>uRoot 1.0.0 的 DNA 数据层只处理匹配摘要、共享匹配、片段坐标与单倍群观察。没有导入祖源成分数据时，这里不会生成任何族群比例或迁徙推断。单倍群深层历史起源不等于你家族中某位具体祖先的身份。</p>
               </div>
             </div>
             <div className="haplo-grid">

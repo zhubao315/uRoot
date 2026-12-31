@@ -1,4 +1,4 @@
-"""Five cross-module research examples and unified report generator (0.1.0 / Prompt 09).
+"""Five cross-module research examples and unified report generator (1.0.0 / Prompt 09).
 
 All examples are deterministic, offline and use synthetic/fictional structures or
 real public-index metadata only. They demonstrate how the 17-step workflow,
@@ -152,7 +152,7 @@ def generate_unified_report(
     lines = [
         "# uRoot Prompt 09 跨模块统一研究报告（纯虚构结构演示）",
         "",
-        "> 定位：本报告由确定性脚本从 0.1.0 静态公开索引与纯虚构结构样本生成。所有示例均标 `synthetic_not_real`、`candidate_identity`、`reviewer_required`，不自动写库、不确认身份或亲属关系，不把「规划」写为「已实现」。",
+        "> 定位：本报告由确定性脚本从 1.0.0 静态公开索引与纯虚构结构样本生成。所有示例均标 `synthetic_not_real`、`candidate_identity`、`reviewer_required`，不自动写库、不确认身份或亲属关系，不把「规划」写为「已实现」。",
         "",
         "## 1. 真实统计（by `scripts/site-index-build`）",
         "",

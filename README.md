@@ -8,9 +8,11 @@
 > 一个中文优先、国际兼容、本地优先、Obsidian 原生、AI 辅助的全球寻根研究工具箱。  
 > 覆盖中国大陆、香港、澳门、台湾与全球华人社群；**不编造祖先，不凭罗马字相同合并人物，不把 AI 输出当作已证事实。**
 
-[![validate](https://github.com/zhubao315/uRoot/actions/workflows/validate.yml/badge.svg)](https://github.com/zhubao315/uRoot/actions/workflows/validate.yml)
+[![validate](https://github.com/zhubao315/uRoot/actions/workflows/validate.yml/badge.svg)](https://github.com/zhubao315/uRoot/actions/workflows/validate.yml) [![version](https://img.shields.io/badge/version-1.0.0-14243B)](CHANGELOG.md) [![license](https://img.shields.io/badge/license-MIT-39816F)](LICENSE)
 
 > **项目主页 / Landing Page**：<https://zhubao315.github.io/uRoot/> · **uRoot 研究工作台（PWA）**：<https://zhubao315.github.io/uRoot/atlas/> · **公开资源中心**：<https://zhubao315.github.io/uRoot/research-center.html> · 源码与静态页均在本仓库（`docs/` 与 `apps/family-atlas/`，兼容路径 `/atlas/` 保留）。
+>
+> **1.0 公开内容中心**：[姓氏百科](https://zhubao315.github.io/uRoot/surnames.html) · [宗族与支派](https://zhubao315.github.io/uRoot/clans.html) · [家谱目录](https://zhubao315.github.io/uRoot/jiapu.html) · [Y-DNA 树](https://zhubao315.github.io/uRoot/ytree.html) · [迁徙与历史地名](https://zhubao315.github.io/uRoot/migration.html) · [祖源服务中心](https://zhubao315.github.io/uRoot/services.html)
 
 ## 这是什么
 
@@ -24,6 +26,31 @@
 - **可复现的验收**：三个完整虚构案例（大陆宗族、新加坡海外华人、大陆—香港—台湾跨境）与 `fixtures/` 测试库。
 - **诚实的边界**：新增档案指南为 `desk_checked`（桌面核对），`last_verified: null`，不声称已经逐馆实测。
 
+## uRoot 1.0 · 祖源知识平台（1.0.0）
+
+1.0 以「Ancestry Knowledge Platform」为主题，用 13 组独立交付（Prompt 00–12，见 [docs/roadmap/1.0-ancestry-platform/](docs/roadmap/1.0-ancestry-platform/) 与 [验收矩阵](docs/roadmap/1.0-ancestry-platform/08_ACCEPTANCE_MATRIX.md)）把分散的寻根工具扩展为可浏览、可检索、可校验的公开祖源知识层。全部公开实体只作研究线索，遵守三条概念边界——**同姓≠同宗；同宗说法≠已证血缘；史实确凿≠世系已证**——并附各自科学边界；不自动写入 Vault、不合并人物、不编造细节。
+
+**公开内容中心（静态页，GitHub Pages）**
+
+- [姓氏百科](https://zhubao315.github.io/uRoot/surnames.html)：首批 20 个常见姓氏、60 条源流说法（`SURN-*` / `CLAIM-*`），许/徐等易混姓氏分列。
+- [宗族与支派](https://zhubao315.github.io/uRoot/clans.html)：10 个宗族文化标签与 10 个支派（`CLAN-*`）；堂号、郡望标注为文化标签而非血缘结论，`living_person_excluded=true`。
+- [家谱目录](https://zhubao315.github.io/uRoot/jiapu.html)：10 部家谱的馆藏目录级记录、版本与卷册（`JIC-*` / `JIE-*` / `JIV-*`）；目录号/索书号标「待核」，未核权不发布谱页影像。
+- [Y-DNA 树](https://zhubao315.github.io/uRoot/ytree.html)：16 个群体遗传主干节点 + 16 条分支（`YT-*`）；定义标记以 ISOGG 外链为准且禁止镜像，不含个人 DNA 结果。
+- [迁徙与历史地名](https://zhubao315.github.io/uRoot/migration.html)：10 条方向性迁徙线索（`MIG-*`）+ 23 条历史地名（`HPL-*`）；不编造船名、出发港或经纬度。
+- [祖源服务中心](https://zhubao315.github.io/uRoot/services.html)：3 项服务项目 + 5 个咨询阶段（`SRV-*` / `CST-*`）+ 1 份 `EvidenceFragment` 服务化契约；承诺不越界（不保证找到祖先）、不收集身份证件号/住址等敏感信息、提交材料默认私有。
+
+**工作台与资料中心**
+
+- 工作台新增只读「姓氏与宗族」视图（`apps/family-atlas/src/ancestry-catalog.ts` / `ancestry-catalog-view.tsx`），按 `SURN-*` 锚点串联姓氏、宗族、家谱；外部条目仅可「确认加入研究参考」（会话内），永不自动写入正式 Vault、不合并人物。
+- [公开资源中心](https://zhubao315.github.io/uRoot/research-center.html) 新增 `#readiness` 与 `#compliance`：29 个来源的逐来源接入就绪度门禁（6 类：`keyless_open_candidate` 5 / `rights_review_required` 14 / `username_required` 1 / `api_key_required` 2 / `institution_login_required` 1 / `link_only_no_ingest` 6）与 6 步合规接入清单；**不编造真实接入**，`real_external_dataset_records` 保持 0。
+- SEO 与内容发现：`scripts/seo-build` 从真实页面与索引确定性生成 schema.org JSON-LD（9 页）、`sitemap.xml`（16 条）与 `robots.txt`；`SearchAction` 指向 `research-center.html?q=` 深链，并提供 12 条真实索引派生检索建议与 6 个内容域入口。
+
+**数据资产与质量门禁**
+
+- `schema/ancestry/` 新增 13 个 draft 2020-12 / 1.0 JSON Schema（既有 18 个 schema 未修改）；`data/ancestry/` 收录 117 个公开实体（10 类）。
+- 静态索引 `indexed_items = 323`（含 1.0 新增 91 条公开实体与 6 个虚构结构样本），全部由真实文件复算。
+- `scripts/quality-gate` 生成 `docs/data/quality-gate.json`：校验 13 个 schema、117 个实体的必填字段、三条概念边界（91 实体）、逐类型安全守卫与引用完整性；CI 校验链扩至 14 项（`.github/workflows/validate.yml`）。
+
 ## Global Genealogy AI Research Engine（0.0.1；0.0.3 补强互操作保真与证据台账）
 
 在工具箱之上，0.0.1 交付了完整的多角色寻根研究引擎（六层架构、8 个模型无关角色、GPS 五级证据评级、来源独立性、Case/断点恢复、人工审批补丁、红队反证、中文文献专项与离线家族成果报告）：
@@ -35,7 +62,7 @@
 
 ## DNA 亲缘研究（0.0.7 起）
 
-`uRoot` 0.1.0 把「家谱 + DNA + 档案 + AI 分析」整合为四类互相关联但绝不混为一谈的证据轨道。DNA 只支持**生物学亲缘研究命题**，不能覆盖或自动改写家谱、法律、收养、继亲、嗣承关系；原始基因型文件（VCF/BAM/CRAM/FASTQ/FASTA/SAM/BED）禁止入库或发布到 Pages。
+`uRoot` 1.0.0 把「家谱 + DNA + 档案 + AI 分析」整合为四类互相关联但绝不混为一谈的证据轨道。DNA 只支持**生物学亲缘研究命题**，不能覆盖或自动改写家谱、法律、收养、继亲、嗣承关系；原始基因型文件（VCF/BAM/CRAM/FASTQ/FASTA/SAM/BED）禁止入库或发布到 Pages。
 
 - `scripts/dna-research`：仅导入用户授权导出的 CSV/TSV 摘要表（匹配 / 共享匹配 / 片段 / Y-DNA / mtDNA / uRoot 自定义模板），确定性计算 cM 粗略筛查区间、共享匹配聚类、同染色体同参考基因组版本的片段重叠与 ≥3 人三角验证候选、12 类质量标记与谱系证据范围。
 - `scripts/validate-dna`：9 个 `schema/dna/*.schema.json`、4 份必需文档、夹具导入冒烟、store 往返与 12 个纯虚构 DNA Evals 校验。
@@ -44,7 +71,7 @@
 - **诚实边界**：本地执行标注 `local_deterministic_simulation`，假说最高 `possible`/`unresolved`，不自动写库、不自动合并人物、不自动确认亲子关系；共享 cM 不能唯一确定亲属称谓或编造概率，没有 DNA 匹配不能证明家谱关系不存在。真实 AI Provider 网关、外部在线查档与大规模性能基准待验证。
 - 规格与测试：[spec/dna-research-data-model.md](spec/dna-research-data-model.md)、[spec/dna-research-engine.md](spec/dna-research-engine.md)、[reports/dna-research-test.md](reports/dna-research-test.md)。
 
-## Open Research Data Hub（0.1.0）
+## Open Research Data Hub（0.1.0 起；1.0.0 增运营状态与就绪度门禁）
 
 0.1.0 不继续增加功能菜单，而是重点建设四类有来源、有版权记录、可追溯的公开研究资产：家谱与历史人物、DNA 与人口遗传文献、历史迁徙与地理、原始文献与证据片段。
 
@@ -69,6 +96,9 @@
 | 研究者/维护者 | [spec/01_scope_and_principles.md](spec/01_scope_and_principles.md) 与 [spec/02_data_model.md](spec/02_data_model.md) |
 | AI 代理 | [AGENTS.md](AGENTS.md) |
 | AI Research Engine 架构 | [spec/agentic-research-architecture.md](spec/agentic-research-architecture.md) 与 [spec/research-orchestrator.md](spec/research-orchestrator.md) |
+| 想看 1.0 祖源内容 | [姓氏](https://zhubao315.github.io/uRoot/surnames.html) · [宗族](https://zhubao315.github.io/uRoot/clans.html) · [家谱](https://zhubao315.github.io/uRoot/jiapu.html) · [Y-DNA 树](https://zhubao315.github.io/uRoot/ytree.html) · [迁徙](https://zhubao315.github.io/uRoot/migration.html) · [祖源服务](https://zhubao315.github.io/uRoot/services.html) |
+| 想看 1.0 路线图与验收 | [docs/roadmap/1.0-ancestry-platform/](docs/roadmap/1.0-ancestry-platform/) 与 [08_ACCEPTANCE_MATRIX.md](docs/roadmap/1.0-ancestry-platform/08_ACCEPTANCE_MATRIX.md) |
+| 想看数据质量门禁 | [docs/data/quality-gate.json](docs/data/quality-gate.json) 与 [公开资源中心 · 运营状态](https://zhubao315.github.io/uRoot/research-center.html#readiness) |
 
 ## 快速开始
 
@@ -112,8 +142,10 @@ scripts/gedcom_validate family-private.ged --completeness-vault ~/Documents/my-r
 ## 仓库地图
 
 ```text
+apps/family-atlas/          uRoot 研究工作台（PWA，构建到 Pages /atlas/）
 archives/                  24 篇国际原有指南（不可改写）+ 21 篇新增指南 + README.md
-data/                      年号表、方言罗马字表、历史地名线索
+data/                      年号表、方言罗马字表、历史地名线索；data/ancestry/ 1.0 公开实体（117 条）；data/registry/ 来源注册
+docs/                      静态站点：首页、公开资源中心、1.0 内容中心、sitemap/robots 与静态 JSON 索引
 examples/                  三个完整虚构验收案例（A 大陆宗族 / B 新加坡 / C 跨境）
 fixtures/                  minimal-vault、demo-vault、golden-runs、ocr 样例、acceptance 说明
 guides/                    初学者指南与案例教程
@@ -121,8 +153,8 @@ checklists/                第一周、加祖先、口述、扫描 OCR、查档�
 prompts/                   21 个编号提示词 + README + user-templates/
 review-cards/              21 张复核卡 + README
 reference/                 13 篇参考：命名、方言、地名、历法、OCR、迁徙、证据、隐私、维护、数据模型、GEDCOM、引用、AI 边界
-schema/                    uRoot-frontmatter.schema.json
-scripts/                   校验器、历法/姓名/地名工具、GEDCOM、OCR、质量报告
+schema/                    uRoot-frontmatter.schema.json；schema/ancestry/ 13 个 1.0 公开实体 Schema
+scripts/                   校验器、1.0 数据生成器（build_*）、静态索引 / SEO / 质量门禁、GEDCOM、OCR、质量报告
 spec/                      00–07 规格与 acceptance-report
 vault-template/            可复制的 Obsidian 研究库模板
 workflows/                 10 个端到端工作流
@@ -171,14 +203,25 @@ workflows/                 10 个端到端工作流
 ## 校验与质量报告
 
 ```bash
-scripts/validate-repo          # 全套仓库校验（含链接、隐私、模板、提示词、档案）
-scripts/validate-vault         # 默认检查 fixtures 两个库
-scripts/validate-archives      # 原有 24 篇 + 21 篇新指南规则
-scripts/validate-prompts       # 21 提示词 + 21 复核卡 + 4 模板
-scripts/privacy-audit-repo     # PII 规则 + fixtures 虚构标记
+scripts/validate-repo             # 全套仓库校验（含链接、隐私、模板、提示词、档案）
+scripts/validate-vault            # 默认检查 fixtures 两个库
+scripts/validate-archives         # 原有 24 篇 + 21 篇新指南规则
+scripts/validate-prompts          # 21 提示词 + 21 复核卡 + 4 模板
+scripts/privacy-audit-repo        # PII 规则 + fixtures 虚构标记
+scripts/validate-research         # 研究引擎角色与 Schema
+scripts/validate-dna              # 9 个 DNA schema + 12 个纯虚构 Evals
+scripts/data-registry-validate    # 29 个来源与 A–I 许可分级
+scripts/data-audit                # 数据集清单与 SHA-256 校验
+scripts/source-operations-report --check
+scripts/data-center-readiness --check
+scripts/site-index-build --check  # indexed_items=323 与诚实统计
+scripts/seo-build --check         # JSON-LD / sitemap / robots / 搜索发现
+scripts/quality-gate --check      # 13 schema / 117 实体 / 逐类型安全守卫
 python3 -m pytest -q scripts/tests
 scripts/quality-report --out quality-report.md
 ```
+
+14 项校验链与 `pytest` 在 CI（`.github/workflows/validate.yml`）中运行；工作台 `apps/family-atlas` 另有 `tsc --noEmit`、51 项 `tsx --test` 与 `vite build`。
 
 `quality-report.md` 为生成物（已在 `.gitignore` 中），发布时由 CI 重新生成；其中 2 条 `living_status unknown` 警告属预期提示（默认排除于可分享 GEDCOM），非错误。
 
@@ -197,3 +240,4 @@ scripts/quality-report --out quality-report.md
 - 所有 `examples/`、`fixtures/` 中的人物、宗族、档案号、机构、事件与日期均为**纯虚构示例**，不对应任何真实个人、家族或馆藏。
 - AI 输出可能错误、遗漏或自信地编造。任何提示词输出都必须人工复核原始来源后才能写入主库或升级状态。
 - 新增档案指南尚未经过逐馆在线/实地验证；请以机构官网、书面答复与当地法律为准。
+- 1.0 公开实体（姓氏源流、宗族文化标签、家谱馆藏目录、Y-DNA 树、迁徙线索、历史地名、祖源服务）均为离线 `desk_checked` 参考线索；`real_external_dataset_records` 如实为 0；不保证找到祖先，不构成血缘、法律或专业历史结论。

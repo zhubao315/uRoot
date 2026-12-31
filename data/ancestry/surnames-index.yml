@@ -1,7 +1,7 @@
 # 中国姓氏百科索引（Prompt 03 / 1.0）
 # 首批 20 个常见姓氏。同姓≠同宗；同宗说法≠已证血缘；史实确凿≠世系已证。
 schema: uRoot-surname-index/1.0
-version: 0.1.0
+version: 1.0.0
 generated_by: scripts/build_surnames.py
 notice: 首批 20 个常见姓氏；每条仅收录可追溯的源流说法与检索线索，不指向具体个人或家族。
 total_profiles: 20

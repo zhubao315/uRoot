@@ -63,7 +63,7 @@ jobs:
           test -f _site/sitemap.xml
           test -f _site/robots.txt
           grep -q 'atlas/' _site/index.html
-          grep -q '0.1.0' _site/index.html
+          grep -q '1.0.0' _site/index.html
           grep -q 'GLOBAL GENEALOGY &amp; GENETIC RESEARCH' _site/index.html
           grep -q 'GLOBAL GENEALOGY &amp; GENETIC RESEARCH' _site/research-center.html
           grep -q 'aria-current="page"' _site/index.html

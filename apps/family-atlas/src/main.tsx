@@ -891,7 +891,7 @@ function App() {
             </div>
           </dialog>
 
-          <footer className="app-footer"><span>uRoot · GLOBAL GENEALOGY &amp; GENETIC RESEARCH</span><span>uRoot 研究工作台 <i>0.1.0</i></span></footer>
+          <footer className="app-footer"><span>uRoot · GLOBAL GENEALOGY &amp; GENETIC RESEARCH</span><span>uRoot 研究工作台 <i>1.0.0</i></span></footer>
         </main>
       </div>
       {publicSeed !== null && (

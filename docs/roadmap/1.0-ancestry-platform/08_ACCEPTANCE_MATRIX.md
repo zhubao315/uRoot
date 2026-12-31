@@ -53,11 +53,11 @@ tags:
 
 | 项 | 状态 | 依据（2026-12-31 实跑） |
 |---|---|---|
-| `validate-repo` | PASS | `archives=45 prompts=21 links_checked=807 errors=0 warnings=2` |
+| `validate-repo` | PASS | `archives=45 prompts=21 links_checked=815 errors=0 warnings=2` |
 | `validate-vault` | PASS | fixtures 两库 |
 | `validate-archives` | PASS | preserved=24 |
 | `validate-prompts` | PASS | 21+21+4 |
-| `privacy-audit-repo` | PASS | `scanned_files=909 skipped_preserved=24 denylist_terms=0` |
+| `privacy-audit-repo` | PASS | `scanned_files=911 skipped_preserved=24 denylist_terms=0` |
 | `validate-research` | PASS | roles=8 schemas=4 |
 | `validate-dna` | PASS | schemas=9 evals=12/12 |
 | `data-registry-validate` | PASS | 29 来源 |

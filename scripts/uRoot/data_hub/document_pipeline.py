@@ -1,7 +1,7 @@
 """Historical document digitization, OCR/HTR and evidence extraction pipeline.
 
 This module implements the deterministic orchestration and page-level
-traceability schema.  Real OCR/HTR models are NOT connected in 0.1.0: any
+traceability schema.  Real OCR/HTR models are NOT connected in 1.0.0: any
 unconnected model is explicitly labelled ``Planned`` and evaluation metrics
 report ``status: planned`` rather than fabricated scores.
 """

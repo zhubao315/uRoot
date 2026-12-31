@@ -134,7 +134,7 @@ def main() -> None:
     contract = {
         "contract_id": "EFC-SERVICE-01",
         "schema": "uRoot-evidence-fragment-service-contract/1.0",
-        "version": "0.1.0",
+        "version": "1.0.0",
         "generated_by": "scripts/build_services.py",
         "schema_ref": EVIDENCE_SCHEMA,
         "notice": "服务流程通过 fragment_id 引用既有 EvidenceFragment 页码级证据，不合并也不修改 data-hub schema；用户提交材料默认私有，公开前须显式授权。",
@@ -243,7 +243,7 @@ def main() -> None:
 
     services_index = {
         "schema": "uRoot-services-index/1.0",
-        "version": "0.1.0",
+        "version": "1.0.0",
         "generated_by": "scripts/build_services.py",
         "notice": f"{len(service_rows)} 项祖源服务与 {len(stage_rows)} 个咨询阶段公开参考；服务承诺不越界（不保证找到祖先），不收集身份证件号、住址等敏感信息，用户提交材料默认私有、公开前须显式授权。",
         "total_services": len(service_rows),

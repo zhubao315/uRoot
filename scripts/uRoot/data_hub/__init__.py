@@ -1,4 +1,4 @@
-"""uRoot Open Research Data Hub (0.1.0).
+"""uRoot Open Research Data Hub (1.0.0).
 
 Governance-first public research data registry, catalog, literature discovery
 and document intelligence pipeline.  Offline by default; no dataset is fetched

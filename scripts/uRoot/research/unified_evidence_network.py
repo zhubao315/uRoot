@@ -1,7 +1,7 @@
-"""Unified evidence network extension and 17-step AI research workflow (0.1.0 / Prompt 09).
+"""Unified evidence network extension and 17-step AI research workflow (1.0.0 / Prompt 09).
 
 Extends the DNA+genealogy+archive evidence graph with a public research track
-sourced from the 0.1.0 static index, and expands the T01–T08 DAG into a 17-step
+sourced from the 1.0.0 static index, and expands the T01–T08 DAG into a 17-step
 cross-module workflow that still delegates execution to the existing orchestrator.
 
 Hard boundaries:

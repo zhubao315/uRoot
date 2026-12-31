@@ -9,6 +9,8 @@
 Chinese primary documentation: [README.md](README.md) · Getting started: [START_HERE.md](START_HERE.md) · Specs: [spec/00_product_vision.md](spec/00_product_vision.md)
 
 > **Landing page**: <https://zhubao315.github.io/uRoot/> · **uRoot Workbench PWA**: <https://zhubao315.github.io/uRoot/atlas/> (compatibility path retained) · **Open Research Data Hub**: <https://zhubao315.github.io/uRoot/research-center.html> · sources in `docs/` and `apps/family-atlas/`. Audit & roadmap: `docs/roadmap/`.
+>
+> **1.0 public content centers**: [Surnames](https://zhubao315.github.io/uRoot/surnames.html) · [Clans](https://zhubao315.github.io/uRoot/clans.html) · [Jiapu catalogs](https://zhubao315.github.io/uRoot/jiapu.html) · [Y-DNA tree](https://zhubao315.github.io/uRoot/ytree.html) · [Migration & historical places](https://zhubao315.github.io/uRoot/migration.html) · [Ancestry services](https://zhubao315.github.io/uRoot/services.html)
 
 ## What is in this kit
 
@@ -20,6 +22,31 @@ Chinese primary documentation: [README.md](README.md) · Getting started: [START
 - **Reproducible acceptance material**: three fully fictional cases (mainland clan, Singapore overseas family, mainland–Hong Kong–Taiwan cross-border family) and synthetic fixture vaults.
 - **Honest limits**: new archive guides are `desk_checked` with `last_verified: null`. They were not tested archive-by-archive with online requests, logins, fees, or reproductions.
 
+## uRoot 1.0 · Ancestry Knowledge Platform (1.0.0)
+
+Version 1.0 delivers 13 independently committed prompt groups (Prompt 00–12; see [docs/roadmap/1.0-ancestry-platform/](docs/roadmap/1.0-ancestry-platform/) and the [acceptance matrix](docs/roadmap/1.0-ancestry-platform/08_ACCEPTANCE_MATRIX.md)), extending the toolkit into a browsable, searchable, verifiable public ancestry knowledge layer. All public entities are research leads only and follow three conceptual boundaries — **same surname ≠ same clan; a clan claim ≠ proven blood relation; a verified historical fact ≠ a proven lineage** — plus per-domain scientific caveats. Nothing is auto-written into the Vault, no people are merged, and no details are fabricated.
+
+**Public content centers (static GitHub Pages)**
+
+- [Surnames](https://zhubao315.github.io/uRoot/surnames.html): 20 common surnames with 60 origin claims (`SURN-*` / `CLAIM-*`), keeping easily confused surnames (e.g. 许 / 徐) separate.
+- [Clans & branches](https://zhubao315.github.io/uRoot/clans.html): 10 clan cultural labels and 10 branches (`CLAN-*`); hall names and prefectures are cultural labels, not blood-relation conclusions; `living_person_excluded=true`.
+- [Jiapu catalogs](https://zhubao315.github.io/uRoot/jiapu.html): catalog-level records for 10 genealogies plus editions and volumes (`JIC-*` / `JIE-*` / `JIV-*`); call numbers marked "待核" (to verify); no genealogy page images published without verified rights.
+- [Y-DNA tree](https://zhubao315.github.io/uRoot/ytree.html): 16 population-genetics backbone nodes and 16 branches (`YT-*`); defining markers link to ISOGG and are never mirrored; no personal DNA results.
+- [Migration & historical places](https://zhubao315.github.io/uRoot/migration.html): 10 direction-only migration clues (`MIG-*`) and 23 historical place names (`HPL-*`); no fabricated ship names, ports or coordinates.
+- [Ancestry services](https://zhubao315.github.io/uRoot/services.html): 3 service offerings, 5 consultation stages (`SRV-*` / `CST-*`) and one `EvidenceFragment` service contract; no over-promising (never guarantees finding ancestors), no sensitive data collection (ID numbers, home addresses), submissions private by default.
+
+**Workbench & research center**
+
+- The Workbench adds a read-only "Surnames & Clans" view (`apps/family-atlas/src/ancestry-catalog.ts` / `ancestry-catalog-view.tsx`) linking surnames, clans and jiapu catalogs via `SURN-*` anchors; external items can only be confirmed as session references — never auto-written to the Vault and never merged.
+- The [Research Center](https://zhubao315.github.io/uRoot/research-center.html) adds `#readiness` and `#compliance`: per-source ingestion readiness gates for all 29 sources (6 classes: `keyless_open_candidate` 5 / `rights_review_required` 14 / `username_required` 1 / `api_key_required` 2 / `institution_login_required` 1 / `link_only_no_ingest` 6) and a 6-step compliant ingestion checklist. **No real ingestion is claimed**: `real_external_dataset_records` stays 0.
+- SEO & content discovery: `scripts/seo-build` deterministically generates schema.org JSON-LD (9 pages), `sitemap.xml` (16 URLs) and `robots.txt` from real pages and indexes; `SearchAction` points to the `research-center.html?q=` deep link, with 12 suggestions derived from the real index and 6 content-domain entries.
+
+**Data assets & quality gate**
+
+- `schema/ancestry/` adds 13 draft 2020-12 / 1.0 JSON Schemas (the existing 18 schemas are untouched); `data/ancestry/` holds 117 public entities across 10 types.
+- Static index `indexed_items = 323` (including 91 new 1.0 public entities and 6 synthetic structural fixtures), all recomputed from real files.
+- `scripts/quality-gate` writes `docs/data/quality-gate.json`, verifying 13 schemas, required fields of 117 entities, three conceptual boundaries (91 entities), per-type safety guards and reference integrity; the CI chain now has 14 validators (`.github/workflows/validate.yml`).
+
 ## Global Genealogy AI Research Engine (0.0.1; 0.0.3 adds GEDCOM fidelity audit & evidence ledger)
 
 Version `0.0.1` adds a six-layer, model-agnostic research engine: 8 role definitions (`agents/roles/`), GPS five-level evidence ratings with source-independence union-find, Research Cases with 7 regenerable CSV audit views, checkpoint/resume, human-approved Proposed Patches with backups and revert, Red Team independent refutation (exact 9 fields), Chinese document intelligence, and offline self-contained Family Heritage HTML/Markdown/PDF reports.
@@ -30,7 +57,7 @@ Version `0.0.1` adds a six-layer, model-agnostic research engine: 8 role definit
 
 ## DNA Genetic Research (since 0.0.7)
 
-Version 0.1.0 integrates genealogy, DNA, archives and AI analysis as four linked but strictly distinct evidence tracks. DNA supports **biological kinship research propositions only**; it never overrides or auto-rewrites genealogical, legal, adoption, step or lineage-designated relationships. Raw genotype files (VCF/BAM/CRAM/FASTQ/FASTA/SAM/BED) are forbidden from the vault and public Pages.
+Version 1.0.0 integrates genealogy, DNA, archives and AI analysis as four linked but strictly distinct evidence tracks. DNA supports **biological kinship research propositions only**; it never overrides or auto-rewrites genealogical, legal, adoption, step or lineage-designated relationships. Raw genotype files (VCF/BAM/CRAM/FASTQ/FASTA/SAM/BED) are forbidden from the vault and public Pages.
 
 - `scripts/dna-research`: imports only user-authorized CSV/TSV summary exports; deterministic cM screening ranges, shared-match clustering, same-chromosome same-genome-build segment overlap, ≥3-person triangulation candidates, 12 quality flags and lineage evidence scope.
 - `scripts/validate-dna`: validates 9 `schema/dna/*.schema.json`, 4 required documents, fixture smoke imports, store round-trip and 12 fully fictional DNA Evals.
@@ -38,7 +65,7 @@ Version 0.1.0 integrates genealogy, DNA, archives and AI analysis as four linked
 - **Privacy**: DNA local storage requires an encryption passphrase (AES-256-GCM + PBKDF2, 310,000 iterations); cloud AI is off by default and opt-in only sends de-identified aggregate summaries; medical/insurance/law-enforcement uses are prohibited. See [spec/dna-privacy-and-consent.md](spec/dna-privacy-and-consent.md).
 - **Honest boundary**: local runs are labelled `local_deterministic_simulation`; hypotheses top out at `possible`/`unresolved`; no automatic vault writes, person merges or parentage confirmation. Real AI provider gateway, external online archive lookup and large-scale benchmarks remain unverified.
 
-## Open Research Data Hub (0.1.0)
+## Open Research Data Hub (since 0.1.0; 1.0.0 adds operations status & readiness gates)
 
 Version 0.1.0 focuses on four classes of sourced, rights-documented, traceable public research assets rather than adding more feature menus: genealogy & historical persons, DNA & population-genetics literature, migration & historical geography, and primary documents & evidence fragments.
 
@@ -53,8 +80,10 @@ Version 0.1.0 focuses on four classes of sourced, rights-documented, traceable p
 ## Repository map
 
 ```text
+apps/family-atlas/ uRoot Workbench PWA (built into Pages /atlas/)
 archives/       24 original international guides (never rewritten) + 21 new guides + README.md
-data/           era-year tables, dialect romanization tables, historical place hints
+data/           era-year tables, dialect romanization tables, historical place hints; data/ancestry/ 1.0 public entities (117); data/registry/ source registry
+docs/           static site: landing page, Research Center, 1.0 content centers, sitemap/robots and static JSON indexes
 examples/       three complete fictional acceptance cases (A mainland clan / B Singapore / C cross-border)
 fixtures/       minimal-vault, demo-vault, golden-runs, OCR sample pages, acceptance README
 guides/         beginner guides and case tutorials
@@ -62,8 +91,8 @@ checklists/     first week, adding an ancestor, interviews, scans/OCR, archive r
 prompts/        21 numbered prompts + README + user-templates/
 review-cards/   21 review cards + README
 reference/      13 references on naming, dialect romanization, places, calendars, OCR, migration, evidence, privacy, archives, data model, GEDCOM, citations, AI limits
-schema/         uRoot-frontmatter.schema.json
-scripts/        validators, calendar/name/place tools, GEDCOM, OCR, quality report
+schema/         uRoot-frontmatter.schema.json; schema/ancestry/ 13 1.0 public entity schemas
+scripts/        validators, 1.0 data builders (build_*), static index / SEO / quality gate, GEDCOM, OCR, quality report
 spec/           product/architecture/validation specs 00–07 + acceptance report
 vault-template/ copyable Obsidian research vault template
 workflows/      10 end-to-end workflows
@@ -96,9 +125,20 @@ scripts/validate-vault
 scripts/validate-archives
 scripts/validate-prompts
 scripts/privacy-audit-repo
+scripts/validate-research
+scripts/validate-dna
+scripts/data-registry-validate
+scripts/data-audit
+scripts/source-operations-report --check
+scripts/data-center-readiness --check
+scripts/site-index-build --check
+scripts/seo-build --check
+scripts/quality-gate --check
 python3 -m pytest -q scripts/tests
 scripts/quality-report --output quality-report.md
 ```
+
+The 14 validators and `pytest` run in CI (`.github/workflows/validate.yml`); the `apps/family-atlas` Workbench additionally runs `tsc --noEmit`, 51 `tsx --test` cases and `vite build`.
 
 `quality-report.md` is a generated artifact (gitignored), regenerated by CI on release; its 2 `living_status unknown` warnings are expected (excluded from shareable GEDCOM by default), not errors. The optional `lunardate` package is imported lazily and only needed for exact lunar calendar conversion for 1900 and later. Missing it produces a clear limitation message, never a guessed date.
 
@@ -123,3 +163,5 @@ scripts/quality-report --output quality-report.md
 ## Provenance and license
 
 Contribution rules are in [CONTRIBUTING.md](CONTRIBUTING.md). The MIT [LICENSE](LICENSE) is preserved unchanged. All people, clans, archives, institutions, and events under `fixtures/` and `examples/` are explicitly fictional.
+
+**Honest limits (1.0)**: 1.0 public entities (surname origins, clan cultural labels, jiapu catalog entries, Y-DNA tree, migration clues, historical places, ancestry services) are offline `desk_checked` research leads only; `real_external_dataset_records` is honestly 0; no guarantee of finding ancestors, and no blood-relation, legal or professional historical conclusion.

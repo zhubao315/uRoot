@@ -1,4 +1,4 @@
-/* uRoot 0.1.0 — Research Overview / DNA Research / Evidence Center / Settings modules */
+/* uRoot 1.0.0 — Research Overview / DNA Research / Evidence Center / Settings modules */
 
 .topbar-search { position: relative; display: flex; align-items: center; gap: 7px; flex: 0 1 340px; min-width: 160px; height: 34px; padding: 0 11px; border: 1px solid var(--line); border-radius: 8px; background: var(--paper); color: var(--muted); }
 .topbar-search:focus-within { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(52, 116, 184, .12); }
@@ -168,7 +168,7 @@
   .dna-subnav { padding: 6px; }
   .conflict-grid, .cluster-grid, .haplo-grid, .hypothesis-grid, .workflow-grid, .track-grid, .onboarding-grid, .quick-grid, .settings-grid, .compliance-grid { padding-inline: 12px; }
 }
-/* Public Research Data Hub cross-module lookup (0.1.0, Prompt 08) */
+/* Public Research Data Hub cross-module lookup (1.0.0, Prompt 08) */
 .pr-boundary { display: flex; gap: 8px; align-items: flex-start; padding: 10px 13px; margin-bottom: 14px; border: 1px solid var(--line); border-radius: 8px; background: var(--canvas); color: var(--muted); font-size: 12px; }
 .pr-boundary svg { flex: none; color: var(--blue); }
 .pr-stats { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }

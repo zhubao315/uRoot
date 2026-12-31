@@ -1,6 +1,6 @@
 # 祖源服务公开参考索引（Prompt 09 / 1.0）
 schema: uRoot-services-index/1.0
-version: 0.1.0
+version: 1.0.0
 generated_by: scripts/build_services.py
 notice: 3 项祖源服务与 5 个咨询阶段公开参考；服务承诺不越界（不保证找到祖先），不收集身份证件号、住址等敏感信息，用户提交材料默认私有、公开前须显式授权。
 total_services: 3

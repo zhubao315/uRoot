@@ -1,6 +1,6 @@
 # 迁徙脉络公开参考索引（Prompt 07 / 1.0）
 schema: uRoot-migration-events-index/1.0
-version: 0.1.0
+version: 1.0.0
 generated_by: scripts/build_migration.py
 notice: 10 条迁徙脉络方向性参考，一对一派生自既有姓氏 migration 源流说法；不指向个人，不编造具体事件细节。
 total_events: 10

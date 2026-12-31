@@ -1,4 +1,4 @@
-# uRoot 品牌视觉规范 / Brand Guidelines（0.1.0）
+# uRoot 品牌视觉规范 / Brand Guidelines（1.0.0）
 
 > 唯一品牌资源源：本目录 `brand/tokens.json`（颜色/字体/间距/证据状态）与 `brand/assets/logo/`（R Lettermark 矢量）。
 > `docs/` 与 `apps/family-atlas/` 使用由 `scripts/sync-brand.py` 同步的生成副本，禁止手工维护多套不一致的颜色与 Logo。

@@ -238,7 +238,7 @@
         {
           "@type": "WebPage",
           "@id": "https://zhubao315.github.io/uRoot/research-center.html#webpage",
-          "name": "公开研究资料库 · uRoot 0.1.0",
+          "name": "公开研究资料库 · uRoot 1.0.0",
           "description": "uRoot 公开研究资料库：基于静态索引的浏览器本地检索、真实统计、高级筛选、分类浏览与统一资源详情；授权未知只建索引，不展示虚构统计。",
           "url": "https://zhubao315.github.io/uRoot/research-center.html",
           "inLanguage": "zh-CN",

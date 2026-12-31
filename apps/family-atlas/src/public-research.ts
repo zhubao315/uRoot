@@ -1,4 +1,4 @@
-/* Browser-local query over the uRoot static Open Research Data Hub index (0.1.0).
+/* Browser-local query over the uRoot static Open Research Data Hub index (1.0.0).
  * GitHub Pages is static: no backend, no server API key. External records are
  * candidates only and are NEVER auto-written into the formal Vault.
  */

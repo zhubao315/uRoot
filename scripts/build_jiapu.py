@@ -190,7 +190,7 @@ def main() -> None:
 
     index = {
         "schema": "uRoot-jiapu-index/1.0",
-        "version": "0.1.0",
+        "version": "1.0.0",
         "generated_by": "scripts/build_jiapu.py",
         "notice": "首批 10 个常见姓氏的家谱馆藏目录级条目（目录/版本/卷册）；仅登记目录级，不发布谱页影像，不采集活人族谱。",
         "total_jiapu_catalogs": len(JIApu),

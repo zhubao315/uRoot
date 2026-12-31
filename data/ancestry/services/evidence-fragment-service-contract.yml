@@ -2,7 +2,7 @@
 # 一对一派生自既有 schema/data-hub/evidence-fragment.schema.json，不合并、不修改。
 contract_id: EFC-SERVICE-01
 schema: uRoot-evidence-fragment-service-contract/1.0
-version: 0.1.0
+version: 1.0.0
 generated_by: scripts/build_services.py
 schema_ref: schema/data-hub/evidence-fragment.schema.json
 notice: 服务流程通过 fragment_id 引用既有 EvidenceFragment 页码级证据，不合并也不修改 data-hub schema；用户提交材料默认私有，公开前须显式授权。

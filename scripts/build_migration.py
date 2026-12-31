@@ -135,7 +135,7 @@ def main() -> None:
 
     places_index = {
         "schema": "uRoot-historical-places-index/1.0",
-        "version": "0.1.0",
+        "version": "1.0.0",
         "generated_by": "scripts/build_migration.py",
         "notice": f"{len(place_rows)} 条历史地名公开参考实体，一对一派生自 {PLACE_SOURCE}；不编造坐标或沿革。",
         "total_places": len(place_rows),
@@ -211,7 +211,7 @@ def main() -> None:
 
     mig_index = {
         "schema": "uRoot-migration-events-index/1.0",
-        "version": "0.1.0",
+        "version": "1.0.0",
         "generated_by": "scripts/build_migration.py",
         "notice": f"{len(mig_rows)} 条迁徙脉络方向性参考，一对一派生自既有姓氏 migration 源流说法；不指向个人，不编造具体事件细节。",
         "total_events": len(mig_rows),

@@ -1,6 +1,6 @@
 # 历史地名公开参考索引（Prompt 07 / 1.0）
 schema: uRoot-historical-places-index/1.0
-version: 0.1.0
+version: 1.0.0
 generated_by: scripts/build_migration.py
 notice: 23 条历史地名公开参考实体，一对一派生自 data/places/historical-places.yml；不编造坐标或沿革。
 total_places: 23

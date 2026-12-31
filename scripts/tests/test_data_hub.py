@@ -34,7 +34,7 @@ SYN_MARKERS = ("虚构", "fictional", "synthetic", "SYNTHETIC")
 
 
 def test_registry_and_license_tiers():
-    assert DATA_HUB_VERSION == "0.1.0"
+    assert DATA_HUB_VERSION == "1.0.0"
     assert set(LICENSE_TIERS.keys()) == set("ABCDEFGHI")
     reg = REG.load_registry(ROOT)
     assert reg["ok"], reg["errors"]

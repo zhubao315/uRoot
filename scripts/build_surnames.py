@@ -368,7 +368,7 @@ def main() -> None:
     # write index manifest
     index = {
         "schema": "uRoot-surname-index/1.0",
-        "version": "0.1.0",
+        "version": "1.0.0",
         "generated_by": "scripts/build_surnames.py",
         "notice": "首批 20 个常见姓氏；每条仅收录可追溯的源流说法与检索线索，不指向具体个人或家族。",
         "total_profiles": len(SURNAMES),

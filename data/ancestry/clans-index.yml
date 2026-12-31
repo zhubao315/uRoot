@@ -1,7 +1,7 @@
 # 宗族文化标签索引（Prompt 04 / 1.0）
 # 同姓≠同宗；同宗说法≠已证血缘；史实确凿≠世系已证。
 schema: uRoot-clan-index/1.0
-version: 0.1.0
+version: 1.0.0
 generated_by: scripts/build_clans.py
 notice: 首批 10 个常见姓氏的宗族文化标签（堂号/郡望）与支派待考条目；文化标签不是血缘事实，不含任何在世者姓名。
 total_clan_records: 10

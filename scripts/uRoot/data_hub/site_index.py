@@ -1,4 +1,4 @@
-"""Static search index and honest statistics generator for the uRoot Research Library (0.1.0).
+"""Static search index and honest statistics generator for the uRoot Research Library (1.0.0).
 
 GitHub Pages is a pure static site: no backend database, no server-side API key.
 This module reads only real, public-or-documentation assets from the repository and
@@ -26,7 +26,7 @@ from .constants import DATA_HUB_SCHEMA_VERSION
 
 SITE_INDEX_SCHEMA = "uroot-research-site-index/1"
 SITE_STATS_SCHEMA = "uroot-research-site-stats/1"
-SITE_INDEX_VERSION = "0.1.0"
+SITE_INDEX_VERSION = "1.0.0"
 REPO_BLOB_URL = "https://github.com/zhubao315/uRoot/blob/main"
 
 CATEGORIES = (

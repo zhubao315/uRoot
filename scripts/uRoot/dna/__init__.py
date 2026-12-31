@@ -1,4 +1,4 @@
-"""uRoot DNA Research Data Layer & Analysis Engine (0.1.0).
+"""uRoot DNA Research Data Layer & Analysis Engine (1.0.0).
 
 Independent, versioned layer for genetic genealogy research.  It never mutates
 GEDCOM or Vault Schema 1.0 semantics; DNA observations are kept separate from

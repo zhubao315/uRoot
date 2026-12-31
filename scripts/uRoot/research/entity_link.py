@@ -1,7 +1,7 @@
-"""Unified external resource references and cross-source entity disambiguation (0.1.0 / Prompt 09).
+"""Unified external resource references and cross-source entity disambiguation (1.0.0 / Prompt 09).
 
 This module adds two deterministic, offline-first structures on top of the
-0.1.0 Open Research Data Hub static index:
+1.0.0 Open Research Data Hub static index:
 
 - ``ExternalResourceRef``: a lightweight, safe reference to a public/documented
   resource so a research case can cite it without ingesting or copying records.
