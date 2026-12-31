@@ -1,0 +1,40 @@
+# 历史地名公开参考实体 · HistoricalPlace（HPL-ANNAM，Prompt 07 / 1.0）
+# 一对一派生自 data/places/historical-places.yml；不编造坐标、沿革或年代；coordinates 恒为 null。
+# caveat 固定「历史地名≠唯一现代区划」；年代口径须核对地方志与档案原文。
+# 字段遵循 schema/ancestry/historical-place.schema.json。
+entity_id: HPL-ANNAM
+place_id: HPL-ANNAM
+entity_type: HistoricalPlace
+source_key: annam
+historical_name: 安南
+modern_name: 越南（歷史語境下需區分北圻、中圻、南圻）
+modern_names:
+- 越南（歷史語境下需區分北圻、中圻、南圻）
+historical_names:
+- 安南國
+- 安南国
+- 越南
+- Vietnam
+- Viet Nam
+era_range: 年代口径待考；历史行政区划沿革复杂，现代地名与历史地名并列须核对地方志与档案原文。
+historical_hierarchy:
+- 東南亞
+coordinates: null
+mapping_type: historical_region
+certainty: approximate
+requires_verification: true
+source_refs:
+- data/places/historical-places.yml
+caveat: 历史地名≠唯一现代区划
+rights_status: public_derived_reference
+verification_status: desk_checked
+candidate_identity: false
+lineage_auto_completed: false
+living_person_excluded: true
+concept_boundaries:
+- 同姓≠同宗：同一姓氏的人不必然出自同一祖先或同一宗族。
+- 同宗说法≠已证血缘：迁徙传说与口述方向均不是血缘证明。
+- 史实确凿≠世系已证：历史地名与迁徙脉络均不构成任何个人世系或家系结论。
+note: “安南”在不同时期可指越南或法属印度支那的安南保护国；需结合年份与港口城市。
+created_at: '2026-12-30'
+updated_at: '2026-12-30'

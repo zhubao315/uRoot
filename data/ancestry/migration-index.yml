@@ -1,0 +1,82 @@
+# 迁徙脉络公开参考索引（Prompt 07 / 1.0）
+schema: uRoot-migration-events-index/1.0
+version: 0.1.0
+generated_by: scripts/build_migration.py
+notice: 10 条迁徙脉络方向性参考，一对一派生自既有姓氏 migration 源流说法；不指向个人，不编造具体事件细节。
+total_events: 10
+caveat: 迁徙方向≠已证到达地
+concept_boundaries:
+- 同姓≠同宗：同一姓氏的人不必然出自同一祖先或同一宗族。
+- 同宗说法≠已证血缘：迁徙传说与口述方向均不是血缘证明。
+- 史实确凿≠世系已证：历史地名与迁徙脉络均不构成任何个人世系或家系结论。
+events:
+- event_id: MIG-CHEN
+  surname_id: SURN-CHEN
+  claim_ref: CLAIM-CHEN-02
+  era: 汉唐至近现代
+  from_place: 闽南、粤东
+  to_place: 东南亚
+  record_path: data/ancestry/migration/MIG-CHEN.yml
+- event_id: MIG-LIN
+  surname_id: SURN-LIN
+  claim_ref: CLAIM-LIN-02
+  era: 唐宋至近现代
+  from_place: 福建、台湾
+  to_place: 东南亚
+  record_path: data/ancestry/migration/MIG-LIN.yml
+- event_id: MIG-HUANG
+  surname_id: SURN-HUANG
+  claim_ref: CLAIM-HUANG-02
+  era: 汉唐至近现代
+  from_place: 华南
+  to_place: 东南亚
+  record_path: data/ancestry/migration/MIG-HUANG.yml
+- event_id: MIG-WANG
+  surname_id: SURN-WANG
+  claim_ref: CLAIM-WANG-02
+  era: 历代
+  from_place: 全国
+  to_place: 海外（泛称）
+  record_path: data/ancestry/migration/MIG-WANG.yml
+- event_id: MIG-LI
+  surname_id: SURN-LI
+  claim_ref: CLAIM-LI-02
+  era: 汉唐至近现代
+  from_place: 全国
+  to_place: 海外（泛称）
+  record_path: data/ancestry/migration/MIG-LI.yml
+- event_id: MIG-ZHANG
+  surname_id: SURN-ZHANG
+  claim_ref: CLAIM-ZHANG-02
+  era: 历代
+  from_place: 全国
+  to_place: 海外（泛称）
+  record_path: data/ancestry/migration/MIG-ZHANG.yml
+- event_id: MIG-LIU
+  surname_id: SURN-LIU
+  claim_ref: CLAIM-LIU-02
+  era: 汉唐至近现代
+  from_place: 全国
+  to_place: 海外（泛称）
+  record_path: data/ancestry/migration/MIG-LIU.yml
+- event_id: MIG-WU
+  surname_id: SURN-WU
+  claim_ref: CLAIM-WU-02
+  era: 汉唐至近现代
+  from_place: 江南、东南沿海
+  to_place: 东南亚
+  record_path: data/ancestry/migration/MIG-WU.yml
+- event_id: MIG-YANG
+  surname_id: SURN-YANG
+  claim_ref: CLAIM-YANG-02
+  era: 汉唐至近现代
+  from_place: 华北、西南
+  to_place: 华南
+  record_path: data/ancestry/migration/MIG-YANG.yml
+- event_id: MIG-GUO
+  surname_id: SURN-GUO
+  claim_ref: CLAIM-GUO-02
+  era: 汉唐至近现代
+  from_place: 华北、华南
+  to_place: 东南亚
+  record_path: data/ancestry/migration/MIG-GUO.yml

@@ -21,7 +21,7 @@ const stats = JSON.parse(readFileSync(resolve(ROOT, 'docs/data/research-stats.js
 test('public research index is real, bounded and honest', () => {
   assert.equal(index.schema, 'uroot-research-site-index/1');
   assert.equal(stats.schema, 'uroot-research-site-stats/1');
-  assert.equal(index.items.length, 282);
+  assert.equal(index.items.length, 315);
   assert.equal((stats.counts as Record<string, number>).real_external_dataset_records, 0);
   assert.equal((stats.counts as Record<string, number>).sources, 29);
   assert.ok(index.items.every(isSafePublicItem));
@@ -30,14 +30,17 @@ test('public research index is real, bounded and honest', () => {
   assert.equal(CATEGORY_LABELS.clan, '宗族与支派');
   assert.equal(CATEGORY_LABELS.jiapu, '家谱目录');
   assert.equal(CATEGORY_LABELS.ytree, 'Y-DNA 树');
+  assert.equal(CATEGORY_LABELS.migration_event, '迁徙脉络');
+  assert.equal(CATEGORY_LABELS.historical_place, '历史地名');
   assert.equal(normalizeZh('福建泉州府同安縣', index.match_vocab.zh_trad_to_simple), normalizeZh('福建泉州府同安县', index.match_vocab.zh_trad_to_simple));
 });
 
 test('hans/hant, pinyin candidate (OR), era and DOI matching work', () => {
   const place = queryPublicIndex(index, '同安縣');
-  assert.equal(place.length, 1);
-  assert.ok(place[0].basis.some((b) => b.includes('简繁匹配')));
-  assert.ok(place[0].basis.some((b) => b.includes('历史地名别名')));
+  assert.equal(place.length, 2, 'PLACE-tongan (hint_table) + HPL-TONGAN (Prompt 07 historical_place)');
+  assert.deepEqual(place.map((r) => r.item.id).sort(), ['HPL-TONGAN', 'PLACE-tongan']);
+  assert.ok(place.every((r) => r.basis.some((b) => b.includes('简繁匹配'))));
+  assert.ok(place.every((r) => r.basis.some((b) => b.includes('历史地名别名'))));
 
   const roman = queryPublicIndex(index, 'Chan');
   assert.equal(roman.length, 5, 'same spelling maps to multiple surnames (OR, not AND), incl. surname profile + clan + jiapu');

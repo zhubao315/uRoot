@@ -18,6 +18,8 @@
     clan: '宗族与支派',
     jiapu: '家谱目录',
     ytree: 'Y-DNA 树',
+    migration_event: '迁徙脉络',
+    historical_place: '历史地名',
     synthetic_fixture: '虚构结构样本'
   };
   var STAT_LABELS = [

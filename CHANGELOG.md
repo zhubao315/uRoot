@@ -113,6 +113,27 @@
 - 新增 `docs/roadmap/1.0-ancestry-platform/13_PROMPT06_RELEASE_ACCEPTANCE.md` 验收报告。群体概略主干为 desk_checked 参考，非 ISOGG 逐节点实时核验；未接入真实外部记录；未 push 远端。
 
 
+### Prompt 07 · 迁徙与历史地名内容中心（uRoot 1.0）
+
+> 1.0 阶段 B 第 6 组，按「每组独立执行、独立提交、独立测试」纪律交付。只登记方向性迁徙线索与历史地名参考：`MigrationEvent` caveat「迁徙方向≠已证到达地」、`HistoricalPlace` caveat「历史地名≠唯一现代区划」；不指向个人，不编造日期/船名/港口/路线/同行人/原因/坐标。
+
+#### 数据模型（新增公开实体）
+- 新增 `schema/ancestry/migration-event.schema.json`（`MigrationEvent`）与 `historical-place.schema.json`（`HistoricalPlace`），均 1.0 / draft 2020-12；强制 `candidate_identity=false` / `lineage_auto_completed=false` / `living_person_excluded=true` / 三条概念边界。`MigrationEvent` 强制 `direction_only=true`、`destination_confirmed=false`、`ship_name=null`、`port_of_departure=null`、`travel_companions` 空数组；`HistoricalPlace` 强制 `coordinates=null`、`requires_verification=true`。既有 18 + Prompt 03–06 schema 不改结构。
+
+#### 一对一派生的首批数据
+- 新增 `scripts/build_migration.py`，严格一对一派生自既有资产：`data/ancestry/migration/MIG-*.yml`（10 条，来自首批 10 姓 `CLAIM-*-02` migration 说法，`migration_type=unknown`、`date_precision=imprecise`）+ `data/ancestry/places/HPL-*.yml`（23 条，来自 `data/places/historical-places.yml`，`coordinates=null`、年代口径待考）+ `migration-index.yml` 与 `places-index.yml`。不新增任何地名映射、沿革、坐标或事件细节。
+
+#### 索引、页面与前端
+- `site_index.py` 新增 `migration_event` / `historical_place` 两个 category：`counts.migration_events=10`、`historical_places=23`、`indexed_items=315`；`generated_from` / `definitions` / `honesty_notes` 同步更新；`real_external_dataset_records` 保持 0。
+- 新增 `docs/migration.html`（hero 统计 10/23/0/0、四条边界、10 迁徙线索卡、23 历史地名卡、数据与权利说明）；`docs/index.html#migration` 加「打开迁徙与历史地名中心 →」链接（保持 CRLF 538）；`docs/sitemap.xml` 增 `/migration.html` 与 `/#migration`。
+- `docs/library.js` 与 `apps/family-atlas/src/public-research.ts` 的 `CATEGORY_LABELS` 新增 `migration_event: 迁徙脉络`、`historical_place: 历史地名`。
+
+#### 测试与验收
+- 新增 `scripts/tests/test_prompt07_migration.py`（6 项）；同步 `test_site_index.py`、`test_prompt09_studies.py`（315/309）、`test_prompt09_workflow.py`（309/315，`同安縣` 命中 1→2）、`test_prompt04_clans.py`、`test_prompt05_jiapu.py`、`test_prompt06_ytree.py`、`test_prompt02_source_operations.py`、`public-research.test.ts`（315 / 两个 CATEGORY_LABELS / `同安縣` 命中 2）。
+- 验收：`site-index-build --check` PASS（items=315）、11 项校验全 PASS、相关 pytest 54 passed、前端 tsc/46 tests/vite build PASS。
+- 新增 `docs/roadmap/1.0-ancestry-platform/14_PROMPT07_RELEASE_ACCEPTANCE.md` 验收报告。具体港口/船单/侨批与地名沿革尚未核验；未接入真实外部迁徙数据集；未 push 远端。
+
+
 ### Prompt 08 · 公开研究资料中心与工作台产品整合
 
 > 按「每组独立执行、形成提交记录、运行测试后再进入下一组」的纪律，本版仅交付 Prompt 08（阶段一审计与实现计划 → 阶段五测试、版本归一与发布）；Prompt 09（统一检索/知识关联/AI 工作流）与 Prompt 10（生产级验收 13 份报告）后续独立启动。GitHub Pages 为纯静态站点：无后端数据库、无安全服务器 API Key；公开资料检索采用静态索引 + 浏览器本地检索；公开资料与私人研究数据彻底分离。

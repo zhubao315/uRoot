@@ -1,0 +1,127 @@
+# 历史地名公开参考索引（Prompt 07 / 1.0）
+schema: uRoot-historical-places-index/1.0
+version: 0.1.0
+generated_by: scripts/build_migration.py
+notice: 23 条历史地名公开参考实体，一对一派生自 data/places/historical-places.yml；不编造坐标或沿革。
+total_places: 23
+caveat: 历史地名≠唯一现代区划
+concept_boundaries:
+- 同姓≠同宗：同一姓氏的人不必然出自同一祖先或同一宗族。
+- 同宗说法≠已证血缘：迁徙传说与口述方向均不是血缘证明。
+- 史实确凿≠世系已证：历史地名与迁徙脉络均不构成任何个人世系或家系结论。
+places:
+- place_id: HPL-TONGAN
+  historical_name: 福建泉州府同安縣
+  modern_name: 福建省廈門市同安區
+  certainty: approximate
+  record_path: data/ancestry/places/HPL-TONGAN.yml
+- place_id: HPL-CHENGHAI
+  historical_name: 廣東潮州府澄海縣
+  modern_name: 廣東省汕頭市澄海區
+  certainty: approximate
+  record_path: data/ancestry/places/HPL-CHENGHAI.yml
+- place_id: HPL-XINNING
+  historical_name: 廣東廣州府新寧縣
+  modern_name: 廣東省江門市台山市
+  certainty: approximate
+  record_path: data/ancestry/places/HPL-XINNING.yml
+- place_id: HPL-XIANGSHAN
+  historical_name: 廣東廣州府香山縣
+  modern_name: 廣東省中山市
+  certainty: split
+  record_path: data/ancestry/places/HPL-XIANGSHAN.yml
+- place_id: HPL-WUXIAN
+  historical_name: 江蘇蘇州府吳縣
+  modern_name: 江蘇省蘇州市（多区，需逐案定位）
+  certainty: split
+  record_path: data/ancestry/places/HPL-WUXIAN.yml
+- place_id: HPL-XINAN
+  historical_name: 廣東新安縣
+  modern_name: 廣東省深圳市
+  certainty: split
+  record_path: data/ancestry/places/HPL-XINAN.yml
+- place_id: HPL-NANYANG
+  historical_name: 南洋
+  modern_name: 東南亞多國（新加坡、馬來西亞、印度尼西亞、泰國、菲律賓、越南、柬埔寨、緬甸、老撾等）
+  certainty: umbrella
+  record_path: data/ancestry/places/HPL-NANYANG.yml
+- place_id: HPL-XINGZHOU
+  historical_name: 星洲
+  modern_name: 新加坡共和國
+  certainty: approximate
+  record_path: data/ancestry/places/HPL-XINGZHOU.yml
+- place_id: HPL-PENANG
+  historical_name: 檳榔嶼
+  modern_name: 馬來西亞檳城州
+  certainty: approximate
+  record_path: data/ancestry/places/HPL-PENANG.yml
+- place_id: HPL-PERAK
+  historical_name: 吡叻
+  modern_name: 馬來西亞霹靂州
+  certainty: approximate
+  record_path: data/ancestry/places/HPL-PERAK.yml
+- place_id: HPL-JAVA
+  historical_name: 爪哇
+  modern_name: 印度尼西亞爪哇島
+  certainty: approximate
+  record_path: data/ancestry/places/HPL-JAVA.yml
+- place_id: HPL-LUZON
+  historical_name: 呂宋
+  modern_name: 菲律賓呂宋島（部分语境泛指菲律賓）
+  certainty: approximate
+  record_path: data/ancestry/places/HPL-LUZON.yml
+- place_id: HPL-SIAM
+  historical_name: 暹羅
+  modern_name: 泰王國
+  certainty: approximate
+  record_path: data/ancestry/places/HPL-SIAM.yml
+- place_id: HPL-ANNAM
+  historical_name: 安南
+  modern_name: 越南（歷史語境下需區分北圻、中圻、南圻）
+  certainty: approximate
+  record_path: data/ancestry/places/HPL-ANNAM.yml
+- place_id: HPL-GOLDMOUNTAIN
+  historical_name: 金山
+  modern_name: 美國加利福尼亞州舊金山（“花旗國”通常泛指美國）
+  certainty: approximate
+  record_path: data/ancestry/places/HPL-GOLDMOUNTAIN.yml
+- place_id: HPL-NEWGOLDMOUNTAIN
+  historical_name: 新金山
+  modern_name: 澳大利亞維多利亞州墨爾本
+  certainty: approximate
+  record_path: data/ancestry/places/HPL-NEWGOLDMOUNTAIN.yml
+- place_id: HPL-TANGSHAN
+  historical_name: 唐山
+  modern_name: 中國（僑鄉語境中的祖籍地泛稱；非河北省唐山市）
+  certainty: umbrella
+  record_path: data/ancestry/places/HPL-TANGSHAN.yml
+- place_id: HPL-ZHILI
+  historical_name: 直隸省
+  modern_name: 河北省
+  certainty: approximate
+  record_path: data/ancestry/places/HPL-ZHILI.yml
+- place_id: HPL-FENGTIAN
+  historical_name: 奉天省
+  modern_name: 辽宁省
+  certainty: approximate
+  record_path: data/ancestry/places/HPL-FENGTIAN.yml
+- place_id: HPL-REHE
+  historical_name: 熱河省
+  modern_name: 河北省承德市
+  certainty: split
+  record_path: data/ancestry/places/HPL-REHE.yml
+- place_id: HPL-CHAHAR
+  historical_name: 察哈爾省
+  modern_name: 河北省张家口市
+  certainty: split
+  record_path: data/ancestry/places/HPL-CHAHAR.yml
+- place_id: HPL-SUIYUAN
+  historical_name: 綏遠省
+  modern_name: 内蒙古自治区
+  certainty: approximate
+  record_path: data/ancestry/places/HPL-SUIYUAN.yml
+- place_id: HPL-CHAOYANGCOUNTY
+  historical_name: 潮陽縣
+  modern_name: 广东省汕头市潮阳区
+  certainty: split
+  record_path: data/ancestry/places/HPL-CHAOYANGCOUNTY.yml

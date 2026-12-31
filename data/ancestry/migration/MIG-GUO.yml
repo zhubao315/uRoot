@@ -1,0 +1,38 @@
+# 迁徙脉络公开参考条目 · MigrationEvent（MIG-GUO，Prompt 07 / 1.0）
+# 一对一派生自 data/ancestry/claims/SURN-GUO.yml 的 CLAIM-GUO-02（migration 源流说法）；
+# 仅泛称方向，不指向任何具体个人或家族；不编造日期/船名/港口/路线/同行人/原因。
+# caveat 固定「迁徙方向≠已证到达地」；字段遵循 schema/ancestry/migration-event.schema.json。
+entity_id: MIG-GUO
+event_id: MIG-GUO
+entity_type: MigrationEvent
+surname_id: SURN-GUO
+claim_ref: CLAIM-GUO-02
+era: 汉唐至近现代
+date_precision: imprecise
+from_place: 华北、华南
+to_place: 东南亚
+direction_only: true
+destination_confirmed: false
+migration_type: unknown
+cause_note: 不推断迁徙原因；经济、战乱、宗族繁衍等仅为常见讨论角度，须以一手档案与原始地名核证。
+sources:
+- data/ancestry/claims/SURN-GUO.yml
+- data/places/historical-places.yml
+evidence_level: moderate_signal
+caveat: 迁徙方向≠已证到达地
+ship_name: null
+port_of_departure: null
+travel_companions: []
+rights_status: public_derived_reference
+verification_status: desk_checked
+candidate_identity: false
+lineage_auto_completed: false
+living_person_excluded: true
+concept_boundaries:
+- 同姓≠同宗：同一姓氏的人不必然出自同一祖先或同一宗族。
+- 同宗说法≠已证血缘：迁徙传说与口述方向均不是血缘证明。
+- 史实确凿≠世系已证：历史地名与迁徙脉络均不构成任何个人世系或家系结论。
+statement_note: 仅群体/方向层面的历史迁徙线索，不指向任何具体个人或家族；不编造具体日期、船名、港口、路线、同行人或原因。
+claim_statement: 「郭」姓在华北与华南分布较广，与历代南迁及海外移民相关；具体支派需以族谱原文核对。
+created_at: '2026-12-30'
+updated_at: '2026-12-30'

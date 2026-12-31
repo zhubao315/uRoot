@@ -43,6 +43,8 @@ CATEGORIES = (
     "clan",
     "jiapu",
     "ytree",
+    "migration_event",
+    "historical_place",
     "synthetic_fixture",
 )
 
@@ -507,6 +509,65 @@ def build_site_index(root: Path) -> tuple[dict[str, Any], dict[str, Any]]:
             match_basis=["chinese_zh_hans_hant"],
         ))
 
+    # Migration & historical places (Prompt 07 / 1.0): direction-only clues and
+    # 1:1 place-name derivations; no invented routes, dates, ports or coordinates.
+    migration_dir = root / "data/ancestry/migration"
+    migration_events: list[dict[str, Any]] = []
+    for path in sorted(migration_dir.glob("MIG-*.yml")):
+        event = _load_yaml(path)
+        if not isinstance(event, dict) or not event.get("event_id"):
+            continue
+        migration_events.append(event)
+        eid = event["event_id"]
+        _add_entry(items, seen, _base_entry(
+            category="migration_event",
+            entry_id=eid,
+            title=f"{event.get('surname_id', '')} · 迁徙方向线索（{event.get('era', '')}）",
+            subtitle=f"{event.get('from_place', '')} → {event.get('to_place', '')} · 仅方向性参考（迁徙方向≠已证到达地）",
+            url=_blob_url(path.relative_to(root).as_posix()),
+            summary=(
+                f"派生自 {event.get('claim_ref', '')}；来源方向：{event.get('from_place', '')}，"
+                f"方向：{event.get('to_place', '')}。不指向个人，不编造日期/船名/港口/路线/同行人/原因。"
+            ),
+            source_id="UROOT-DERIVED-RESEARCH",
+            reuse_class="open_redistributable",
+            authorization_status=event.get("rights_status", "public_derived_reference"),
+            verification_status=event.get("verification_status", "desk_checked"),
+            candidate_identity=False,
+            tags=[str(event.get("surname_id", "")), str(event.get("era", "")),
+                  str(event.get("from_place", "")), str(event.get("to_place", ""))],
+            match_basis=["chinese_zh_hans_hant"],
+        ))
+
+    places_dir = root / "data/ancestry/places"
+    historical_places: list[dict[str, Any]] = []
+    for path in sorted(places_dir.glob("HPL-*.yml")):
+        place = _load_yaml(path)
+        if not isinstance(place, dict) or not place.get("place_id"):
+            continue
+        historical_places.append(place)
+        pid = place["place_id"]
+        _add_entry(items, seen, _base_entry(
+            category="historical_place",
+            entry_id=pid,
+            title=str(place.get("historical_name", pid)),
+            subtitle=f"今：{place.get('modern_name', '')} · 历史地名参考（历史地名≠唯一现代区划）",
+            url=_blob_url(path.relative_to(root).as_posix()),
+            summary=(
+                f"别名：{'、'.join(place.get('historical_names', []))}；"
+                f"今地映射：{'、'.join(place.get('modern_names', []))}；"
+                f"映射确定性：{place.get('certainty')}。年代口径待考，coordinates=null，不编造坐标或沿革。"
+            ),
+            source_id="UROOT-DERIVED-RESEARCH",
+            reuse_class="open_redistributable",
+            authorization_status=place.get("rights_status", "public_derived_reference"),
+            verification_status=place.get("verification_status", "desk_checked"),
+            candidate_identity=False,
+            tags=[str(place.get("historical_name", "")), str(place.get("modern_name", "")),
+                  str(place.get("mapping_type", "")), *place.get("historical_names", [])],
+            match_basis=["chinese_zh_hans_hant", "historical_place_alias"],
+        ))
+
     synthetic_dir = root / "data/fixtures/synthetic"
     for path in sorted(synthetic_dir.rglob("*.json")):
         data = json.loads(path.read_text(encoding="utf-8"))
@@ -559,6 +620,8 @@ def build_site_index(root: Path) -> tuple[dict[str, Any], dict[str, Any]]:
             "data/ancestry/clans/*.yml",
             "data/ancestry/jiapu/*.yml",
             "data/ancestry/ytree/*.yml",
+            "data/ancestry/migration/*.yml",
+            "data/ancestry/places/*.yml",
             "literature/**",
             "archives/**",
             "reference/**",
@@ -605,6 +668,8 @@ def build_site_index(root: Path) -> tuple[dict[str, Any], dict[str, Any]]:
                 len(_load_yaml(root / "data/ancestry/ytree/ytree.branches.yml").get("branches", []))
                 if (root / "data/ancestry/ytree/ytree.branches.yml").exists() else 0
             ),
+            "migration_events": len(migration_events),
+            "historical_places": len(historical_places),
             "synthetic_fixture_files": sum(1 for i in items if i["category"] == "synthetic_fixture"),
             "synthetic_fixture_records": sum(
                 len(json.loads(p.read_text(encoding="utf-8")).get("records", []))
@@ -631,7 +696,9 @@ def build_site_index(root: Path) -> tuple[dict[str, Any], dict[str, Any]]:
             "jiapu_volumes": "家谱卷册占位条目数（JiapuVolume，不编造页码级证据片段）。",
             "ytree_nodes": "Y-DNA 单倍群主干参考节点数（YTreeNode，群体遗传学层面，不展示任何个人 DNA 结果）。",
             "ytree_branches": "Y-DNA 树参考分支数（YTreeBranch，定义标记以 ISOGG 外链为准，不镜像）。",
-            "indexed_items": "静态搜索索引中的可浏览条目数（含来源、数据集、专题、指南、文献索引、姓氏百科、宗族与支派、家谱目录、Y-DNA 树与虚构结构样本）。",
+            "migration_events": "迁徙脉络方向性参考数（MigrationEvent，caveat「迁徙方向≠已证到达地」，不指向个人，不编造日期/船名/港口/路线/同行人/原因）。",
+            "historical_places": "历史地名公开参考实体数（HistoricalPlace，一对一派生自 data/places/historical-places.yml，caveat「历史地名≠唯一现代区划」，coordinates 恒为 null）。",
+            "indexed_items": "静态搜索索引中的可浏览条目数（含来源、数据集、专题、指南、文献索引、姓氏百科、宗族与支派、家谱目录、Y-DNA 树、迁徙脉络、历史地名与虚构结构样本）。",
         },
         "honesty_notes": [
             "本统计仅由仓库真实文件复算，不构造虚假馆藏量、人物量或迁徙记录量。",
@@ -642,6 +709,7 @@ def build_site_index(root: Path) -> tuple[dict[str, Any], dict[str, Any]]:
             "宗族文化标签（堂号/郡望）是文化标签而非血缘事实，living_person_excluded=true；不采集活人族谱，不含在世者姓名。",
             "家谱目录只登记馆藏目录级信息，不发布谱页影像；catalog_ref 等未核项一律「待核」，image_publication_allowed=false。",
             "Y-DNA 树仅展示群体遗传学主干分类，caveat「群体遗传≠个人家系」；不展示任何个人 DNA 结果或家系结论，定义标记以 ISOGG 外链为准。",
+            "迁徙脉络只登记方向性线索，caveat「迁徙方向≠已证到达地」；不指向个人，不编造日期/船名/港口/路线/同行人/原因；历史地名一对一派生自既有检索提示表，coordinates 恒为 null，不编造坐标或沿革。",
             "GitHub Pages 为纯静态站点，无后端数据库与服务器 API Key；检索在浏览器本地完成。",
             "真实 AI Provider 网关、外部在线查档与盲评、真实 OCR/HTR 模型接入均标注待验证 / Planned。",
         ],

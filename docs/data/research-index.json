@@ -16,6 +16,8 @@
     "clan",
     "jiapu",
     "ytree",
+    "migration_event",
+    "historical_place",
     "synthetic_fixture"
   ],
   "match_vocab": {
@@ -8074,6 +8076,946 @@
         "r",
         "y-dna",
         "群体遗传"
+      ]
+    },
+    {
+      "id": "MIG-CHEN",
+      "category": "migration_event",
+      "title": "SURN-CHEN · 迁徙方向线索（汉唐至近现代）",
+      "subtitle": "闽南、粤东 → 东南亚 · 仅方向性参考（迁徙方向≠已证到达地）",
+      "summary": "派生自 CLAIM-CHEN-02；来源方向：闽南、粤东，方向：东南亚。不指向个人，不编造日期/船名/港口/路线/同行人/原因。",
+      "source_id": "UROOT-DERIVED-RESEARCH",
+      "dataset_id": "",
+      "reuse_class": "open_redistributable",
+      "authorization_status": "public_derived_reference",
+      "verification_status": "desk_checked",
+      "candidate_identity": false,
+      "synthetic": false,
+      "local": false,
+      "url": "https://github.com/zhubao315/uRoot/blob/main/data/ancestry/migration/MIG-CHEN.yml",
+      "match_basis": [
+        "chinese_zh_hans_hant"
+      ],
+      "search_terms": [
+        "surn-chen · 迁徙方向线索（汉唐至近现代）",
+        "闽南、粤东 → 东南亚 · 仅方向性参考（迁徙方向≠已证到达地）",
+        "surn-chen",
+        "汉唐至近现代",
+        "闽南、粤东",
+        "东南亚"
+      ]
+    },
+    {
+      "id": "MIG-GUO",
+      "category": "migration_event",
+      "title": "SURN-GUO · 迁徙方向线索（汉唐至近现代）",
+      "subtitle": "华北、华南 → 东南亚 · 仅方向性参考（迁徙方向≠已证到达地）",
+      "summary": "派生自 CLAIM-GUO-02；来源方向：华北、华南，方向：东南亚。不指向个人，不编造日期/船名/港口/路线/同行人/原因。",
+      "source_id": "UROOT-DERIVED-RESEARCH",
+      "dataset_id": "",
+      "reuse_class": "open_redistributable",
+      "authorization_status": "public_derived_reference",
+      "verification_status": "desk_checked",
+      "candidate_identity": false,
+      "synthetic": false,
+      "local": false,
+      "url": "https://github.com/zhubao315/uRoot/blob/main/data/ancestry/migration/MIG-GUO.yml",
+      "match_basis": [
+        "chinese_zh_hans_hant"
+      ],
+      "search_terms": [
+        "surn-guo · 迁徙方向线索（汉唐至近现代）",
+        "华北、华南 → 东南亚 · 仅方向性参考（迁徙方向≠已证到达地）",
+        "surn-guo",
+        "汉唐至近现代",
+        "华北、华南",
+        "东南亚"
+      ]
+    },
+    {
+      "id": "MIG-HUANG",
+      "category": "migration_event",
+      "title": "SURN-HUANG · 迁徙方向线索（汉唐至近现代）",
+      "subtitle": "华南 → 东南亚 · 仅方向性参考（迁徙方向≠已证到达地）",
+      "summary": "派生自 CLAIM-HUANG-02；来源方向：华南，方向：东南亚。不指向个人，不编造日期/船名/港口/路线/同行人/原因。",
+      "source_id": "UROOT-DERIVED-RESEARCH",
+      "dataset_id": "",
+      "reuse_class": "open_redistributable",
+      "authorization_status": "public_derived_reference",
+      "verification_status": "desk_checked",
+      "candidate_identity": false,
+      "synthetic": false,
+      "local": false,
+      "url": "https://github.com/zhubao315/uRoot/blob/main/data/ancestry/migration/MIG-HUANG.yml",
+      "match_basis": [
+        "chinese_zh_hans_hant"
+      ],
+      "search_terms": [
+        "surn-huang · 迁徙方向线索（汉唐至近现代）",
+        "华南 → 东南亚 · 仅方向性参考（迁徙方向≠已证到达地）",
+        "surn-huang",
+        "汉唐至近现代",
+        "华南",
+        "东南亚"
+      ]
+    },
+    {
+      "id": "MIG-LI",
+      "category": "migration_event",
+      "title": "SURN-LI · 迁徙方向线索（汉唐至近现代）",
+      "subtitle": "全国 → 海外（泛称） · 仅方向性参考（迁徙方向≠已证到达地）",
+      "summary": "派生自 CLAIM-LI-02；来源方向：全国，方向：海外（泛称）。不指向个人，不编造日期/船名/港口/路线/同行人/原因。",
+      "source_id": "UROOT-DERIVED-RESEARCH",
+      "dataset_id": "",
+      "reuse_class": "open_redistributable",
+      "authorization_status": "public_derived_reference",
+      "verification_status": "desk_checked",
+      "candidate_identity": false,
+      "synthetic": false,
+      "local": false,
+      "url": "https://github.com/zhubao315/uRoot/blob/main/data/ancestry/migration/MIG-LI.yml",
+      "match_basis": [
+        "chinese_zh_hans_hant"
+      ],
+      "search_terms": [
+        "surn-li · 迁徙方向线索（汉唐至近现代）",
+        "全国 → 海外（泛称） · 仅方向性参考（迁徙方向≠已证到达地）",
+        "surn-li",
+        "汉唐至近现代",
+        "全国",
+        "海外（泛称）"
+      ]
+    },
+    {
+      "id": "MIG-LIN",
+      "category": "migration_event",
+      "title": "SURN-LIN · 迁徙方向线索（唐宋至近现代）",
+      "subtitle": "福建、台湾 → 东南亚 · 仅方向性参考（迁徙方向≠已证到达地）",
+      "summary": "派生自 CLAIM-LIN-02；来源方向：福建、台湾，方向：东南亚。不指向个人，不编造日期/船名/港口/路线/同行人/原因。",
+      "source_id": "UROOT-DERIVED-RESEARCH",
+      "dataset_id": "",
+      "reuse_class": "open_redistributable",
+      "authorization_status": "public_derived_reference",
+      "verification_status": "desk_checked",
+      "candidate_identity": false,
+      "synthetic": false,
+      "local": false,
+      "url": "https://github.com/zhubao315/uRoot/blob/main/data/ancestry/migration/MIG-LIN.yml",
+      "match_basis": [
+        "chinese_zh_hans_hant"
+      ],
+      "search_terms": [
+        "surn-lin · 迁徙方向线索（唐宋至近现代）",
+        "福建、台湾 → 东南亚 · 仅方向性参考（迁徙方向≠已证到达地）",
+        "surn-lin",
+        "唐宋至近现代",
+        "福建、台湾",
+        "东南亚"
+      ]
+    },
+    {
+      "id": "MIG-LIU",
+      "category": "migration_event",
+      "title": "SURN-LIU · 迁徙方向线索（汉唐至近现代）",
+      "subtitle": "全国 → 海外（泛称） · 仅方向性参考（迁徙方向≠已证到达地）",
+      "summary": "派生自 CLAIM-LIU-02；来源方向：全国，方向：海外（泛称）。不指向个人，不编造日期/船名/港口/路线/同行人/原因。",
+      "source_id": "UROOT-DERIVED-RESEARCH",
+      "dataset_id": "",
+      "reuse_class": "open_redistributable",
+      "authorization_status": "public_derived_reference",
+      "verification_status": "desk_checked",
+      "candidate_identity": false,
+      "synthetic": false,
+      "local": false,
+      "url": "https://github.com/zhubao315/uRoot/blob/main/data/ancestry/migration/MIG-LIU.yml",
+      "match_basis": [
+        "chinese_zh_hans_hant"
+      ],
+      "search_terms": [
+        "surn-liu · 迁徙方向线索（汉唐至近现代）",
+        "全国 → 海外（泛称） · 仅方向性参考（迁徙方向≠已证到达地）",
+        "surn-liu",
+        "汉唐至近现代",
+        "全国",
+        "海外（泛称）"
+      ]
+    },
+    {
+      "id": "MIG-WANG",
+      "category": "migration_event",
+      "title": "SURN-WANG · 迁徙方向线索（历代）",
+      "subtitle": "全国 → 海外（泛称） · 仅方向性参考（迁徙方向≠已证到达地）",
+      "summary": "派生自 CLAIM-WANG-02；来源方向：全国，方向：海外（泛称）。不指向个人，不编造日期/船名/港口/路线/同行人/原因。",
+      "source_id": "UROOT-DERIVED-RESEARCH",
+      "dataset_id": "",
+      "reuse_class": "open_redistributable",
+      "authorization_status": "public_derived_reference",
+      "verification_status": "desk_checked",
+      "candidate_identity": false,
+      "synthetic": false,
+      "local": false,
+      "url": "https://github.com/zhubao315/uRoot/blob/main/data/ancestry/migration/MIG-WANG.yml",
+      "match_basis": [
+        "chinese_zh_hans_hant"
+      ],
+      "search_terms": [
+        "surn-wang · 迁徙方向线索（历代）",
+        "全国 → 海外（泛称） · 仅方向性参考（迁徙方向≠已证到达地）",
+        "surn-wang",
+        "历代",
+        "全国",
+        "海外（泛称）"
+      ]
+    },
+    {
+      "id": "MIG-WU",
+      "category": "migration_event",
+      "title": "SURN-WU · 迁徙方向线索（汉唐至近现代）",
+      "subtitle": "江南、东南沿海 → 东南亚 · 仅方向性参考（迁徙方向≠已证到达地）",
+      "summary": "派生自 CLAIM-WU-02；来源方向：江南、东南沿海，方向：东南亚。不指向个人，不编造日期/船名/港口/路线/同行人/原因。",
+      "source_id": "UROOT-DERIVED-RESEARCH",
+      "dataset_id": "",
+      "reuse_class": "open_redistributable",
+      "authorization_status": "public_derived_reference",
+      "verification_status": "desk_checked",
+      "candidate_identity": false,
+      "synthetic": false,
+      "local": false,
+      "url": "https://github.com/zhubao315/uRoot/blob/main/data/ancestry/migration/MIG-WU.yml",
+      "match_basis": [
+        "chinese_zh_hans_hant"
+      ],
+      "search_terms": [
+        "surn-wu · 迁徙方向线索（汉唐至近现代）",
+        "江南、东南沿海 → 东南亚 · 仅方向性参考（迁徙方向≠已证到达地）",
+        "surn-wu",
+        "汉唐至近现代",
+        "江南、东南沿海",
+        "东南亚"
+      ]
+    },
+    {
+      "id": "MIG-YANG",
+      "category": "migration_event",
+      "title": "SURN-YANG · 迁徙方向线索（汉唐至近现代）",
+      "subtitle": "华北、西南 → 华南 · 仅方向性参考（迁徙方向≠已证到达地）",
+      "summary": "派生自 CLAIM-YANG-02；来源方向：华北、西南，方向：华南。不指向个人，不编造日期/船名/港口/路线/同行人/原因。",
+      "source_id": "UROOT-DERIVED-RESEARCH",
+      "dataset_id": "",
+      "reuse_class": "open_redistributable",
+      "authorization_status": "public_derived_reference",
+      "verification_status": "desk_checked",
+      "candidate_identity": false,
+      "synthetic": false,
+      "local": false,
+      "url": "https://github.com/zhubao315/uRoot/blob/main/data/ancestry/migration/MIG-YANG.yml",
+      "match_basis": [
+        "chinese_zh_hans_hant"
+      ],
+      "search_terms": [
+        "surn-yang · 迁徙方向线索（汉唐至近现代）",
+        "华北、西南 → 华南 · 仅方向性参考（迁徙方向≠已证到达地）",
+        "surn-yang",
+        "汉唐至近现代",
+        "华北、西南",
+        "华南"
+      ]
+    },
+    {
+      "id": "MIG-ZHANG",
+      "category": "migration_event",
+      "title": "SURN-ZHANG · 迁徙方向线索（历代）",
+      "subtitle": "全国 → 海外（泛称） · 仅方向性参考（迁徙方向≠已证到达地）",
+      "summary": "派生自 CLAIM-ZHANG-02；来源方向：全国，方向：海外（泛称）。不指向个人，不编造日期/船名/港口/路线/同行人/原因。",
+      "source_id": "UROOT-DERIVED-RESEARCH",
+      "dataset_id": "",
+      "reuse_class": "open_redistributable",
+      "authorization_status": "public_derived_reference",
+      "verification_status": "desk_checked",
+      "candidate_identity": false,
+      "synthetic": false,
+      "local": false,
+      "url": "https://github.com/zhubao315/uRoot/blob/main/data/ancestry/migration/MIG-ZHANG.yml",
+      "match_basis": [
+        "chinese_zh_hans_hant"
+      ],
+      "search_terms": [
+        "surn-zhang · 迁徙方向线索（历代）",
+        "全国 → 海外（泛称） · 仅方向性参考（迁徙方向≠已证到达地）",
+        "surn-zhang",
+        "历代",
+        "全国",
+        "海外（泛称）"
+      ]
+    },
+    {
+      "id": "HPL-ANNAM",
+      "category": "historical_place",
+      "title": "安南",
+      "subtitle": "今：越南（歷史語境下需區分北圻、中圻、南圻） · 历史地名参考（历史地名≠唯一现代区划）",
+      "summary": "别名：安南國、安南国、越南、Vietnam、Viet Nam；今地映射：越南（歷史語境下需區分北圻、中圻、南圻）；映射确定性：approximate。年代口径待考，coordinates=null，不编造坐标或沿革。",
+      "source_id": "UROOT-DERIVED-RESEARCH",
+      "dataset_id": "",
+      "reuse_class": "open_redistributable",
+      "authorization_status": "public_derived_reference",
+      "verification_status": "desk_checked",
+      "candidate_identity": false,
+      "synthetic": false,
+      "local": false,
+      "url": "https://github.com/zhubao315/uRoot/blob/main/data/ancestry/places/HPL-ANNAM.yml",
+      "match_basis": [
+        "chinese_zh_hans_hant",
+        "historical_place_alias"
+      ],
+      "search_terms": [
+        "安南",
+        "今：越南（历史语境下需區分北圻、中圻、南圻） · 历史地名参考（历史地名≠唯一现代区划）",
+        "越南（历史语境下需區分北圻、中圻、南圻）",
+        "historical_region",
+        "安南国",
+        "越南",
+        "vietnam",
+        "viet nam"
+      ]
+    },
+    {
+      "id": "HPL-CHAHAR",
+      "category": "historical_place",
+      "title": "察哈爾省",
+      "subtitle": "今：河北省张家口市 · 历史地名参考（历史地名≠唯一现代区划）",
+      "summary": "别名：察哈尔、察哈尔省、察哈尔特别区；今地映射：河北省张家口市、内蒙古自治区乌兰察布市、山西省大同市；映射确定性：split。年代口径待考，coordinates=null，不编造坐标或沿革。",
+      "source_id": "UROOT-DERIVED-RESEARCH",
+      "dataset_id": "",
+      "reuse_class": "open_redistributable",
+      "authorization_status": "public_derived_reference",
+      "verification_status": "desk_checked",
+      "candidate_identity": false,
+      "synthetic": false,
+      "local": false,
+      "url": "https://github.com/zhubao315/uRoot/blob/main/data/ancestry/places/HPL-CHAHAR.yml",
+      "match_basis": [
+        "chinese_zh_hans_hant",
+        "historical_place_alias"
+      ],
+      "search_terms": [
+        "察哈爾省",
+        "今：河北省张家口市 · 历史地名参考（历史地名≠唯一现代区划）",
+        "河北省张家口市",
+        "split",
+        "察哈尔",
+        "察哈尔省",
+        "察哈尔特别区"
+      ]
+    },
+    {
+      "id": "HPL-CHAOYANGCOUNTY",
+      "category": "historical_place",
+      "title": "潮陽縣",
+      "subtitle": "今：广东省汕头市潮阳区 · 历史地名参考（历史地名≠唯一现代区划）",
+      "summary": "别名：潮阳、潮阳县、潮陽、广东潮阳、廣東潮陽；今地映射：广东省汕头市潮阳区、广东省汕头市潮南区；映射确定性：split。年代口径待考，coordinates=null，不编造坐标或沿革。",
+      "source_id": "UROOT-DERIVED-RESEARCH",
+      "dataset_id": "",
+      "reuse_class": "open_redistributable",
+      "authorization_status": "public_derived_reference",
+      "verification_status": "desk_checked",
+      "candidate_identity": false,
+      "synthetic": false,
+      "local": false,
+      "url": "https://github.com/zhubao315/uRoot/blob/main/data/ancestry/places/HPL-CHAOYANGCOUNTY.yml",
+      "match_basis": [
+        "chinese_zh_hans_hant",
+        "historical_place_alias"
+      ],
+      "search_terms": [
+        "潮陽县",
+        "今：广东省汕头市潮阳区 · 历史地名参考（历史地名≠唯一现代区划）",
+        "广东省汕头市潮阳区",
+        "split",
+        "潮阳",
+        "潮阳县",
+        "潮陽",
+        "广东潮阳",
+        "广东潮陽"
+      ]
+    },
+    {
+      "id": "HPL-CHENGHAI",
+      "category": "historical_place",
+      "title": "廣東潮州府澄海縣",
+      "subtitle": "今：廣東省汕頭市澄海區 · 历史地名参考（历史地名≠唯一现代区划）",
+      "summary": "别名：澄海縣、澄海县、潮州府澄海縣、潮州府澄海县、广东澄海；今地映射：廣東省汕頭市澄海區；映射确定性：approximate。年代口径待考，coordinates=null，不编造坐标或沿革。",
+      "source_id": "UROOT-DERIVED-RESEARCH",
+      "dataset_id": "",
+      "reuse_class": "open_redistributable",
+      "authorization_status": "public_derived_reference",
+      "verification_status": "desk_checked",
+      "candidate_identity": false,
+      "synthetic": false,
+      "local": false,
+      "url": "https://github.com/zhubao315/uRoot/blob/main/data/ancestry/places/HPL-CHENGHAI.yml",
+      "match_basis": [
+        "chinese_zh_hans_hant",
+        "historical_place_alias"
+      ],
+      "search_terms": [
+        "广东潮州府澄海县",
+        "今：广东省汕頭市澄海區 · 历史地名参考（历史地名≠唯一现代区划）",
+        "广东省汕頭市澄海區",
+        "renamed_and_reassigned",
+        "澄海县",
+        "潮州府澄海县",
+        "广东澄海"
+      ]
+    },
+    {
+      "id": "HPL-FENGTIAN",
+      "category": "historical_place",
+      "title": "奉天省",
+      "subtitle": "今：辽宁省 · 历史地名参考（历史地名≠唯一现代区划）",
+      "summary": "别名：奉天、奉天省；今地映射：辽宁省；映射确定性：approximate。年代口径待考，coordinates=null，不编造坐标或沿革。",
+      "source_id": "UROOT-DERIVED-RESEARCH",
+      "dataset_id": "",
+      "reuse_class": "open_redistributable",
+      "authorization_status": "public_derived_reference",
+      "verification_status": "desk_checked",
+      "candidate_identity": false,
+      "synthetic": false,
+      "local": false,
+      "url": "https://github.com/zhubao315/uRoot/blob/main/data/ancestry/places/HPL-FENGTIAN.yml",
+      "match_basis": [
+        "chinese_zh_hans_hant",
+        "historical_place_alias"
+      ],
+      "search_terms": [
+        "奉天省",
+        "今：辽宁省 · 历史地名参考（历史地名≠唯一现代区划）",
+        "辽宁省",
+        "renamed_and_reassigned",
+        "奉天"
+      ]
+    },
+    {
+      "id": "HPL-GOLDMOUNTAIN",
+      "category": "historical_place",
+      "title": "金山",
+      "subtitle": "今：美國加利福尼亞州舊金山（“花旗國”通常泛指美國） · 历史地名参考（历史地名≠唯一现代区划）",
+      "summary": "别名：舊金山、旧金山、三藩市、San Francisco、花旗國、花旗国；今地映射：美國加利福尼亞州舊金山（“花旗國”通常泛指美國）；映射确定性：approximate。年代口径待考，coordinates=null，不编造坐标或沿革。",
+      "source_id": "UROOT-DERIVED-RESEARCH",
+      "dataset_id": "",
+      "reuse_class": "open_redistributable",
+      "authorization_status": "public_derived_reference",
+      "verification_status": "desk_checked",
+      "candidate_identity": false,
+      "synthetic": false,
+      "local": false,
+      "url": "https://github.com/zhubao315/uRoot/blob/main/data/ancestry/places/HPL-GOLDMOUNTAIN.yml",
+      "match_basis": [
+        "chinese_zh_hans_hant",
+        "historical_place_alias"
+      ],
+      "search_terms": [
+        "金山",
+        "今：美国加利福尼亚州舊金山（“花旗国”通常泛指美国） · 历史地名参考（历史地名≠唯一现代区划）",
+        "美国加利福尼亚州舊金山（“花旗国”通常泛指美国）",
+        "alias",
+        "舊金山",
+        "旧金山",
+        "三藩市",
+        "san francisco",
+        "花旗国"
+      ]
+    },
+    {
+      "id": "HPL-JAVA",
+      "category": "historical_place",
+      "title": "爪哇",
+      "subtitle": "今：印度尼西亞爪哇島 · 历史地名参考（历史地名≠唯一现代区划）",
+      "summary": "别名：爪哇島、爪哇岛、Java、Jawa；今地映射：印度尼西亞爪哇島；映射确定性：approximate。年代口径待考，coordinates=null，不编造坐标或沿革。",
+      "source_id": "UROOT-DERIVED-RESEARCH",
+      "dataset_id": "",
+      "reuse_class": "open_redistributable",
+      "authorization_status": "public_derived_reference",
+      "verification_status": "desk_checked",
+      "candidate_identity": false,
+      "synthetic": false,
+      "local": false,
+      "url": "https://github.com/zhubao315/uRoot/blob/main/data/ancestry/places/HPL-JAVA.yml",
+      "match_basis": [
+        "chinese_zh_hans_hant",
+        "historical_place_alias"
+      ],
+      "search_terms": [
+        "爪哇",
+        "今：印度尼西亚爪哇岛 · 历史地名参考（历史地名≠唯一现代区划）",
+        "印度尼西亚爪哇岛",
+        "island",
+        "爪哇岛",
+        "java",
+        "jawa"
+      ]
+    },
+    {
+      "id": "HPL-LUZON",
+      "category": "historical_place",
+      "title": "呂宋",
+      "subtitle": "今：菲律賓呂宋島（部分语境泛指菲律賓） · 历史地名参考（历史地名≠唯一现代区划）",
+      "summary": "别名：吕宋、Luzon；今地映射：菲律賓呂宋島（部分语境泛指菲律賓）；映射确定性：approximate。年代口径待考，coordinates=null，不编造坐标或沿革。",
+      "source_id": "UROOT-DERIVED-RESEARCH",
+      "dataset_id": "",
+      "reuse_class": "open_redistributable",
+      "authorization_status": "public_derived_reference",
+      "verification_status": "desk_checked",
+      "candidate_identity": false,
+      "synthetic": false,
+      "local": false,
+      "url": "https://github.com/zhubao315/uRoot/blob/main/data/ancestry/places/HPL-LUZON.yml",
+      "match_basis": [
+        "chinese_zh_hans_hant",
+        "historical_place_alias"
+      ],
+      "search_terms": [
+        "呂宋",
+        "今：菲律賓呂宋岛（部分语境泛指菲律賓） · 历史地名参考（历史地名≠唯一现代区划）",
+        "菲律賓呂宋岛（部分语境泛指菲律賓）",
+        "island_or_country",
+        "吕宋",
+        "luzon"
+      ]
+    },
+    {
+      "id": "HPL-NANYANG",
+      "category": "historical_place",
+      "title": "南洋",
+      "subtitle": "今：東南亞多國（新加坡、馬來西亞、印度尼西亞、泰國、菲律賓、越南、柬埔寨、緬甸、老撾等） · 历史地名参考（历史地名≠唯一现代区划）",
+      "summary": "别名：南洋地区、南洋群岛、Nanyang；今地映射：東南亞多國（新加坡、馬來西亞、印度尼西亞、泰國、菲律賓、越南、柬埔寨、緬甸、老撾等）；映射确定性：umbrella。年代口径待考，coordinates=null，不编造坐标或沿革。",
+      "source_id": "UROOT-DERIVED-RESEARCH",
+      "dataset_id": "",
+      "reuse_class": "open_redistributable",
+      "authorization_status": "public_derived_reference",
+      "verification_status": "desk_checked",
+      "candidate_identity": false,
+      "synthetic": false,
+      "local": false,
+      "url": "https://github.com/zhubao315/uRoot/blob/main/data/ancestry/places/HPL-NANYANG.yml",
+      "match_basis": [
+        "chinese_zh_hans_hant",
+        "historical_place_alias"
+      ],
+      "search_terms": [
+        "南洋",
+        "今：东南亚多国（新加坡、馬來西亚、印度尼西亚、泰国、菲律賓、越南、柬埔寨、緬甸、老撾等） · 历史地名参考（历史地名≠唯一现代区划）",
+        "东南亚多国（新加坡、馬來西亚、印度尼西亚、泰国、菲律賓、越南、柬埔寨、緬甸、老撾等）",
+        "umbrella",
+        "南洋地区",
+        "南洋群岛",
+        "nanyang"
+      ]
+    },
+    {
+      "id": "HPL-NEWGOLDMOUNTAIN",
+      "category": "historical_place",
+      "title": "新金山",
+      "subtitle": "今：澳大利亞維多利亞州墨爾本 · 历史地名参考（历史地名≠唯一现代区划）",
+      "summary": "别名：新金山、Melbourne、墨爾本、墨尔本；今地映射：澳大利亞維多利亞州墨爾本；映射确定性：approximate。年代口径待考，coordinates=null，不编造坐标或沿革。",
+      "source_id": "UROOT-DERIVED-RESEARCH",
+      "dataset_id": "",
+      "reuse_class": "open_redistributable",
+      "authorization_status": "public_derived_reference",
+      "verification_status": "desk_checked",
+      "candidate_identity": false,
+      "synthetic": false,
+      "local": false,
+      "url": "https://github.com/zhubao315/uRoot/blob/main/data/ancestry/places/HPL-NEWGOLDMOUNTAIN.yml",
+      "match_basis": [
+        "chinese_zh_hans_hant",
+        "historical_place_alias"
+      ],
+      "search_terms": [
+        "新金山",
+        "今：澳大利亚維多利亚州墨爾本 · 历史地名参考（历史地名≠唯一现代区划）",
+        "澳大利亚維多利亚州墨爾本",
+        "alias",
+        "melbourne",
+        "墨爾本",
+        "墨尔本"
+      ]
+    },
+    {
+      "id": "HPL-PENANG",
+      "category": "historical_place",
+      "title": "檳榔嶼",
+      "subtitle": "今：馬來西亞檳城州 · 历史地名参考（历史地名≠唯一现代区划）",
+      "summary": "别名：槟榔屿、槟城、檳城、Penang、Pulau Pinang；今地映射：馬來西亞檳城州；映射确定性：approximate。年代口径待考，coordinates=null，不编造坐标或沿革。",
+      "source_id": "UROOT-DERIVED-RESEARCH",
+      "dataset_id": "",
+      "reuse_class": "open_redistributable",
+      "authorization_status": "public_derived_reference",
+      "verification_status": "desk_checked",
+      "candidate_identity": false,
+      "synthetic": false,
+      "local": false,
+      "url": "https://github.com/zhubao315/uRoot/blob/main/data/ancestry/places/HPL-PENANG.yml",
+      "match_basis": [
+        "chinese_zh_hans_hant",
+        "historical_place_alias"
+      ],
+      "search_terms": [
+        "檳榔嶼",
+        "今：馬來西亚檳城州 · 历史地名参考（历史地名≠唯一现代区划）",
+        "馬來西亚檳城州",
+        "alias",
+        "槟榔屿",
+        "槟城",
+        "檳城",
+        "penang",
+        "pulau pinang"
+      ]
+    },
+    {
+      "id": "HPL-PERAK",
+      "category": "historical_place",
+      "title": "吡叻",
+      "subtitle": "今：馬來西亞霹靂州 · 历史地名参考（历史地名≠唯一现代区划）",
+      "summary": "别名：霹靂、霹雳、Perak；今地映射：馬來西亞霹靂州；映射确定性：approximate。年代口径待考，coordinates=null，不编造坐标或沿革。",
+      "source_id": "UROOT-DERIVED-RESEARCH",
+      "dataset_id": "",
+      "reuse_class": "open_redistributable",
+      "authorization_status": "public_derived_reference",
+      "verification_status": "desk_checked",
+      "candidate_identity": false,
+      "synthetic": false,
+      "local": false,
+      "url": "https://github.com/zhubao315/uRoot/blob/main/data/ancestry/places/HPL-PERAK.yml",
+      "match_basis": [
+        "chinese_zh_hans_hant",
+        "historical_place_alias"
+      ],
+      "search_terms": [
+        "吡叻",
+        "今：馬來西亚霹靂州 · 历史地名参考（历史地名≠唯一现代区划）",
+        "馬來西亚霹靂州",
+        "alias",
+        "霹靂",
+        "霹雳",
+        "perak"
+      ]
+    },
+    {
+      "id": "HPL-REHE",
+      "category": "historical_place",
+      "title": "熱河省",
+      "subtitle": "今：河北省承德市 · 历史地名参考（历史地名≠唯一现代区划）",
+      "summary": "别名：热河、热河省、热河特别区；今地映射：河北省承德市、内蒙古自治区赤峰市、辽宁省朝阳市；映射确定性：split。年代口径待考，coordinates=null，不编造坐标或沿革。",
+      "source_id": "UROOT-DERIVED-RESEARCH",
+      "dataset_id": "",
+      "reuse_class": "open_redistributable",
+      "authorization_status": "public_derived_reference",
+      "verification_status": "desk_checked",
+      "candidate_identity": false,
+      "synthetic": false,
+      "local": false,
+      "url": "https://github.com/zhubao315/uRoot/blob/main/data/ancestry/places/HPL-REHE.yml",
+      "match_basis": [
+        "chinese_zh_hans_hant",
+        "historical_place_alias"
+      ],
+      "search_terms": [
+        "熱河省",
+        "今：河北省承德市 · 历史地名参考（历史地名≠唯一现代区划）",
+        "河北省承德市",
+        "split",
+        "热河",
+        "热河省",
+        "热河特别区"
+      ]
+    },
+    {
+      "id": "HPL-SIAM",
+      "category": "historical_place",
+      "title": "暹羅",
+      "subtitle": "今：泰王國 · 历史地名参考（历史地名≠唯一现代区划）",
+      "summary": "别名：暹罗、Siam、泰國、泰国；今地映射：泰王國；映射确定性：approximate。年代口径待考，coordinates=null，不编造坐标或沿革。",
+      "source_id": "UROOT-DERIVED-RESEARCH",
+      "dataset_id": "",
+      "reuse_class": "open_redistributable",
+      "authorization_status": "public_derived_reference",
+      "verification_status": "desk_checked",
+      "candidate_identity": false,
+      "synthetic": false,
+      "local": false,
+      "url": "https://github.com/zhubao315/uRoot/blob/main/data/ancestry/places/HPL-SIAM.yml",
+      "match_basis": [
+        "chinese_zh_hans_hant",
+        "historical_place_alias"
+      ],
+      "search_terms": [
+        "暹羅",
+        "今：泰王国 · 历史地名参考（历史地名≠唯一现代区划）",
+        "泰王国",
+        "alias",
+        "暹罗",
+        "siam",
+        "泰国"
+      ]
+    },
+    {
+      "id": "HPL-SUIYUAN",
+      "category": "historical_place",
+      "title": "綏遠省",
+      "subtitle": "今：内蒙古自治区 · 历史地名参考（历史地名≠唯一现代区划）",
+      "summary": "别名：绥远、绥远省；今地映射：内蒙古自治区；映射确定性：approximate。年代口径待考，coordinates=null，不编造坐标或沿革。",
+      "source_id": "UROOT-DERIVED-RESEARCH",
+      "dataset_id": "",
+      "reuse_class": "open_redistributable",
+      "authorization_status": "public_derived_reference",
+      "verification_status": "desk_checked",
+      "candidate_identity": false,
+      "synthetic": false,
+      "local": false,
+      "url": "https://github.com/zhubao315/uRoot/blob/main/data/ancestry/places/HPL-SUIYUAN.yml",
+      "match_basis": [
+        "chinese_zh_hans_hant",
+        "historical_place_alias"
+      ],
+      "search_terms": [
+        "綏遠省",
+        "今：内蒙古自治区 · 历史地名参考（历史地名≠唯一现代区划）",
+        "内蒙古自治区",
+        "renamed_and_reassigned",
+        "绥远",
+        "绥远省"
+      ]
+    },
+    {
+      "id": "HPL-TANGSHAN",
+      "category": "historical_place",
+      "title": "唐山",
+      "subtitle": "今：中國（僑鄉語境中的祖籍地泛稱；非河北省唐山市） · 历史地名参考（历史地名≠唯一现代区划）",
+      "summary": "别名：唐山、故土、祖籍地；今地映射：中國（僑鄉語境中的祖籍地泛稱；非河北省唐山市）；映射确定性：umbrella。年代口径待考，coordinates=null，不编造坐标或沿革。",
+      "source_id": "UROOT-DERIVED-RESEARCH",
+      "dataset_id": "",
+      "reuse_class": "open_redistributable",
+      "authorization_status": "public_derived_reference",
+      "verification_status": "desk_checked",
+      "candidate_identity": false,
+      "synthetic": false,
+      "local": false,
+      "url": "https://github.com/zhubao315/uRoot/blob/main/data/ancestry/places/HPL-TANGSHAN.yml",
+      "match_basis": [
+        "chinese_zh_hans_hant",
+        "historical_place_alias"
+      ],
+      "search_terms": [
+        "唐山",
+        "今：中国（侨鄉语境中的祖籍地泛稱；非河北省唐山市） · 历史地名参考（历史地名≠唯一现代区划）",
+        "中国（侨鄉语境中的祖籍地泛稱；非河北省唐山市）",
+        "umbrella",
+        "故土",
+        "祖籍地"
+      ]
+    },
+    {
+      "id": "HPL-TONGAN",
+      "category": "historical_place",
+      "title": "福建泉州府同安縣",
+      "subtitle": "今：福建省廈門市同安區 · 历史地名参考（历史地名≠唯一现代区划）",
+      "summary": "别名：同安縣、同安县、泉州府同安縣、泉州府同安县、福建同安；今地映射：福建省廈門市同安區；映射确定性：approximate。年代口径待考，coordinates=null，不编造坐标或沿革。",
+      "source_id": "UROOT-DERIVED-RESEARCH",
+      "dataset_id": "",
+      "reuse_class": "open_redistributable",
+      "authorization_status": "public_derived_reference",
+      "verification_status": "desk_checked",
+      "candidate_identity": false,
+      "synthetic": false,
+      "local": false,
+      "url": "https://github.com/zhubao315/uRoot/blob/main/data/ancestry/places/HPL-TONGAN.yml",
+      "match_basis": [
+        "chinese_zh_hans_hant",
+        "historical_place_alias"
+      ],
+      "search_terms": [
+        "福建泉州府同安县",
+        "今：福建省厦门市同安區 · 历史地名参考（历史地名≠唯一现代区划）",
+        "福建省厦门市同安區",
+        "renamed_and_reassigned",
+        "同安县",
+        "泉州府同安县",
+        "福建同安"
+      ]
+    },
+    {
+      "id": "HPL-WUXIAN",
+      "category": "historical_place",
+      "title": "江蘇蘇州府吳縣",
+      "subtitle": "今：江蘇省蘇州市（多区，需逐案定位） · 历史地名参考（历史地名≠唯一现代区划）",
+      "summary": "别名：吳縣、吴县、苏州府吴县；今地映射：江蘇省蘇州市（多区，需逐案定位）；映射确定性：split。年代口径待考，coordinates=null，不编造坐标或沿革。",
+      "source_id": "UROOT-DERIVED-RESEARCH",
+      "dataset_id": "",
+      "reuse_class": "open_redistributable",
+      "authorization_status": "public_derived_reference",
+      "verification_status": "desk_checked",
+      "candidate_identity": false,
+      "synthetic": false,
+      "local": false,
+      "url": "https://github.com/zhubao315/uRoot/blob/main/data/ancestry/places/HPL-WUXIAN.yml",
+      "match_basis": [
+        "chinese_zh_hans_hant",
+        "historical_place_alias"
+      ],
+      "search_terms": [
+        "江蘇蘇州府吳县",
+        "今：江蘇省蘇州市（多区，需逐案定位） · 历史地名参考（历史地名≠唯一现代区划）",
+        "江蘇省蘇州市（多区，需逐案定位）",
+        "split",
+        "吳县",
+        "吴县",
+        "苏州府吴县"
+      ]
+    },
+    {
+      "id": "HPL-XIANGSHAN",
+      "category": "historical_place",
+      "title": "廣東廣州府香山縣",
+      "subtitle": "今：廣東省中山市 · 历史地名参考（历史地名≠唯一现代区划）",
+      "summary": "别名：香山縣、香山县、广州府香山县；今地映射：廣東省中山市、廣東省珠海市、澳門特別行政區部分地區；映射确定性：split。年代口径待考，coordinates=null，不编造坐标或沿革。",
+      "source_id": "UROOT-DERIVED-RESEARCH",
+      "dataset_id": "",
+      "reuse_class": "open_redistributable",
+      "authorization_status": "public_derived_reference",
+      "verification_status": "desk_checked",
+      "candidate_identity": false,
+      "synthetic": false,
+      "local": false,
+      "url": "https://github.com/zhubao315/uRoot/blob/main/data/ancestry/places/HPL-XIANGSHAN.yml",
+      "match_basis": [
+        "chinese_zh_hans_hant",
+        "historical_place_alias"
+      ],
+      "search_terms": [
+        "广东广州府香山县",
+        "今：广东省中山市 · 历史地名参考（历史地名≠唯一现代区划）",
+        "广东省中山市",
+        "split",
+        "香山县",
+        "广州府香山县"
+      ]
+    },
+    {
+      "id": "HPL-XINAN",
+      "category": "historical_place",
+      "title": "廣東新安縣",
+      "subtitle": "今：廣東省深圳市 · 历史地名参考（历史地名≠唯一现代区划）",
+      "summary": "别名：新安縣、新安县、广州府新安县、宝安旧称；今地映射：廣東省深圳市、香港特別行政區；映射确定性：split。年代口径待考，coordinates=null，不编造坐标或沿革。",
+      "source_id": "UROOT-DERIVED-RESEARCH",
+      "dataset_id": "",
+      "reuse_class": "open_redistributable",
+      "authorization_status": "public_derived_reference",
+      "verification_status": "desk_checked",
+      "candidate_identity": false,
+      "synthetic": false,
+      "local": false,
+      "url": "https://github.com/zhubao315/uRoot/blob/main/data/ancestry/places/HPL-XINAN.yml",
+      "match_basis": [
+        "chinese_zh_hans_hant",
+        "historical_place_alias"
+      ],
+      "search_terms": [
+        "广东新安县",
+        "今：广东省深圳市 · 历史地名参考（历史地名≠唯一现代区划）",
+        "广东省深圳市",
+        "split",
+        "新安县",
+        "广州府新安县",
+        "宝安旧称"
+      ]
+    },
+    {
+      "id": "HPL-XINGZHOU",
+      "category": "historical_place",
+      "title": "星洲",
+      "subtitle": "今：新加坡共和國 · 历史地名参考（历史地名≠唯一现代区划）",
+      "summary": "别名：星加坡、新加坡、叻埠、石叻、Singapore；今地映射：新加坡共和國；映射确定性：approximate。年代口径待考，coordinates=null，不编造坐标或沿革。",
+      "source_id": "UROOT-DERIVED-RESEARCH",
+      "dataset_id": "",
+      "reuse_class": "open_redistributable",
+      "authorization_status": "public_derived_reference",
+      "verification_status": "desk_checked",
+      "candidate_identity": false,
+      "synthetic": false,
+      "local": false,
+      "url": "https://github.com/zhubao315/uRoot/blob/main/data/ancestry/places/HPL-XINGZHOU.yml",
+      "match_basis": [
+        "chinese_zh_hans_hant",
+        "historical_place_alias"
+      ],
+      "search_terms": [
+        "星洲",
+        "今：新加坡共和国 · 历史地名参考（历史地名≠唯一现代区划）",
+        "新加坡共和国",
+        "alias",
+        "星加坡",
+        "新加坡",
+        "叻埠",
+        "石叻",
+        "singapore"
+      ]
+    },
+    {
+      "id": "HPL-XINNING",
+      "category": "historical_place",
+      "title": "廣東廣州府新寧縣",
+      "subtitle": "今：廣東省江門市台山市 · 历史地名参考（历史地名≠唯一现代区划）",
+      "summary": "别名：新寧縣、新宁县、广州府新宁县、台山旧称；今地映射：廣東省江門市台山市；映射确定性：approximate。年代口径待考，coordinates=null，不编造坐标或沿革。",
+      "source_id": "UROOT-DERIVED-RESEARCH",
+      "dataset_id": "",
+      "reuse_class": "open_redistributable",
+      "authorization_status": "public_derived_reference",
+      "verification_status": "desk_checked",
+      "candidate_identity": false,
+      "synthetic": false,
+      "local": false,
+      "url": "https://github.com/zhubao315/uRoot/blob/main/data/ancestry/places/HPL-XINNING.yml",
+      "match_basis": [
+        "chinese_zh_hans_hant",
+        "historical_place_alias"
+      ],
+      "search_terms": [
+        "广东广州府新宁县",
+        "今：广东省江门市台山市 · 历史地名参考（历史地名≠唯一现代区划）",
+        "广东省江门市台山市",
+        "renamed",
+        "新宁县",
+        "广州府新宁县",
+        "台山旧称"
+      ]
+    },
+    {
+      "id": "HPL-ZHILI",
+      "category": "historical_place",
+      "title": "直隸省",
+      "subtitle": "今：河北省 · 历史地名参考（历史地名≠唯一现代区划）",
+      "summary": "别名：直隶、直隶省、直隸、直隶；今地映射：河北省；映射确定性：approximate。年代口径待考，coordinates=null，不编造坐标或沿革。",
+      "source_id": "UROOT-DERIVED-RESEARCH",
+      "dataset_id": "",
+      "reuse_class": "open_redistributable",
+      "authorization_status": "public_derived_reference",
+      "verification_status": "desk_checked",
+      "candidate_identity": false,
+      "synthetic": false,
+      "local": false,
+      "url": "https://github.com/zhubao315/uRoot/blob/main/data/ancestry/places/HPL-ZHILI.yml",
+      "match_basis": [
+        "chinese_zh_hans_hant",
+        "historical_place_alias"
+      ],
+      "search_terms": [
+        "直隸省",
+        "今：河北省 · 历史地名参考（历史地名≠唯一现代区划）",
+        "河北省",
+        "renamed",
+        "直隶",
+        "直隶省",
+        "直隸"
       ]
     },
     {

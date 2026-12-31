@@ -86,7 +86,11 @@ def test_stats_are_real_and_recomputable():
     assert c["jiapu_editions"] == 10
     assert c["jiapu_volumes"] == 10
     assert c["indexed_by_category"]["jiapu"] == 10
-    assert c["indexed_items"] == 282
+    assert c["migration_events"] == 10
+    assert c["historical_places"] == 23
+    assert c["indexed_by_category"]["migration_event"] == 10
+    assert c["indexed_by_category"]["historical_place"] == 23
+    assert c["indexed_items"] == 315
     assert c["ytree_nodes"] == 16
     assert c["ytree_branches"] == 16
     assert c["indexed_by_category"]["ytree"] == 16
