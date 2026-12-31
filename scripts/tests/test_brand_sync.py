@@ -156,6 +156,26 @@ def test_main_site_topbar_and_footer_parity():
         assert f'>{label}</a>' in foot_center
 
 
+def test_landing_page_1_0_information_architecture():
+    """Prompt 01 (1.0): six top-level content navigation areas and content-led hero."""
+    html = (ROOT / "docs" / "index.html").read_text(encoding="utf-8")
+    # 六大纲航：祖源探索 / 姓氏 / 家族与家谱 / DNA 与 Y 树 / 祖源服务 / 研究资源
+    for label in ("祖源探索", "姓氏", "家族与家谱", "DNA 与 Y 树", "祖源服务", "公开资源中心"):
+        assert f">{label}</a>" in html, label
+    for anchor in ("explore", "surnames", "clans", "y-dna", "services", "resources"):
+        assert f'id="{anchor}"' in html, anchor
+    # 首屏内容门户文案
+    assert "寻根，" in html and "从认识自己的家族开始" in html
+    # 三大不可逾越概念边界
+    assert "同姓" in html
+    assert "同宗" in html or "不等于" in html
+    assert "群体遗传" in html
+    # sitemap 覆盖新锚点
+    sm = (ROOT / "docs" / "sitemap.xml").read_text(encoding="utf-8")
+    for anchor in ("explore", "surnames", "clans", "y-dna", "services", "resources"):
+        assert f"#{anchor}" in sm, anchor
+
+
 def _require_resvg():
     try:
         import resvg_py  # noqa: F401
