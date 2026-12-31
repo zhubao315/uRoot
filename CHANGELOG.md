@@ -12,6 +12,7 @@
 - **仓库介绍**：`README.md` / `README_EN.md` 新增「uRoot 1.0 · 祖源知识平台」章节（6 个公开内容中心、工作台只读融合、资料中心就绪度门禁、SEO、质量门禁与 14 项 CI）、1.0 页面入口、仓库地图与 14 项校验链；`START_HERE.md` 增 1.0 入口；`AGENTS.md` 版本修正为 `1.0.0`。
 - **文档与清理**：`docs/RELEASE_CHECKLIST.md` 更新为 14 项校验链与 51 项前端测试；`quality_gate.py` 清理冗余分支。
 - **验收**：14 项校验全 PASS；相关 pytest（Prompt 12 8 项 + 既有 30 项）PASS；前端 `tsc --noEmit` / 51 tests / `vite build` PASS；`indexed_items=323`、`real_external_dataset_records=0`。发布 tag `v1.0.0` 与 GitHub Pages。
+- **测试修复**：`scripts/tests/test_prompt09_entity_search.py` 中 `同安縣` 旧断言由 1 更新为 2（Prompt 07 新增 `HPL-TONGAN` 后公开索引命中 2 条），CI 全量 `pytest -q scripts/tests` 223 passed。
 
 
 ### uRoot 1.0 起步 · 审计基线与内容门户信息架构（Prompt 00–01）

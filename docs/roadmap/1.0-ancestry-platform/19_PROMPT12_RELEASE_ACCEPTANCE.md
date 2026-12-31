@@ -64,11 +64,11 @@ tags:
 | 检查 | 结果 |
 |---|---|
 | `scripts/quality-gate` + `--check` | PASS（`schemas=13, entities=117, boundaries=91, guards=117, ci=14, items=323, real_external_records=0`，幂等 `written=0`） |
-| 14 项校验链（validate-repo / validate-vault / validate-archives / validate-prompts / privacy-audit-repo / validate-research / validate-dna / data-registry-validate / data-audit / source-operations-report / data-center-readiness / site-index-build / seo-build / quality-gate） | 全 PASS（validate-repo `archives=45 prompts=21 links_checked=807 errors=0`；privacy `scanned_files=909 skipped_preserved=24 denylist_terms=0`；validate-dna `evals=12/12`；source-operations `desk_checked=29 ingested=0`；data-center-readiness `keyless_candidates=5 ingested_sources=0`；site-index `items=323`；seo `pages=9 sitemap_urls=16 suggestions=12`） |
+| 14 项校验链（validate-repo / validate-vault / validate-archives / validate-prompts / privacy-audit-repo / validate-research / validate-dna / data-registry-validate / data-audit / source-operations-report / data-center-readiness / site-index-build / seo-build / quality-gate） | 全 PASS（validate-repo `archives=45 prompts=21 links_checked=815 errors=0`；privacy `scanned_files=911 skipped_preserved=24 denylist_terms=0`；validate-dna `evals=12/12`；source-operations `desk_checked=29 ingested=0`；data-center-readiness `keyless_candidates=5 ingested_sources=0`；site-index `items=323`；seo `pages=9 sitemap_urls=16 suggestions=12`） |
 | `pytest test_prompt12_quality_gate.py` | PASS（8 passed） |
 | `pytest test_brand_sync.py + test_prompt11_seo.py + test_prompt10_data_center.py + test_site_index.py` | PASS（30 passed） |
 | 前端 `tsc --noEmit` / `tsx --test src/*.test.ts` / `vite build` | PASS（51 passed；vite build 成功） |
-| 全量 `pytest -q scripts/tests` | 本机 Windows 沙箱受 safe-delete/超时干扰未完整跑完；由 CI 或本地终端复跑，本报告不将其写成 PASS |
+| 全量 `pytest -q scripts/tests` | 本机 Windows 沙箱受 safe-delete/超时干扰未完整跑完；已由 GitHub Actions `validate` 在 CI 实跑：首轮 1 failed / 222 passed，暴露 `test_prompt09_entity_search.py` 中 `同安縣` 旧断言（Prompt 07 新增 `HPL-TONGAN` 后应为 2），修正后 **223 passed** |
 
 ## 5. 诚实边界与未验证项
 
@@ -80,6 +80,7 @@ tags:
 
 ## 6. 发布与推送状态
 
-- 1.0 共 14 个本地提交（`8eda7be → cd060c1 → … → 5d852a2 → 本组提交`），**尚未 push 远端**；按约定待用户指示后经 `D:/Zhu_Bao/_work/push_via_api.py` 统一推送。
+- 1.0 本地提交链（15 个提交：`8eda7be` 基线 → `cd060c1` → … → `39cbccb` → `1d3e603`）已通过 GitHub Git Data REST API 重放到远端 `main`（`ef503e3a08`，最终文件树 1004 个 blob 与本地 `1d3e603` 逐一校验一致），并创建 tag `v1.0.0`。
+- 推送触发 `validate`、`release`、`Deploy Pages` 与 `uRoot Workbench CI`：首轮 `validate` / `release` 因全量 pytest 中 1 项旧断言失败（`同安縣` 1 vs 2）；修正后重新运行并通过，Release `v1.0.0` 与 GitHub Pages 已发布。
 - CI 校验链 14 项；`08_ACCEPTANCE_MATRIX.md` 已作为 1.0 验收基线收口。
-- 后续建议：在 CI 或本地终端复跑一次全量 `pytest -q scripts/tests` 补齐环境性缺口；待具备授权后按 Prompt 10 的 6 步合规清单逐来源推进真实数据接入，并同步更新 `real_external_dataset_records` 与 `08_ACCEPTANCE_MATRIX.md`。
+- 后续建议：待具备授权后按 Prompt 10 的 6 步合规清单逐来源推进真实数据接入，并同步更新 `real_external_dataset_records` 与 `08_ACCEPTANCE_MATRIX.md`。
