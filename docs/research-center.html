@@ -140,7 +140,43 @@
       </div>
     </section>
 
-    <section class="section section-tint" id="vocab">
+    <section class="section" id="readiness">
+      <div class="wrap">
+        <div class="sec-head">
+          <div class="eyebrow">SOURCE OPERATIONS · INGESTION READINESS</div>
+          <h2>来源运营状态与接入就绪度</h2>
+          <p>29 个来源按 7 值运营状态枚举、P0–P3 接入优先级与 6 类就绪度门禁逐项公开；每个来源标明「当前阻塞什么、下一步需什么」，全部真实外部记录为 0（未在线核验、未接入）。数据由 <a href="data/data-center-readiness.json">data-center-readiness.json</a> 与 <a href="data/source-operations.json">source-operations.json</a> 真实字段复算。</p>
+        </div>
+        <div class="lib-stats" id="rc-stats" aria-live="polite"></div>
+        <p class="lib-stat-note" id="rc-honesty"></p>
+        <div class="lib-shell" style="margin-top:22px">
+          <aside class="lib-side" aria-label="就绪度筛选">
+            <h3>就绪度筛选</h3>
+            <div class="lib-field"><label for="rc-filter-gate">接入门禁</label><select id="rc-filter-gate"></select></div>
+            <div class="lib-field"><label for="rc-filter-priority">接入优先级</label><select id="rc-filter-priority"></select></div>
+            <button type="button" class="btn btn-ghost btn-sm lib-reset" id="rc-reset">重置筛选</button>
+          </aside>
+          <div class="lib-main">
+            <div class="lib-match-note" id="rc-summary"></div>
+            <div class="lib-results" id="rc-sources" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-tint" id="compliance">
+      <div class="wrap">
+        <div class="sec-head">
+          <div class="eyebrow">COMPLIANT INGESTION CHECKLIST</div>
+          <h2>真实数据接入的合规门禁</h2>
+          <p>只有逐数据集完成授权核验并走完以下 6 步，方可把来源运营状态提升为 <code>rights_verified</code> / <code>ingested</code> 并如实更新 <code>real_external_dataset_records</code>；当前所有步骤均未触发真实接入。</p>
+        </div>
+        <ol class="rc-steps" id="rc-steps"></ol>
+        <p class="lib-stat-note">无密钥开放候选（如 WIKIDATA / OPENALEX / AADR / UROOT 自产）仅表示无密钥与许可障碍，本离线构建未调用任何 API 或抓取记录；API Key / username 仅从环境变量提供，禁止落盘，CI 默认离线不批量抓取。</p>
+      </div>
+    </section>
+
+    <section class="section" id="vocab">
       <div class="wrap">
         <div class="sec-head">
           <div class="eyebrow">TRANSPARENT MATCHING</div>

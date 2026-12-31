@@ -34,6 +34,8 @@ jobs:
         run: scripts/data-audit
       - name: Verify source operations report (Prompt 02 honest status)
         run: scripts/source-operations-report --check
+      - name: Verify data-center readiness gates (Prompt 10 honest ingestion status)
+        run: scripts/data-center-readiness --check
       - name: Verify static research index and honest statistics
         run: scripts/site-index-build --check
       - name: Run test suite

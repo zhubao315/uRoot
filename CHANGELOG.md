@@ -149,6 +149,23 @@
 - 新增 `docs/roadmap/1.0-ancestry-platform/15_PROMPT08_RELEASE_ACCEPTANCE.md` 验收报告。未 push 远端。
 
 
+### Prompt 10 · 公开研究资料中心升级（uRoot 1.0）
+
+> 1.0 阶段 C 第 3 组，按「每组独立执行、独立提交、独立测试」纪律交付。不编造真实接入：把「真实数据接入 + 运营状态」落实为逐来源接入就绪度门禁、6 步合规接入清单与资料中心运营状态可视化，`real_external_dataset_records` 保持诚实为 0。依据 `05_PUBLIC_DATA_SOURCE_ROADMAP.md §4/§5`。
+
+#### 就绪度门禁与校验入口
+- 新增 `scripts/uRoot/data_hub/data_center.py`：从 `sources.yml` / `datasets.yml` / `update-policy.yml` / Prompt 02 运营报表确定性复算就绪度报告；6 类互斥 `READINESS_GATES`（`keyless_open_candidate` / `rights_review_required` / `username_required` / `api_key_required` / `institution_login_required` / `link_only_no_ingest`）由真实 `reuse_class` / `license` / `authentication` 派生，29 来源分布 5/14/1/2/1/6；全部来源 `can_ingest_offline=false`、`real_records_ingested=0`；6 步合规接入清单对齐路线图 §4。
+- 新增 `scripts/data-center-readiness`（含 `--check`）生成并幂等校验 `docs/data/data-center-readiness.json`；`.github/workflows/validate.yml` 新增该步骤，CI 校验链扩至 12 项。
+
+#### 资料中心前端升级
+- `docs/research-center.html` / `docs/library.js` / `docs/library.css` 新增 `#readiness`（来源运营状态与接入就绪度：6 统计、门禁与优先级筛选、29 来源逐项门禁/前置条件）与 `#compliance`（6 步合规接入清单），读取第三个静态 JSON；顶栏与页脚未改，`test_brand_sync.py` PASS。
+
+#### 测试与验收
+- 新增 `scripts/tests/test_prompt10_data_center.py`（6 项）；`indexed_items` 保持 323、`real_external_dataset_records` 保持 0、既有 18 schema 与 `sources.yml` 未改。
+- 验收：12 项校验全 PASS、相关 pytest 34 passed（6 + 28）、前端 `tsc --noEmit` / 51 tests / `vite build` PASS、`node --check docs/library.js` PASS。
+- 新增 `docs/roadmap/1.0-ancestry-platform/17_PROMPT10_RELEASE_ACCEPTANCE.md` 验收报告。未调用任何外部 API 或接入真实记录；未 push 远端。
+
+
 ### Prompt 09 · 祖源服务中心（uRoot 1.0）
 
 > 1.0 阶段 C 第 2 组，按「每组独立执行、独立提交、独立测试」纪律交付。服务承诺不越界（不保证找到祖先），不收集身份证件号、住址等敏感信息，用户提交材料默认私有、公开前须显式授权；依据 `06_PRIVACY_AND_RIGHTS_PLAN.md §2.6`。

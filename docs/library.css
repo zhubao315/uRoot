@@ -90,6 +90,10 @@
 .lib-vocab b { display: block; color: var(--ur-primary); font-size: 15px; margin-bottom: 6px; }
 .lib-vocab p { font-size: 13px; color: var(--ur-slate); margin: 0; }
 .lib-vocab .lib-vocab-num { font-family: var(--ur-font-mono); font-size: 11px; color: var(--ur-interactive); margin-top: 10px; }
+.rc-steps { margin: 0; padding-left: 22px; display: grid; gap: 10px; }
+.rc-steps li { background: var(--ur-white); border: 1px solid var(--ur-line); border-radius: var(--ur-radius-sm); padding: 11px 14px; font-size: 13px; color: var(--ur-ink); }
+#rc-sources .lib-item { cursor: default; }
+#rc-sources .lib-item:hover { border-color: var(--ur-line); transform: none; }
 
 @media (max-width: 1024px) {
   .lib-stats { grid-template-columns: repeat(3, 1fr); }

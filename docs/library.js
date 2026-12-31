@@ -248,10 +248,76 @@
 
   function closeDetail() { $('lib-detail-backdrop').classList.remove('is-open'); }
 
+  // Prompt 10: source operations & ingestion readiness panel (data-driven, honest 0).
+  var rcState = { gate: '', priority: '' };
+  var RC_STAT_LABELS = [
+    ['sources', '登记来源'],
+    ['datasets', '数据集清单'],
+    ['keyless_open_candidates', '无密钥开放候选'],
+    ['rights_verified_sources', '许可核实来源'],
+    ['ingested_sources', '已接入来源'],
+    ['real_external_dataset_records', '已接入外部记录']
+  ];
+
+  function renderReadiness(rep) {
+    if (!rep || !$('rc-stats')) return;
+    var c = rep.counts || {};
+    $('rc-stats').innerHTML = RC_STAT_LABELS.map(function (pair) {
+      var val = c[pair[0]];
+      var zero = val === 0;
+      return '<div class="lib-stat' + (zero ? ' is-zero' : '') + '"><b>' + esc(val) + '</b><span>' + esc(pair[1]) + '</span></div>';
+    }).join('');
+    $('rc-honesty').textContent = '统计口径：' + ((rep.honesty_notes && rep.honesty_notes[0]) || '由 registry 真实字段复算');
+    $('rc-steps').innerHTML = (rep.compliance_steps || []).map(function (s) {
+      return '<li>' + esc(s) + '</li>';
+    }).join('');
+    populateSelect('rc-filter-gate', rep.readiness_gates || [], '全部接入门禁');
+    populateSelect('rc-filter-priority', rep.ingestion_priorities || [], '全部优先级');
+    rcRenderSources(rep);
+    ['rc-filter-gate', 'rc-filter-priority'].forEach(function (id) {
+      $(id).addEventListener('change', function () {
+        rcState.gate = $('rc-filter-gate').value;
+        rcState.priority = $('rc-filter-priority').value;
+        rcRenderSources(rep);
+      });
+    });
+    $('rc-reset').addEventListener('click', function () {
+      rcState.gate = ''; rcState.priority = '';
+      $('rc-filter-gate').value = ''; $('rc-filter-priority').value = '';
+      rcRenderSources(rep);
+    });
+  }
+
+  function rcRenderSources(rep) {
+    var rows = (rep.sources || []).filter(function (s) {
+      if (rcState.gate && s.readiness_gate !== rcState.gate) return false;
+      if (rcState.priority && s.ingestion_priority !== rcState.priority) return false;
+      return true;
+    });
+    var byGate = rep.counts && rep.counts.by_readiness_gate || {};
+    $('rc-summary').innerHTML = '<b>门禁分布</b>：' +
+      (rep.readiness_gates || []).map(function (g) {
+        return esc(rep.readiness_gate_labels[g] || g) + ' ' + (byGate[g] || 0);
+      }).join(' · ') + '；当前筛选 ' + rows.length + ' / ' + (rep.sources || []).length + ' 个来源，全部 real_records_ingested=0。';
+    $('rc-sources').innerHTML = rows.map(function (s) {
+      return '<div class="lib-item">' +
+        '<div class="lib-item-top">' +
+        '<span class="lib-badge is-plan">' + esc(s.ingestion_priority) + '</span>' +
+        '<span class="lib-badge">' + esc(s.operational_status) + '</span>' +
+        '<span class="lib-badge">' + esc(s.readiness_gate) + '</span>' +
+        '</div><h4>' + esc(s.source_id) + ' · ' + esc(s.source_name) + '</h4>' +
+        '<p class="lib-sub">' + esc(s.reuse_class) + ' · ' + esc(s.license) + ' · ' + esc(s.authentication) + '</p>' +
+        '<p class="lib-summary">' + esc(s.gate_reason) + ' ' + esc(s.ingestion_prerequisites || '') + '</p>' +
+        '<div class="lib-meta">' + esc(s.readiness_gate_label) + ' · 可离线接入：否 · 已接入真实记录：0</div>' +
+        '</div>';
+    }).join('') || '<div class="lib-empty"><h4>没有匹配的来源</h4><p>可放宽门禁或优先级筛选。</p></div>';
+  }
+
   function init() {
     Promise.all([
       fetch('data/research-index.json').then(function (r) { if (!r.ok) throw new Error('index'); return r.json(); }),
-      fetch('data/research-stats.json').then(function (r) { if (!r.ok) throw new Error('stats'); return r.json(); })
+      fetch('data/research-stats.json').then(function (r) { if (!r.ok) throw new Error('stats'); return r.json(); }),
+      fetch('data/data-center-readiness.json').then(function (r) { if (!r.ok) throw new Error('readiness'); return r.json(); })
     ]).then(function (res) {
       state.index = res[0];
       state.stats = res[1];
@@ -259,6 +325,7 @@
       renderChips();
       populateFilters();
       renderResults();
+      renderReadiness(res[2]);
       $('lib-search').addEventListener('input', function (e) { state.query = e.target.value; renderResults(); });
       ['lib-filter-auth', 'lib-filter-ver', 'lib-filter-src', 'lib-show-synthetic'].forEach(function (id) {
         $(id).addEventListener('change', renderResults);
