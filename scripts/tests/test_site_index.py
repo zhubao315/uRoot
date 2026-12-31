@@ -79,6 +79,9 @@ def test_stats_are_real_and_recomputable():
     assert c["surname_profiles"] == 20
     assert c["surname_origin_claims"] == 60
     assert c["indexed_by_category"]["surname"] == 20
+    assert c["clan_records"] == 10
+    assert c["clan_branches"] == 10
+    assert c["indexed_by_category"]["clan"] == 10
     assert c["real_external_dataset_records"] == 0, "no real external dataset may be claimed as ingested"
     assert stats["honesty_notes"]
     assert stats["definitions"]["real_external_dataset_records"]

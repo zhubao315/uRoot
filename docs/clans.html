@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+  <title>宗族、支派与堂号郡望 · uRoot 1.0</title>
+  <meta name="description" content="uRoot 宗族与支派：首批 10 个常见姓氏的堂号、郡望文化标签与支派待考条目。郡望/堂号是文化标签，不是血缘事实；同姓≠同宗；不采集活人族谱。"/>
+  <meta name="theme-color" content="#14243B"/>
+  <meta name="color-scheme" content="light dark"/>
+  <link rel="canonical" href="https://zhubao315.github.io/uRoot/clans.html"/>
+  <link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml"/>
+  <link rel="apple-touch-icon" href="atlas/apple-touch-icon.png"/>
+  <link rel="stylesheet" href="tokens.css"/>
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body id="top">
+  <a class="skip" href="#main">跳到正文</a>
+  <header class="topbar">
+    <div class="wrap topbar-in">
+      <a class="brand" href="index.html" aria-label="uRoot 首页">
+        <img class="brand-mark" src="assets/brand/logo-symbol.svg" alt="uRoot 标志" width="34" height="34"/>
+        <span class="brand-copy"><strong>uRoot</strong><small>GLOBAL GENEALOGY &amp; GENETIC RESEARCH</small></span>
+      </a>
+      <nav class="nav" id="primary-nav" aria-label="主导航">
+        <a href="index.html">首页</a>
+        <a href="index.html#explore">祖源探索</a>
+        <a href="surnames.html">姓氏</a>
+        <a href="clans.html" aria-current="page">家族与家谱</a>
+        <a href="index.html#y-dna">DNA 与 Y 树</a>
+        <a href="index.html#services">祖源服务</a>
+        <a href="research-center.html">公开资源中心</a>
+      </nav>
+      <div class="topbar-actions">
+        <a class="btn btn-primary btn-sm" href="atlas/">进入研究工作台 ↗</a>
+        <a class="btn btn-ghost btn-sm" href="https://github.com/zhubao315/uRoot" target="_blank" rel="noopener">GitHub ↗</a>
+        <button class="nav-toggle" id="nav-toggle" type="button" aria-label="打开导航菜单" aria-expanded="false" aria-controls="primary-nav">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="clans-top">
+      <div class="wrap">
+        <div class="eyebrow">CLANS · BRANCHES · HALL NAMES · 1.0</div>
+        <h1>宗族、支派与堂号郡望</h1>
+        <p class="lede">把堂号、郡望、字辈与家谱版本分开建模：说法、版本与世系是三种不同的证据。首批 10 个常见姓氏的文化标签已上线：10 条宗族文化标签、10 条支派待考条目，全部标注「同姓≠同宗」。</p>
+        <div class="lib-stats" aria-live="polite">
+          <div class="lib-stat"><b>10</b><span>宗族文化标签</span></div>
+          <div class="lib-stat"><b>10</b><span>支派待考条目</span></div>
+          <div class="lib-stat"><b>0</b><span>在世者姓名</span></div>
+          <div class="lib-stat"><b>0</b><span>编造世系</span></div>
+        </div>
+        <p class="lib-stat-note">统计口径：由 <code>scripts/site-index-build</code> 与 <code>data/ancestry/clans/</code> 真实文件复算，非构造数字。</p>
+      </div>
+    </section>
+
+    <section class="section" id="boundaries">
+      <div class="wrap">
+        <div class="sec-head">
+          <div class="eyebrow">CONCEPT BOUNDARIES</div>
+          <h2>三条不可逾越的概念边界</h2>
+        </div>
+        <div class="archive-grid">
+          <div class="archive-card"><b>同姓 ≠ 同宗</b><span>同一姓氏的人不必然出自同一祖先或同一宗族；堂号/郡望只是文化标签。</span></div>
+          <div class="archive-card"><b>同宗说法 ≠ 已证血缘</b><span>堂号、郡望与口传源流是文化标签与说法，不是血缘证明；须以原始谱页与来源核对。</span></div>
+          <div class="archive-card"><b>史实确凿 ≠ 世系已证</b><span>朝代与人物史实可以确凿，但没有原始谱页时不自动补全任何世系。</span></div>
+          <div class="archive-card"><b>活人隐私</b><span>不采集活人族谱、不含任何在世者姓名（<code>living_person_excluded=true</code>）；支派迁祖名讳一律「待考」。</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-tint" id="list">
+      <div class="wrap">
+        <div class="sec-head">
+          <div class="eyebrow">FIRST BATCH · 10 CLANS</div>
+          <h2>首批 10 个宗族文化标签（堂号 / 郡望）</h2>
+          <p>堂号、郡望来自传统姓氏书与已出版族谱的通行文化标签，属文化线索而非血缘事实，全部标注 <code>is_cultural_label=true</code>。在 <a href="research-center.html">公开资源中心</a> 可按「宗族与支派」分类筛选查看详情。</p>
+        </div>
+        <div class="archive-grid" id="clan-grid">
+          <div class="archive-card"><b>陈氏 · 颍川堂</b><span>郡望：颍川（今河南境内）· 地域：华南、东南沿海、东南亚。文化标签，非血缘结论。</span></div>
+          <div class="archive-card"><b>林氏 · 西河堂</b><span>郡望：西河（今山西境内）· 地域：福建、台湾、东南亚。文化标签，非血缘结论。</span></div>
+          <div class="archive-card"><b>黄氏 · 江夏堂</b><span>郡望：江夏（今湖北境内）· 地域：华南、东南亚。文化标签，非血缘结论。</span></div>
+          <div class="archive-card"><b>王氏 · 太原堂</b><span>郡望：太原（今山西境内）· 地域：华北、华东、海外。文化标签，非血缘结论。</span></div>
+          <div class="archive-card"><b>李氏 · 陇西堂</b><span>郡望：陇西（今甘肃境内）· 地域：全国、海外。文化标签，非血缘结论。</span></div>
+          <div class="archive-card"><b>张氏 · 清河堂</b><span>郡望：清河（今河北境内）· 地域：华北、全国、海外。文化标签，非血缘结论。</span></div>
+          <div class="archive-card"><b>刘氏 · 彭城堂</b><span>郡望：彭城（今江苏境内）· 地域：华东、华南、海外。文化标签，非血缘结论。</span></div>
+          <div class="archive-card"><b>吴氏 · 延陵堂</b><span>郡望：延陵（今江苏常州一带）· 地域：江南、东南沿海、东南亚。文化标签，非血缘结论。</span></div>
+          <div class="archive-card"><b>杨氏 · 弘农堂</b><span>郡望：弘农（今河南灵宝一带）· 地域：华北、西南、华南。文化标签，非血缘结论。</span></div>
+          <div class="archive-card"><b>郭氏 · 太原堂</b><span>郡望：太原（今山西境内）· 地域：华北、华南、东南亚。文化标签，非血缘结论。</span></div>
+        </div>
+        <p class="lib-stat-note">说明：本页为静态列表页，所有条目与支派数据均来自仓库 <code>data/ancestry/clans/</code> 真实数据文件，不含任何在世者姓名、虚构迁祖名讳或编造世系。字辈序列（<code>zibei</code>）按传统做法留空，不录具体支派字辈。</p>
+      </div>
+    </section>
+
+    <section class="section" id="branches">
+      <div class="wrap">
+        <div class="sec-head">
+          <div class="eyebrow">BRANCHES · PENDING VERIFICATION</div>
+          <h2>支派条目（迁祖说明待考）</h2>
+          <p>每个宗族文化标签下挂一条支派待考条目：迁祖名讳与迁入年代待考，不编造；支派条目均带 <code>caveat: 同姓≠同宗</code> 与 <code>lineage_auto_completed=false</code>。</p>
+        </div>
+        <div class="archive-grid">
+          <div class="archive-card"><b>陈氏 · 南迁支派（待考）</b><span>地域：闽南、粤东 · 迁祖名讳与迁入年代待考，不编造。</span></div>
+          <div class="archive-card"><b>林氏 · 闽南支派（待考）</b><span>地域：福建、台湾 · 迁祖名讳与迁入年代待考，不编造。</span></div>
+          <div class="archive-card"><b>黄氏 · 粤东支派（待考）</b><span>地域：广东、东南亚 · 迁祖名讳与迁入年代待考，不编造。</span></div>
+          <div class="archive-card"><b>王氏 · 北方支派（待考）</b><span>地域：华北 · 迁祖名讳与迁入年代待考，不编造。</span></div>
+          <div class="archive-card"><b>李氏 · 南方支派（待考）</b><span>地域：华南、海外 · 迁祖名讳与迁入年代待考，不编造。</span></div>
+          <div class="archive-card"><b>张氏 · 北方支派（待考）</b><span>地域：华北 · 迁祖名讳与迁入年代待考，不编造。</span></div>
+          <div class="archive-card"><b>刘氏 · 江淮支派（待考）</b><span>地域：江苏、安徽 · 迁祖名讳与迁入年代待考，不编造。</span></div>
+          <div class="archive-card"><b>吴氏 · 江南支派（待考）</b><span>地域：江南 · 迁祖名讳与迁入年代待考，不编造。</span></div>
+          <div class="archive-card"><b>杨氏 · 西南支派（待考）</b><span>地域：西南 · 迁祖名讳与迁入年代待考，不编造。</span></div>
+          <div class="archive-card"><b>郭氏 · 华南支派（待考）</b><span>地域：华南、东南亚 · 迁祖名讳与迁入年代待考，不编造。</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-tint" id="source">
+      <div class="wrap">
+        <div class="sec-head">
+          <div class="eyebrow">DATA &amp; RIGHTS</div>
+          <h2>数据来源与权利说明</h2>
+        </div>
+        <div class="archive-grid">
+          <div class="archive-card"><b>Schema</b><span><code>schema/ancestry/clan-record.schema.json</code> 与 <code>clan-branch.schema.json</code>（1.0，draft 2020-12）。</span></div>
+          <div class="archive-card"><b>数据文件</b><span><code>data/ancestry/clans/CLAN-*.yml</code> 与 <code>*.branches.yml</code>，由 <code>scripts/build_clans.py</code> 生成；<code>data/ancestry/clans-index.yml</code> 为索引。</span></div>
+          <div class="archive-card"><b>文化标签声明</b><span>郡望、堂号标注 <code>is_cultural_label=true</code>；不写作血缘事实；不采集活人族谱。</span></div>
+          <div class="archive-card"><b>权利与核验</b><span><code>rights_status: public_derived_reference</code>、<code>verification_status: desk_checked</code>；支派条目 <code>caveat: 同姓≠同宗</code>。</span></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-in">
+      <div>
+        <div class="footer-brand"><img class="footer-mark" src="assets/brand/logo-symbol-white.svg" alt="uRoot 标志" width="28" height="28"/>uRoot <span>· GLOBAL GENEALOGY &amp; GENETIC RESEARCH</span></div>
+        <p>全球华人祖源与家族历史研究平台 · Evidence · Heritage · Connection</p>
+      </div>
+      <div class="footer-links">
+        <a href="index.html">首页</a>
+        <a href="research-center.html">公开资源中心</a>
+        <a href="atlas/">研究工作台</a>
+        <a href="https://github.com/zhubao315/uRoot" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://github.com/zhubao315/uRoot/blob/main/CHANGELOG.md" target="_blank" rel="noopener">更新日志</a>
+        <a href="https://github.com/zhubao315/uRoot/blob/main/LICENSE" target="_blank" rel="noopener">MIT 许可</a>
+      </div>
+    </div>
+    <div class="wrap footer-bottom">
+      <span>uRoot 1.0 · 宗族与支派 · 堂号郡望是文化标签 · 不含在世者姓名</span>
+      <span>静态索引 + 浏览器本地检索 · MIT License</span>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var btn = document.getElementById('nav-toggle');
+      var nav = document.getElementById('primary-nav');
+      if (!btn || !nav) return;
+      btn.addEventListener('click', function () {
+        var open = nav.classList.toggle('is-open');
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+    })();
+  </script>
+</body>
+</html>

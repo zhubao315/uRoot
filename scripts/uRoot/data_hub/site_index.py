@@ -40,6 +40,7 @@ CATEGORIES = (
     "reference",
     "hint_table",
     "surname",
+    "clan",
     "synthetic_fixture",
 )
 
@@ -413,6 +414,38 @@ def build_site_index(root: Path) -> tuple[dict[str, Any], dict[str, Any]]:
             match_basis=["chinese_zh_hans_hant", "pinyin_candidate"],
         ))
 
+    # Clan cultural labels (Prompt 04 / 1.0): hall_name / prefecture are cultural
+    # labels, never blood-lineage facts; no living-person names.
+    clan_dir = root / "data/ancestry/clans"
+    clan_records: list[dict[str, Any]] = []
+    for path in sorted(clan_dir.glob("*.yml")):
+        if path.name.endswith(".branches.yml"):
+            continue
+        record = _load_yaml(path)
+        if not isinstance(record, dict) or not record.get("clan_id"):
+            continue
+        clan_records.append(record)
+        cid = record["clan_id"]
+        _add_entry(items, seen, _base_entry(
+            category="clan",
+            entry_id=cid,
+            title=f"{record.get('clan_name', cid)}",
+            subtitle=f"{record.get('surname_id', '')} · 宗族文化标签（堂号/郡望，非血缘事实）",
+            url=_blob_url(path.relative_to(root).as_posix()),
+            summary=(
+                f"堂号：{record.get('hall_name', '')}；郡望：{record.get('prefecture', '')}；"
+                f"地域：{record.get('region', '')}。郡望/堂号是文化标签，同姓≠同宗，不构成血缘结论。"
+            ),
+            source_id="UROOT-DERIVED-RESEARCH",
+            reuse_class="open_redistributable",
+            authorization_status=record.get("rights_status", "public_derived_reference"),
+            verification_status=record.get("verification_status", "desk_checked"),
+            candidate_identity=False,
+            tags=[record.get("hall_name", ""), record.get("prefecture", ""),
+                  record.get("surname_id", ""), record.get("region", "")],
+            match_basis=["chinese_zh_hans_hant"],
+        ))
+
     synthetic_dir = root / "data/fixtures/synthetic"
     for path in sorted(synthetic_dir.rglob("*.json")):
         data = json.loads(path.read_text(encoding="utf-8"))
@@ -462,6 +495,7 @@ def build_site_index(root: Path) -> tuple[dict[str, Any], dict[str, Any]]:
             "data/places/historical-places.yml",
             "data/ancestry/surnames/*.yml",
             "data/ancestry/claims/*.yml",
+            "data/ancestry/clans/*.yml",
             "literature/**",
             "archives/**",
             "reference/**",
@@ -488,6 +522,12 @@ def build_site_index(root: Path) -> tuple[dict[str, Any], dict[str, Any]]:
                 for p in surname_profiles
                 if (root / "data/ancestry/claims" / f"{p['surname_id']}.yml").exists()
             ),
+            "clan_records": len(clan_records),
+            "clan_branches": sum(
+                len(_load_yaml(root / "data/ancestry/clans" / f"{c['clan_id']}.branches.yml").get("branches", []))
+                for c in clan_records
+                if (root / "data/ancestry/clans" / f"{c['clan_id']}.branches.yml").exists()
+            ),
             "synthetic_fixture_files": sum(1 for i in items if i["category"] == "synthetic_fixture"),
             "synthetic_fixture_records": sum(
                 len(json.loads(p.read_text(encoding="utf-8")).get("records", []))
@@ -505,6 +545,8 @@ def build_site_index(root: Path) -> tuple[dict[str, Any], dict[str, Any]]:
             "synthetic_fixture_records": "纯虚构结构测试样本记录，仅供字段与流程测试，不计为真实研究数据。",
             "surname_profiles": "中国姓氏百科首批姓氏条目数（SurnameProfile，仅声称源流说法，同姓≠同宗）。",
             "surname_origin_claims": "姓氏源流说法条目数（SurnameOriginClaim，每条带 caveat=同姓≠同宗，不构成血缘结论）。",
+            "clan_records": "宗族文化标签条目数（ClanRecord，堂号/郡望为文化标签，非血缘事实，不含在世者）。",
+            "clan_branches": "宗族支派条目数（ClanBranch，ancestor_note 为待考提示，未编造迁祖名讳与世系）。",
             "indexed_items": "静态搜索索引中的可浏览条目数（含来源、数据集、专题、指南、文献索引、姓氏百科与虚构结构样本）。",
         },
         "honesty_notes": [
@@ -513,6 +555,7 @@ def build_site_index(root: Path) -> tuple[dict[str, Any], dict[str, Any]]:
             "外部真实数据集尚未接入；需要 API Key 或逐数据集授权的来源仅登记索引与外链。",
             "虚构结构样本单独标记，绝不与真实记录混算；外部历史人物一律 Candidate Identity。",
             "姓氏百科仅收录姓氏层面的源流说法与检索线索，同姓≠同宗，不指向具体家族世系（candidate_identity=false）；不构造族谱世系或人物。",
+            "宗族文化标签（堂号/郡望）是文化标签而非血缘事实，living_person_excluded=true；不采集活人族谱，不含在世者姓名。",
             "GitHub Pages 为纯静态站点，无后端数据库与服务器 API Key；检索在浏览器本地完成。",
             "真实 AI Provider 网关、外部在线查档与盲评、真实 OCR/HTR 模型接入均标注待验证 / Planned。",
         ],

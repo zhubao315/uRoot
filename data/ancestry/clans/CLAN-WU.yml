@@ -1,0 +1,32 @@
+# 宗族文化标签 · ClanRecord（Prompt 04 / 1.0）
+# 郡望/堂号是文化标签，不是血缘事实；只记公开出版资料可考的标签，不采集活人族谱。
+# 三条概念边界：同姓≠同宗；同宗说法≠已证血缘；史实确凿≠世系已证。
+# 字段遵循 schema/ancestry/clan-record.schema.json。
+entity_id: CLAN-WU
+entity_type: ClanRecord
+clan_id: CLAN-WU
+surname_id: SURN-WU
+clan_name: 吴氏（延陵郡望文化标签）
+hall_name: 延陵堂
+hall_name_is_cultural_label: true
+prefecture: 延陵（今江苏常州一带）
+prefecture_is_cultural_label: true
+zibei: []
+zibei_note: 字辈多为各支派自定，此处仅记传统做法，不录具体支派字辈序列。
+main_branch: 延陵系（文化标签，非血缘结论）
+branches:
+- CLAN-WU-B01
+region: 江南、东南沿海、东南亚
+sources:
+- reference/chinese-naming-and-romanization.md
+- data/ancestry/surnames-index.yml
+rights_status: public_derived_reference
+verification_status: desk_checked
+living_person_excluded: true
+lineage_auto_completed: false
+concept_boundaries:
+- 同姓≠同宗：同一姓氏的人不必然出自同一祖先或同一宗族。
+- 同宗说法≠已证血缘：堂号、郡望与口传源流是文化标签与说法，不是血缘证明。
+- 史实确凿≠世系已证：朝代与人物史实可以确凿，但没有原始谱页时不构成世系证据。
+created_at: '2026-12-30'
+updated_at: '2026-12-30'

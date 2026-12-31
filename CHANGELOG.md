@@ -28,6 +28,28 @@
 - 新增 `docs/roadmap/1.0-ancestry-platform/09_PROMPT03_RELEASE_ACCEPTANCE.md` 验收报告。源流说法为案头核对的传统源流学说，非一手谱页核证；外部在线核验待 Prompt 02。
 - 未 push 远端。
 
+
+### Prompt 04 · 宗族支派堂号郡望字辈（uRoot 1.0）
+
+> 1.0 阶段 B 第 2 组，按「每组独立执行、独立提交、独立测试」纪律交付。堂号/郡望是文化标签，不是血缘事实；不采集活人族谱，不含在世者姓名；支派迁祖一律「待考」，不编造世系。
+
+#### 数据模型（新增公开实体）
+- 新增 `schema/ancestry/clan-record.schema.json`（`ClanRecord`）与 `clan-branch.schema.json`（`ClanBranch`），draft 2020-12，schema `1.0`。`ClanRecord` 强制 `living_person_excluded=true`、`lineage_auto_completed=false`、`concept_boundaries`（三条边界）；`ClanBranch` 强制 `caveat=同姓≠同宗`、`ancestor_note`。
+- 既有 18 schema 与 Prompt 03 schema 不改结构；`SurnameProfile` 仍无 `clan_id` 外键（同姓≠同宗）。
+
+#### 首批 10 个宗族文化标签数据
+- 新增 `scripts/build_clans.py` 与 `data/ancestry/clans/CLAN-*.yml`（10 条 `ClanRecord`：陈 林 黄 王 李 张 刘 吴 杨 郭，各挂传统堂号/郡望文化标签并锚定 Prompt 03 `surname_id`）、`CLAN-*.branches.yml`（10 条 `ClanBranch`，`ancestor_note` 全为「待考」）、`data/ancestry/clans-index.yml`。
+- 郡望/堂号标注 `hall_name_is_cultural_label=true` / `prefecture_is_cultural_label=true`；`zibei` 留空，仅记传统做法说明；`living_person_excluded=true`，无任何在世者姓名。
+
+#### 索引、页面与前端
+- `site_index.py` 新增 `clan` category：`counts.clan_records=10`、`counts.clan_branches=10`、`indexed_items 246→256`；`generated_from` / `definitions` / `honesty_notes` 同步；`real_external_dataset_records` 保持 0。
+- 新增 `docs/clans.html`（三条概念边界 + 10 宗族文化标签 + 10 支派待考 + 数据与权利说明）；`docs/index.html#clans` 加「查看宗族与支派 →」链接（保持 CRLF）；`docs/sitemap.xml` 增 `/clans.html`。
+- `docs/library.js` 与 `apps/family-atlas/src/public-research.ts` 的 `CATEGORY_LABELS` 新增 `clan: 宗族与支派`；`Chan` 搜索命中含 `CLAN-CHEN`（3→4）。
+
+#### 测试与验收
+- 新增 `scripts/tests/test_prompt04_clans.py`（5 项）；`test_site_index.py` 增 `clan` 计数断言；同步更新 `test_prompt09_studies.py`（indexed_items 256 / public_nodes 250）、`test_prompt09_workflow.py`（250 / 256）、`test_prompt09_entity_search.py`（Chan 4）、`public-research.test.ts`（256 / Chan 4）。
+- 验收：`site-index-build --check` PASS（items=256）、9 项校验全 PASS、相关 pytest 52 passed（27 + 17 + 8）、前端 tsc/46 tests/vite build PASS；新增 `docs/roadmap/1.0-ancestry-platform/10_PROMPT04_RELEASE_ACCEPTANCE.md` 验收报告。
+- 文化标签为案头核对的通行文化标签，非外部在线逐条核证（待 Prompt 02）；支派迁祖一律待考。未 push 远端。
 ### Prompt 08 · 公开研究资料中心与工作台产品整合
 
 > 按「每组独立执行、形成提交记录、运行测试后再进入下一组」的纪律，本版仅交付 Prompt 08（阶段一审计与实现计划 → 阶段五测试、版本归一与发布）；Prompt 09（统一检索/知识关联/AI 工作流）与 Prompt 10（生产级验收 13 份报告）后续独立启动。GitHub Pages 为纯静态站点：无后端数据库、无安全服务器 API Key；公开资料检索采用静态索引 + 浏览器本地检索；公开资料与私人研究数据彻底分离。

@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://uRoot.local/schema/ancestry/clan-branch.schema.json",
+  "title": "uRoot ClanBranch (1.0)",
+  "description": "宗族支派公开实体：挂在 ClanRecord 下的支派条目。ancestor_note 只写公开出版族谱/地方志可考的迁祖说法，无原始谱页时留「待考」，不编造世系、生卒或人物；不含任何在世者姓名。",
+  "type": "object",
+  "required": [
+    "entity_id",
+    "branch_id",
+    "clan_id",
+    "branch_name",
+    "ancestor_note",
+    "region",
+    "zibei_sequence",
+    "sources",
+    "rights_status",
+    "verification_status",
+    "caveat",
+    "lineage_auto_completed",
+    "created_at",
+    "updated_at"
+  ],
+  "properties": {
+    "entity_id": {"type": "string", "pattern": "^CLAN-[A-Z0-9]+-B\\d+$"},
+    "branch_id": {"type": "string", "pattern": "^CLAN-[A-Z0-9]+-B\\d+$"},
+    "entity_type": {"const": "ClanBranch"},
+    "clan_id": {"type": "string", "pattern": "^CLAN-[A-Z0-9]+$"},
+    "branch_name": {"type": "string", "minLength": 2},
+    "ancestor_note": {"type": "string", "minLength": 2, "description": "迁祖/支派由来说明；无原始谱页时写「待考」，不编造"},
+    "region": {"type": "string"},
+    "zibei_sequence": {"type": "array", "items": {"type": "string"}},
+    "sources": {"type": "array", "items": {"type": "string"}, "minItems": 1},
+    "rights_status": {"type": "string", "enum": ["public_derived_reference", "metadata_only", "permission_required", "unknown"]},
+    "verification_status": {"type": "string", "enum": ["unverified", "desk_checked", "reviewed"]},
+    "caveat": {"const": "同姓≠同宗"},
+    "lineage_auto_completed": {"const": false},
+    "created_at": {"type": "string", "format": "date"},
+    "updated_at": {"type": "string", "format": "date"}
+  },
+  "additionalProperties": true
+}

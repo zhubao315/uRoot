@@ -21,12 +21,13 @@ const stats = JSON.parse(readFileSync(resolve(ROOT, 'docs/data/research-stats.js
 test('public research index is real, bounded and honest', () => {
   assert.equal(index.schema, 'uroot-research-site-index/1');
   assert.equal(stats.schema, 'uroot-research-site-stats/1');
-  assert.equal(index.items.length, 246);
+  assert.equal(index.items.length, 256);
   assert.equal((stats.counts as Record<string, number>).real_external_dataset_records, 0);
   assert.equal((stats.counts as Record<string, number>).sources, 29);
   assert.ok(index.items.every(isSafePublicItem));
   assert.equal(CATEGORY_LABELS.hint_table, '检索提示表');
   assert.equal(CATEGORY_LABELS.surname, '姓氏百科');
+  assert.equal(CATEGORY_LABELS.clan, '宗族与支派');
   assert.equal(normalizeZh('福建泉州府同安縣', index.match_vocab.zh_trad_to_simple), normalizeZh('福建泉州府同安县', index.match_vocab.zh_trad_to_simple));
 });
 
@@ -37,10 +38,11 @@ test('hans/hant, pinyin candidate (OR), era and DOI matching work', () => {
   assert.ok(place[0].basis.some((b) => b.includes('历史地名别名')));
 
   const roman = queryPublicIndex(index, 'Chan');
-  assert.equal(roman.length, 3, 'same spelling maps to multiple surnames (OR, not AND), incl. surname profile');
+  assert.equal(roman.length, 4, 'same spelling maps to multiple surnames (OR, not AND), incl. surname profile + clan label');
   assert.ok(roman.some((r) => r.item.id === 'ROM-陈'));
   assert.ok(roman.some((r) => r.item.id === 'ROM-曾'));
   assert.ok(roman.some((r) => r.item.id === 'SURN-CHEN'));
+  assert.ok(roman.some((r) => r.item.id === 'CLAN-CHEN'));
   assert.ok(roman.every((r) => r.basis.some((b) => b.includes('同拼写多姓'))));
 
   const era = queryPublicIndex(index, '順治');

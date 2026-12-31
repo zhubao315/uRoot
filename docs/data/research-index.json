@@ -13,6 +13,7 @@
     "reference",
     "hint_table",
     "surname",
+    "clan",
     "synthetic_fixture"
   ],
   "match_vocab": {
@@ -7115,6 +7116,276 @@
         "chow",
         "chew",
         "chou"
+      ]
+    },
+    {
+      "id": "CLAN-CHEN",
+      "category": "clan",
+      "title": "陈氏（颍川郡望文化标签）",
+      "subtitle": "SURN-CHEN · 宗族文化标签（堂号/郡望，非血缘事实）",
+      "summary": "堂号：颍川堂；郡望：颍川（今河南境内）；地域：华南、东南沿海、东南亚。郡望/堂号是文化标签，同姓≠同宗，不构成血缘结论。",
+      "source_id": "UROOT-DERIVED-RESEARCH",
+      "dataset_id": "",
+      "reuse_class": "open_redistributable",
+      "authorization_status": "public_derived_reference",
+      "verification_status": "desk_checked",
+      "candidate_identity": false,
+      "synthetic": false,
+      "local": false,
+      "url": "https://github.com/zhubao315/uRoot/blob/main/data/ancestry/clans/CLAN-CHEN.yml",
+      "match_basis": [
+        "chinese_zh_hans_hant"
+      ],
+      "search_terms": [
+        "陈氏（颍川郡望文化标签）",
+        "surn-chen · 宗族文化标签（堂号/郡望，非血缘事实）",
+        "颍川堂",
+        "颍川（今河南境内）",
+        "surn-chen",
+        "华南、东南沿海、东南亚"
+      ]
+    },
+    {
+      "id": "CLAN-GUO",
+      "category": "clan",
+      "title": "郭氏（太原郡望文化标签）",
+      "subtitle": "SURN-GUO · 宗族文化标签（堂号/郡望，非血缘事实）",
+      "summary": "堂号：太原堂；郡望：太原（今山西境内）；地域：华北、华南、东南亚。郡望/堂号是文化标签，同姓≠同宗，不构成血缘结论。",
+      "source_id": "UROOT-DERIVED-RESEARCH",
+      "dataset_id": "",
+      "reuse_class": "open_redistributable",
+      "authorization_status": "public_derived_reference",
+      "verification_status": "desk_checked",
+      "candidate_identity": false,
+      "synthetic": false,
+      "local": false,
+      "url": "https://github.com/zhubao315/uRoot/blob/main/data/ancestry/clans/CLAN-GUO.yml",
+      "match_basis": [
+        "chinese_zh_hans_hant"
+      ],
+      "search_terms": [
+        "郭氏（太原郡望文化标签）",
+        "surn-guo · 宗族文化标签（堂号/郡望，非血缘事实）",
+        "太原堂",
+        "太原（今山西境内）",
+        "surn-guo",
+        "华北、华南、东南亚"
+      ]
+    },
+    {
+      "id": "CLAN-HUANG",
+      "category": "clan",
+      "title": "黄氏（江夏郡望文化标签）",
+      "subtitle": "SURN-HUANG · 宗族文化标签（堂号/郡望，非血缘事实）",
+      "summary": "堂号：江夏堂；郡望：江夏（今湖北境内）；地域：华南、东南亚。郡望/堂号是文化标签，同姓≠同宗，不构成血缘结论。",
+      "source_id": "UROOT-DERIVED-RESEARCH",
+      "dataset_id": "",
+      "reuse_class": "open_redistributable",
+      "authorization_status": "public_derived_reference",
+      "verification_status": "desk_checked",
+      "candidate_identity": false,
+      "synthetic": false,
+      "local": false,
+      "url": "https://github.com/zhubao315/uRoot/blob/main/data/ancestry/clans/CLAN-HUANG.yml",
+      "match_basis": [
+        "chinese_zh_hans_hant"
+      ],
+      "search_terms": [
+        "黄氏（江夏郡望文化标签）",
+        "surn-huang · 宗族文化标签（堂号/郡望，非血缘事实）",
+        "江夏堂",
+        "江夏（今湖北境内）",
+        "surn-huang",
+        "华南、东南亚"
+      ]
+    },
+    {
+      "id": "CLAN-LI",
+      "category": "clan",
+      "title": "李氏（陇西郡望文化标签）",
+      "subtitle": "SURN-LI · 宗族文化标签（堂号/郡望，非血缘事实）",
+      "summary": "堂号：陇西堂；郡望：陇西（今甘肃境内）；地域：全国、海外。郡望/堂号是文化标签，同姓≠同宗，不构成血缘结论。",
+      "source_id": "UROOT-DERIVED-RESEARCH",
+      "dataset_id": "",
+      "reuse_class": "open_redistributable",
+      "authorization_status": "public_derived_reference",
+      "verification_status": "desk_checked",
+      "candidate_identity": false,
+      "synthetic": false,
+      "local": false,
+      "url": "https://github.com/zhubao315/uRoot/blob/main/data/ancestry/clans/CLAN-LI.yml",
+      "match_basis": [
+        "chinese_zh_hans_hant"
+      ],
+      "search_terms": [
+        "李氏（陇西郡望文化标签）",
+        "surn-li · 宗族文化标签（堂号/郡望，非血缘事实）",
+        "陇西堂",
+        "陇西（今甘肃境内）",
+        "surn-li",
+        "全国、海外"
+      ]
+    },
+    {
+      "id": "CLAN-LIN",
+      "category": "clan",
+      "title": "林氏（西河郡望文化标签）",
+      "subtitle": "SURN-LIN · 宗族文化标签（堂号/郡望，非血缘事实）",
+      "summary": "堂号：西河堂；郡望：西河（今山西境内）；地域：福建、台湾、东南亚。郡望/堂号是文化标签，同姓≠同宗，不构成血缘结论。",
+      "source_id": "UROOT-DERIVED-RESEARCH",
+      "dataset_id": "",
+      "reuse_class": "open_redistributable",
+      "authorization_status": "public_derived_reference",
+      "verification_status": "desk_checked",
+      "candidate_identity": false,
+      "synthetic": false,
+      "local": false,
+      "url": "https://github.com/zhubao315/uRoot/blob/main/data/ancestry/clans/CLAN-LIN.yml",
+      "match_basis": [
+        "chinese_zh_hans_hant"
+      ],
+      "search_terms": [
+        "林氏（西河郡望文化标签）",
+        "surn-lin · 宗族文化标签（堂号/郡望，非血缘事实）",
+        "西河堂",
+        "西河（今山西境内）",
+        "surn-lin",
+        "福建、台湾、东南亚"
+      ]
+    },
+    {
+      "id": "CLAN-LIU",
+      "category": "clan",
+      "title": "刘氏（彭城郡望文化标签）",
+      "subtitle": "SURN-LIU · 宗族文化标签（堂号/郡望，非血缘事实）",
+      "summary": "堂号：彭城堂；郡望：彭城（今江苏境内）；地域：华东、华南、海外。郡望/堂号是文化标签，同姓≠同宗，不构成血缘结论。",
+      "source_id": "UROOT-DERIVED-RESEARCH",
+      "dataset_id": "",
+      "reuse_class": "open_redistributable",
+      "authorization_status": "public_derived_reference",
+      "verification_status": "desk_checked",
+      "candidate_identity": false,
+      "synthetic": false,
+      "local": false,
+      "url": "https://github.com/zhubao315/uRoot/blob/main/data/ancestry/clans/CLAN-LIU.yml",
+      "match_basis": [
+        "chinese_zh_hans_hant"
+      ],
+      "search_terms": [
+        "刘氏（彭城郡望文化标签）",
+        "surn-liu · 宗族文化标签（堂号/郡望，非血缘事实）",
+        "彭城堂",
+        "彭城（今江苏境内）",
+        "surn-liu",
+        "华东、华南、海外"
+      ]
+    },
+    {
+      "id": "CLAN-WANG",
+      "category": "clan",
+      "title": "王氏（太原郡望文化标签）",
+      "subtitle": "SURN-WANG · 宗族文化标签（堂号/郡望，非血缘事实）",
+      "summary": "堂号：太原堂；郡望：太原（今山西境内）；地域：华北、华东、海外。郡望/堂号是文化标签，同姓≠同宗，不构成血缘结论。",
+      "source_id": "UROOT-DERIVED-RESEARCH",
+      "dataset_id": "",
+      "reuse_class": "open_redistributable",
+      "authorization_status": "public_derived_reference",
+      "verification_status": "desk_checked",
+      "candidate_identity": false,
+      "synthetic": false,
+      "local": false,
+      "url": "https://github.com/zhubao315/uRoot/blob/main/data/ancestry/clans/CLAN-WANG.yml",
+      "match_basis": [
+        "chinese_zh_hans_hant"
+      ],
+      "search_terms": [
+        "王氏（太原郡望文化标签）",
+        "surn-wang · 宗族文化标签（堂号/郡望，非血缘事实）",
+        "太原堂",
+        "太原（今山西境内）",
+        "surn-wang",
+        "华北、华东、海外"
+      ]
+    },
+    {
+      "id": "CLAN-WU",
+      "category": "clan",
+      "title": "吴氏（延陵郡望文化标签）",
+      "subtitle": "SURN-WU · 宗族文化标签（堂号/郡望，非血缘事实）",
+      "summary": "堂号：延陵堂；郡望：延陵（今江苏常州一带）；地域：江南、东南沿海、东南亚。郡望/堂号是文化标签，同姓≠同宗，不构成血缘结论。",
+      "source_id": "UROOT-DERIVED-RESEARCH",
+      "dataset_id": "",
+      "reuse_class": "open_redistributable",
+      "authorization_status": "public_derived_reference",
+      "verification_status": "desk_checked",
+      "candidate_identity": false,
+      "synthetic": false,
+      "local": false,
+      "url": "https://github.com/zhubao315/uRoot/blob/main/data/ancestry/clans/CLAN-WU.yml",
+      "match_basis": [
+        "chinese_zh_hans_hant"
+      ],
+      "search_terms": [
+        "吴氏（延陵郡望文化标签）",
+        "surn-wu · 宗族文化标签（堂号/郡望，非血缘事实）",
+        "延陵堂",
+        "延陵（今江苏常州一带）",
+        "surn-wu",
+        "江南、东南沿海、东南亚"
+      ]
+    },
+    {
+      "id": "CLAN-YANG",
+      "category": "clan",
+      "title": "杨氏（弘农郡望文化标签）",
+      "subtitle": "SURN-YANG · 宗族文化标签（堂号/郡望，非血缘事实）",
+      "summary": "堂号：弘农堂；郡望：弘农（今河南灵宝一带）；地域：华北、西南、华南。郡望/堂号是文化标签，同姓≠同宗，不构成血缘结论。",
+      "source_id": "UROOT-DERIVED-RESEARCH",
+      "dataset_id": "",
+      "reuse_class": "open_redistributable",
+      "authorization_status": "public_derived_reference",
+      "verification_status": "desk_checked",
+      "candidate_identity": false,
+      "synthetic": false,
+      "local": false,
+      "url": "https://github.com/zhubao315/uRoot/blob/main/data/ancestry/clans/CLAN-YANG.yml",
+      "match_basis": [
+        "chinese_zh_hans_hant"
+      ],
+      "search_terms": [
+        "杨氏（弘农郡望文化标签）",
+        "surn-yang · 宗族文化标签（堂号/郡望，非血缘事实）",
+        "弘农堂",
+        "弘农（今河南灵宝一带）",
+        "surn-yang",
+        "华北、西南、华南"
+      ]
+    },
+    {
+      "id": "CLAN-ZHANG",
+      "category": "clan",
+      "title": "张氏（清河郡望文化标签）",
+      "subtitle": "SURN-ZHANG · 宗族文化标签（堂号/郡望，非血缘事实）",
+      "summary": "堂号：清河堂；郡望：清河（今河北境内）；地域：华北、全国、海外。郡望/堂号是文化标签，同姓≠同宗，不构成血缘结论。",
+      "source_id": "UROOT-DERIVED-RESEARCH",
+      "dataset_id": "",
+      "reuse_class": "open_redistributable",
+      "authorization_status": "public_derived_reference",
+      "verification_status": "desk_checked",
+      "candidate_identity": false,
+      "synthetic": false,
+      "local": false,
+      "url": "https://github.com/zhubao315/uRoot/blob/main/data/ancestry/clans/CLAN-ZHANG.yml",
+      "match_basis": [
+        "chinese_zh_hans_hant"
+      ],
+      "search_terms": [
+        "张氏（清河郡望文化标签）",
+        "surn-zhang · 宗族文化标签（堂号/郡望，非血缘事实）",
+        "清河堂",
+        "清河（今河北境内）",
+        "surn-zhang",
+        "华北、全国、海外"
       ]
     },
     {

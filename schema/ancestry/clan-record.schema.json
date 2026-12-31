@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://uRoot.local/schema/ancestry/clan-record.schema.json",
+  "title": "uRoot ClanRecord (1.0)",
+  "description": "宗族记录公开实体：以 surname_id 为锚点的宗族文化标签（堂号/郡望/字辈）参考。郡望、堂号是文化标签，不是血缘事实；只收已公开出版族谱/地方志或用户授权内容，不采集活人族谱，不含任何在世者姓名或现代宗族成员名单。",
+  "type": "object",
+  "required": [
+    "entity_id",
+    "clan_id",
+    "surname_id",
+    "clan_name",
+    "hall_name",
+    "prefecture",
+    "zibei",
+    "main_branch",
+    "region",
+    "sources",
+    "rights_status",
+    "verification_status",
+    "living_person_excluded",
+    "lineage_auto_completed",
+    "concept_boundaries",
+    "created_at",
+    "updated_at"
+  ],
+  "properties": {
+    "entity_id": {"type": "string", "pattern": "^CLAN-"},
+    "clan_id": {"type": "string", "pattern": "^CLAN-[A-Z0-9]+$"},
+    "entity_type": {"const": "ClanRecord"},
+    "surname_id": {"type": "string", "pattern": "^SURN-[A-Z0-9]+$"},
+    "clan_name": {"type": "string", "minLength": 2},
+    "hall_name": {"type": "string", "description": "堂号（文化标签）"},
+    "prefecture": {"type": "string", "description": "郡望（文化标签）"},
+    "zibei": {"type": "array", "items": {"type": "string"}, "description": "字辈序列（可含生僻字；不含在世者姓名）"},
+    "main_branch": {"type": "string"},
+    "branches": {"type": "array", "items": {"type": "string", "pattern": "^CLAN-[A-Z0-9]+-B\\d+$"}},
+    "region": {"type": "string"},
+    "sources": {"type": "array", "items": {"type": "string"}, "minItems": 1},
+    "rights_status": {"type": "string", "enum": ["public_derived_reference", "metadata_only", "permission_required", "unknown"]},
+    "verification_status": {"type": "string", "enum": ["unverified", "desk_checked", "reviewed"]},
+    "living_person_excluded": {"const": true},
+    "lineage_auto_completed": {"const": false},
+    "concept_boundaries": {
+      "type": "array",
+      "items": {"type": "string"},
+      "minItems": 3,
+      "description": "三条概念边界声明：同姓≠同宗；同宗说法≠已证血缘；史实确凿≠世系已证。"
+    },
+    "created_at": {"type": "string", "format": "date"},
+    "updated_at": {"type": "string", "format": "date"}
+  },
+  "additionalProperties": true
+}

@@ -1,0 +1,28 @@
+# 宗族支派 · ClanBranch（CLAN-CHEN，Prompt 04 / 1.0）
+# 支派说明为待考/文化标签；不虚构迁祖名讳、生卒或世系。caveat 固定 同姓≠同宗。
+# 字段遵循 schema/ancestry/clan-branch.schema.json。
+schema: uRoot-clan-branches/1.0
+clan_id: CLAN-CHEN
+surname_id: SURN-CHEN
+character: 陈
+generated_by: scripts/build_clans.py
+caveat_notice: 同姓≠同宗；支派说明为文化标签/待考提示，不构成血缘结论。
+branches:
+- entity_id: CLAN-CHEN-B01
+  branch_id: CLAN-CHEN-B01
+  entity_type: ClanBranch
+  clan_id: CLAN-CHEN
+  branch_name: 南迁支派（待考）
+  ancestor_note: 迁祖名讳与迁入年代待考，不编造。
+  region: 闽南、粤东
+  zibei_sequence: []
+  sources:
+  - reference/chinese-naming-and-romanization.md
+  - data/ancestry/surnames-index.yml
+  rights_status: public_derived_reference
+  verification_status: desk_checked
+  caveat: 同姓≠同宗
+  lineage_auto_completed: false
+  created_at: '2026-12-30'
+  updated_at: '2026-12-30'
+  scientific_boundary_note: 支派说明仅为文化标签/待考提示，不虚构迁祖名讳、生卒或世系。

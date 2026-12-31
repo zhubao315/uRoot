@@ -1,0 +1,103 @@
+# 宗族文化标签索引（Prompt 04 / 1.0）
+# 同姓≠同宗；同宗说法≠已证血缘；史实确凿≠世系已证。
+schema: uRoot-clan-index/1.0
+version: 0.1.0
+generated_by: scripts/build_clans.py
+notice: 首批 10 个常见姓氏的宗族文化标签（堂号/郡望）与支派待考条目；文化标签不是血缘事实，不含任何在世者姓名。
+total_clan_records: 10
+total_clan_branches: 10
+concept_boundaries:
+- 同姓≠同宗：同一姓氏的人不必然出自同一祖先或同一宗族。
+- 同宗说法≠已证血缘：堂号、郡望与口传源流是文化标签与说法，不是血缘证明。
+- 史实确凿≠世系已证：朝代与人物史实可以确凿，但没有原始谱页时不构成世系证据。
+clans:
+- clan_id: CLAN-CHEN
+  surname_id: SURN-CHEN
+  character: 陈
+  clan_name: 陈氏（颍川郡望文化标签）
+  hall_name: 颍川堂
+  prefecture: 颍川（今河南境内）
+  record_path: data/ancestry/clans/CLAN-CHEN.yml
+  branches_path: data/ancestry/clans/CLAN-CHEN.branches.yml
+  branch_count: 1
+- clan_id: CLAN-LIN
+  surname_id: SURN-LIN
+  character: 林
+  clan_name: 林氏（西河郡望文化标签）
+  hall_name: 西河堂
+  prefecture: 西河（今山西境内）
+  record_path: data/ancestry/clans/CLAN-LIN.yml
+  branches_path: data/ancestry/clans/CLAN-LIN.branches.yml
+  branch_count: 1
+- clan_id: CLAN-HUANG
+  surname_id: SURN-HUANG
+  character: 黄
+  clan_name: 黄氏（江夏郡望文化标签）
+  hall_name: 江夏堂
+  prefecture: 江夏（今湖北境内）
+  record_path: data/ancestry/clans/CLAN-HUANG.yml
+  branches_path: data/ancestry/clans/CLAN-HUANG.branches.yml
+  branch_count: 1
+- clan_id: CLAN-WANG
+  surname_id: SURN-WANG
+  character: 王
+  clan_name: 王氏（太原郡望文化标签）
+  hall_name: 太原堂
+  prefecture: 太原（今山西境内）
+  record_path: data/ancestry/clans/CLAN-WANG.yml
+  branches_path: data/ancestry/clans/CLAN-WANG.branches.yml
+  branch_count: 1
+- clan_id: CLAN-LI
+  surname_id: SURN-LI
+  character: 李
+  clan_name: 李氏（陇西郡望文化标签）
+  hall_name: 陇西堂
+  prefecture: 陇西（今甘肃境内）
+  record_path: data/ancestry/clans/CLAN-LI.yml
+  branches_path: data/ancestry/clans/CLAN-LI.branches.yml
+  branch_count: 1
+- clan_id: CLAN-ZHANG
+  surname_id: SURN-ZHANG
+  character: 张
+  clan_name: 张氏（清河郡望文化标签）
+  hall_name: 清河堂
+  prefecture: 清河（今河北境内）
+  record_path: data/ancestry/clans/CLAN-ZHANG.yml
+  branches_path: data/ancestry/clans/CLAN-ZHANG.branches.yml
+  branch_count: 1
+- clan_id: CLAN-LIU
+  surname_id: SURN-LIU
+  character: 刘
+  clan_name: 刘氏（彭城郡望文化标签）
+  hall_name: 彭城堂
+  prefecture: 彭城（今江苏境内）
+  record_path: data/ancestry/clans/CLAN-LIU.yml
+  branches_path: data/ancestry/clans/CLAN-LIU.branches.yml
+  branch_count: 1
+- clan_id: CLAN-WU
+  surname_id: SURN-WU
+  character: 吴
+  clan_name: 吴氏（延陵郡望文化标签）
+  hall_name: 延陵堂
+  prefecture: 延陵（今江苏常州一带）
+  record_path: data/ancestry/clans/CLAN-WU.yml
+  branches_path: data/ancestry/clans/CLAN-WU.branches.yml
+  branch_count: 1
+- clan_id: CLAN-YANG
+  surname_id: SURN-YANG
+  character: 杨
+  clan_name: 杨氏（弘农郡望文化标签）
+  hall_name: 弘农堂
+  prefecture: 弘农（今河南灵宝一带）
+  record_path: data/ancestry/clans/CLAN-YANG.yml
+  branches_path: data/ancestry/clans/CLAN-YANG.branches.yml
+  branch_count: 1
+- clan_id: CLAN-GUO
+  surname_id: SURN-GUO
+  character: 郭
+  clan_name: 郭氏（太原郡望文化标签）
+  hall_name: 太原堂
+  prefecture: 太原（今山西境内）
+  record_path: data/ancestry/clans/CLAN-GUO.yml
+  branches_path: data/ancestry/clans/CLAN-GUO.branches.yml
+  branch_count: 1
