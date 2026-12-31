@@ -86,7 +86,10 @@ def test_stats_are_real_and_recomputable():
     assert c["jiapu_editions"] == 10
     assert c["jiapu_volumes"] == 10
     assert c["indexed_by_category"]["jiapu"] == 10
-    assert c["indexed_items"] == 266
+    assert c["indexed_items"] == 282
+    assert c["ytree_nodes"] == 16
+    assert c["ytree_branches"] == 16
+    assert c["indexed_by_category"]["ytree"] == 16
     assert c["real_external_dataset_records"] == 0, "no real external dataset may be claimed as ingested"
     assert stats["honesty_notes"]
     assert stats["definitions"]["real_external_dataset_records"]

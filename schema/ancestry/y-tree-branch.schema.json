@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://uRoot.local/schema/ancestry/y-tree-branch.schema.json",
+  "title": "uRoot YTreeBranch (1.0)",
+  "description": "Y-DNA 树公开参考分支：描述单倍群主干节点与子节点的群体遗传学关系。不展示任何个人 DNA 结果或家系血缘结论；定义标记须查 ISOGG 现行树，本库不镜像。",
+  "type": "object",
+  "required": [
+    "entity_id",
+    "branch_id",
+    "node_id",
+    "descendant_nodes",
+    "defining_markers_note",
+    "source_refs",
+    "caveat",
+    "rights_status",
+    "verification_status",
+    "candidate_identity",
+    "lineage_auto_completed",
+    "created_at",
+    "updated_at"
+  ],
+  "properties": {
+    "entity_id": {"type": "string", "pattern": "^YTB-[A-Z0-9]+$"},
+    "branch_id": {"type": "string", "pattern": "^YTB-[A-Z0-9]+$"},
+    "entity_type": {"const": "YTreeBranch"},
+    "node_id": {"type": "string", "pattern": "^YT-[A-Z0-9]+$"},
+    "descendant_nodes": {"type": "array", "items": {"type": "string", "pattern": "^YT-[A-Z0-9]+$"}},
+    "defining_markers_note": {"type": "string", "description": "定义标记说明；未核实时标注「以 ISOGG 现行树为准，本库不镜像」"},
+    "source_refs": {"type": "array", "items": {"type": "string"}, "minItems": 1},
+    "caveat": {"const": "群体遗传≠个人家系"},
+    "rights_status": {"type": "string", "enum": ["metadata_only", "public_derived_reference", "link_only"]},
+    "verification_status": {"type": "string", "enum": ["unverified", "desk_checked", "reviewed"]},
+    "candidate_identity": {"const": false},
+    "lineage_auto_completed": {"const": false},
+    "created_at": {"type": "string", "format": "date"},
+    "updated_at": {"type": "string", "format": "date"}
+  },
+  "additionalProperties": true
+}

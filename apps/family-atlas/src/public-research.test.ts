@@ -21,7 +21,7 @@ const stats = JSON.parse(readFileSync(resolve(ROOT, 'docs/data/research-stats.js
 test('public research index is real, bounded and honest', () => {
   assert.equal(index.schema, 'uroot-research-site-index/1');
   assert.equal(stats.schema, 'uroot-research-site-stats/1');
-  assert.equal(index.items.length, 266);
+  assert.equal(index.items.length, 282);
   assert.equal((stats.counts as Record<string, number>).real_external_dataset_records, 0);
   assert.equal((stats.counts as Record<string, number>).sources, 29);
   assert.ok(index.items.every(isSafePublicItem));
@@ -29,6 +29,7 @@ test('public research index is real, bounded and honest', () => {
   assert.equal(CATEGORY_LABELS.surname, '姓氏百科');
   assert.equal(CATEGORY_LABELS.clan, '宗族与支派');
   assert.equal(CATEGORY_LABELS.jiapu, '家谱目录');
+  assert.equal(CATEGORY_LABELS.ytree, 'Y-DNA 树');
   assert.equal(normalizeZh('福建泉州府同安縣', index.match_vocab.zh_trad_to_simple), normalizeZh('福建泉州府同安县', index.match_vocab.zh_trad_to_simple));
 });
 

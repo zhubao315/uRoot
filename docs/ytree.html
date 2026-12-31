@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+  <title>Y-DNA 树 Explorer · uRoot 1.0</title>
+  <meta name="description" content="uRoot Y-DNA 树 Explorer：16 个 Y 单倍群主干参考节点，仅群体遗传学层面；群体遗传≠个人家系；不展示任何个人 DNA 结果，定义标记以 ISOGG 外链为准。"/>
+  <meta name="theme-color" content="#14243B"/>
+  <meta name="color-scheme" content="light dark"/>
+  <link rel="canonical" href="https://zhubao315.github.io/uRoot/ytree.html"/>
+  <link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml"/>
+  <link rel="apple-touch-icon" href="atlas/apple-touch-icon.png"/>
+  <link rel="stylesheet" href="tokens.css"/>
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body id="top">
+  <a class="skip" href="#main">跳到正文</a>
+  <header class="topbar">
+    <div class="wrap topbar-in">
+      <a class="brand" href="index.html" aria-label="uRoot 首页">
+        <img class="brand-mark" src="assets/brand/logo-symbol.svg" alt="uRoot 标志" width="34" height="34"/>
+        <span class="brand-copy"><strong>uRoot</strong><small>GLOBAL GENEALOGY &amp; GENETIC RESEARCH</small></span>
+      </a>
+      <nav class="nav" id="primary-nav" aria-label="主导航">
+        <a href="index.html">首页</a>
+        <a href="index.html#explore">祖源探索</a>
+        <a href="surnames.html">姓氏</a>
+        <a href="clans.html">家族与家谱</a>
+        <a href="ytree.html" aria-current="page">DNA 与 Y 树</a>
+        <a href="index.html#services">祖源服务</a>
+        <a href="research-center.html">公开资源中心</a>
+      </nav>
+      <div class="topbar-actions">
+        <a class="btn btn-primary btn-sm" href="atlas/">进入研究工作台 ↗</a>
+        <a class="btn btn-ghost btn-sm" href="https://github.com/zhubao315/uRoot" target="_blank" rel="noopener">GitHub ↗</a>
+        <button class="nav-toggle" id="nav-toggle" type="button" aria-label="打开导航菜单" aria-expanded="false" aria-controls="primary-nav">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="ytree-top">
+      <div class="wrap">
+        <div class="eyebrow">Y-DNA TREE · POPULATION GENETICS · 1.0</div>
+        <h1>Y-DNA 树 Explorer</h1>
+        <p class="lede">从群体遗传学的单倍群主干理解父系谱系的大尺度结构。首批 16 个主干参考节点与 16 条分支已上线：仅展示群体层面的参考分类，不展示任何个人 DNA 结果，定义标记与现行分类以 ISOGG 外链为准。</p>
+        <div class="lib-stats" aria-live="polite">
+          <div class="lib-stat"><b>16</b><span>单倍群主干节点</span></div>
+          <div class="lib-stat"><b>16</b><span>参考分支</span></div>
+          <div class="lib-stat"><b>0</b><span>个人 DNA 结果</span></div>
+          <div class="lib-stat"><b>0</b><span>家系血缘结论</span></div>
+        </div>
+        <p class="lib-stat-note">统计口径：由 <code>scripts/site-index-build</code> 与 <code>data/ancestry/ytree/</code> 真实文件复算，非构造数字。</p>
+      </div>
+    </section>
+
+    <section class="section" id="boundaries">
+      <div class="wrap">
+        <div class="sec-head">
+          <div class="eyebrow">CONCEPT BOUNDARIES</div>
+          <h2>三条不可逾越的概念边界</h2>
+        </div>
+        <div class="archive-grid">
+          <div class="archive-card"><b>群体遗传 ≠ 个人家系</b><span>单倍群是群体层面的分类，不指向任何个人，也不构成家系血缘结论；<code>caveat</code> 强制固定。</span></div>
+          <div class="archive-card"><b>同姓 ≠ 同宗</b><span>同一单倍群不等于同一姓氏或同一宗族；同一姓氏也不必然出自同一祖先。</span></div>
+          <div class="archive-card"><b>史实确凿 ≠ 世系已证</b><span>单倍群分类与口传源流均不是血缘证明；没有原始谱页时不自动补全任何世系。</span></div>
+          <div class="archive-card"><b>不镜像外部树</b><span>定义 SNP 标记与现行分类以 <a href="https://isogg.org/tree/" target="_blank" rel="noopener">ISOGG Y-DNA Tree</a> 外链为准；本库不转录、不镜像、不编造标记。</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-tint" id="tree">
+      <div class="wrap">
+        <div class="sec-head">
+          <div class="eyebrow">FIRST BATCH · 16 BACKBONE CLADES</div>
+          <h2>单倍群主干参考节点</h2>
+          <p>仅列父系单倍群字母代码与父子层级，不附 SNP 定义标记、分歧年代或精确地理坐标；在 <a href="research-center.html">公开资源中心</a> 可按「Y-DNA 树」分类筛选查看详情。</p>
+        </div>
+        <div class="archive-grid" id="ytree-grid">
+          <div class="archive-card"><b>A · 单倍群 A（主干）</b><span>父节点：根 · 群体遗传学主干分类，非个人归属；定义标记见 ISOGG 外链。</span></div>
+          <div class="archive-card"><b>BT · 单倍群 BT（主干）</b><span>父节点：根 · 群体遗传学主干分类，非个人归属；定义标记见 ISOGG 外链。</span></div>
+          <div class="archive-card"><b>B · 单倍群 B</b><span>父节点：BT · 群体遗传学主干分类，非个人归属；定义标记见 ISOGG 外链。</span></div>
+          <div class="archive-card"><b>CT · 单倍群 CT</b><span>父节点：BT · 群体遗传学主干分类，非个人归属；定义标记见 ISOGG 外链。</span></div>
+          <div class="archive-card"><b>C · 单倍群 C</b><span>父节点：CT · 群体遗传学主干分类，非个人归属；定义标记见 ISOGG 外链。</span></div>
+          <div class="archive-card"><b>D · 单倍群 D</b><span>父节点：CT · 群体遗传学主干分类，非个人归属；定义标记见 ISOGG 外链。</span></div>
+          <div class="archive-card"><b>E · 单倍群 E</b><span>父节点：CT · 群体遗传学主干分类，非个人归属；定义标记见 ISOGG 外链。</span></div>
+          <div class="archive-card"><b>F · 单倍群 F</b><span>父节点：CT · 群体遗传学主干分类，非个人归属；定义标记见 ISOGG 外链。</span></div>
+          <div class="archive-card"><b>IJK · 单倍群 IJK</b><span>父节点：F · 群体遗传学主干分类，非个人归属；定义标记见 ISOGG 外链。</span></div>
+          <div class="archive-card"><b>K · 单倍群 K</b><span>父节点：IJK · 群体遗传学主干分类，非个人归属；定义标记见 ISOGG 外链。</span></div>
+          <div class="archive-card"><b>NO · 单倍群 NO</b><span>父节点：K · 群体遗传学主干分类，非个人归属；定义标记见 ISOGG 外链。</span></div>
+          <div class="archive-card"><b>N · 单倍群 N</b><span>父节点：NO · 群体遗传学主干分类，非个人归属；定义标记见 ISOGG 外链。</span></div>
+          <div class="archive-card"><b>O · 单倍群 O</b><span>父节点：NO · 群体遗传学主干分类，非个人归属；定义标记见 ISOGG 外链。</span></div>
+          <div class="archive-card"><b>P · 单倍群 P</b><span>父节点：K · 群体遗传学主干分类，非个人归属；定义标记见 ISOGG 外链。</span></div>
+          <div class="archive-card"><b>Q · 单倍群 Q</b><span>父节点：P · 群体遗传学主干分类，非个人归属；定义标记见 ISOGG 外链。</span></div>
+          <div class="archive-card"><b>R · 单倍群 R</b><span>父节点：P · 群体遗传学主干分类，非个人归属；定义标记见 ISOGG 外链。</span></div>
+        </div>
+        <p class="lib-stat-note">说明：本页为静态列表页，节点与分支数据均来自仓库 <code>data/ancestry/ytree/</code> 真实文件，不含任何个人基因型、检测结果或家系血缘结论。</p>
+      </div>
+    </section>
+
+    <section class="section" id="source">
+      <div class="wrap">
+        <div class="sec-head">
+          <div class="eyebrow">DATA &amp; RIGHTS</div>
+          <h2>数据来源与权利说明</h2>
+        </div>
+        <div class="archive-grid">
+          <div class="archive-card"><b>Schema</b><span><code>schema/ancestry/y-tree-node.schema.json</code> 与 <code>y-tree-branch.schema.json</code>（1.0，draft 2020-12）；<code>caveat</code> 常量「群体遗传≠个人家系」。</span></div>
+          <div class="archive-card"><b>数据文件</b><span><code>data/ancestry/ytree/YT-*.yml</code> 与 <code>ytree.branches.yml</code>，由 <code>scripts/build_ytree.py</code> 生成；<code>data/ancestry/ytree-index.yml</code> 为索引。</span></div>
+          <div class="archive-card"><b>外部参考</b><span><a href="https://isogg.org/tree/" target="_blank" rel="noopener">ISOGG Y-DNA Tree</a>（<code>ISOGG-Y-DNA</code>，<code>link_only</code>：仅外链与引用，禁止镜像）；<code>AADR</code> 元数据仅作参考背景。</span></div>
+          <div class="archive-card"><b>权利与核验</b><span><code>rights_status: metadata_only</code>、<code>verification_status: desk_checked</code>、<code>candidate_identity=false</code>；不展示任何个人 DNA 结果。</span></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-in">
+      <div>
+        <div class="footer-brand"><img class="footer-mark" src="assets/brand/logo-symbol-white.svg" alt="uRoot 标志" width="28" height="28"/>uRoot <span>· GLOBAL GENEALOGY &amp; GENETIC RESEARCH</span></div>
+        <p>全球华人祖源与家族历史研究平台 · Evidence · Heritage · Connection</p>
+      </div>
+      <div class="footer-links">
+        <a href="index.html">首页</a>
+        <a href="research-center.html">公开资源中心</a>
+        <a href="atlas/">研究工作台</a>
+        <a href="https://github.com/zhubao315/uRoot" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://github.com/zhubao315/uRoot/blob/main/CHANGELOG.md" target="_blank" rel="noopener">更新日志</a>
+        <a href="https://github.com/zhubao315/uRoot/blob/main/LICENSE" target="_blank" rel="noopener">MIT 许可</a>
+      </div>
+    </div>
+    <div class="wrap footer-bottom">
+      <span>uRoot 1.0 · Y-DNA 树 · 群体遗传≠个人家系 · 不含个人 DNA 结果</span>
+      <span>静态索引 + 浏览器本地检索 · MIT License</span>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var btn = document.getElementById('nav-toggle');
+      var nav = document.getElementById('primary-nav');
+      if (!btn || !nav) return;
+      btn.addEventListener('click', function () {
+        var open = nav.classList.toggle('is-open');
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -85,6 +85,7 @@ export const CATEGORY_LABELS: Record<string, string> = {
   surname: '姓氏百科',
   clan: '宗族与支派',
   jiapu: '家谱目录',
+  ytree: 'Y-DNA 树',
   synthetic_fixture: '虚构结构样本',
 };
 

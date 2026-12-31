@@ -15,6 +15,7 @@
     "surname",
     "clan",
     "jiapu",
+    "ytree",
     "synthetic_fixture"
   ],
   "match_vocab": {
@@ -7657,6 +7658,422 @@
         "待核",
         "馆藏目录待核（见 archives/chinese/mainland/02-jiapu.md）",
         "中国大陆"
+      ]
+    },
+    {
+      "id": "YT-A",
+      "category": "ytree",
+      "title": "单倍群 A（主干）",
+      "subtitle": "A · 群体遗传学单倍群参考（群体遗传≠个人家系）",
+      "summary": "父节点：根；群体层面的概略分布提示，非任何个人归属；具体分布与频率须查 ISOGG / AADR 元数据。 定义标记以 ISOGG 外链为准，不展示任何个人 DNA 结果或家系结论。",
+      "source_id": "ISOGG-Y-DNA",
+      "dataset_id": "",
+      "reuse_class": "open_metadata_only",
+      "authorization_status": "metadata_only",
+      "verification_status": "desk_checked",
+      "candidate_identity": false,
+      "synthetic": false,
+      "local": false,
+      "url": "https://github.com/zhubao315/uRoot/blob/main/data/ancestry/ytree/YT-A.yml",
+      "match_basis": [
+        "chinese_zh_hans_hant"
+      ],
+      "search_terms": [
+        "单倍群 a（主干）",
+        "a · 群体遗传学单倍群参考（群体遗传≠个人家系）",
+        "a",
+        "y-dna",
+        "群体遗传"
+      ]
+    },
+    {
+      "id": "YT-B",
+      "category": "ytree",
+      "title": "单倍群 B",
+      "subtitle": "B · 群体遗传学单倍群参考（群体遗传≠个人家系）",
+      "summary": "父节点：YT-BT；群体层面的概略分布提示，非任何个人归属；具体分布与频率须查 ISOGG / AADR 元数据。 定义标记以 ISOGG 外链为准，不展示任何个人 DNA 结果或家系结论。",
+      "source_id": "ISOGG-Y-DNA",
+      "dataset_id": "",
+      "reuse_class": "open_metadata_only",
+      "authorization_status": "metadata_only",
+      "verification_status": "desk_checked",
+      "candidate_identity": false,
+      "synthetic": false,
+      "local": false,
+      "url": "https://github.com/zhubao315/uRoot/blob/main/data/ancestry/ytree/YT-B.yml",
+      "match_basis": [
+        "chinese_zh_hans_hant"
+      ],
+      "search_terms": [
+        "单倍群 b",
+        "b · 群体遗传学单倍群参考（群体遗传≠个人家系）",
+        "b",
+        "y-dna",
+        "群体遗传"
+      ]
+    },
+    {
+      "id": "YT-BT",
+      "category": "ytree",
+      "title": "单倍群 BT（主干）",
+      "subtitle": "BT · 群体遗传学单倍群参考（群体遗传≠个人家系）",
+      "summary": "父节点：根；群体层面的概略分布提示，非任何个人归属；具体分布与频率须查 ISOGG / AADR 元数据。 定义标记以 ISOGG 外链为准，不展示任何个人 DNA 结果或家系结论。",
+      "source_id": "ISOGG-Y-DNA",
+      "dataset_id": "",
+      "reuse_class": "open_metadata_only",
+      "authorization_status": "metadata_only",
+      "verification_status": "desk_checked",
+      "candidate_identity": false,
+      "synthetic": false,
+      "local": false,
+      "url": "https://github.com/zhubao315/uRoot/blob/main/data/ancestry/ytree/YT-BT.yml",
+      "match_basis": [
+        "chinese_zh_hans_hant"
+      ],
+      "search_terms": [
+        "单倍群 bt（主干）",
+        "bt · 群体遗传学单倍群参考（群体遗传≠个人家系）",
+        "bt",
+        "y-dna",
+        "群体遗传"
+      ]
+    },
+    {
+      "id": "YT-C",
+      "category": "ytree",
+      "title": "单倍群 C",
+      "subtitle": "C · 群体遗传学单倍群参考（群体遗传≠个人家系）",
+      "summary": "父节点：YT-CT；群体层面的概略分布提示，非任何个人归属；具体分布与频率须查 ISOGG / AADR 元数据。 定义标记以 ISOGG 外链为准，不展示任何个人 DNA 结果或家系结论。",
+      "source_id": "ISOGG-Y-DNA",
+      "dataset_id": "",
+      "reuse_class": "open_metadata_only",
+      "authorization_status": "metadata_only",
+      "verification_status": "desk_checked",
+      "candidate_identity": false,
+      "synthetic": false,
+      "local": false,
+      "url": "https://github.com/zhubao315/uRoot/blob/main/data/ancestry/ytree/YT-C.yml",
+      "match_basis": [
+        "chinese_zh_hans_hant"
+      ],
+      "search_terms": [
+        "单倍群 c",
+        "c · 群体遗传学单倍群参考（群体遗传≠个人家系）",
+        "c",
+        "y-dna",
+        "群体遗传"
+      ]
+    },
+    {
+      "id": "YT-CT",
+      "category": "ytree",
+      "title": "单倍群 CT",
+      "subtitle": "CT · 群体遗传学单倍群参考（群体遗传≠个人家系）",
+      "summary": "父节点：YT-BT；群体层面的概略分布提示，非任何个人归属；具体分布与频率须查 ISOGG / AADR 元数据。 定义标记以 ISOGG 外链为准，不展示任何个人 DNA 结果或家系结论。",
+      "source_id": "ISOGG-Y-DNA",
+      "dataset_id": "",
+      "reuse_class": "open_metadata_only",
+      "authorization_status": "metadata_only",
+      "verification_status": "desk_checked",
+      "candidate_identity": false,
+      "synthetic": false,
+      "local": false,
+      "url": "https://github.com/zhubao315/uRoot/blob/main/data/ancestry/ytree/YT-CT.yml",
+      "match_basis": [
+        "chinese_zh_hans_hant"
+      ],
+      "search_terms": [
+        "单倍群 ct",
+        "ct · 群体遗传学单倍群参考（群体遗传≠个人家系）",
+        "ct",
+        "y-dna",
+        "群体遗传"
+      ]
+    },
+    {
+      "id": "YT-D",
+      "category": "ytree",
+      "title": "单倍群 D",
+      "subtitle": "D · 群体遗传学单倍群参考（群体遗传≠个人家系）",
+      "summary": "父节点：YT-CT；群体层面的概略分布提示，非任何个人归属；具体分布与频率须查 ISOGG / AADR 元数据。 定义标记以 ISOGG 外链为准，不展示任何个人 DNA 结果或家系结论。",
+      "source_id": "ISOGG-Y-DNA",
+      "dataset_id": "",
+      "reuse_class": "open_metadata_only",
+      "authorization_status": "metadata_only",
+      "verification_status": "desk_checked",
+      "candidate_identity": false,
+      "synthetic": false,
+      "local": false,
+      "url": "https://github.com/zhubao315/uRoot/blob/main/data/ancestry/ytree/YT-D.yml",
+      "match_basis": [
+        "chinese_zh_hans_hant"
+      ],
+      "search_terms": [
+        "单倍群 d",
+        "d · 群体遗传学单倍群参考（群体遗传≠个人家系）",
+        "d",
+        "y-dna",
+        "群体遗传"
+      ]
+    },
+    {
+      "id": "YT-E",
+      "category": "ytree",
+      "title": "单倍群 E",
+      "subtitle": "E · 群体遗传学单倍群参考（群体遗传≠个人家系）",
+      "summary": "父节点：YT-CT；群体层面的概略分布提示，非任何个人归属；具体分布与频率须查 ISOGG / AADR 元数据。 定义标记以 ISOGG 外链为准，不展示任何个人 DNA 结果或家系结论。",
+      "source_id": "ISOGG-Y-DNA",
+      "dataset_id": "",
+      "reuse_class": "open_metadata_only",
+      "authorization_status": "metadata_only",
+      "verification_status": "desk_checked",
+      "candidate_identity": false,
+      "synthetic": false,
+      "local": false,
+      "url": "https://github.com/zhubao315/uRoot/blob/main/data/ancestry/ytree/YT-E.yml",
+      "match_basis": [
+        "chinese_zh_hans_hant"
+      ],
+      "search_terms": [
+        "单倍群 e",
+        "e · 群体遗传学单倍群参考（群体遗传≠个人家系）",
+        "e",
+        "y-dna",
+        "群体遗传"
+      ]
+    },
+    {
+      "id": "YT-F",
+      "category": "ytree",
+      "title": "单倍群 F",
+      "subtitle": "F · 群体遗传学单倍群参考（群体遗传≠个人家系）",
+      "summary": "父节点：YT-CT；群体层面的概略分布提示，非任何个人归属；具体分布与频率须查 ISOGG / AADR 元数据。 定义标记以 ISOGG 外链为准，不展示任何个人 DNA 结果或家系结论。",
+      "source_id": "ISOGG-Y-DNA",
+      "dataset_id": "",
+      "reuse_class": "open_metadata_only",
+      "authorization_status": "metadata_only",
+      "verification_status": "desk_checked",
+      "candidate_identity": false,
+      "synthetic": false,
+      "local": false,
+      "url": "https://github.com/zhubao315/uRoot/blob/main/data/ancestry/ytree/YT-F.yml",
+      "match_basis": [
+        "chinese_zh_hans_hant"
+      ],
+      "search_terms": [
+        "单倍群 f",
+        "f · 群体遗传学单倍群参考（群体遗传≠个人家系）",
+        "f",
+        "y-dna",
+        "群体遗传"
+      ]
+    },
+    {
+      "id": "YT-IJK",
+      "category": "ytree",
+      "title": "单倍群 IJK",
+      "subtitle": "IJK · 群体遗传学单倍群参考（群体遗传≠个人家系）",
+      "summary": "父节点：YT-F；群体层面的概略分布提示，非任何个人归属；具体分布与频率须查 ISOGG / AADR 元数据。 定义标记以 ISOGG 外链为准，不展示任何个人 DNA 结果或家系结论。",
+      "source_id": "ISOGG-Y-DNA",
+      "dataset_id": "",
+      "reuse_class": "open_metadata_only",
+      "authorization_status": "metadata_only",
+      "verification_status": "desk_checked",
+      "candidate_identity": false,
+      "synthetic": false,
+      "local": false,
+      "url": "https://github.com/zhubao315/uRoot/blob/main/data/ancestry/ytree/YT-IJK.yml",
+      "match_basis": [
+        "chinese_zh_hans_hant"
+      ],
+      "search_terms": [
+        "单倍群 ijk",
+        "ijk · 群体遗传学单倍群参考（群体遗传≠个人家系）",
+        "ijk",
+        "y-dna",
+        "群体遗传"
+      ]
+    },
+    {
+      "id": "YT-K",
+      "category": "ytree",
+      "title": "单倍群 K",
+      "subtitle": "K · 群体遗传学单倍群参考（群体遗传≠个人家系）",
+      "summary": "父节点：YT-IJK；群体层面的概略分布提示，非任何个人归属；具体分布与频率须查 ISOGG / AADR 元数据。 定义标记以 ISOGG 外链为准，不展示任何个人 DNA 结果或家系结论。",
+      "source_id": "ISOGG-Y-DNA",
+      "dataset_id": "",
+      "reuse_class": "open_metadata_only",
+      "authorization_status": "metadata_only",
+      "verification_status": "desk_checked",
+      "candidate_identity": false,
+      "synthetic": false,
+      "local": false,
+      "url": "https://github.com/zhubao315/uRoot/blob/main/data/ancestry/ytree/YT-K.yml",
+      "match_basis": [
+        "chinese_zh_hans_hant"
+      ],
+      "search_terms": [
+        "单倍群 k",
+        "k · 群体遗传学单倍群参考（群体遗传≠个人家系）",
+        "k",
+        "y-dna",
+        "群体遗传"
+      ]
+    },
+    {
+      "id": "YT-N",
+      "category": "ytree",
+      "title": "单倍群 N",
+      "subtitle": "N · 群体遗传学单倍群参考（群体遗传≠个人家系）",
+      "summary": "父节点：YT-NO；群体层面的概略分布提示，非任何个人归属；具体分布与频率须查 ISOGG / AADR 元数据。 定义标记以 ISOGG 外链为准，不展示任何个人 DNA 结果或家系结论。",
+      "source_id": "ISOGG-Y-DNA",
+      "dataset_id": "",
+      "reuse_class": "open_metadata_only",
+      "authorization_status": "metadata_only",
+      "verification_status": "desk_checked",
+      "candidate_identity": false,
+      "synthetic": false,
+      "local": false,
+      "url": "https://github.com/zhubao315/uRoot/blob/main/data/ancestry/ytree/YT-N.yml",
+      "match_basis": [
+        "chinese_zh_hans_hant"
+      ],
+      "search_terms": [
+        "单倍群 n",
+        "n · 群体遗传学单倍群参考（群体遗传≠个人家系）",
+        "n",
+        "y-dna",
+        "群体遗传"
+      ]
+    },
+    {
+      "id": "YT-NO",
+      "category": "ytree",
+      "title": "单倍群 NO",
+      "subtitle": "NO · 群体遗传学单倍群参考（群体遗传≠个人家系）",
+      "summary": "父节点：YT-K；群体层面的概略分布提示，非任何个人归属；具体分布与频率须查 ISOGG / AADR 元数据。 定义标记以 ISOGG 外链为准，不展示任何个人 DNA 结果或家系结论。",
+      "source_id": "ISOGG-Y-DNA",
+      "dataset_id": "",
+      "reuse_class": "open_metadata_only",
+      "authorization_status": "metadata_only",
+      "verification_status": "desk_checked",
+      "candidate_identity": false,
+      "synthetic": false,
+      "local": false,
+      "url": "https://github.com/zhubao315/uRoot/blob/main/data/ancestry/ytree/YT-NO.yml",
+      "match_basis": [
+        "chinese_zh_hans_hant"
+      ],
+      "search_terms": [
+        "单倍群 no",
+        "no · 群体遗传学单倍群参考（群体遗传≠个人家系）",
+        "no",
+        "y-dna",
+        "群体遗传"
+      ]
+    },
+    {
+      "id": "YT-O",
+      "category": "ytree",
+      "title": "单倍群 O",
+      "subtitle": "O · 群体遗传学单倍群参考（群体遗传≠个人家系）",
+      "summary": "父节点：YT-NO；群体层面的概略分布提示，非任何个人归属；具体分布与频率须查 ISOGG / AADR 元数据。 定义标记以 ISOGG 外链为准，不展示任何个人 DNA 结果或家系结论。",
+      "source_id": "ISOGG-Y-DNA",
+      "dataset_id": "",
+      "reuse_class": "open_metadata_only",
+      "authorization_status": "metadata_only",
+      "verification_status": "desk_checked",
+      "candidate_identity": false,
+      "synthetic": false,
+      "local": false,
+      "url": "https://github.com/zhubao315/uRoot/blob/main/data/ancestry/ytree/YT-O.yml",
+      "match_basis": [
+        "chinese_zh_hans_hant"
+      ],
+      "search_terms": [
+        "单倍群 o",
+        "o · 群体遗传学单倍群参考（群体遗传≠个人家系）",
+        "o",
+        "y-dna",
+        "群体遗传"
+      ]
+    },
+    {
+      "id": "YT-P",
+      "category": "ytree",
+      "title": "单倍群 P",
+      "subtitle": "P · 群体遗传学单倍群参考（群体遗传≠个人家系）",
+      "summary": "父节点：YT-K；群体层面的概略分布提示，非任何个人归属；具体分布与频率须查 ISOGG / AADR 元数据。 定义标记以 ISOGG 外链为准，不展示任何个人 DNA 结果或家系结论。",
+      "source_id": "ISOGG-Y-DNA",
+      "dataset_id": "",
+      "reuse_class": "open_metadata_only",
+      "authorization_status": "metadata_only",
+      "verification_status": "desk_checked",
+      "candidate_identity": false,
+      "synthetic": false,
+      "local": false,
+      "url": "https://github.com/zhubao315/uRoot/blob/main/data/ancestry/ytree/YT-P.yml",
+      "match_basis": [
+        "chinese_zh_hans_hant"
+      ],
+      "search_terms": [
+        "单倍群 p",
+        "p · 群体遗传学单倍群参考（群体遗传≠个人家系）",
+        "p",
+        "y-dna",
+        "群体遗传"
+      ]
+    },
+    {
+      "id": "YT-Q",
+      "category": "ytree",
+      "title": "单倍群 Q",
+      "subtitle": "Q · 群体遗传学单倍群参考（群体遗传≠个人家系）",
+      "summary": "父节点：YT-P；群体层面的概略分布提示，非任何个人归属；具体分布与频率须查 ISOGG / AADR 元数据。 定义标记以 ISOGG 外链为准，不展示任何个人 DNA 结果或家系结论。",
+      "source_id": "ISOGG-Y-DNA",
+      "dataset_id": "",
+      "reuse_class": "open_metadata_only",
+      "authorization_status": "metadata_only",
+      "verification_status": "desk_checked",
+      "candidate_identity": false,
+      "synthetic": false,
+      "local": false,
+      "url": "https://github.com/zhubao315/uRoot/blob/main/data/ancestry/ytree/YT-Q.yml",
+      "match_basis": [
+        "chinese_zh_hans_hant"
+      ],
+      "search_terms": [
+        "单倍群 q",
+        "q · 群体遗传学单倍群参考（群体遗传≠个人家系）",
+        "q",
+        "y-dna",
+        "群体遗传"
+      ]
+    },
+    {
+      "id": "YT-R",
+      "category": "ytree",
+      "title": "单倍群 R",
+      "subtitle": "R · 群体遗传学单倍群参考（群体遗传≠个人家系）",
+      "summary": "父节点：YT-P；群体层面的概略分布提示，非任何个人归属；具体分布与频率须查 ISOGG / AADR 元数据。 定义标记以 ISOGG 外链为准，不展示任何个人 DNA 结果或家系结论。",
+      "source_id": "ISOGG-Y-DNA",
+      "dataset_id": "",
+      "reuse_class": "open_metadata_only",
+      "authorization_status": "metadata_only",
+      "verification_status": "desk_checked",
+      "candidate_identity": false,
+      "synthetic": false,
+      "local": false,
+      "url": "https://github.com/zhubao315/uRoot/blob/main/data/ancestry/ytree/YT-R.yml",
+      "match_basis": [
+        "chinese_zh_hans_hant"
+      ],
+      "search_terms": [
+        "单倍群 r",
+        "r · 群体遗传学单倍群参考（群体遗传≠个人家系）",
+        "r",
+        "y-dna",
+        "群体遗传"
       ]
     },
     {

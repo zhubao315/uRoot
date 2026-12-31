@@ -103,7 +103,7 @@ def test_clan_category_is_indexed_in_site_index():
     assert cats["clan"] == 10
     assert stats["counts"]["clan_records"] == 10
     assert stats["counts"]["clan_branches"] == 10
-    assert stats["counts"]["indexed_items"] == 266
+    assert stats["counts"]["indexed_items"] == 282
     clan_items = [i for i in index["items"] if i["category"] == "clan"]
     assert len(clan_items) == 10
     for item in clan_items:

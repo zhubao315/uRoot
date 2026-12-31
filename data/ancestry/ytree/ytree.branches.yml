@@ -1,0 +1,247 @@
+# Y-DNA 树参考分支包（Prompt 06 / 1.0）
+# 定义标记与现行分类以 ISOGG 外链为准，本库不镜像；caveat 固定「群体遗传≠个人家系」。
+# 字段遵循 schema/ancestry/y-tree-branch.schema.json。
+schema: uRoot-ytree-branches/1.0
+generated_by: scripts/build_ytree.py
+caveat_notice: 群体遗传≠个人家系；仅群体遗传学主干分类，不展示个人 DNA 结果或家系血缘结论。
+branches:
+- entity_id: YTB-A
+  branch_id: YTB-A
+  entity_type: YTreeBranch
+  node_id: YT-A
+  descendant_nodes: []
+  defining_markers_note: 定义 SNP 标记与现行分类以 ISOGG 官网现行树为准（外链，禁止镜像）；本库不转录或编造定义标记。
+  source_refs: &id001
+  - ISOGG-Y-DNA
+  - AADR
+  caveat: 群体遗传≠个人家系
+  rights_status: metadata_only
+  verification_status: desk_checked
+  candidate_identity: false
+  lineage_auto_completed: false
+  created_at: '2026-12-30'
+  updated_at: '2026-12-30'
+- entity_id: YTB-BT
+  branch_id: YTB-BT
+  entity_type: YTreeBranch
+  node_id: YT-BT
+  descendant_nodes:
+  - YT-B
+  - YT-CT
+  defining_markers_note: 定义 SNP 标记与现行分类以 ISOGG 官网现行树为准（外链，禁止镜像）；本库不转录或编造定义标记。
+  source_refs: *id001
+  caveat: 群体遗传≠个人家系
+  rights_status: metadata_only
+  verification_status: desk_checked
+  candidate_identity: false
+  lineage_auto_completed: false
+  created_at: '2026-12-30'
+  updated_at: '2026-12-30'
+- entity_id: YTB-B
+  branch_id: YTB-B
+  entity_type: YTreeBranch
+  node_id: YT-B
+  descendant_nodes: []
+  defining_markers_note: 定义 SNP 标记与现行分类以 ISOGG 官网现行树为准（外链，禁止镜像）；本库不转录或编造定义标记。
+  source_refs: *id001
+  caveat: 群体遗传≠个人家系
+  rights_status: metadata_only
+  verification_status: desk_checked
+  candidate_identity: false
+  lineage_auto_completed: false
+  created_at: '2026-12-30'
+  updated_at: '2026-12-30'
+- entity_id: YTB-CT
+  branch_id: YTB-CT
+  entity_type: YTreeBranch
+  node_id: YT-CT
+  descendant_nodes:
+  - YT-C
+  - YT-D
+  - YT-E
+  - YT-F
+  defining_markers_note: 定义 SNP 标记与现行分类以 ISOGG 官网现行树为准（外链，禁止镜像）；本库不转录或编造定义标记。
+  source_refs: *id001
+  caveat: 群体遗传≠个人家系
+  rights_status: metadata_only
+  verification_status: desk_checked
+  candidate_identity: false
+  lineage_auto_completed: false
+  created_at: '2026-12-30'
+  updated_at: '2026-12-30'
+- entity_id: YTB-C
+  branch_id: YTB-C
+  entity_type: YTreeBranch
+  node_id: YT-C
+  descendant_nodes: []
+  defining_markers_note: 定义 SNP 标记与现行分类以 ISOGG 官网现行树为准（外链，禁止镜像）；本库不转录或编造定义标记。
+  source_refs: *id001
+  caveat: 群体遗传≠个人家系
+  rights_status: metadata_only
+  verification_status: desk_checked
+  candidate_identity: false
+  lineage_auto_completed: false
+  created_at: '2026-12-30'
+  updated_at: '2026-12-30'
+- entity_id: YTB-D
+  branch_id: YTB-D
+  entity_type: YTreeBranch
+  node_id: YT-D
+  descendant_nodes: []
+  defining_markers_note: 定义 SNP 标记与现行分类以 ISOGG 官网现行树为准（外链，禁止镜像）；本库不转录或编造定义标记。
+  source_refs: *id001
+  caveat: 群体遗传≠个人家系
+  rights_status: metadata_only
+  verification_status: desk_checked
+  candidate_identity: false
+  lineage_auto_completed: false
+  created_at: '2026-12-30'
+  updated_at: '2026-12-30'
+- entity_id: YTB-E
+  branch_id: YTB-E
+  entity_type: YTreeBranch
+  node_id: YT-E
+  descendant_nodes: []
+  defining_markers_note: 定义 SNP 标记与现行分类以 ISOGG 官网现行树为准（外链，禁止镜像）；本库不转录或编造定义标记。
+  source_refs: *id001
+  caveat: 群体遗传≠个人家系
+  rights_status: metadata_only
+  verification_status: desk_checked
+  candidate_identity: false
+  lineage_auto_completed: false
+  created_at: '2026-12-30'
+  updated_at: '2026-12-30'
+- entity_id: YTB-F
+  branch_id: YTB-F
+  entity_type: YTreeBranch
+  node_id: YT-F
+  descendant_nodes:
+  - YT-IJK
+  defining_markers_note: 定义 SNP 标记与现行分类以 ISOGG 官网现行树为准（外链，禁止镜像）；本库不转录或编造定义标记。
+  source_refs: *id001
+  caveat: 群体遗传≠个人家系
+  rights_status: metadata_only
+  verification_status: desk_checked
+  candidate_identity: false
+  lineage_auto_completed: false
+  created_at: '2026-12-30'
+  updated_at: '2026-12-30'
+- entity_id: YTB-IJK
+  branch_id: YTB-IJK
+  entity_type: YTreeBranch
+  node_id: YT-IJK
+  descendant_nodes:
+  - YT-K
+  defining_markers_note: 定义 SNP 标记与现行分类以 ISOGG 官网现行树为准（外链，禁止镜像）；本库不转录或编造定义标记。
+  source_refs: *id001
+  caveat: 群体遗传≠个人家系
+  rights_status: metadata_only
+  verification_status: desk_checked
+  candidate_identity: false
+  lineage_auto_completed: false
+  created_at: '2026-12-30'
+  updated_at: '2026-12-30'
+- entity_id: YTB-K
+  branch_id: YTB-K
+  entity_type: YTreeBranch
+  node_id: YT-K
+  descendant_nodes:
+  - YT-NO
+  - YT-P
+  defining_markers_note: 定义 SNP 标记与现行分类以 ISOGG 官网现行树为准（外链，禁止镜像）；本库不转录或编造定义标记。
+  source_refs: *id001
+  caveat: 群体遗传≠个人家系
+  rights_status: metadata_only
+  verification_status: desk_checked
+  candidate_identity: false
+  lineage_auto_completed: false
+  created_at: '2026-12-30'
+  updated_at: '2026-12-30'
+- entity_id: YTB-NO
+  branch_id: YTB-NO
+  entity_type: YTreeBranch
+  node_id: YT-NO
+  descendant_nodes:
+  - YT-N
+  - YT-O
+  defining_markers_note: 定义 SNP 标记与现行分类以 ISOGG 官网现行树为准（外链，禁止镜像）；本库不转录或编造定义标记。
+  source_refs: *id001
+  caveat: 群体遗传≠个人家系
+  rights_status: metadata_only
+  verification_status: desk_checked
+  candidate_identity: false
+  lineage_auto_completed: false
+  created_at: '2026-12-30'
+  updated_at: '2026-12-30'
+- entity_id: YTB-N
+  branch_id: YTB-N
+  entity_type: YTreeBranch
+  node_id: YT-N
+  descendant_nodes: []
+  defining_markers_note: 定义 SNP 标记与现行分类以 ISOGG 官网现行树为准（外链，禁止镜像）；本库不转录或编造定义标记。
+  source_refs: *id001
+  caveat: 群体遗传≠个人家系
+  rights_status: metadata_only
+  verification_status: desk_checked
+  candidate_identity: false
+  lineage_auto_completed: false
+  created_at: '2026-12-30'
+  updated_at: '2026-12-30'
+- entity_id: YTB-O
+  branch_id: YTB-O
+  entity_type: YTreeBranch
+  node_id: YT-O
+  descendant_nodes: []
+  defining_markers_note: 定义 SNP 标记与现行分类以 ISOGG 官网现行树为准（外链，禁止镜像）；本库不转录或编造定义标记。
+  source_refs: *id001
+  caveat: 群体遗传≠个人家系
+  rights_status: metadata_only
+  verification_status: desk_checked
+  candidate_identity: false
+  lineage_auto_completed: false
+  created_at: '2026-12-30'
+  updated_at: '2026-12-30'
+- entity_id: YTB-P
+  branch_id: YTB-P
+  entity_type: YTreeBranch
+  node_id: YT-P
+  descendant_nodes:
+  - YT-Q
+  - YT-R
+  defining_markers_note: 定义 SNP 标记与现行分类以 ISOGG 官网现行树为准（外链，禁止镜像）；本库不转录或编造定义标记。
+  source_refs: *id001
+  caveat: 群体遗传≠个人家系
+  rights_status: metadata_only
+  verification_status: desk_checked
+  candidate_identity: false
+  lineage_auto_completed: false
+  created_at: '2026-12-30'
+  updated_at: '2026-12-30'
+- entity_id: YTB-Q
+  branch_id: YTB-Q
+  entity_type: YTreeBranch
+  node_id: YT-Q
+  descendant_nodes: []
+  defining_markers_note: 定义 SNP 标记与现行分类以 ISOGG 官网现行树为准（外链，禁止镜像）；本库不转录或编造定义标记。
+  source_refs: *id001
+  caveat: 群体遗传≠个人家系
+  rights_status: metadata_only
+  verification_status: desk_checked
+  candidate_identity: false
+  lineage_auto_completed: false
+  created_at: '2026-12-30'
+  updated_at: '2026-12-30'
+- entity_id: YTB-R
+  branch_id: YTB-R
+  entity_type: YTreeBranch
+  node_id: YT-R
+  descendant_nodes: []
+  defining_markers_note: 定义 SNP 标记与现行分类以 ISOGG 官网现行树为准（外链，禁止镜像）；本库不转录或编造定义标记。
+  source_refs: *id001
+  caveat: 群体遗传≠个人家系
+  rights_status: metadata_only
+  verification_status: desk_checked
+  candidate_identity: false
+  lineage_auto_completed: false
+  created_at: '2026-12-30'
+  updated_at: '2026-12-30'

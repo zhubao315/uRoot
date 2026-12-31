@@ -1,0 +1,127 @@
+# Y-DNA 树参考索引（Prompt 06 / 1.0）
+# 群体遗传≠个人家系；同姓≠同宗；史实确凿≠世系已证。
+schema: uRoot-ytree-index/1.0
+version: 0.1.0
+generated_by: scripts/build_ytree.py
+notice: 16 个 Y-DNA 单倍群主干参考节点（群体遗传学层面）；不展示任何个人 DNA 结果或家系结论，定义标记以 ISOGG 外链为准。
+total_nodes: 16
+total_branches: 16
+caveat: 群体遗传≠个人家系
+concept_boundaries:
+- 同姓≠同宗：同一姓氏的人不必然出自同一祖先或同一宗族。
+- 同宗说法≠已证血缘：群体遗传单倍群与口传源流均不是血缘证明。
+- 史实确凿≠世系已证：单倍群是群体层面的分类，不构成任何个人世系或家系结论。
+external_reference: https://isogg.org/tree/
+nodes:
+- node_id: YT-A
+  branch_id: YTB-A
+  haplogroup: A
+  parent_id: null
+  name: 单倍群 A（主干）
+  descendant_count: 0
+  record_path: data/ancestry/ytree/YT-A.yml
+- node_id: YT-BT
+  branch_id: YTB-BT
+  haplogroup: BT
+  parent_id: null
+  name: 单倍群 BT（主干）
+  descendant_count: 2
+  record_path: data/ancestry/ytree/YT-BT.yml
+- node_id: YT-B
+  branch_id: YTB-B
+  haplogroup: B
+  parent_id: YT-BT
+  name: 单倍群 B
+  descendant_count: 0
+  record_path: data/ancestry/ytree/YT-B.yml
+- node_id: YT-CT
+  branch_id: YTB-CT
+  haplogroup: CT
+  parent_id: YT-BT
+  name: 单倍群 CT
+  descendant_count: 4
+  record_path: data/ancestry/ytree/YT-CT.yml
+- node_id: YT-C
+  branch_id: YTB-C
+  haplogroup: C
+  parent_id: YT-CT
+  name: 单倍群 C
+  descendant_count: 0
+  record_path: data/ancestry/ytree/YT-C.yml
+- node_id: YT-D
+  branch_id: YTB-D
+  haplogroup: D
+  parent_id: YT-CT
+  name: 单倍群 D
+  descendant_count: 0
+  record_path: data/ancestry/ytree/YT-D.yml
+- node_id: YT-E
+  branch_id: YTB-E
+  haplogroup: E
+  parent_id: YT-CT
+  name: 单倍群 E
+  descendant_count: 0
+  record_path: data/ancestry/ytree/YT-E.yml
+- node_id: YT-F
+  branch_id: YTB-F
+  haplogroup: F
+  parent_id: YT-CT
+  name: 单倍群 F
+  descendant_count: 1
+  record_path: data/ancestry/ytree/YT-F.yml
+- node_id: YT-IJK
+  branch_id: YTB-IJK
+  haplogroup: IJK
+  parent_id: YT-F
+  name: 单倍群 IJK
+  descendant_count: 1
+  record_path: data/ancestry/ytree/YT-IJK.yml
+- node_id: YT-K
+  branch_id: YTB-K
+  haplogroup: K
+  parent_id: YT-IJK
+  name: 单倍群 K
+  descendant_count: 2
+  record_path: data/ancestry/ytree/YT-K.yml
+- node_id: YT-NO
+  branch_id: YTB-NO
+  haplogroup: 'NO'
+  parent_id: YT-K
+  name: 单倍群 NO
+  descendant_count: 2
+  record_path: data/ancestry/ytree/YT-NO.yml
+- node_id: YT-N
+  branch_id: YTB-N
+  haplogroup: N
+  parent_id: YT-NO
+  name: 单倍群 N
+  descendant_count: 0
+  record_path: data/ancestry/ytree/YT-N.yml
+- node_id: YT-O
+  branch_id: YTB-O
+  haplogroup: O
+  parent_id: YT-NO
+  name: 单倍群 O
+  descendant_count: 0
+  record_path: data/ancestry/ytree/YT-O.yml
+- node_id: YT-P
+  branch_id: YTB-P
+  haplogroup: P
+  parent_id: YT-K
+  name: 单倍群 P
+  descendant_count: 2
+  record_path: data/ancestry/ytree/YT-P.yml
+- node_id: YT-Q
+  branch_id: YTB-Q
+  haplogroup: Q
+  parent_id: YT-P
+  name: 单倍群 Q
+  descendant_count: 0
+  record_path: data/ancestry/ytree/YT-Q.yml
+- node_id: YT-R
+  branch_id: YTB-R
+  haplogroup: R
+  parent_id: YT-P
+  name: 单倍群 R
+  descendant_count: 0
+  record_path: data/ancestry/ytree/YT-R.yml

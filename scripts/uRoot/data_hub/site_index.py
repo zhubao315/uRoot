@@ -42,6 +42,7 @@ CATEGORIES = (
     "surname",
     "clan",
     "jiapu",
+    "ytree",
     "synthetic_fixture",
 )
 
@@ -477,6 +478,35 @@ def build_site_index(root: Path) -> tuple[dict[str, Any], dict[str, Any]]:
             match_basis=["chinese_zh_hans_hant"],
         ))
 
+    # Y-DNA tree reference (Prompt 06 / 1.0): population-genetics backbone only,
+    # no personal DNA results, no family-lineage conclusions.
+    ytree_dir = root / "data/ancestry/ytree"
+    ytree_nodes: list[dict[str, Any]] = []
+    for path in sorted(ytree_dir.glob("YT-*.yml")):
+        node = _load_yaml(path)
+        if not isinstance(node, dict) or not node.get("node_id"):
+            continue
+        ytree_nodes.append(node)
+        nid = node["node_id"]
+        _add_entry(items, seen, _base_entry(
+            category="ytree",
+            entry_id=nid,
+            title=str(node.get("name", nid)),
+            subtitle=f"{node.get('haplogroup', '')} · 群体遗传学单倍群参考（群体遗传≠个人家系）",
+            url=_blob_url(path.relative_to(root).as_posix()),
+            summary=(
+                f"父节点：{node.get('parent_id') or '根'}；{node.get('geographic_note', '')} "
+                "定义标记以 ISOGG 外链为准，不展示任何个人 DNA 结果或家系结论。"
+            ),
+            source_id="ISOGG-Y-DNA",
+            reuse_class="open_metadata_only",
+            authorization_status="metadata_only",
+            verification_status=node.get("verification_status", "desk_checked"),
+            candidate_identity=False,
+            tags=[str(node.get("haplogroup", "")), "Y-DNA", "群体遗传"],
+            match_basis=["chinese_zh_hans_hant"],
+        ))
+
     synthetic_dir = root / "data/fixtures/synthetic"
     for path in sorted(synthetic_dir.rglob("*.json")):
         data = json.loads(path.read_text(encoding="utf-8"))
@@ -528,6 +558,7 @@ def build_site_index(root: Path) -> tuple[dict[str, Any], dict[str, Any]]:
             "data/ancestry/claims/*.yml",
             "data/ancestry/clans/*.yml",
             "data/ancestry/jiapu/*.yml",
+            "data/ancestry/ytree/*.yml",
             "literature/**",
             "archives/**",
             "reference/**",
@@ -569,6 +600,11 @@ def build_site_index(root: Path) -> tuple[dict[str, Any], dict[str, Any]]:
             "jiapu_volumes": sum(
                 1 for _ in (root / "data/ancestry/jiapu").glob("JIV-*.yml")
             ),
+            "ytree_nodes": len(ytree_nodes),
+            "ytree_branches": (
+                len(_load_yaml(root / "data/ancestry/ytree/ytree.branches.yml").get("branches", []))
+                if (root / "data/ancestry/ytree/ytree.branches.yml").exists() else 0
+            ),
             "synthetic_fixture_files": sum(1 for i in items if i["category"] == "synthetic_fixture"),
             "synthetic_fixture_records": sum(
                 len(json.loads(p.read_text(encoding="utf-8")).get("records", []))
@@ -593,7 +629,9 @@ def build_site_index(root: Path) -> tuple[dict[str, Any], dict[str, Any]]:
             "jiapu_catalogs": "家谱馆藏目录级条目数（JiapuCatalog，仅目录级信息，不发布谱页影像）。",
             "jiapu_editions": "家谱版本条目数（JiapuEdition，digitization_status/rights_status 必填）。",
             "jiapu_volumes": "家谱卷册占位条目数（JiapuVolume，不编造页码级证据片段）。",
-            "indexed_items": "静态搜索索引中的可浏览条目数（含来源、数据集、专题、指南、文献索引、姓氏百科、宗族与支派、家谱目录与虚构结构样本）。",
+            "ytree_nodes": "Y-DNA 单倍群主干参考节点数（YTreeNode，群体遗传学层面，不展示任何个人 DNA 结果）。",
+            "ytree_branches": "Y-DNA 树参考分支数（YTreeBranch，定义标记以 ISOGG 外链为准，不镜像）。",
+            "indexed_items": "静态搜索索引中的可浏览条目数（含来源、数据集、专题、指南、文献索引、姓氏百科、宗族与支派、家谱目录、Y-DNA 树与虚构结构样本）。",
         },
         "honesty_notes": [
             "本统计仅由仓库真实文件复算，不构造虚假馆藏量、人物量或迁徙记录量。",
@@ -603,6 +641,7 @@ def build_site_index(root: Path) -> tuple[dict[str, Any], dict[str, Any]]:
             "姓氏百科仅收录姓氏层面的源流说法与检索线索，同姓≠同宗，不指向具体家族世系（candidate_identity=false）；不构造族谱世系或人物。",
             "宗族文化标签（堂号/郡望）是文化标签而非血缘事实，living_person_excluded=true；不采集活人族谱，不含在世者姓名。",
             "家谱目录只登记馆藏目录级信息，不发布谱页影像；catalog_ref 等未核项一律「待核」，image_publication_allowed=false。",
+            "Y-DNA 树仅展示群体遗传学主干分类，caveat「群体遗传≠个人家系」；不展示任何个人 DNA 结果或家系结论，定义标记以 ISOGG 外链为准。",
             "GitHub Pages 为纯静态站点，无后端数据库与服务器 API Key；检索在浏览器本地完成。",
             "真实 AI Provider 网关、外部在线查档与盲评、真实 OCR/HTR 模型接入均标注待验证 / Planned。",
         ],

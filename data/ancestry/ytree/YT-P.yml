@@ -1,0 +1,26 @@
+# Y-DNA 树参考节点 · YTreeNode（YT-P，Prompt 06 / 1.0）
+# 仅群体遗传学主干分类；不展示任何个人 DNA 结果，不输出家系血缘结论。
+# caveat 固定「群体遗传≠个人家系」；定义标记与现行分类以 ISOGG 外链为准。
+# 字段遵循 schema/ancestry/y-tree-node.schema.json。
+entity_id: YT-P
+node_id: YT-P
+entity_type: YTreeNode
+haplogroup: P
+parent_id: YT-K
+name: 单倍群 P
+geographic_note: 群体层面的概略分布提示，非任何个人归属；具体分布与频率须查 ISOGG / AADR 元数据。
+source_refs:
+- ISOGG-Y-DNA
+- AADR
+evidence_level: moderate_signal
+caveat: 群体遗传≠个人家系
+rights_status: metadata_only
+verification_status: desk_checked
+candidate_identity: false
+lineage_auto_completed: false
+concept_boundaries:
+- 同姓≠同宗：同一姓氏的人不必然出自同一祖先或同一宗族。
+- 同宗说法≠已证血缘：群体遗传单倍群与口传源流均不是血缘证明。
+- 史实确凿≠世系已证：单倍群是群体层面的分类，不构成任何个人世系或家系结论。
+created_at: '2026-12-30'
+updated_at: '2026-12-30'

@@ -90,6 +90,29 @@
 - 新增 `docs/roadmap/1.0-ancestry-platform/12_PROMPT02_RELEASE_ACCEPTANCE.md` 验收报告。未接入真实外部记录；未 push 远端。
 
 
+### Prompt 06 · Y-DNA 树 Explorer（uRoot 1.0）
+
+> 1.0 阶段 B 第 5 组，按「每组独立执行、独立提交、独立测试」纪律交付。仅群体遗传学参考：`caveat` 常量「群体遗传≠个人家系」；不展示任何个人 DNA 结果或家系血缘结论；定义 SNP 标记以 ISOGG 外链为准，不镜像、不转录、不编造。
+
+#### 数据模型（新增公开实体）
+- 新增 `schema/ancestry/y-tree-node.schema.json`（`YTreeNode`）与 `y-tree-branch.schema.json`（`YTreeBranch`），均 1.0 / draft 2020-12；`caveat` 常量「群体遗传≠个人家系」、`candidate_identity=false`、`lineage_auto_completed=false`、`rights_status` 仅 `metadata_only | public_derived_reference | link_only`。
+- 既有 18 + Prompt 03/04/05 schema 与 `schema/dna/` 层不改结构。
+
+#### 首批 16 个主干单倍群参考节点
+- 新增 `scripts/build_ytree.py` 与 `data/ancestry/ytree/YT-*.yml`（16 节点：A/BT/B/CT/C/D/E/F/IJK/K/NO/N/O/P/Q/R）、`ytree.branches.yml`（16 分支）、`data/ancestry/ytree-index.yml`。
+- `defining_markers_note` 明示定义标记以 ISOGG 官网现行树为准（外链，禁止镜像）；`source_refs` 标 `ISOGG-Y-DNA` / `AADR` 仅作来源标注，未接入真实数据集；无任何个人基因型 / 终端 SNP / 置信度 / 检测机构字段。
+
+#### 索引、页面与前端
+- `site_index.py` 新增 `ytree` category：`counts.ytree_nodes=16`、`ytree_branches=16`、`indexed_items=282`；`generated_from` / `definitions` / `honesty_notes` 同步更新；`real_external_dataset_records` 保持 0。
+- 新增 `docs/ytree.html`（hero 统计 16/16/0/0、四条边界含不镜像外部树、16 节点卡片、数据与权利说明、ISOGG 外链）；`docs/index.html#y-dna` 加「打开 Y-DNA 树 Explorer →」链接（保持 CRLF）；`docs/sitemap.xml` 增 `/ytree.html`。
+- `docs/library.js` 与 `apps/family-atlas/src/public-research.ts` 的 `CATEGORY_LABELS` 新增 `ytree: Y-DNA 树`。
+
+#### 测试与验收
+- 新增 `scripts/tests/test_prompt06_ytree.py`（5 项）；`test_site_index.py` 增 `ytree` 计数断言；同步更新 `test_prompt09_studies.py`（282/276）、`test_prompt09_workflow.py`（276/282）、`test_prompt04_clans.py`、`test_prompt05_jiapu.py`、`test_prompt02_source_operations.py`、`public-research.test.ts`（282 / ytree label）。
+- 验收：`site-index-build --check` PASS（items=282）、11 项校验全 PASS、相关 pytest 31 passed、前端 tsc/46 tests/vite build PASS。
+- 新增 `docs/roadmap/1.0-ancestry-platform/13_PROMPT06_RELEASE_ACCEPTANCE.md` 验收报告。群体概略主干为 desk_checked 参考，非 ISOGG 逐节点实时核验；未接入真实外部记录；未 push 远端。
+
+
 ### Prompt 08 · 公开研究资料中心与工作台产品整合
 
 > 按「每组独立执行、形成提交记录、运行测试后再进入下一组」的纪律，本版仅交付 Prompt 08（阶段一审计与实现计划 → 阶段五测试、版本归一与发布）；Prompt 09（统一检索/知识关联/AI 工作流）与 Prompt 10（生产级验收 13 份报告）后续独立启动。GitHub Pages 为纯静态站点：无后端数据库、无安全服务器 API Key；公开资料检索采用静态索引 + 浏览器本地检索；公开资料与私人研究数据彻底分离。

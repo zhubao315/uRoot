@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://uRoot.local/schema/ancestry/y-tree-node.schema.json",
+  "title": "uRoot YTreeNode (1.0)",
+  "description": "Y-DNA 树公开参考节点：仅表达群体遗传学层面的单倍群主干分类，不展示任何个人 DNA 结果或家系血缘结论。强制 caveat「群体遗传≠个人家系」；定义标记与现行分类以 ISOGG 外链为准，本库不镜像。",
+  "type": "object",
+  "required": [
+    "entity_id",
+    "node_id",
+    "haplogroup",
+    "parent_id",
+    "name",
+    "source_refs",
+    "evidence_level",
+    "caveat",
+    "rights_status",
+    "verification_status",
+    "candidate_identity",
+    "lineage_auto_completed",
+    "created_at",
+    "updated_at"
+  ],
+  "properties": {
+    "entity_id": {"type": "string", "pattern": "^YT-[A-Z0-9]+$"},
+    "node_id": {"type": "string", "pattern": "^YT-[A-Z0-9]+$"},
+    "entity_type": {"const": "YTreeNode"},
+    "haplogroup": {"type": "string", "minLength": 1},
+    "parent_id": {"type": ["string", "null"], "pattern": "^YT-[A-Z0-9]+$"},
+    "name": {"type": "string", "minLength": 2},
+    "geographic_note": {"type": "string", "description": "概略分布提示，非个体归属；不编造精确坐标/年代"},
+    "source_refs": {"type": "array", "items": {"type": "string"}, "minItems": 1},
+    "evidence_level": {"type": "string", "enum": ["strong_signal", "moderate_signal", "speculative"]},
+    "caveat": {"const": "群体遗传≠个人家系"},
+    "rights_status": {"type": "string", "enum": ["metadata_only", "public_derived_reference", "link_only"]},
+    "verification_status": {"type": "string", "enum": ["unverified", "desk_checked", "reviewed"]},
+    "candidate_identity": {"const": false},
+    "lineage_auto_completed": {"const": false},
+    "created_at": {"type": "string", "format": "date"},
+    "updated_at": {"type": "string", "format": "date"}
+  },
+  "additionalProperties": true
+}
