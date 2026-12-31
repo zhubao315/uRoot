@@ -73,6 +73,23 @@
 - 新增 `docs/roadmap/1.0-ancestry-platform/11_PROMPT05_RELEASE_ACCEPTANCE.md` 验收报告。目录号与版本尚未逐条核验；不发布谱页影像、不伪造页码级证据。未 push 远端。
 
 
+### Prompt 02 · 公开资料库与真实数据接入体系（uRoot 1.0）
+
+> 1.0 阶段 B 治理组，按「每组独立执行、独立提交、独立测试」纪律交付。只建立 29 来源的运营状态枚举、接入优先级与前置条件及诚实报告；未实际调用任何外部 API 或抓取远程数据，`real_external_dataset_records` 保持诚实为 0。
+
+#### 来源运营状态与校验收紧
+- `data/registry/sources.yml` 29 来源逐条新增 `operational_status`（均 `desk_checked`）、`ingestion_priority`（P0=5/P1=6/P2=2/P3=2/unprioritized=14）与 `ingestion_prerequisites`；`last_verified` 未改。
+- `scripts/uRoot/data_hub/constants.py` 新增 `OPERATIONAL_STATUSES`（7 值单向枚举）与 `INGESTION_PRIORITIES`；`registry.py::validate_source` 新增枚举校验及 `rights_verified`/`ingested` 须非空 `last_verified` 约束（只收紧）。
+
+#### 治理报告与 CI
+- 新增 `scripts/uRoot/data_hub/source_operations.py` 与 `scripts/source-operations-report`（生成 / `--check` 校验 `docs/data/source-operations.json`），纳入 `.github/workflows/validate.yml`。
+- `site_index.py` 的 `counts` 新增 `sources_desk_checked=29`、`sources_ingested=0`；`docs/research-center.html#governance` 补充运营状态与报告链接（不动顶栏/页脚）。
+
+#### 测试与验收
+- 新增 `scripts/tests/test_prompt02_source_operations.py`（4 项）；相关 pytest 21 passed，全链 11 项校验 PASS。
+- 新增 `docs/roadmap/1.0-ancestry-platform/12_PROMPT02_RELEASE_ACCEPTANCE.md` 验收报告。未接入真实外部记录；未 push 远端。
+
+
 ### Prompt 08 · 公开研究资料中心与工作台产品整合
 
 > 按「每组独立执行、形成提交记录、运行测试后再进入下一组」的纪律，本版仅交付 Prompt 08（阶段一审计与实现计划 → 阶段五测试、版本归一与发布）；Prompt 09（统一检索/知识关联/AI 工作流）与 Prompt 10（生产级验收 13 份报告）后续独立启动。GitHub Pages 为纯静态站点：无后端数据库、无安全服务器 API Key；公开资料检索采用静态索引 + 浏览器本地检索；公开资料与私人研究数据彻底分离。

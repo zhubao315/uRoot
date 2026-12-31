@@ -1,0 +1,45 @@
+#!/usr/bin/env python3
+"""Entry point for uRoot: source-operations-report (Prompt 02 / 1.0)."""
+import argparse
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from uRoot.data_hub.source_operations import (
+    check_source_operations_report,
+    write_source_operations_report,
+)
+
+
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(prog="source-operations-report")
+    ap.add_argument("--root", default=str(Path(__file__).resolve().parents[1]))
+    ap.add_argument("--check", action="store_true", help="verify generated report is up to date")
+    args = ap.parse_args(argv)
+    if args.check:
+        diffs = check_source_operations_report(args.root)
+        if diffs:
+            for d in diffs:
+                print(f"ERROR: {d}")
+            return 1
+        rep = __import__("uRoot.data_hub.source_operations", fromlist=["build_source_operations_report"]).build_source_operations_report(args.root)
+        c = rep["counts"]
+        print(
+            f"source-operations-report --check: PASS (sources={c['sources']}, "
+            f"desk_checked={c['by_operational_status']['desk_checked']}, "
+            f"ingested={c['ingested_sources']}, real_external_records={c['real_external_dataset_records']})"
+        )
+        return 0
+    path, rep = write_source_operations_report(args.root)
+    c = rep["counts"]
+    print(
+        f"source-operations-report: PASS (sources={c['sources']}, "
+        f"desk_checked={c['by_operational_status']['desk_checked']}, "
+        f"ingested={c['ingested_sources']}, real_external_records={c['real_external_dataset_records']})"
+    )
+    print(f"  wrote {path}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

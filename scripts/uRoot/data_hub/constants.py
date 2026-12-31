@@ -44,6 +44,19 @@ SOURCE_STATUS_CLASSES = (
     "Prohibited / Not Suitable",
 )
 
+# Operational status enum (Prompt 02 / 1.0). Monotonic progression from
+# not_assessed to ingested; never write a higher status without the evidence.
+OPERATIONAL_STATUSES = (
+    "not_assessed",
+    "desk_checked",
+    "online_verified",
+    "api_tested",
+    "rights_verified",
+    "ingested",
+    "blocked",
+)
+INGESTION_PRIORITIES = ("P0", "P1", "P2", "P3", "unprioritized")
+
 VALID_OPERATIONS = (
     "metadata_search",
     "metadata_linking",

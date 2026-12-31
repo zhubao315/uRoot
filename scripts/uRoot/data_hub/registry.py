@@ -16,7 +16,9 @@ from ..constants import ROOT
 from ..frontmatter import load_yaml
 from .constants import (
     DATA_HUB_SCHEMA_VERSION,
+    INGESTION_PRIORITIES,
     LICENSE_TIERS,
+    OPERATIONAL_STATUSES,
     PERMISSION_STATUSES,
     PUBLIC_OPERATIONS,
     REDISTRIBUTION_STATUSES,
@@ -198,6 +200,15 @@ def validate_source(raw: dict[str, Any]) -> list[str]:
         errors.append(f"{sid}: last_verified precedes last_checked")
     if rc == "open_redistributable" and raw.get("license") in ("not_assumed", "unknown", None):
         errors.append(f"{sid}: open_redistributable requires an explicit license")
+    # Prompt 02 / 1.0 operational status governance (tightening only).
+    op = raw.get("operational_status")
+    if op is not None and op not in OPERATIONAL_STATUSES:
+        errors.append(f"{sid}: invalid operational_status {op!r}")
+    if op in ("rights_verified", "ingested") and not lv:
+        errors.append(f"{sid}: operational_status {op!r} requires a non-null last_verified")
+    prio = raw.get("ingestion_priority")
+    if prio is not None and prio not in INGESTION_PRIORITIES:
+        errors.append(f"{sid}: invalid ingestion_priority {prio!r}")
     return errors
 
 

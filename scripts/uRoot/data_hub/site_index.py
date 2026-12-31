@@ -534,6 +534,8 @@ def build_site_index(root: Path) -> tuple[dict[str, Any], dict[str, Any]]:
         ],
         "counts": {
             "sources": len(sources),
+            "sources_desk_checked": sum(1 for s in sources if s.get("operational_status") == "desk_checked"),
+            "sources_ingested": sum(1 for s in sources if s.get("operational_status") == "ingested"),
             "datasets": len(datasets),
             "datasets_public_allowed": len(public_datasets),
             "topics": len(topics),
@@ -580,6 +582,8 @@ def build_site_index(root: Path) -> tuple[dict[str, Any], dict[str, Any]]:
         },
         "definitions": {
             "real_external_dataset_records": "已接入并授权记录级查询/再发布的外部数据集记录总数；当前为 0 表示尚未接入任何真实外部数据集。",
+            "sources_desk_checked": "operational_status 为 desk_checked 的来源数（Prompt 02 运营状态枚举，29 来源全部为案头核对）。",
+            "sources_ingested": "operational_status 为 ingested 的来源数（当前为 0，尚未接入任何真实外部记录）。",
             "seed_literature_records": "CC0 种子书目事实条目，仅 DOI/题名/期刊/年份，不含摘要或全文。",
             "synthetic_fixture_records": "纯虚构结构测试样本记录，仅供字段与流程测试，不计为真实研究数据。",
             "surname_profiles": "中国姓氏百科首批姓氏条目数（SurnameProfile，仅声称源流说法，同姓≠同宗）。",

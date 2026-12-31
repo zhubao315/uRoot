@@ -32,6 +32,8 @@ jobs:
         run: scripts/data-registry-validate
       - name: Audit data assets (checksums, public directory guard)
         run: scripts/data-audit
+      - name: Verify source operations report (Prompt 02 honest status)
+        run: scripts/source-operations-report --check
       - name: Verify static research index and honest statistics
         run: scripts/site-index-build --check
       - name: Run test suite

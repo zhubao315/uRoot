@@ -29,6 +29,11 @@ sources:
     contact: "官方开放数据平台注册与开发者指南"
     status: API with Agreement
     note: "13 类数据集含 >10.5 万种家谱目录、135 万余条人名规范、约 10,000 条上海地名志、879 条纪年；须逐数据集核验许可。"
+    operational_status: desk_checked
+    ingestion_priority: P0
+    ingestion_prerequisites: |
+      需注册并从环境变量提供 API Key（禁止落盘），逐数据集核验许可后方可接入。
+
 
   - source_id: CBDB
     source_name: China Biographical Database Project
@@ -53,6 +58,11 @@ sources:
     contact: "CBDB 项目网站联络入口"
     status: Open Metadata Only
     note: "授权条款页 2026-12-29 在线抽查：2026-08-20 生效；单机版当前发布日前且数据量范围内 CC BY-NC-SA 4.0，超出禁止再分发及作为公开网站/API 数据源。约 657,909 人（2026-05 公开介绍）。仅限 ID 外部关联，不提供公开记录级查询。"
+    operational_status: desk_checked
+    ingestion_priority: P1
+    ingestion_prerequisites: |
+      仅元数据与外链；禁止记录级抓取与再分发，接入前须逐数据集核验条款。
+
 
   - source_id: NLC-ANCIENT-BOOKS
     source_name: 国家图书馆中华古籍资源库
@@ -73,6 +83,11 @@ sources:
     update_frequency: unknown
     status: Link Only
     note: "馆藏目录 + 文献定位 + 人工摘录 + 原件引用；不脚本批量抓整库，不复制受限影像。"
+    operational_status: desk_checked
+    ingestion_priority: P3
+    ingestion_prerequisites: |
+      仅外链与引用；禁止镜像或转载内容。
+
 
   - source_id: CADAL-QIAOPI
     source_name: CADAL 侨批与百年家书
@@ -93,6 +108,11 @@ sources:
     update_frequency: unknown
     status: Permission Required
     note: "早期竞赛页约 50,065 条仅为历史线索；须先取得具体数据集授权再存全文。"
+    operational_status: desk_checked
+    ingestion_priority: P2
+    ingestion_prerequisites: |
+      需机构登录与逐数据集书面授权，禁止批量镜像与全文转载。
+
 
   - source_id: TAIWAN-MEMORY
     source_name: 台湾记忆 Taiwan Memory
@@ -112,6 +132,11 @@ sources:
     last_verified: null
     update_frequency: unknown
     status: Link Only
+    operational_status: desk_checked
+    ingestion_priority: P3
+    ingestion_prerequisites: |
+      仅外链与引用；禁止镜像或转载内容。
+
 
   - source_id: HK-PRO
     source_name: 香港政府档案处
@@ -131,6 +156,11 @@ sources:
     last_verified: null
     update_frequency: unknown
     status: Open Metadata Only
+    operational_status: desk_checked
+    ingestion_priority: P1
+    ingestion_prerequisites: |
+      仅元数据与外链；禁止记录级抓取与再分发，接入前须逐数据集核验条款。
+
 
   - source_id: NARA-CATALOG
     source_name: 美国国家档案馆 Catalog API
@@ -153,6 +183,11 @@ sources:
     contact: "NARA API Key 申请入口"
     status: API with Agreement
     note: "默认每月 10,000 次查询；产品必须展示 NARA 非背书声明；不得影响目录性能或绕过访问限制。"
+    operational_status: desk_checked
+    ingestion_priority: P2
+    ingestion_prerequisites: |
+      需注册并从环境变量提供 API Key（禁止落盘），逐数据集核验许可后方可接入。
+
 
   - source_id: LOC-CHRONICLING-AMERICA
     source_name: Library of Congress Chronicling America
@@ -173,6 +208,11 @@ sources:
     update_frequency: periodic
     status: Open Metadata Only
     note: "2026 年迁移新站；接入 OCR 批次索引、页 URL、日期与 SHA-256；图像与 OCR 转载权逐来源核对。"
+    operational_status: desk_checked
+    ingestion_priority: unprioritized
+    ingestion_prerequisites: |
+      仅元数据与外链；禁止记录级抓取与再分发，接入前须逐数据集核验条款。
+
 
   - source_id: NLB-NAS-SG
     source_name: 新加坡 NLB / NAS / NewspaperSG
@@ -193,6 +233,11 @@ sources:
     update_frequency: unknown
     status: Open Metadata Only
     note: "NewspaperSG 覆盖 1831—2009；部分全文与口述历史有馆内或版权限制。"
+    operational_status: desk_checked
+    ingestion_priority: P1
+    ingestion_prerequisites: |
+      仅元数据与外链；禁止记录级抓取与再分发，接入前须逐数据集核验条款。
+
 
   - source_id: ARCHIVES-NZ
     source_name: Archives New Zealand Passenger Lists
@@ -213,6 +258,11 @@ sources:
     update_frequency: static
     status: Link Only
     note: "1838—1973；>100 年记录可经 FamilySearch 在线查阅；1910 年前名单不完整。"
+    operational_status: desk_checked
+    ingestion_priority: unprioritized
+    ingestion_prerequisites: |
+      仅外链与引用；禁止镜像或转载内容。
+
 
   - source_id: NAA-AU
     source_name: National Archives of Australia
@@ -232,6 +282,11 @@ sources:
     last_verified: null
     update_frequency: unknown
     status: Link Only
+    operational_status: desk_checked
+    ingestion_priority: unprioritized
+    ingestion_prerequisites: |
+      仅外链与引用；禁止镜像或转载内容。
+
 
   - source_id: LAC-CA
     source_name: Library and Archives Canada
@@ -251,6 +306,11 @@ sources:
     last_verified: null
     update_frequency: unknown
     status: Link Only
+    operational_status: desk_checked
+    ingestion_priority: unprioritized
+    ingestion_prerequisites: |
+      仅外链与引用；禁止镜像或转载内容。
+
 
   - source_id: OPEN-ARCHIVES
     source_name: Open Archives / A2A
@@ -271,6 +331,11 @@ sources:
     update_frequency: periodic
     status: Open Metadata Only
     note: "目录列 212 个机构；支持 A2A/CSV/XML/N-Triples/OAI-PMH；部分机构禁止公开再分发，逐数据集处理。"
+    operational_status: desk_checked
+    ingestion_priority: unprioritized
+    ingestion_prerequisites: |
+      仅元数据与外链；禁止记录级抓取与再分发，接入前须逐数据集核验条款。
+
 
   - source_id: CHGIS
     source_name: China Historical GIS / CHGIS
@@ -291,6 +356,11 @@ sources:
     update_frequency: static
     status: Open Metadata Only
     note: "221 BCE—1911 CE；学术用途，不允许商业、转售或再分发。"
+    operational_status: desk_checked
+    ingestion_priority: P1
+    ingestion_prerequisites: |
+      仅元数据与外链；禁止记录级抓取与再分发，接入前须逐数据集核验条款。
+
 
   - source_id: TGAZ
     source_name: Temporal Gazetteer / TGAZ
@@ -310,6 +380,11 @@ sources:
     last_verified: null
     update_frequency: unknown
     status: Open Metadata Only
+    operational_status: desk_checked
+    ingestion_priority: P1
+    ingestion_prerequisites: |
+      仅元数据与外链；禁止记录级抓取与再分发，接入前须逐数据集核验条款。
+
 
   - source_id: GEONAMES
     source_name: GeoNames
@@ -330,6 +405,11 @@ sources:
     update_frequency: daily
     status: Open and Redistributable
     note: "CC BY，允许商业使用但需署名；数据按原样提供，不保证准确性或时效性；本登记 restricted_operations 保守标注商业用途需核对具体条款。"
+    operational_status: desk_checked
+    ingestion_priority: P0
+    ingestion_prerequisites: |
+      需注册 username（仅环境变量），遵守 CC BY 署名与限流策略。
+
 
   - source_id: WIKIDATA
     source_name: Wikidata
@@ -350,6 +430,11 @@ sources:
     update_frequency: continuous
     status: Open and Redistributable
     note: "CC0；遵守合理 API 使用规范；在世者与个人敏感数据仍受隐私红线约束。"
+    operational_status: desk_checked
+    ingestion_priority: P0
+    ingestion_prerequisites: |
+      公开许可可再发布；接入前仍须逐数据集核验许可并登记 Dataset Manifest（当前未接入）。
+
 
   - source_id: IGSR-1000G
     source_name: IGSR / 1000 Genomes
@@ -370,6 +455,11 @@ sources:
     update_frequency: periodic
     status: Open Metadata Only
     note: "逐数据集 reuse statement 并引用相关研究；样本匿名化，不是家谱亲戚查询库。"
+    operational_status: desk_checked
+    ingestion_priority: unprioritized
+    ingestion_prerequisites: |
+      仅元数据与外链；禁止记录级抓取与再分发，接入前须逐数据集核验条款。
+
 
   - source_id: AADR
     source_name: Allen Ancient DNA Resource
@@ -390,6 +480,11 @@ sources:
     update_frequency: periodic
     status: Open and Redistributable
     note: "Harvard Dataverse 页列 CC0；须引用 AADR 数据版本与每样本原始研究论文；仅元数据/引用入库，原始测序文件永不入库。"
+    operational_status: desk_checked
+    ingestion_priority: unprioritized
+    ingestion_prerequisites: |
+      公开许可可再发布；接入前仍须逐数据集核验许可并登记 Dataset Manifest（当前未接入）。
+
 
   - source_id: SHARED-CM-PROJECT
     source_name: Shared cM Project
@@ -411,6 +506,11 @@ sources:
     update_frequency: rare
     status: Open Metadata Only
     note: "2026-12-29 在线抽查线索：最新项目文章 v4.0（2020-03，近 60,000 份提交）。0.0.7 中 isogg-shared-cm-screening-2024 无对应官方数据集，已改为 uroot-internal-screening-envelope-v1。"
+    operational_status: desk_checked
+    ingestion_priority: unprioritized
+    ingestion_prerequisites: |
+      仅元数据与外链；禁止记录级抓取与再分发，接入前须逐数据集核验条款。
+
 
   - source_id: ISOGG-Y-DNA
     source_name: ISOGG Y-DNA Tree
@@ -430,6 +530,11 @@ sources:
     last_verified: null
     update_frequency: periodic
     status: Link Only
+    operational_status: desk_checked
+    ingestion_priority: P1
+    ingestion_prerequisites: |
+      仅外链与引用；禁止镜像或转载内容。
+
 
   - source_id: OPENALEX
     source_name: OpenAlex
@@ -450,6 +555,11 @@ sources:
     update_frequency: quarterly
     status: Open and Redistributable
     note: "2026-10 快照约 5.86 亿条；不下载全量快照，按主题/年份/地区筛选。"
+    operational_status: desk_checked
+    ingestion_priority: P0
+    ingestion_prerequisites: |
+      公开许可可再发布；接入前仍须逐数据集核验许可并登记 Dataset Manifest（当前未接入）。
+
 
   - source_id: CROSSREF
     source_name: Crossref REST API
@@ -470,6 +580,11 @@ sources:
     update_frequency: continuous
     status: Open Metadata Only
     note: ">1.85 亿条作品元数据；大部分书目元数据可自由再利用；摘要可能仍受版权保护。"
+    operational_status: desk_checked
+    ingestion_priority: P0
+    ingestion_prerequisites: |
+      仅元数据与外链；禁止记录级抓取与再分发，接入前须逐数据集核验条款。
+
 
   - source_id: PUBMED
     source_name: PubMed E-utilities
@@ -489,6 +604,11 @@ sources:
     last_verified: null
     update_frequency: daily
     status: Open Metadata Only
+    operational_status: desk_checked
+    ingestion_priority: unprioritized
+    ingestion_prerequisites: |
+      仅元数据与外链；禁止记录级抓取与再分发，接入前须逐数据集核验条款。
+
 
   - source_id: EUROPEPMC
     source_name: Europe PMC REST API
@@ -508,6 +628,11 @@ sources:
     last_verified: null
     update_frequency: daily
     status: Open Metadata Only
+    operational_status: desk_checked
+    ingestion_priority: unprioritized
+    ingestion_prerequisites: |
+      仅元数据与外链；禁止记录级抓取与再分发，接入前须逐数据集核验条款。
+
 
   - source_id: PMC-OAI
     source_name: PubMed Central OAI-PMH
@@ -528,6 +653,11 @@ sources:
     update_frequency: daily
     status: Open Metadata Only
     note: "仅通过指定 API 与服务自动获取全文；非所有文章允许文本挖掘或全文再利用。"
+    operational_status: desk_checked
+    ingestion_priority: unprioritized
+    ingestion_prerequisites: |
+      仅元数据与外链；禁止记录级抓取与再分发，接入前须逐数据集核验条款。
+
 
   - source_id: DATACITE
     source_name: DataCite API
@@ -547,6 +677,11 @@ sources:
     last_verified: null
     update_frequency: continuous
     status: Open Metadata Only
+    operational_status: desk_checked
+    ingestion_priority: unprioritized
+    ingestion_prerequisites: |
+      仅元数据与外链；禁止记录级抓取与再分发，接入前须逐数据集核验条款。
+
 
   - source_id: UROOT-DERIVED-RESEARCH
     source_name: uRoot 自整理书目事实与派生参考
@@ -567,6 +702,11 @@ sources:
     update_frequency: on_release
     status: Open and Redistributable
     note: "仅含 DOI/题名/年份等书目事实与 uRoot 自整理筛查区间；不含受限摘要、全文、馆藏影像或个人资料。"
+    operational_status: desk_checked
+    ingestion_priority: unprioritized
+    ingestion_prerequisites: |
+      uRoot 内部自产派生/虚构来源，非外部接入对象；不参与外部数据抓取。
+
 
   - source_id: UROOT-SYNTHETIC
     source_name: uRoot 内部纯虚构测试数据
@@ -587,3 +727,7 @@ sources:
     update_frequency: on_release
     status: Open and Redistributable
     note: "逐文件带 synthetic fictional 虚构 标记；仅用于结构与算法测试，不代表真实馆藏、人物或样本表现。"
+    operational_status: desk_checked
+    ingestion_priority: unprioritized
+    ingestion_prerequisites: |
+      uRoot 内部自产派生/虚构来源，非外部接入对象；不参与外部数据抓取。

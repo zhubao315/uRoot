@@ -1,0 +1,382 @@
+{
+  "schema": "uRoot-source-operations/1.0",
+  "version": "1.0",
+  "data_hub_version": "1.0",
+  "generated_by": "scripts/source-operations-report",
+  "source_count": 29,
+  "operational_statuses": [
+    "not_assessed",
+    "desk_checked",
+    "online_verified",
+    "api_tested",
+    "rights_verified",
+    "ingested",
+    "blocked"
+  ],
+  "ingestion_priorities": [
+    "P0",
+    "P1",
+    "P2",
+    "P3",
+    "unprioritized"
+  ],
+  "counts": {
+    "sources": 29,
+    "by_operational_status": {
+      "not_assessed": 0,
+      "desk_checked": 29,
+      "online_verified": 0,
+      "api_tested": 0,
+      "rights_verified": 0,
+      "ingested": 0,
+      "blocked": 0
+    },
+    "by_ingestion_priority": {
+      "P0": 5,
+      "P1": 6,
+      "P2": 2,
+      "P3": 2,
+      "unprioritized": 14
+    },
+    "real_external_dataset_records": 0,
+    "ingested_sources": 0,
+    "rights_verified_sources": 0,
+    "api_tested_sources": 0,
+    "online_verified_sources": 0
+  },
+  "policy": {
+    "ci_default_fetch": false,
+    "bulk_mirror_allowed": false,
+    "unknown_license_policy": "index_only_no_ingest",
+    "api_key_storage": "environment_variable_only"
+  },
+  "sources": [
+    {
+      "source_id": "SHL-OPEN-DATA",
+      "source_name": "上海图书馆开放数据平台",
+      "reuse_class": "api_with_agreement",
+      "authentication": "api_key",
+      "operational_status": "desk_checked",
+      "ingestion_priority": "P0",
+      "ingestion_prerequisites": "需注册并从环境变量提供 API Key（禁止落盘），逐数据集核验许可后方可接入。\n",
+      "last_checked": "2026-12-29",
+      "last_verified": null
+    },
+    {
+      "source_id": "CBDB",
+      "source_name": "China Biographical Database Project",
+      "reuse_class": "open_metadata_only",
+      "authentication": "none",
+      "operational_status": "desk_checked",
+      "ingestion_priority": "P1",
+      "ingestion_prerequisites": "仅元数据与外链；禁止记录级抓取与再分发，接入前须逐数据集核验条款。\n",
+      "last_checked": "2026-12-29",
+      "last_verified": null
+    },
+    {
+      "source_id": "NLC-ANCIENT-BOOKS",
+      "source_name": "国家图书馆中华古籍资源库",
+      "reuse_class": "link_only",
+      "authentication": "none",
+      "operational_status": "desk_checked",
+      "ingestion_priority": "P3",
+      "ingestion_prerequisites": "仅外链与引用；禁止镜像或转载内容。\n",
+      "last_checked": "2026-12-29",
+      "last_verified": null
+    },
+    {
+      "source_id": "CADAL-QIAOPI",
+      "source_name": "CADAL 侨批与百年家书",
+      "reuse_class": "permission_required",
+      "authentication": "institution_login",
+      "operational_status": "desk_checked",
+      "ingestion_priority": "P2",
+      "ingestion_prerequisites": "需机构登录与逐数据集书面授权，禁止批量镜像与全文转载。\n",
+      "last_checked": "2026-12-29",
+      "last_verified": null
+    },
+    {
+      "source_id": "TAIWAN-MEMORY",
+      "source_name": "台湾记忆 Taiwan Memory",
+      "reuse_class": "link_only",
+      "authentication": "none",
+      "operational_status": "desk_checked",
+      "ingestion_priority": "P3",
+      "ingestion_prerequisites": "仅外链与引用；禁止镜像或转载内容。\n",
+      "last_checked": "2026-12-29",
+      "last_verified": null
+    },
+    {
+      "source_id": "HK-PRO",
+      "source_name": "香港政府档案处",
+      "reuse_class": "open_metadata_only",
+      "authentication": "none",
+      "operational_status": "desk_checked",
+      "ingestion_priority": "P1",
+      "ingestion_prerequisites": "仅元数据与外链；禁止记录级抓取与再分发，接入前须逐数据集核验条款。\n",
+      "last_checked": "2026-12-29",
+      "last_verified": null
+    },
+    {
+      "source_id": "NARA-CATALOG",
+      "source_name": "美国国家档案馆 Catalog API",
+      "reuse_class": "api_with_agreement",
+      "authentication": "api_key",
+      "operational_status": "desk_checked",
+      "ingestion_priority": "P2",
+      "ingestion_prerequisites": "需注册并从环境变量提供 API Key（禁止落盘），逐数据集核验许可后方可接入。\n",
+      "last_checked": "2026-12-29",
+      "last_verified": null
+    },
+    {
+      "source_id": "LOC-CHRONICLING-AMERICA",
+      "source_name": "Library of Congress Chronicling America",
+      "reuse_class": "open_metadata_only",
+      "authentication": "none",
+      "operational_status": "desk_checked",
+      "ingestion_priority": "unprioritized",
+      "ingestion_prerequisites": "仅元数据与外链；禁止记录级抓取与再分发，接入前须逐数据集核验条款。\n",
+      "last_checked": "2026-12-29",
+      "last_verified": null
+    },
+    {
+      "source_id": "NLB-NAS-SG",
+      "source_name": "新加坡 NLB / NAS / NewspaperSG",
+      "reuse_class": "open_metadata_only",
+      "authentication": "none",
+      "operational_status": "desk_checked",
+      "ingestion_priority": "P1",
+      "ingestion_prerequisites": "仅元数据与外链；禁止记录级抓取与再分发，接入前须逐数据集核验条款。\n",
+      "last_checked": "2026-12-29",
+      "last_verified": null
+    },
+    {
+      "source_id": "ARCHIVES-NZ",
+      "source_name": "Archives New Zealand Passenger Lists",
+      "reuse_class": "link_only",
+      "authentication": "none",
+      "operational_status": "desk_checked",
+      "ingestion_priority": "unprioritized",
+      "ingestion_prerequisites": "仅外链与引用；禁止镜像或转载内容。\n",
+      "last_checked": "2026-12-29",
+      "last_verified": null
+    },
+    {
+      "source_id": "NAA-AU",
+      "source_name": "National Archives of Australia",
+      "reuse_class": "link_only",
+      "authentication": "none",
+      "operational_status": "desk_checked",
+      "ingestion_priority": "unprioritized",
+      "ingestion_prerequisites": "仅外链与引用；禁止镜像或转载内容。\n",
+      "last_checked": "2026-12-29",
+      "last_verified": null
+    },
+    {
+      "source_id": "LAC-CA",
+      "source_name": "Library and Archives Canada",
+      "reuse_class": "link_only",
+      "authentication": "none",
+      "operational_status": "desk_checked",
+      "ingestion_priority": "unprioritized",
+      "ingestion_prerequisites": "仅外链与引用；禁止镜像或转载内容。\n",
+      "last_checked": "2026-12-29",
+      "last_verified": null
+    },
+    {
+      "source_id": "OPEN-ARCHIVES",
+      "source_name": "Open Archives / A2A",
+      "reuse_class": "open_metadata_only",
+      "authentication": "none",
+      "operational_status": "desk_checked",
+      "ingestion_priority": "unprioritized",
+      "ingestion_prerequisites": "仅元数据与外链；禁止记录级抓取与再分发，接入前须逐数据集核验条款。\n",
+      "last_checked": "2026-12-29",
+      "last_verified": null
+    },
+    {
+      "source_id": "CHGIS",
+      "source_name": "China Historical GIS / CHGIS",
+      "reuse_class": "open_metadata_only",
+      "authentication": "none",
+      "operational_status": "desk_checked",
+      "ingestion_priority": "P1",
+      "ingestion_prerequisites": "仅元数据与外链；禁止记录级抓取与再分发，接入前须逐数据集核验条款。\n",
+      "last_checked": "2026-12-29",
+      "last_verified": null
+    },
+    {
+      "source_id": "TGAZ",
+      "source_name": "Temporal Gazetteer / TGAZ",
+      "reuse_class": "open_metadata_only",
+      "authentication": "none",
+      "operational_status": "desk_checked",
+      "ingestion_priority": "P1",
+      "ingestion_prerequisites": "仅元数据与外链；禁止记录级抓取与再分发，接入前须逐数据集核验条款。\n",
+      "last_checked": "2026-12-29",
+      "last_verified": null
+    },
+    {
+      "source_id": "GEONAMES",
+      "source_name": "GeoNames",
+      "reuse_class": "open_redistributable",
+      "authentication": "username",
+      "operational_status": "desk_checked",
+      "ingestion_priority": "P0",
+      "ingestion_prerequisites": "需注册 username（仅环境变量），遵守 CC BY 署名与限流策略。\n",
+      "last_checked": "2026-12-29",
+      "last_verified": null
+    },
+    {
+      "source_id": "WIKIDATA",
+      "source_name": "Wikidata",
+      "reuse_class": "open_redistributable",
+      "authentication": "none",
+      "operational_status": "desk_checked",
+      "ingestion_priority": "P0",
+      "ingestion_prerequisites": "公开许可可再发布；接入前仍须逐数据集核验许可并登记 Dataset Manifest（当前未接入）。\n",
+      "last_checked": "2026-12-29",
+      "last_verified": null
+    },
+    {
+      "source_id": "IGSR-1000G",
+      "source_name": "IGSR / 1000 Genomes",
+      "reuse_class": "open_metadata_only",
+      "authentication": "none",
+      "operational_status": "desk_checked",
+      "ingestion_priority": "unprioritized",
+      "ingestion_prerequisites": "仅元数据与外链；禁止记录级抓取与再分发，接入前须逐数据集核验条款。\n",
+      "last_checked": "2026-12-29",
+      "last_verified": null
+    },
+    {
+      "source_id": "AADR",
+      "source_name": "Allen Ancient DNA Resource",
+      "reuse_class": "open_redistributable",
+      "authentication": "none",
+      "operational_status": "desk_checked",
+      "ingestion_priority": "unprioritized",
+      "ingestion_prerequisites": "公开许可可再发布；接入前仍须逐数据集核验许可并登记 Dataset Manifest（当前未接入）。\n",
+      "last_checked": "2026-12-29",
+      "last_verified": null
+    },
+    {
+      "source_id": "SHARED-CM-PROJECT",
+      "source_name": "Shared cM Project",
+      "reuse_class": "open_metadata_only",
+      "authentication": "none",
+      "operational_status": "desk_checked",
+      "ingestion_priority": "unprioritized",
+      "ingestion_prerequisites": "仅元数据与外链；禁止记录级抓取与再分发，接入前须逐数据集核验条款。\n",
+      "last_checked": "2026-12-29",
+      "last_verified": null
+    },
+    {
+      "source_id": "ISOGG-Y-DNA",
+      "source_name": "ISOGG Y-DNA Tree",
+      "reuse_class": "link_only",
+      "authentication": "none",
+      "operational_status": "desk_checked",
+      "ingestion_priority": "P1",
+      "ingestion_prerequisites": "仅外链与引用；禁止镜像或转载内容。\n",
+      "last_checked": "2026-12-29",
+      "last_verified": null
+    },
+    {
+      "source_id": "OPENALEX",
+      "source_name": "OpenAlex",
+      "reuse_class": "open_redistributable",
+      "authentication": "none",
+      "operational_status": "desk_checked",
+      "ingestion_priority": "P0",
+      "ingestion_prerequisites": "公开许可可再发布；接入前仍须逐数据集核验许可并登记 Dataset Manifest（当前未接入）。\n",
+      "last_checked": "2026-12-29",
+      "last_verified": null
+    },
+    {
+      "source_id": "CROSSREF",
+      "source_name": "Crossref REST API",
+      "reuse_class": "open_metadata_only",
+      "authentication": "none",
+      "operational_status": "desk_checked",
+      "ingestion_priority": "P0",
+      "ingestion_prerequisites": "仅元数据与外链；禁止记录级抓取与再分发，接入前须逐数据集核验条款。\n",
+      "last_checked": "2026-12-29",
+      "last_verified": null
+    },
+    {
+      "source_id": "PUBMED",
+      "source_name": "PubMed E-utilities",
+      "reuse_class": "open_metadata_only",
+      "authentication": "none",
+      "operational_status": "desk_checked",
+      "ingestion_priority": "unprioritized",
+      "ingestion_prerequisites": "仅元数据与外链；禁止记录级抓取与再分发，接入前须逐数据集核验条款。\n",
+      "last_checked": "2026-12-29",
+      "last_verified": null
+    },
+    {
+      "source_id": "EUROPEPMC",
+      "source_name": "Europe PMC REST API",
+      "reuse_class": "open_metadata_only",
+      "authentication": "none",
+      "operational_status": "desk_checked",
+      "ingestion_priority": "unprioritized",
+      "ingestion_prerequisites": "仅元数据与外链；禁止记录级抓取与再分发，接入前须逐数据集核验条款。\n",
+      "last_checked": "2026-12-29",
+      "last_verified": null
+    },
+    {
+      "source_id": "PMC-OAI",
+      "source_name": "PubMed Central OAI-PMH",
+      "reuse_class": "open_metadata_only",
+      "authentication": "none",
+      "operational_status": "desk_checked",
+      "ingestion_priority": "unprioritized",
+      "ingestion_prerequisites": "仅元数据与外链；禁止记录级抓取与再分发，接入前须逐数据集核验条款。\n",
+      "last_checked": "2026-12-29",
+      "last_verified": null
+    },
+    {
+      "source_id": "DATACITE",
+      "source_name": "DataCite API",
+      "reuse_class": "open_metadata_only",
+      "authentication": "none",
+      "operational_status": "desk_checked",
+      "ingestion_priority": "unprioritized",
+      "ingestion_prerequisites": "仅元数据与外链；禁止记录级抓取与再分发，接入前须逐数据集核验条款。\n",
+      "last_checked": "2026-12-29",
+      "last_verified": null
+    },
+    {
+      "source_id": "UROOT-DERIVED-RESEARCH",
+      "source_name": "uRoot 自整理书目事实与派生参考",
+      "reuse_class": "open_redistributable",
+      "authentication": "none",
+      "operational_status": "desk_checked",
+      "ingestion_priority": "unprioritized",
+      "ingestion_prerequisites": "uRoot 内部自产派生/虚构来源，非外部接入对象；不参与外部数据抓取。\n",
+      "last_checked": "2026-12-29",
+      "last_verified": "2026-12-29"
+    },
+    {
+      "source_id": "UROOT-SYNTHETIC",
+      "source_name": "uRoot 内部纯虚构测试数据",
+      "reuse_class": "open_redistributable",
+      "authentication": "none",
+      "operational_status": "desk_checked",
+      "ingestion_priority": "unprioritized",
+      "ingestion_prerequisites": "uRoot 内部自产派生/虚构来源，非外部接入对象；不参与外部数据抓取。\n",
+      "last_checked": "2026-12-29",
+      "last_verified": "2026-12-29"
+    }
+  ],
+  "honesty_notes": [
+    "本表仅由 data/registry/sources.yml 真实字段复算，不构造虚假接入量、在线核验或许可状态。",
+    "29 来源当前 operational_status 均为 desk_checked，last_verified 除两条 uRoot 内部自产来源外均为 null。",
+    "未实际调用任何外部 API 或抓取远程数据；real_external_dataset_records 保持诚实为 0。",
+    "operational_status 为单向进展枚举：not_assessed→desk_checked→online_verified→api_tested→rights_verified→ingested；blocked 表示受阻。",
+    "API Key / username 仅从环境变量提供，禁止落盘；CI 默认离线不批量抓取。",
+    "授权未知只建索引（index_only_no_ingest）；link_only 来源只给外链；原始基因型与在世者永不入库。"
+  ]
+}
